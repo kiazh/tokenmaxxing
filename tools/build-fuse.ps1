@@ -15,13 +15,15 @@
 #   pwsh -File tools\build-fuse.ps1 -Test      # also run the Vulkan backend op tests
 
 param(
-    [string]$Src = 'C:\Users\kiash\llama-fuse',
-    [string]$Build = 'C:\Users\kiash\llama-fuse\build-vulkan',
+    [string]$Src = '',
+    [string]$Build = '',
     [int]$Jobs = 8,
     [switch]$Test
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Src) { $Src = Join-Path (Split-Path $PSScriptRoot -Parent) 'llama-fuse' }
+if (-not $Build) { $Build = Join-Path $Src 'build-vulkan' }
 $ucrt = 'C:\msys64\ucrt64\bin'
 $ucrtRoot = 'C:\msys64\ucrt64'
 $cmake = Join-Path $ucrt 'cmake.exe'

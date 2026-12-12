@@ -103,6 +103,17 @@ cannot see token-level damage.
 
 ## Run it
 
+Clone this repo, then clone the engine fork into `llama-fuse/` at the repo top level
+(it is gitignored in this repo; tracked on the fork remote):
+
+```powershell
+git clone https://github.com/kiazh/tokenmaxxing.git
+cd tokenmaxxing
+git clone -b tokenmaxxing-overnight-20261212 https://github.com/kiazh/llama.cpp.git llama-fuse
+```
+
+Build and serve:
+
 ```powershell
 pwsh -File tools\build-fuse.ps1   # builds llama-fuse (preferred binary)
 # fallback: pwsh -File tools\build-qwen4-llama.ps1
