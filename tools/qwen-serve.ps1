@@ -89,6 +89,8 @@ $childEnv['GGML_LORA_DEVICE'] = '1'
 $childEnv['GGML_SCHED_SYNC_ONCE'] = '1'
 # Wave32 subgroups on RDNA2 (measured 2026-12-12, two A/Bs: fresh +3-9%, gate mean +3%, 8/8):
 $childEnv['GGML_VK_SUBGROUP32'] = '1'
+# Fused gate+up+swiglu vec-id (MMVQ dual-A): three A/Bs fresh +8.7/-1.6/+5.4%, gate 8/8 parity - adopted 2026-12-12:
+$childEnv['GGML_VK_MUL_MAT_ID_GLU'] = '1'
 $emitCheckpoints = $true
 
 if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $srv)) { throw "missing $srv - build it with tools\build-qwen4-llama.ps1" }
