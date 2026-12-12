@@ -83,6 +83,10 @@ $childEnv = @{}
 # top-48 experts/layer by measured decode usage, never evicted. See tools/moe-pin.txt.
 $pinFile = Join-Path $PSScriptRoot 'moe-pin.txt'
 if (Test-Path -LiteralPath $pinFile) { $childEnv['GGML_MOE_CACHE_PIN'] = $pinFile }
+# LoRA on device buft + once-per-split sched sync (measured 2026-12-12: fresh +17%, gate 8/8):
+# adapter no longer re-copied host->device every graph; split-input syncs hoisted to once per backend per split.
+$childEnv['GGML_LORA_DEVICE'] = '1'
+$childEnv['GGML_SCHED_SYNC_ONCE'] = '1'
 $emitCheckpoints = $true
 
 if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $srv)) { throw "missing $srv - build it with tools\build-qwen4-llama.ps1" }
