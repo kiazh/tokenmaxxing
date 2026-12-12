@@ -9633,4 +9633,11 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - Record-phase split (big graphs): fusion decisions 1.41ms + build_graph 3.91ms per graph - decision-cache ceiling ~1.4ms/step, deprioritized. Next: fused multi-expert matvec (structural, L) or accept current stack.
 - Suballocation A/B (`GGML_VK_SUBALLOCATION_BLOCK_SIZE=4GiB`): fresh 77.1 -> 75.5, gate ~same - **not adopted** (no fragmentation cliff at our sizes; Windows 7900XTX result does not reproduce here). Fuse-tree work committed locally (`9bda43f7b`, not pushed per operator choice).
 - Current shipping stack measurements (Parsec on, fuse binary + pinning + BF16 PLE + lora-device + sync-once + subgroup32): fresh from-scratch 75-78 tok/s, gate mean ~80-83 (8/8 typical), vs session start 69.6 fresh / 77.6 gate.
+
+## 2026-12-12 - Fused gate+up+SiLU vec-id built (IQ1_S dual-A), measured neutral, opt-in only
+
+- Implemented MUL_MAT_ID_GLU fusion in ggml-vulkan (6 files): dual-A IQ1_S vec-id shader (bindings 6-8, temp2 accumulator sharing B loads), reduce_result_glu for all 3 reduction modes, pipeline plumbing, subgraph fusion detection `[MMID(gate), MMID(up), GLU]` (actual graph order verified by dump prints - gate first, contrary to code-reading expectation). Two bugs found+fixed via reject-reason instrumentation: unconditional src[2] deref in can_fuse (segfault on reserve graphs), wrong edge order, wrong GLU param assumptions (alpha/limit are 0/0 and ignored by swiglu.comp).
+- A/B (same session): fresh 78.5 off vs 77.3 on; gate 8/8 both (means ~82). **Neutral** - forcing F32 dual-A path forfeits MMVQ int-dot on RDNA2, offsetting -400 dispatches/graph. Made opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`), default off. Layers 24+ experts are a different type (UD dynamic) and reject - fine.
+- Workload acceptance measured (operator insight): code 77-89% acceptance @ ~78 tok/s vs prose story 33% @ 48.0 and essay 41% @ 53.3 - tok/s tracks acceptance almost linearly. README results table now reports acceptance per workload.
+- Repo cleanup committed+pushed (5fb371c8, 20e5e7d0, 9e29ac23): removed rust-engine/research/scripts/scraper/configs/patches/fixtures, 155 docs files, 4687 legacy result files, unrelated tools; 150 tracked files remain (shipping core). Fuse branch updated.
 - Shipping restored healthy.

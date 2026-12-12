@@ -49,7 +49,7 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Routing-aware draft admission (Cascade/S2-MoE) | +7–14% over static-K; S2-MoE 1.2–2.9× under offload | Unbuilt here; prob-only p-min grids measured noise — routing-priced variant is the untested form |
 | Draft-phase expert prefetch (MoE-SpAc) | +42% at 17% cache ratio (4090, extreme constraint) | Full-residency control showed uploads ≈ 0 at our cache size — ceiling ~0 here |
 | Ada-KV / DMS / EchoKV / Sim-LLM / KVLink | KV capacity/retention papers | Capacity is not our binder (q4_0 fits 250K in 1.72 GiB); DMS/EchoKV need training; Sim-LLM/KVLink are multi-node/multi-request |
-| Fused gate+up+SiLU expert matvec (bc250/SYCL/OpenCL precedents) | gate+up one dispatch, +5.8% tg on RDNA1 | **In progress here** — scoped: separate gate/up tensors (variant A), ~6 files, Q4_K+F32 MVP |
+| Fused gate+up+SiLU expert matvec (bc250/SYCL/OpenCL precedents) | gate+up one dispatch, +5.8% tg on RDNA1 | **Built here (IQ1_S variant), measured neutral** — fusion engages (gate 8/8), fresh 77.3 vs 78.5 off: forcing the F32 dual-A path forfeits MMVQ int-dot, eating the −400 dispatch savings. Kept opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`); MMVQ-dual variant is the remaining form |
 | Command-buffer replay (upstream PR #24720 direction) | capture/replay decode graphs | Not in this tree; record is ~5.3 ms/graph (fusion checks 1.4 ms cacheable now) |
 
 ## Standing rules learned
