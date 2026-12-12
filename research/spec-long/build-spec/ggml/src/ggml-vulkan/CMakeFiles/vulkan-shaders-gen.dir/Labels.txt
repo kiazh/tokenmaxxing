@@ -1,0 +1,13 @@
+# Target labels
+ vulkan-shaders-gen
+# Source files and their labels
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/CMakeFiles/vulkan-shaders-gen
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/CMakeFiles/vulkan-shaders-gen.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/CMakeFiles/vulkan-shaders-gen-complete.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-build.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-configure.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-download.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-install.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-mkdir.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-patch.rule
+C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-stamp/vulkan-shaders-gen-update.rule

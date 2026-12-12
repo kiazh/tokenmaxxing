@@ -7,13 +7,22 @@ artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
 ## Results (2026-12-12, shipping configuration)
 
-| Workload | tok/s | Notes |
-|---|---:|---|
-| From-scratch code, sustained 400 tok | **75–78** | MTP depth 3, draft acceptance ~85% conditional |
-| Executable code gate (8 tasks, mean) | **80–83** | 8/8 typical (`results/raw/qwen/code-sg-fix-gate.tsv`) |
-| Copy/edit-style short prompts | 85–95 | Acceptance 81–99% |
-| Occupancy decode @21K filled | 51.3 (Frugal) / 67.7 (Max) | Headless-only Max; see below |
-| Quality gate | **7/8–8/8** executable; palindrome greedy **4/4** | Old baked model: palindrome 0/4 |
+| Workload | tok/s | Draft acceptance | Notes |
+|---|---:|---:|---|
+| From-scratch code, sustained 400 tok | **75–78** | 77–89% (mean len ~3.5) | MTP depth 3 |
+| Executable code gate (8 tasks, mean) | **80–83** | ~85% | 8/8 typical (`results/raw/qwen/code-sg-fix-gate.tsv`) |
+| Copy/edit-style short prompts | 85–95 | 81–99% | Short outputs |
+| Prose — story opening (400 tok) | **48.0** | **33%** (mean len 2.0) | Same server, same settings |
+| Prose — essay (400 tok) | **53.3** | **41%** (mean len 2.2) | Acceptance is the gap, not the hardware |
+| Occupancy decode @21K filled | 51.3 (Frugal) / 67.7 (Max) | — | Headless-only Max; see below |
+| Quality gate | **7/8–8/8** executable; palindrome greedy **4/4** | — | Old baked model: palindrome 0/4 |
+
+Read tok/s together with acceptance: code drafts at ~85% because code is predictable;
+prose drafts at 33–41% because it is not, and tok/s follows acceptance almost linearly.
+Expert-cache hit rate couples the same way (the static pin set was fit on code-heavy
+usage — top-64/layer covers 79% of code-workload selections; prose routing is less
+covered, and in-graph hit counters are not exposed, so I report acceptance, measured
+from server logs, as the workload-coupling rate).
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate. The 150 tok/s target is
 not met single-stream; `docs/cap-proof-2026-12-12.md` gives the measured step decomposition

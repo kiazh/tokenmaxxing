@@ -1,2 +1,0 @@
-PPL: 9.36.615.146 I Final estimate: PPL = 49.9930 +/- 2.29552
-kv_synth: 

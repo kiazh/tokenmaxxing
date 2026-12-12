@@ -1,4 +1,0 @@
-PPL: 3.58.194.642 I Final estimate: PPL = 8.9100 +/- 0.23241
-3.58.194.642 I Final estimate: PPL = 8.9100 +/- 0.23241
-loop: 
-kv: 
