@@ -291,7 +291,10 @@ if ($expertsOnCpu) {
         # Depth default (2026-12-11, stock+LoRA): Frugal d3 from-scratch 69.6 vs d6 65.8,
         # gate 8/8 at 77.6 mean (no copy regression). Max keeps d6 (92.5 copy-code proven).
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = if ($Max) { 6 } else { 3 } }
-        $cacheSize = if ($Max) { 4000 } else { $MoeCacheMib }
+        # Frugal default spec: DFlash2 attn_mix drafter (measured 2026-12-12: fresh ~91, gate ~101, prose ~61 vs MTP ~79/82/50).
+        # The 431 MiB draft weights come out of the moe-cache budget (3584 -> 3072 measured speed-neutral, VRAM in budget).
+        if (-not $Max -and -not $PSBoundParameters.ContainsKey('SpecType')) { $SpecType = 'draft-dflash2' }
+        $cacheSize = if ($Max) { 4000 } elseif ($SpecType -eq 'draft-dflash2') { 3072 } else { $MoeCacheMib }
         $a += @('-ot', 'blk\.40\.ffn_(gate|up|down)_exps=Vulkan0',
             '--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
         # The draft context sizes its KV from the target window, and without these flags it defaults
@@ -329,6 +332,15 @@ if ($Verbose) { $a += @('-v') }
 # VRAM threshold, so speculation is disabled for it rather than left on out of habit.
 if (-not $NoSpec) {
     $a += @('--spec-type', $SpecType, '--spec-draft-n-max', "$SpecDraftMax")
+    if ($SpecType -eq 'draft-dflash2') {
+        $draftModel = Join-Path (Split-Path -Parent $Model) 'Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf'
+        if (-not (Test-Path -LiteralPath $draftModel)) { throw "DFlash2 draft model not found next to the target model: $draftModel (pass -SpecType draft-mtp to fall back)" }
+        $a += @('-md', $draftModel)
+    }
+    if ($SpecType -match 'draft-mtp') {
+        # probabilistic rejection sampling: distribution-exact, prose acceptance +5-15pp vs greedy match (measured 2026-12-12)
+        $a += @('--spec-draft-sampling', 'probabilistic')
+    }
     Write-Host "spec  : $SpecType (draft max $SpecDraftMax)"
 } elseif ($isPruned) {
     Write-Host 'spec  : off (MTP draft KV would push VRAM over the threshold on this model)'
