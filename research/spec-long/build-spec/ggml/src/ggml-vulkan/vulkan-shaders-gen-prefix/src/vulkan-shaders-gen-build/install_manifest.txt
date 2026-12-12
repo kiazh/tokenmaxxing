@@ -1,1 +1,0 @@
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/Release/./vulkan-shaders-gen.exe

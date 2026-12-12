@@ -1,7 +1,0 @@
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/vulkan-shaders-gen.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/edit_cache.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/rebuild_cache.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/list_install_components.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/install.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/install/local.dir
-C:/Users/kiash/inkling-500k/research/spec-long/build-spec/ggml/src/ggml-vulkan/vulkan-shaders-gen-prefix/src/vulkan-shaders-gen-build/CMakeFiles/install/strip.dir
