@@ -9640,4 +9640,9 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - A/B (same session): fresh 78.5 off vs 77.3 on; gate 8/8 both (means ~82). **Neutral** - forcing F32 dual-A path forfeits MMVQ int-dot on RDNA2, offsetting -400 dispatches/graph. Made opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`), default off. Layers 24+ experts are a different type (UD dynamic) and reject - fine.
 - Workload acceptance measured (operator insight): code 77-89% acceptance @ ~78 tok/s vs prose story 33% @ 48.0 and essay 41% @ 53.3 - tok/s tracks acceptance almost linearly. README results table now reports acceptance per workload.
 - Repo cleanup committed+pushed (5fb371c8, 20e5e7d0, 9e29ac23): removed rust-engine/research/scripts/scraper/configs/patches/fixtures, 155 docs files, 4687 legacy result files, unrelated tools; 150 tracked files remain (shipping core). Fuse branch updated.
+
+## 2026-12-12 - Prose depth sweep: d1/d2 beat d3 on prose (+20-25%); p-min does not substitute
+
+- Prose (story/essay, 400 tok each, same-session): d1 57.9/59.1 (cond. acceptance 62-63%, mean len 1.62), d2 57.9/54.9 (43-49%), d3 46.0/48.9 (30-34%), d6 29.6/33.7 (18-19%). Code optimum remains d3 (75-78). No runtime adaptivity survives contact (EMA rejected earlier; p-min truncation at d3: acceptance rate rises to 47-68% but tok/s flat 46-52 - tokens/step falls as fast as slot cost). Guidance shipped in README: prose-heavy -> `-Frugal -SpecDraftMax 1`.
+- MMVQ check: `ggml_vk_should_use_mmvq` returns true for IQ1_S experts on AMD at k=2048 (n>1 shortcut + AMD default-true) - int-dot path already active for verify; explains F32-forced GLU fusion neutrality. Remaining kernel lever: MMVQ-dual-A GLU variant (mul_mat_vecq.comp) - not yet built.
 - Shipping restored healthy.

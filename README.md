@@ -24,6 +24,12 @@ usage — top-64/layer covers 79% of code-workload selections; prose routing is 
 covered, and in-graph hit counters are not exposed, so I report acceptance, measured
 from server logs, as the workload-coupling rate).
 
+Prose-heavy use: run a second instance (or restart) with shallow drafting —
+`qwen-serve.ps1 -Frugal -SpecDraftMax 1` measures 57.9–59.1 tok/s on prose vs
+46–49 at depth 3 (depth 6: 30–34). Probability truncation (`--spec-draft-p-min`)
+does not substitute: it raises acceptance rate but loses tokens/step at the same
+rate — measured neutral-negative on prose.
+
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate. The 150 tok/s target is
 not met single-stream; `docs/cap-proof-2026-12-12.md` gives the measured step decomposition
 (verify execution ~19 ms, tokens/step ~3.6 at d3) and what each remaining lever buys.
