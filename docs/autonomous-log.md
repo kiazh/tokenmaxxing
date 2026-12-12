@@ -9657,4 +9657,13 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - np=4, concurrent mixed code/prose/chat clients (400 tok each): aggregate 41.5 tok/s @4 clients, 48.8 @8 clients - **below single-stream 75-80**. Per-client 11-28 tok/s. Causes: draft-mtp processes slots sequentially (3 draft graphs + catch-up per slot per step), moe-cache working set x4 collapses hit rate. Aggregate-150 via batching does not exist on this stack; single-stream remains the metric.
 - Fusion-decision cache post-mortem: recorded during sched_reserve dummy graphs (cold prealloc state), decisions then misapplied to real graphs -> build_graph 31.6ms via prealloc syncs. Ceiling was ~1.4ms/step anyway; abandoned env-gated off. Command-buffer replay remains the correct form of this idea (skips build_graph entirely) but is a large build; expected ceiling ~5ms/step (~10%).
+
+## 2026-12-12 - Replay built+fixed, still negative; DQ2K head neutral; SSBO grid neutral-kept; IQ_ROWS neutral
+
+- Command-buffer replay Stage 1 built (record into retained pool, deep-validate, replay): bugs found+fixed by tracing - retained buffers reset by synchronize (guarded via retained_pool flag), descriptor requirements baseline must include reserved sets, snapshot op_params is 16 int32 (GGML_MAX_OP_PARAMS is bytes=64; over-read explained the phantom mismatches), snapshot must be taken pre-GDN-mutation (H3), capture at prealloc submit (H1), buffer-size identity (H2). Stage-0 probe: 95% repeats, 99% stable. Clean A/B with fixes: fresh 80.2 off vs 76.5 on - **negative** (validate cost + lost record/execute overlap). Env-gated off, not adopted.
+- Draft Q2_K head (`GGML_SPEC_DRAFT_Q2K`, graph_mtp-only swap, requantized at speculative init): two A/Bs +3.4% / -10% headline (prompt1 equal both), acceptance -2-4pp consistently. **Neutral, not adopted** (env-gated off).
+- SSBO grid (MMVQ IQ1_S reads grid from SSBO, no shared init): neutral (77.2 in-band), kept (frees LDS, gate-clean).
+- NUM_ROWS=4 for IQ id pipelines (`GGML_VK_IQ_ROWS`): neutral-negative (74.9 vs 77.0). Not adopted.
+- Probabilistic rejection sampling adopted in launcher (prose d3 +5-11%, code neutral, distribution-exact). Ngram drafting rejected on prose+code.
+- Shipping restored healthy: code ~80, gate ~82-83, prose 58-59 @SpecDraftMax1 / 48-54 @d3-probabilistic.
 - Shipping restored healthy.
