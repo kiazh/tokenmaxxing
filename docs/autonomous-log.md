@@ -9611,3 +9611,10 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - Rejected explanations (measured): moe-cache fill transfers (cache6000@64K: long waits 18.4ms unchanged), submit chunking (`GGML_VK_MAX_NODES_PER_SUBMIT=25`: unchanged), serialized submissions (tgt_sync->0.27ms but tgt_process 76ms, tok/s 38.8 - disaster), graphics queue (44.6, earlier).
 - Remaining hypotheses: WDDM/compositor scheduling quantizing fence completion (~19ms ≈ 60Hz frame + epsilon; Parsec running during all measurements) or GPU clock idling during the 15.7ms host record gap before verify submit. Next measurement: same timers with Parsec closed.
 - Shipping restored healthy (fixes live). Fuse tree uncommitted: timers (srv/vk/sched/ctx/spec, all env-off), lora-device, sync-once, jacobi, max_in_graph256 - commit pending operator go-ahead.
+
+## 2026-12-12 - Parsec-off A/B executed: fence wait is NOT Parsec (19.7ms with Parsec stopped)
+
+- Operator-approved cycle: elevated (UAC) service stop, measurement, restore. Killing the user parsecd alone is useless (SYSTEM service respawns it in <8s - measured); true off requires service stop.
+- **Parsec OFF results (timers on, 3584@250K): long fence waits 19.7ms/step - unchanged vs Parsec-on (19.4ms). Compositor/Parsec hypothesis DEAD.** Fresh 69.1 under timers (Parsec-on timer sessions 65-72). The ~19ms target fence wait is intrinsic to the Vulkan/WDDM submission path on this box (driver batching/clock behavior during host record gaps).
+- Parsec restoration: UAC service-start was canceled once by user; user-mode `C:\Program Files\Parsec\parsecd.exe` relaunched admin-free (2 parsecd processes running, verified). Windows service remains Stopped pending a UAC-approved start (user-side) - daemon works without it for local check.
+- Shipping restored healthy (Frugal d3 + pinning + BF16 PLE + lora-device + sync-once live).
