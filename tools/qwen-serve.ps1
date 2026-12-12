@@ -297,6 +297,9 @@ if ($expertsOnCpu) {
         $cacheSize = if ($Max) { 4000 } elseif ($SpecType -eq 'draft-dflash2') { 3072 } else { $MoeCacheMib }
         $a += @('-ot', 'blk\.40\.ffn_(gate|up|down)_exps=Vulkan0',
             '--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
+        # Indexer budget 1024 (measured 2026-12-12): flips FA dense->sparse above ~16K filled (occ@21K 40.6 -> 67.1 tok/s);
+        # 16K QA gate identical 9/10 vs 2048. Frugal only - Max keeps the trained 2048 budget.
+        if (-not $Max) { $a += @('--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024') }
         # The draft context sizes its KV from the target window, and without these flags it defaults
         # to f16: measured 610 MiB at 250K versus 171 MiB at q4_0, i.e. 439 MiB wasted.
         if ($SpecType -ne 'none') { $a += @('-ctkd', 'q4_0', '-ctvd', 'q4_0', '--spec-draft-n-ubatch', "$SpecDraftUb") }
@@ -313,7 +316,8 @@ if ($expertsOnCpu) {
         if (-not $PSBoundParameters.ContainsKey('CtxCheckpoints')) { $emitCheckpoints = $false }
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = 6 }
         $a += @('-ot', 'blk\.40\.ffn_(gate|up|down)_exps=Vulkan0',
-            '--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
+            '--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup',
+            '--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024')
         if ($SpecType -ne 'none') { $a += @('-ctkd', 'q4_0', '-ctvd', 'q4_0', '--spec-draft-n-ubatch', "$SpecDraftUb") }
         Write-Host "experts: moe-cache 3080 MiB, pinned host experts, share 0, draft layer on GPU (lite: measured 7,492 MiB, 69.8 tok/s code at 250K)"
     } else {
