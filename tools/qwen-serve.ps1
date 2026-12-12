@@ -87,6 +87,8 @@ if (Test-Path -LiteralPath $pinFile) { $childEnv['GGML_MOE_CACHE_PIN'] = $pinFil
 # adapter no longer re-copied host->device every graph; split-input syncs hoisted to once per backend per split.
 $childEnv['GGML_LORA_DEVICE'] = '1'
 $childEnv['GGML_SCHED_SYNC_ONCE'] = '1'
+# Wave32 subgroups on RDNA2 (measured 2026-12-12, two A/Bs: fresh +3-9%, gate mean +3%, 8/8):
+$childEnv['GGML_VK_SUBGROUP32'] = '1'
 $emitCheckpoints = $true
 
 if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $srv)) { throw "missing $srv - build it with tools\build-qwen4-llama.ps1" }
