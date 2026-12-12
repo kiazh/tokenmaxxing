@@ -1,0 +1,15 @@
+ninja: Entering directory `research\spec-long\build-spec'
+[0/2] Re-checking globbed directories...
+[1/12] Performing build step for 'vulkan-shaders-gen'
+ninja: no work to do.
+
+[2/12] Performing install step for 'vulkan-shaders-gen'
+-- Up-to-date: C:/Users/kiash/inkling-500k/research/spec-long/build-spec/Release/./vulkan-shaders-gen.exe
+[3/12] Provisioning UI assets
+-- UI: HF stamp matches 'ggml-org/llama-ui|b36', skipping HF fetch
+-- UI: assets unchanged, skipping embedding
+[4/8] Completed 'vulkan-shaders-gen'
+[5/8] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.obj
+[6/8] Linking CXX static library common\libllama-common.a
+[7/8] Linking CXX executable bin\llama-server.exe
+exit=0

@@ -1,8 +1,0 @@
-llama-src/
-build-spec/
-slots/
-build.log
-build-*.log
-debug-*.err
-debug-*.out
-__pycache__/

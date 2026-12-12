@@ -1,3 +1,0 @@
-status=failed
-error=completion did not finish: decode() failed: vk::Queue::submit: ErrorDeviceLost
-at=2026-11-28T04:32:05.7155428-05:00
