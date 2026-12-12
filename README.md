@@ -20,9 +20,12 @@ Measured speeds (loaded desktop, Frugal, 250K window):
 
 | Workload | tok/s | Notes |
 |---|---:|---|
-| Executable code gate (8 tasks, mean) | **77.6** | 8/8 pass at depth 3 (`results/raw/qwen/code-stocklora-d3.tsv`) |
-| From-scratch code (sustained, 400 tok) | **69.6** at d3 (65.8 at d6) | Long prompts 71.9–72.3; draft acceptance ~62–66% |
-| Copy/edit-style short prompts | 85–95 | Acceptance 81–88%; short outputs |
+| Executable code gate (8 tasks, mean) | **80–83** | 8/8 typical at depth 3 (`results/raw/qwen/code-sg-fix-gate.tsv`) |
+| From-scratch code (sustained, 400 tok) | **75–78** at d3 | Draft acceptance ~85% conditional; step ≈48 ms |
+| Copy/edit-style short prompts | 85–95 | Acceptance 81–99%; short outputs |
+
+Measured 2026-12-12 with the host-fix stack below (LoRA-on-device, sched sync-once, wave32
+subgroups) on the fuse binary, desktop loaded. Earlier baseline on this file: 69.6 / 77.6.
 
 Quality: executable gate **7/8–8/8** across runs; the historically broken palindrome task now
 passes **4/4 greedy** and 4/6 at temp 0.2 (old baked model: 0/4 greedy).
@@ -42,11 +45,21 @@ fork — see `test-moe-cache-ops` 11/11). Stream-K splits long expert rows acros
 The draft layer's experts are pinned on GPU so draft steps never fall to CPU. CPU share is 0:
 every expert computes on the GPU.
 
-**3. Kernel fixes where the profile pointed.** Decode is launch/host-bound (~1,000 tiny
+**3. Kernel and host fixes where the profile pointed.** Decode is launch/host-bound (~1,000 tiny
 dispatches/pass), so I fixed the actual cliffs:
 - a bit-exact 1×N IQ1_S `mul_mat_vec_id` kernel (0 ULP vs reference, +3–4% paired);
 - a 16-column tiled path fixing the 8-row Vulkan cliff (depth 8: 47.6 → 79.3 tok/s);
-- a vec-id token cap for large-ubatch prefill (`GGML_VK_VEC_ID_MAX_TOKENS`).
+- a vec-id token cap for large-ubatch prefill (`GGML_VK_VEC_ID_MAX_TOKENS`; 32 measured +13% at
+  verify batches ≥12, banked for long-block drafts);
+- **LoRA tensors on the device buft** (`GGML_LORA_DEVICE`): the adapter inherited the streamed
+  experts' host buffer type, so the scheduler re-copied 68 MB of adapter host→device *every
+  graph*. Found by phase timers; fix + sync-once below measured **+17% fresh, gate 8/8**;
+- **hoisted split-input synchronizes** (`GGML_SCHED_SYNC_ONCE`): one backend sync per split
+  phase instead of per copied tensor (mask cleared after each split's compute submission —
+  the naive version broke acceptance to 42%, caught and fixed);
+- **wave32 subgroups on RDNA2** (`GGML_VK_SUBGROUP32`): driver default is wave64 where native is
+  wave32; two A/Bs measured +3–9% fresh, gate +3%. (The Linux/RADV large-workgroup result,
+  `GGML_VK_DMMV_LARGE`, *regresses* −10% on this Windows driver — rejected by measurement.)
 
 **4. Speculation tuned by content, not by hope.** Acceptance is the decode ceiling: ~85% on
 copy/edit code, ~62% on from-scratch code. Depth 6 harvests copy work; depth 3 wastes fewer
@@ -72,18 +85,25 @@ state with every number (a loaded desktop costs ~10% via WDDM demotion of host-v
 buffers), and gate with *executable* tests — a retrieval harness cannot see token-level
 damage (mangled output passes retrieval, fails execution).
 
-**Rejected with measurements** (details in `docs/sub-8500-wall.md`): grouped-expert kernel
-(−5%), transfer-queue fill (65.4 vs 79.2 tok/s), GPU-router and host-Markov prefetch,
-`-ub 128`, draft-ub 64, SMT `-t 16`, top-4 experts, q2_0 KV, expert pruning on the old baked
-model (all ≤ plain/unpruned where it mattered, gate ≤7/8), ngram+MTP combos.
+**Rejected with measurements** (details in `docs/sub-8500-wall.md` and `docs/methodology.md`):
+grouped-expert kernel (−5%), transfer-queue fill (65.4 vs 79.2 tok/s), GPU-router and
+host-Markov prefetch, `-ub 128`, draft-ub 64, SMT `-t 16`, top-4 experts, q2_0 KV, expert
+pruning on the old baked model (all ≤ plain/unpruned where it mattered, gate ≤7/8),
+ngram+MTP combos, TurboQuant KV (prefill collapse 42→7.3 tok/s by 5K tokens), DFlash2
+(64.3 fresh < MTP), suffix-automaton drafting (55–64 < MTP wherever tested), external MTP
+sidecars, DFS/EMA adaptive draft depth, Jacobi block drafting (batched draft ~3.2 ms/row,
+guesses don't converge in 1–3 iterations), graphics-queue submissions on Windows (44.6),
+serialized submissions (38.8), DMMV large workgroups (−10% here).
 
 ## Run it
 
 Build (fork: [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) branch
-`tokenmaxxing-fuse-20261211` — moe-cache Vulkan port, cols16, 1×N IQ1_S kernel, stream-K):
+`tokenmaxxing-overnight-20261212` — moe-cache Vulkan port, cols16, 1×N IQ1_S kernel, stream-K,
+attn_mix, counters/pinning, sa_spec, LoRA-device/sync-once/wave32 host fixes):
 
 ```powershell
-pwsh -File tools\build-qwen4-llama.ps1
+pwsh -File tools\build-fuse.ps1   # llama-fuse tree (preferred by the launcher)
+# or: pwsh -File tools\build-qwen4-llama.ps1   # build-tree binary (fallback)
 ```
 
 Model files (expected in `E:\models-ablit\stock\`):
@@ -116,15 +136,22 @@ python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gat
 
 ## Next levers (harvested, not yet adopted)
 
-- **TurboQuant KV** ([Atomic-Chat](https://github.com/AtomicBot-ai/Atomic-Chat) /
-  [atomic-llama-cpp-turboquant](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant)):
-  WHT-rotated PolarQuant KV at 3-bit (`turbo3`, ~4.3× smaller than F16 KV, Vulkan kernels
-  exist). Vs my q4_0 KV that is −25% KV bytes (≈0.43 GiB at 250K) and −25% KV-read traffic
-  at full occupancy — but it must be *ported into this tree* (their binary has no moe-cache),
-  so it's queued as a port experiment, not a drop-in.
+- **Fused gate+up+SiLU·up expert matvec** (in progress): one dispatch per expert-token pair
+  instead of gate + up + GLU (1040 → 640 expert dispatches per verify graph in two-pass
+  moe-cache mode). Attacks the ~19 ms verify GPU execution directly.
+- **DSpark-class parallel block draft**: best published mechanism (one-pass block draft +
+  Markov head + confidence gating), but no checkpoint exists for Qwen4-35B-A3B and training
+  needs a 96 GB GPU. Blocked on checkpoint, not on runtime (merged upstream).
+- **Command-buffer replay / record decision cache**: backend record is ~5.3 ms/graph
+  (fusion checks 1.4 ms cacheable today; full replay is the larger build).
 - **GSQ-RCO quality-first build** (ISTA-DASLab allocation + baked edit, e.g. Abiray uncensored
   IQ2_S): better fidelity at ~55–65 tok/s class. Only if quality ever outranks speed.
 - **Clean-desktop runs** (host-mode): +10–13% from removing VRAM pressure — operator-run.
+
+Full harvest record — every external method, what it measured, which of my constraints it
+touches, and my measured verdict: `docs/methodology.md`. The 150 tok/s arithmetic (why
+single-stream 150 needs ~6 accepted tokens per ≤40 ms step, and what each lever buys):
+`docs/cap-proof-2026-12-12.md`.
 
 ## Repo map
 
@@ -133,11 +160,13 @@ python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gat
 - `tools/qwen-serve-budget.ps1`, `tools/qwen-ctx.ps1` — opt-in budget presets, slot save/restore
 - `tests/test-qwen-profile.ps1` — launcher contract tests
 - `docs/autonomous-log.md` — dated measurement log (every claim above traces to an entry + TSV)
-- `docs/sub-8500-wall.md` — full wall-by-wall measurement history
+- `docs/methodology.md` — harvest record: every external method tried, mechanism, local verdict
+- `docs/cap-proof-2026-12-12.md` — measured step decomposition vs the 150 tok/s target
+- `docs/sub-8500-wall.md` — full wall-by-wall measurement history (older archive in `docs/`)
 
 ## Credits
 
 Qwen team (model, Apache-2.0) · Unsloth (UD quants) · SC117 (P3 abliteration LoRA) ·
-ggml-org llama.cpp (upstream moe-cache PR #33963; Vulkan backend) · AtomicBot-ai
-(TurboQuant KV reference). Fork changes: [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp)
-branch `tokenmaxxing-fuse-20261211`.
+ggml-org llama.cpp (upstream moe-cache PR #33963; Vulkan backend) · sigmaSd (fuse fusions) ·
+Baseten (sa_spec, Apache-2.0). Fork changes: [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp)
+branch `tokenmaxxing-overnight-20261212`.
