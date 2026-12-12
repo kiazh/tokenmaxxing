@@ -9,13 +9,13 @@ artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
 | Workload | tok/s | Draft acceptance | Notes |
 |---|---:|---:|---|
-| From-scratch code, sustained 400 tok | **75–78** | 77–89% (mean len ~3.5) | MTP depth 3 |
-| Executable code gate (8 tasks, mean) | **80–83** | ~85% | 8/8 typical (`results/raw/qwen/code-sg-fix-gate.tsv`) |
-| Copy/edit-style short prompts | 85–95 | 81–99% | Short outputs |
-| Prose — story opening (400 tok) | **48.0** | **33%** (mean len 2.0) | Same server, same settings |
-| Prose — essay (400 tok) | **53.3** | **41%** (mean len 2.2) | Acceptance is the gap, not the hardware |
-| Occupancy decode @21K filled | 51.3 (Frugal) / 67.7 (Max) | — | Headless-only Max; see below |
-| Quality gate | **7/8–8/8** executable; palindrome greedy **4/4** | — | Old baked model: palindrome 0/4 |
+| From-scratch code, sustained 400 tok | **89-94** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
+| Executable code gate (8 tasks, mean) | **~101** (95.9-108.8) | ~85% | 8/8 (`results/raw/qwen/code-attnmix-n3-gate.tsv`) |
+| Copy/edit-style short prompts | 90-122 | 81-99% | Short outputs, gate tasks reach 121.9 |
+| Prose - story opening (400 tok) | **~61** | ~55% | Same server, same settings |
+| Prose - essay (400 tok) | **~61** | ~55% | Acceptance is the gap, not the hardware |
+| Occupancy decode @21K filled | 57.6 (Frugal, DFlash) / 67.1 (top_k=1024, MTP) | - | Indexer budget 1024 flips FA to sparse above ~16K |
+| Quality gate | **8/8** executable; 16K QA **9/10** (identical at top_k 1024 vs 2048) | - | `results/raw/qwen/qa-topk1024.tsv` |
 
 Read tok/s together with acceptance: code drafts at ~85% because code is predictable;
 prose drafts at 33–41% because it is not, and tok/s follows acceptance almost linearly.
@@ -24,15 +24,18 @@ usage — top-64/layer covers 79% of code-workload selections; prose routing is 
 covered, and in-graph hit counters are not exposed, so I report acceptance, measured
 from server logs, as the workload-coupling rate).
 
-Prose-heavy use: run a second instance (or restart) with shallow drafting —
-`qwen-serve.ps1 -Frugal -SpecDraftMax 1` measures 57.9–59.1 tok/s on prose vs
-46–49 at depth 3 (depth 6: 30–34). Probability truncation (`--spec-draft-p-min`)
-does not substitute: it raises acceptance rate but loses tokens/step at the same
-rate — measured neutral-negative on prose.
+Prose-heavy use: DFlash depth is the knob - depth 2 measures ~65 prose / ~86 gate-mean,
+depth 3 (shipping) ~61 prose / ~101 gate, depth 5+ bleeds prose (43-47). Probability
+truncation does not substitute: it raises acceptance rate but loses tokens/step at the
+same rate - measured neutral-negative on prose.
 
-Baseline at session start on the same file: 69.6 fresh, 77.6 gate. The 150 tok/s target is
-not met single-stream; `docs/cap-proof-2026-12-12.md` gives the measured step decomposition
-(verify execution ~19 ms, tokens/step ~3.6 at d3) and what each remaining lever buys.
+Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
+Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer):
+fresh ~90, gate ~101, prose ~61. The 150 tok/s target is not met single-stream; measured
+decomposition (2026-12-12): the step is dispatch/feed-bound, not ALU-bound - single-row
+decode is 16.8ms/token while a 4-row verify graph fences at 18.3ms, so rows 1->4 cost
++1.5ms total. Remaining terms are per-dispatch overhead (~2859 dispatches/graph),
+pipeline barriers (~1400/graph), and ~31 sched syncs/step. See `docs/autonomous-log.md`.
 
 ## Guide — from clone to serving
 
