@@ -9645,4 +9645,11 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Prose (story/essay, 400 tok each, same-session): d1 57.9/59.1 (cond. acceptance 62-63%, mean len 1.62), d2 57.9/54.9 (43-49%), d3 46.0/48.9 (30-34%), d6 29.6/33.7 (18-19%). Code optimum remains d3 (75-78). No runtime adaptivity survives contact (EMA rejected earlier; p-min truncation at d3: acceptance rate rises to 47-68% but tok/s flat 46-52 - tokens/step falls as fast as slot cost). Guidance shipped in README: prose-heavy -> `-Frugal -SpecDraftMax 1`.
 - MMVQ check: `ggml_vk_should_use_mmvq` returns true for IQ1_S experts on AMD at k=2048 (n>1 shortcut + AMD default-true) - int-dot path already active for verify; explains F32-forced GLU fusion neutrality. Remaining kernel lever: MMVQ-dual-A GLU variant (mul_mat_vecq.comp) - not yet built.
+
+## 2026-12-12 - MMVQ-dual GLU neutral; ngram drafting rejected; fusion-decision cache regresses
+
+- MMVQ-dual-A GLU fusion built (mul_mat_vecq.comp dual tiles + load_a_tile2, MMVQ pipeline variant, dispatch prefers MMVQ-glu when quantize_y): two A/Bs fresh +8.7% / -1.6%, gate 8/8 both runs both configs - **neutral overall** (variance-band). Kept opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`). Expert weight streaming dominates; dispatch savings don't convert.
+- Ngram drafting on prose: alone 34-37 tok/s (acceptance 3-17%), chained before MTP 20 tok/s prose / 41 code (chain wastes verify on junk ngram blocks first). **Rejected** both forms.
+- Fusion-decision cache (`GGML_VK_FUSION_CACHE=1`, graph-keyed like GDN cache): fusion checks 1.41ms -> 0.08ms as designed, but build_graph 3.9 -> 31.6ms (cached decisions interact with prealloc sync paths) - tok/s 45.5. **Regresses; abandoned env-gated off.** Ceiling was ~1.4ms/step regardless.
+- Shipping spot-check after all: 87.1 tok/s short-code (98% acceptance), healthy. Stack remains: fresh code 75-80, gate ~80-83, prose 58-59 @d1 / 46-49 @d3.
 - Shipping restored healthy.
