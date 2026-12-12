@@ -9604,3 +9604,10 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - **Same-session A/B (timers off): base fresh 64.3 / gate 8/8 mean 69.3 -> fix fresh 75.1 / gate 8/8 mean 79.6 (+17% fresh, +15% gate, palindrome PASS, acceptance 87% normal).** Adopted: both envs set in tools/qwen-serve.ps1 $childEnv. Shipping restored healthy with fixes live.
 - Fuse tree uncommitted changes now: jacobi (rejected, env-off), spec/ctx/sched timers (env-off), lora-device + sync-once (env-gated, shipped via launcher env), max_in_graph 256. Commit to fork pending operator go-ahead.
 - Depth re-sweep with fixes (fresh): d4 73.5, d5 73.3, d6 68.0, d9+vec32 55.8 vs d3-fix 75.1 — **d3 remains optimum**, no shipping change. Shipping restored healthy with fixes live (PID detached via foreground launcher).
+
+## 2026-12-12 - Fence-wait mystery: target synchronize waits ~19ms/step (fills/submit-chunking/serialize all rejected)
+
+- Server timers (`GGML_SRV_TIMING`, env-gated in server-context.cpp): tgt_process 15.7ms, **tgt_sync 22.7ms**, ckpt 0.00ms, accept 4.5ms per step. VK-level timers (`GGML_VK_SYNC_TIMING`): fence waits >5ms occur ~once per step at 19.4ms avg (232 long waits in probe) while verify GPU execution is ~5ms/step by timestamp sums.
+- Rejected explanations (measured): moe-cache fill transfers (cache6000@64K: long waits 18.4ms unchanged), submit chunking (`GGML_VK_MAX_NODES_PER_SUBMIT=25`: unchanged), serialized submissions (tgt_sync->0.27ms but tgt_process 76ms, tok/s 38.8 - disaster), graphics queue (44.6, earlier).
+- Remaining hypotheses: WDDM/compositor scheduling quantizing fence completion (~19ms ≈ 60Hz frame + epsilon; Parsec running during all measurements) or GPU clock idling during the 15.7ms host record gap before verify submit. Next measurement: same timers with Parsec closed.
+- Shipping restored healthy (fixes live). Fuse tree uncommitted: timers (srv/vk/sched/ctx/spec, all env-off), lora-device, sync-once, jacobi, max_in_graph256 - commit pending operator go-ahead.
