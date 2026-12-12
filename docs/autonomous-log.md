@@ -9653,6 +9653,12 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - Fusion-decision cache (`GGML_VK_FUSION_CACHE=1`, graph-keyed like GDN cache): fusion checks 1.41ms -> 0.08ms as designed, but build_graph 3.9 -> 31.6ms (cached decisions interact with prealloc sync paths) - tok/s 45.5. **Regresses; abandoned env-gated off.** Ceiling was ~1.4ms/step regardless.
 - Shipping spot-check after all: 87.1 tok/s short-code (98% acceptance), healthy. Stack remains: fresh code 75-80, gate ~80-83, prose 58-59 @d1 / 46-49 @d3.
 
+## 2026-12-12 - PR #33412 epilogue-codegen port attempted: semantic breaks beyond text conflicts (parked)
+
+- Trial merge of ggml-org PR #33412 (103 commits, +4133/-404, 29 files) onto tokenmaxxing branch: only 7 text-conflicted files (13 hunks), all resolvable keeping both sides (upstream codegen + our sync-once/GLU/replay/subgroup32 patches). Build succeeded after fallout fixes (vk_submission.ready removal upstream, overlaps_unsynced rename, hc_post_gate self-guard missing vs upstream direct call).
+- Runtime: crashes in reserve graph build (ggml_get_unary_op assert) even with GGML_VK_DISABLE_CODEGEN=1 - upstream graph-build changes in the 103-commit span interact semantically with our attn_mix port/sigmaSd fusions beyond the textual conflicts. Parked (trial aborted, branch reset to 833462d88 clean, shipping binary untouched). Port needs dedicated effort (~days), not session remainder. Expected gain if landed: +12-19% (5090/R9700 reports).
+- Engine tree moved into repo top level (llama-fuse/, gitignored here, tracked on fork remote); launcher/build paths rewired; shipping verified from new path. Repo cleanup + README results-first restructure + full guide pushed (150 tracked files).
+
 ## 2026-12-12 - Multi-stream aggregate measured: dead end (41-49 tok/s aggregate)
 
 - np=4, concurrent mixed code/prose/chat clients (400 tok each): aggregate 41.5 tok/s @4 clients, 48.8 @8 clients - **below single-stream 75-80**. Per-client 11-28 tok/s. Causes: draft-mtp processes slots sequentially (3 draft graphs + catch-up per slot per step), moe-cache working set x4 collapses hit rate. Aggregate-150 via batching does not exist on this stack; single-stream remains the metric.
