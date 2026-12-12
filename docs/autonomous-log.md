@@ -9652,4 +9652,9 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - Ngram drafting on prose: alone 34-37 tok/s (acceptance 3-17%), chained before MTP 20 tok/s prose / 41 code (chain wastes verify on junk ngram blocks first). **Rejected** both forms.
 - Fusion-decision cache (`GGML_VK_FUSION_CACHE=1`, graph-keyed like GDN cache): fusion checks 1.41ms -> 0.08ms as designed, but build_graph 3.9 -> 31.6ms (cached decisions interact with prealloc sync paths) - tok/s 45.5. **Regresses; abandoned env-gated off.** Ceiling was ~1.4ms/step regardless.
 - Shipping spot-check after all: 87.1 tok/s short-code (98% acceptance), healthy. Stack remains: fresh code 75-80, gate ~80-83, prose 58-59 @d1 / 46-49 @d3.
+
+## 2026-12-12 - Multi-stream aggregate measured: dead end (41-49 tok/s aggregate)
+
+- np=4, concurrent mixed code/prose/chat clients (400 tok each): aggregate 41.5 tok/s @4 clients, 48.8 @8 clients - **below single-stream 75-80**. Per-client 11-28 tok/s. Causes: draft-mtp processes slots sequentially (3 draft graphs + catch-up per slot per step), moe-cache working set x4 collapses hit rate. Aggregate-150 via batching does not exist on this stack; single-stream remains the metric.
+- Fusion-decision cache post-mortem: recorded during sched_reserve dummy graphs (cold prealloc state), decisions then misapplied to real graphs -> build_graph 31.6ms via prealloc syncs. Ceiling was ~1.4ms/step anyway; abandoned env-gated off. Command-buffer replay remains the correct form of this idea (skips build_graph entirely) but is a large build; expected ceiling ~5ms/step (~10%).
 - Shipping restored healthy.
