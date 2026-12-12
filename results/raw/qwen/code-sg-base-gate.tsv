@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens
+email	PASS	ok	70.54116015883923	59
+merge	PASS	ok	82.78973821194863	97
+palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	77.75863945898195	206
+balanced	FAIL	compile/exec error: SyntaxError: cannot use assignment expressions with comparison (<gen>, line 8)	72.93354340178419	99
+lru	PASS	ok	82.40042486462967	165
+bsearch	PASS	ok	84.93965174742783	94
+flatten	PASS	ok	82.06099341144909	53
+roman	PASS	ok	84.85461575833405	154
