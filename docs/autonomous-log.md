@@ -9711,3 +9711,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - GDN gated-norm fusion adopted (fork 366c2610e): [RMS_NORM,MULw,VIEW,SIGMOID,MUL] -> one rms_norm dispatch, 60 fewer nodes/graph. Greedy bit-identical on/off (3/3), fresh 85.4 vs 82.8 tok/s. Env fallback GGML_VK_GDN_GATE_DISABLE=1. Gate requires contiguous gate view (single-seq shipping).
 - Topk QA sweep (multi-depth needles @102K, 10/50/90%): tk1024/512/256 all 3/3 correct; prefill 153.8/148.9/146.9s, deep-decode tk256 66.0 @217K vs tk1024 61.3 @249K. Gains marginal now that prefill is linear; tk1024 kept for quality margin at 250K.
 
+- PLE gate fusion adopted (fork 51bae6ff7 + dst fix 65cef2997): SUM_ROWS epilogue computes sigmoid(sign*sqrt(clamp)) directly, 7 fewer nodes/graph (il=1). First version wrote SUM_ROWS intermediate buffer instead of sigmoid dst (garbage gate, acceptance collapsed) - caught by spot check; fixed. Greedy 2/3 identical (3rd near-tie @804), fresh 86.4 vs 84.7. REPEAT-removal tried: ggml_mul one-sided broadcast only, reverted.
+
