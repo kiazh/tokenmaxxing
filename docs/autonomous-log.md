@@ -9713,3 +9713,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - PLE gate fusion adopted (fork 51bae6ff7 + dst fix 65cef2997): SUM_ROWS epilogue computes sigmoid(sign*sqrt(clamp)) directly, 7 fewer nodes/graph (il=1). First version wrote SUM_ROWS intermediate buffer instead of sigmoid dst (garbage gate, acceptance collapsed) - caught by spot check; fixed. Greedy 2/3 identical (3rd near-tie @804), fresh 86.4 vs 84.7. REPEAT-removal tried: ggml_mul one-sided broadcast only, reverted.
 
+- Query-group indexer sharing (G=8, rep-token scoring) REJECTED: prefill 47.5s vs 48.5s baseline (noise) and needle retrieval broken (1805 vs 412; reps miss needle pools for later group tokens). Code reverted. Residual prefill slope (~680->617 tok/s by 164K) is not indexer/topk (also unfused==fused, tk4 flat) - likely expert working-set/host effects; not worth chasing vs 397s fill + 6.3s restore.
+
