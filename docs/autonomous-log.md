@@ -9730,3 +9730,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Research sweep 2026-12-13: upstream moe-cache PRs #34602 (dropped-group budget redistribution - no-op here, no group drops at 3072MiB), #34577 (CUDA pinning order - N/A Vulkan), #34508 (CUDA in-graph bug report - my Vulkan port greedy-validated). New drafters: foobarbif RadixArk GGUF tested neutral (fresh 83.4, prose 53.8 vs attn_mix baseline) - deleted; incoai RadixArk finetune (safetensors only) not converted (family prose profile already measured weak here). B70 community data independently confirms depth-3 + topk tuning direction.
 
+- f16 KV @128K tested (B70 community claim): prefill 45.8s vs 44.0s q4_0 @250K config, fresh neutral, VRAM 9,817 MiB at spill cliff. Rejected - the f16 advantage was vs dense-mask prefill, already eliminated by kv_rows.
+
