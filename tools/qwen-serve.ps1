@@ -337,7 +337,8 @@ if ($Verbose) { $a += @('-v') }
 if (-not $NoSpec) {
     $a += @('--spec-type', $SpecType, '--spec-draft-n-max', "$SpecDraftMax")
     if ($SpecType -eq 'draft-dflash2') {
-        $draftModel = Join-Path (Split-Path -Parent $Model) 'Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf'
+        # LLAMA_DRAFT_MODEL overrides the shipped attn_mix drafter (e.g. hc_mean Q8_0 for prose-heavy use at -SpecDraftMax 2)
+        $draftModel = if ($env:LLAMA_DRAFT_MODEL) { $env:LLAMA_DRAFT_MODEL } else { Join-Path (Split-Path -Parent $Model) 'Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf' }
         if (-not (Test-Path -LiteralPath $draftModel)) { throw "DFlash2 draft model not found next to the target model: $draftModel (pass -SpecType draft-mtp to fall back)" }
         $a += @('-md', $draftModel)
     }
