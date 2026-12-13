@@ -9732,3 +9732,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - f16 KV @128K tested (B70 community claim): prefill 45.8s vs 44.0s q4_0 @250K config, fresh neutral, VRAM 9,817 MiB at spill cliff. Rejected - the f16 advantage was vs dense-mask prefill, already eliminated by kv_rows.
 
+- Depth sweep retest (3 code prompts x n3/4/5): means 81.2/80.5/80.5 - flat; earlier n5 code win was single-prompt variance. Probabilistic rejection for DFlash2: fresh 86.5, prose 53.1 @30.7% - neutral vs greedy-match (MTP gains do not transfer to block-diffusion drafting). Defaults unchanged.
+
