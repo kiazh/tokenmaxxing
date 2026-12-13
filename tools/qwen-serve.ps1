@@ -114,7 +114,9 @@ $isPruned = $Model -match 'pruned'
 $modeCount = @($Frugal, $Max, $Lite) | Where-Object { $_ } | Measure-Object | Select-Object -ExpandProperty Count
 if ($modeCount -gt 1) { throw "pass only one of -Frugal (7,999 MiB), -Max (8,415 MiB, fastest) or -Lite (7,422 MiB, sub-7.5k consistent)" }
 
-# $Ub already defaults to 256. Never overwrite a caller who is comparing microbatch sizes.
+# Frugal default ubatch 1024 (measured 2026-12-13: 21K prefill 107s vs ~140s at 256, fresh decode unchanged; VRAM ~9.1GB total).
+# Never overwrite a caller who is comparing microbatch sizes.
+if ($Frugal -and -not $PSBoundParameters.ContainsKey('Ub')) { $Ub = 1024; if (-not $PSBoundParameters.ContainsKey('Batch')) { $Batch = 2048 } }
 if ($Ub -lt 1 -or $Batch -lt $Ub -or $CtxCheckpoints -lt 0 -or $SpecDraftMax -lt 0) { throw "require 1 <= Ub <= Batch, CtxCheckpoints >= 0 and SpecDraftMax >= 0" }
 
 # profile default for the offloaded-layer count: 8 for the IQ2-era expert-cache path, 14 for -Frugal
