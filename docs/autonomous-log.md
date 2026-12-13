@@ -9734,3 +9734,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Depth sweep retest (3 code prompts x n3/4/5): means 81.2/80.5/80.5 - flat; earlier n5 code win was single-prompt variance. Probabilistic rejection for DFlash2: fresh 86.5, prose 53.1 @30.7% - neutral vs greedy-match (MTP gains do not transfer to block-diffusion drafting). Defaults unchanged.
 
+- Capture A/B on final binary: GGML_VK_DISABLE_GRAPHS=1 fresh 84.0/86.9 vs capture-on 86.5 - effect <=1-2% (quantize syncs limit replayability). Depth sweep flat; probabilistic neutral for DFlash2. Decode tok/s is acceptance+dispatch bound at ~85-90 fresh; no further config levers found.
+
