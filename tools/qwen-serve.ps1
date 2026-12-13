@@ -94,6 +94,8 @@ $childEnv['GGML_VK_MUL_MAT_ID_GLU'] = '1'
 # QSA kv_rows prefill (measured 2026-12-13: 32.9K prefill 48.5s vs 203s dense-mask; ~680 tok/s flat,
 # needle QA correct; decode path unchanged). Prefill graphs >32 tokens gather selected rows per token.
 $childEnv['GGML_QSA_KVROWS_PREFILL'] = '1'
+# Two-segment SSM conv (measured 2026-12-13: greedy bit-identical on/off, needle-correct, prefill -2.5%).
+$childEnv['GGML_QSA_CONV2SEG'] = '1'
 $emitCheckpoints = $true
 
 if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $srv)) { throw "missing $srv - build it with tools\build-qwen4-llama.ps1" }

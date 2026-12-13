@@ -9723,3 +9723,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - k_raw partial-row store adopted (fork 5dd956430): scatter_key set_rows replaces concat+zero-fill+full-row cpy (20 fewer dispatches/graph). Gate on final binary: 6/8 first pass (balanced syntax slip + palindrome coinflip), reruns balanced 3/3 + palindrome 2/2 - normal temp variance, no corruption. Conv-state SSM fusion scoped and skipped (n_rs_seq rollback-windows store active under speculative; fused kernel would need window-slot writes too - silent-corruption risk >> ~1-2% gain).
 
+- Conv2seg adopted (fork 579ebc78e, launcher env): two-segment SSM conv + fused rollback store replaces CONCAT+SET_ROWS+SSM_CONV (~60 nodes/graph). Greedy bit-identical 3/3 on/off, needle correct, prefill 42.9 vs 44.0s, fresh neutral. PLE conv site left unfused.
+
