@@ -40,6 +40,7 @@ Write-Host "configure: $Build"
 cmake -S $Src -B $Build -G Ninja `
     -DCMAKE_MAKE_PROGRAM="$ucrt/ninja.exe" `
     -DCMAKE_BUILD_TYPE=Release `
+    -DCMAKE_TRY_COMPILE_CONFIGURATION=Release `
     -DGGML_VULKAN=ON `
     -DGGML_NATIVE=ON `
     -DCMAKE_C_COMPILER="$ucrt\gcc.exe" `
