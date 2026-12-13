@@ -148,10 +148,11 @@ greedy (temp 0) is the deterministic check.
 | Window | 250,112 tokens allocated |
 | VRAM | ≈8,000 MiB class (Frugal); Max profile (4,000 MiB cache + d6) ≈8,415 MiB — headless host only |
 | KV | q4_0 target + draft (≈1.7 GiB at 250K; only 10 of 40 layers carry KV — the other 30 are gated-delta-net with fixed 71 MiB recurrent state) |
-| Experts | moe-cache 3,584 MiB GPU cache over host-pinned experts + static top-48/layer pinning; draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
-| Speculation | Embedded MTP draft, depth **3** (Frugal; re-swept 2026-12-12: d4/d5 noise, d6/d9 worse) |
+| Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning; draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
+| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~2.9 prose; MTP fallback via `-SpecType draft-mtp` |
+| Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse) |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port) |
 
 ## Method (what actually produces the numbers above)
 
@@ -202,6 +203,23 @@ greedy 0/4; hletrd greedy 4/4 but LRU-case fails deterministically 0/3 (gate 6�
 gate 6–7/8 and draft acceptance collapses to 30% (edited target vs stock MTP draft);
 **stock + SC117 P3 LoRA wins** (greedy 4/4, gate 7/8+8/8) because the LoRA applies in-graph
 to target *and* draft — no mismatch.
+
+**Drafter swap (the 2026-12-12 win).** The embedded MTP head drafts one token per pass;
+a trained **DFlash2** block drafter (395M, 5 layers) drafts the block in one forward and
+the target verifies it. Measured on the shipping binary at depth 3: fresh 79 -> 90 tok/s,
+gate ~82 -> ~101, prose ~50 -> ~61, occupancy@21K ~51 -> ~58. Depth sweep: n1 too shallow
+to pay verify cost, n5+ bleeds prose. The tap matters: the `attn_mix` feature (PR #33695
+port) beats the `hc_mean` stock tap on code; `hc_mean` is better on prose at depth 2.
+No DSpark/EAGLE checkpoint exists for this model (checked HF/GitHub 2026-12-12).
+
+**Dispatch-bound, proven.** Single-row decode costs 16.8 ms/token; a 4-row verify graph
+fences at 18.3 ms - rows 1->4 add only 1.5 ms. ALU is ~4-5 ms of the step; the rest is
+~2,859 dispatches, ~1,400 pipeline barriers, and host feed. Measured negatives (all
+reverted): submit batching (neutral), GPU token embedding (neutral), sched splits
+(2.9/graph, sync ~0), narrow/skip barriers (neutral / crash), allocator no-reuse
+(16.5 GiB workspace), codegen epilogue fusion (slower: churn + AMD pipeline-create cost),
+HC_UP_PRE Q4_K variant (neutral-negative; the Q8_0 original never fired - `w_up` is Q4_K).
+Adopted: command-buffer capture/replay (replay engages, +1-3%, greedy-identical).
 
 **Benchmark hygiene.** Settle ~10 s after load, one GPU job at a time, desktop/Parsec state
 recorded with every number, and quality judged by *executable* tests — a retrieval harness
