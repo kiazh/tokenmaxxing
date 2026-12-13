@@ -9719,3 +9719,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - SpecDraftUb 64 adopted (needle prefill 47.6 vs 48.5s, fresh 87.7; t16 neutral). Final-binary gate (per-task isolated runs): 7/8 pass (palindrome temp-0.2 coinflip), all other tasks pass with PLE+GDN+LoRA+kvrows+dub64 active.
 
+- Frugal ubatch 1536 adopted (32.9K prefill 44.0s vs 47.6s @1024, 42.3s @2048; 2048 VRAM 9,583 MiB too close to spill cliff, 1536 keeps headroom). SpecDraftUb 64 adopted earlier same day.
+
