@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens
+email	PASS	ok	88.90687464743824	59
+merge	PASS	ok	99.05467818235667	100
+palindrome	PASS	ok	97.48332603236693	159
+balanced	FAIL	compile/exec error: SyntaxError: cannot use assignment expressions with comparison (<gen>, line 7)	90.97050292324353	210
+lru	PASS	ok	100.75257256949777	165
+bsearch	PASS	ok	104.94576673602867	94
+flatten	PASS	ok	102.07066037754367	53
+roman	PASS	ok	102.80532657475732	148
