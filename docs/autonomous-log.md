@@ -9725,3 +9725,6 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Conv2seg adopted (fork 579ebc78e, launcher env): two-segment SSM conv + fused rollback store replaces CONCAT+SET_ROWS+SSM_CONV (~60 nodes/graph). Greedy bit-identical 3/3 on/off, needle correct, prefill 42.9 vs 44.0s, fresh neutral. PLE conv site left unfused.
 
+- WO gate fold adopted (fork 8dc046032, default-on): [SIGMOID,MUL,MUL_MAT] folds gate multiply into MMVQ Q8_1 quantize (non-LoRA wo layers by use-count). Greedy bit-identical 3/3, needle correct, fresh neutral. Env GGML_VK_WO_GATE_DISABLE.
+- K-store q4_0 fusion scoped out: would require restructuring the rms_norm rope epilogue for in-kernel q4 block quantization with exact rounding parity vs the cpy quantizer (AMD RNE pitfall in repo history); ~10 nodes/graph not worth silent-corruption risk to KV at depth. All other audited levers adopted or measured-rejected. Stack complete.
+
