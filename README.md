@@ -123,10 +123,33 @@ greedy (temp 0) is the deterministic check.
 
 | Your workload | Settings | Expected |
 |---|---|---|
-| Code generation/editing | `-Frugal` (depth 3) | 75–85 tok/s |
-| Prose / chat writing | `-Frugal -SpecDraftMax 1` | 58–59 tok/s |
+| Code generation/editing | `-Frugal` (depth 3); per-request `"speculative_n_max": 5` | 75–85 tok/s; ~100 measured @ n5 |
+| Prose / chat writing | `"speculative_n_max": 1` or `2` per request (no restart) | ~62 tok/s @ n1/n2 vs ~55 @ n3 |
 | Busy desktop / small VRAM | `-Lite` | lower cache, slower occupancy |
 | Headless max throughput | `-Max` (no desktop) | gate ~82, occ@21K ~68 |
+
+### Fast first response at 250K filled
+
+Cold prefill decays quadratically (measured 2026-12-13, ubatch 1024: 513 tok/s
+at 2K context → 116 tok/s at 30K; fit projects ~108 min to fill 237K, 90% of it
+the quadratic term — see `docs/autonomous-log.md`). Never cold-fill twice:
+
+1. **Same session:** the RAM prefix cache makes follow-ups prefill only new
+   tokens (measured: 9 tokens, 0.3 s after a restore).
+2. **After a restart:** save the slot once, restore in ~0.6 s per 21K tokens
+   (457 MB file; ~5.3 GB / ~7 s extrapolated at 250K), instead of re-prefilling:
+
+   ```powershell
+   # save (once, at deep fill)
+   Invoke-RestMethod -Method Post -ContentType application/json `
+     -Body '{"filename":"deep.bin"}' http://127.0.0.1:8099/slots/0?action=save
+   # restore (after restart with the SAME launcher config)
+   Invoke-RestMethod -Method Post -ContentType application/json `
+     -Body '{"filename":"deep.bin"}' http://127.0.0.1:8099/slots/0?action=restore
+   ```
+
+   Caveat: a checkpoint is only valid under the identical server config
+   (KV type / window / binary); a mismatched file fails cleanly with HTTP 400.
 
 ### 7. Troubleshooting
 
