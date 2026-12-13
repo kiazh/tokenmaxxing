@@ -5,17 +5,17 @@ RX 6700 (10,224 MiB), i7-11700KF, 32 GiB RAM, Windows + Vulkan — with the desk
 Every number below is measured on this box (Parsec on, desktop loaded unless noted); raw
 artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
-## Results (2026-12-12, shipping configuration)
+## Results (2026-12-13, shipping configuration)
 
 | Workload | tok/s | Draft acceptance | Notes |
 |---|---:|---:|---|
-| From-scratch code, sustained 400 tok | **89-94** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
-| Executable code gate (8 tasks, mean) | **~101** (95.9-108.8) | ~85% | 8/8 (`results/raw/qwen/code-attnmix-n3-gate.tsv`) |
-| Copy/edit-style short prompts | 90-122 | 81-99% | Short outputs, gate tasks reach 121.9 |
-| Prose - story opening (400 tok) | **~61** | ~55% | Same server, same settings |
-| Prose - essay (400 tok) | **~61** | ~55% | Acceptance is the gap, not the hardware |
-| Occupancy decode @21K filled | 57.6 (Frugal, DFlash) / 67.1 (top_k=1024, MTP) | - | Indexer budget 1024 flips FA to sparse above ~16K |
-| Quality gate | **8/8** executable; 16K QA **9/10** (identical at top_k 1024 vs 2048) | - | `results/raw/qwen/qa-topk1024.tsv` |
+| From-scratch code, sustained 400 tok | **85-93** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
+| Executable code gate (8 tasks) | **7-8/8**, tasks at 92-101 | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
+| Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~32% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
+| Decode @249K filled | 61-81 | - | Code-ish continuation vs short cached samples |
+| Prefill (kv_rows) | **~675 tok/s flat**; 32.9K in 44s, **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix |
+| TTFT after restart @249K | **6.3s slot restore** (prebuilt `slots/deep249k.bin`), then only new tokens prefill | - | Continuation prompt_ms 0.47s for 9 tokens at depth |
+| Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048); 100K multi-needle 3/3 at top_k 1024 | - | `results/raw/qwen/qa-topk1024.tsv` |
 
 Read tok/s together with acceptance: code drafts at ~85% because code is predictable;
 prose drafts at 33–41% because it is not, and tok/s follows acceptance almost linearly.
@@ -30,12 +30,15 @@ truncation does not substitute: it raises acceptance rate but loses tokens/step 
 same rate - measured neutral-negative on prose.
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
-Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer):
-fresh ~90, gate ~101, prose ~61. The 150 tok/s target is not met single-stream; measured
+Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer +
+kv_rows prefill + LoRA-tail/GDN/PLE/conv2seg/WO-gate fusions): fresh ~85-93, gate
+7-8/8 at ~97 mean, prose ~53-65. The 150 tok/s target is not met single-stream; measured
 decomposition (2026-12-12): the step is dispatch/feed-bound, not ALU-bound - single-row
 decode is 16.8ms/token while a 4-row verify graph fences at 18.3ms, so rows 1->4 cost
-+1.5ms total. Remaining terms are per-dispatch overhead (~2859 dispatches/graph),
-pipeline barriers (~1400/graph), and ~31 sched syncs/step. See `docs/autonomous-log.md`.
++1.5ms total. Remaining terms are per-dispatch overhead (~2859 dispatches/graph before
+the 2026-12-13 fusion stack removed ~300), pipeline barriers (~1400/graph), and draft
+acceptance (code ~85%, prose ~32% — a drafter-training property; every alternative
+checkpoint measured worse). See `docs/autonomous-log.md` and `docs/methodology.md`.
 
 ## Guide — from clone to serving
 
@@ -114,8 +117,8 @@ pwsh -File tests\test-qwen-profile.ps1            # launcher argv contract (13 c
 python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gate vs :8099 (loopback, no key)
 ```
 
-Expect (reference box): code gate 8/8 at ~80 tok/s mean, from-scratch code
-75–78 tok/s, prose 58–59 tok/s at `-SpecDraftMax 1` (46–49 at depth 3).
+Expect (reference box): code gate 7–8/8 at ~97 tok/s mean, from-scratch code
+85–93 tok/s, prose 53–65 tok/s (per-request depth 1–2 helps prose slightly).
 Single gate runs at temp 0.2 swing ±1 task — judge on repeats; palindrome
 greedy (temp 0) is the deterministic check.
 
@@ -123,22 +126,23 @@ greedy (temp 0) is the deterministic check.
 
 | Your workload | Settings | Expected |
 |---|---|---|
-| Code generation/editing | `-Frugal` (depth 3); per-request `"speculative_n_max": 5` | 75–85 tok/s; ~100 measured @ n5 |
-| Prose / chat writing | `"speculative_n_max": 1` or `2` per request (no restart) | ~62 tok/s @ n1/n2 vs ~55 @ n3 |
+| Code generation/editing | `-Frugal` (depth 3 default is balanced; per-request `"speculative_n_max": 5` measured flat on multi-prompt sweep) | 85–93 tok/s |
+| Prose / chat writing | `"speculative_n_max": 1` or `2` per request (no restart) | ~55–62 tok/s vs ~53 @ n3 |
 | Busy desktop / small VRAM | `-Lite` | lower cache, slower occupancy |
 | Headless max throughput | `-Max` (no desktop) | gate ~82, occ@21K ~68 |
 
 ### Fast first response at 250K filled
 
-Cold prefill is linear since the QSA kv_rows fix (measured 2026-12-13: flat
-~680 tok/s; full 249K fill in 397 s — previously ~92 min projected under the old
-dense-mask scan). A prebuilt deep checkpoint (`slots/deep249k.bin`, 2.12 GB)
-ships in the slots dir: restore it for an instant 249K-filled session:
+Cold prefill is linear since the QSA kv_rows fix (measured 2026-12-13 at shipping
+config: 32.9K in 44s, full 249K fill in 370s at ~675 tok/s flat — previously ~92 min
+projected under the old dense-mask scan). A prebuilt deep checkpoint
+(`slots/deep249k.bin`, 2.12 GB) ships in the slots dir: restore it for an instant
+249K-filled session:
 
 1. **Same session:** the RAM prefix cache makes follow-ups prefill only new
    tokens (measured: 9 tokens after a restore at 249K depth).
 2. **After a restart:** restore in 6.3 s at 249K filled (2.12 GB file, measured),
-   instead of the 397 s cold fill:
+   instead of the 370 s cold fill:
 
    ```powershell
    # save (once, at deep fill)
@@ -176,7 +180,7 @@ ships in the slots dir: restore it for an instant 249K-filled session:
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~2.9 prose; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port) |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer |
 
 ## Method (what actually produces the numbers above)
 

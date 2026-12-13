@@ -52,6 +52,25 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Fused gate+up+SiLU expert matvec (bc250/SYCL/OpenCL precedents) | gate+up one dispatch, +5.8% tg on RDNA1 | **Built here (IQ1_S variant), measured neutral** — fusion engages (gate 8/8), fresh 77.3 vs 78.5 off: forcing the F32 dual-A path forfeits MMVQ int-dot, eating the −400 dispatch savings. Kept opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`); MMVQ-dual variant is the remaining form |
 | Command-buffer replay (upstream PR #24720 direction) | capture/replay decode graphs | Not in this tree; record is ~5.3 ms/graph (fusion checks 1.4 ms cacheable now) |
 
+## Adopted / rejected 2026-12-13 (prefill + fusion stack)
+
+| Method | Mechanism | Local verdict (measured on RX 6700) |
+|---|---|---|
+| QSA kv_rows prefill (per-token gathered rows, `flash_attn_ext_rows` with one FA stream per query token) | Dense mask-scan FA in prefill dominates TTFT: sparse FA never engages for prefill shapes (`gqa_ratio==1 && N==1024` fails the Vulkan sparse gate), so every chunk scanned all KV. Gathering the indexer-selected rows per token makes prefill linear. | **Adopted.** 32.9K prefill 203s → 44–48s (~680 tok/s flat); 249K fill 397s; needle QA correct. Relaxing the sparse gate instead engages a compact path with decode-shaped index layout → wrong attention (needle 1098 vs 412). |
+| LoRA-tail epilogue `[MUL_MAT, SCALE, ADD]` | Every LoRA'd matmul ends SCALE+ADD; fold scale into matvec push constant, bias via existing BIAS0 slot. | **Adopted.** 156 fewer dispatches/graph; greedy 2/3 identical (3rd near-tie @804); gate 7/8 ~97 tok/s. |
+| GDN gated-norm fusion `[RMS_NORM, MULw, VIEW, SIGMOID, MUL]` | Sigmoid gate multiply as rms_norm epilogue (ADD_FUSION binding reused); gate contiguous at n_seqs=1 so flat indexing matches. | **Adopted.** 60 fewer nodes/graph; greedy **bit-identical** 3/3. |
+| SSM conv two-segment + fused rollback store (`qwen4_ssm_conv2seg` custom op) | Read state/x segments directly in conv kernel; second kernel writes rollback slots (windows semantics) — eliminates CONCAT materialization + SET_ROWS store. | **Adopted.** Greedy bit-identical 3/3; needle correct; prefill −2.5%. Requires `n_rs_seq>0` windows path replication in-kernel. |
+| PLE signed-sqrt gate into sum_rows epilogue | `sigmoid(sign(t)*sqrt(max(|t|,c)))` computed in the SUM_ROWS epilogue. | **Adopted** after dst bug fix (must write final SIGMOID tensor, not SUM_ROWS intermediate). Greedy 2/3 identical. |
+| WO gate into MMVQ quantize | `x*sigmoid(gate)` computed inside Q8_1 activation quantize; prealloc_y cache preset tricks the matmul into skipping its own quantize. | **Adopted.** Bit-identical; fires only on non-LoRA wo layers (use-count). |
+| Indexer pooled-key 3D rope adjacency + k_raw partial store | Keep pooled keys 3D so RMS_NORM_MUL_ROPE fires; write only raw half of cache rows via set_rows (pooled halves scattered before any read). | **Adopted.** −30 dispatches/graph combined; needle/gate validated. |
+| Query-group indexer sharing (score 1 rep token per G, reuse top-k) | Indexer+topk ÷G during prefill. | **Rejected.** No prefill gain (47.5 vs 48.5s — indexer is not the residual slope) and needle retrieval breaks (1805 vs 412: reps miss needle pools for later group tokens). |
+| Relaxed sparse-FA prefill gate (upstream #33836 shape) | Allow mask-compact sparse FA for large N. | **Rejected here.** 2× faster but wrong attention (needle near-miss chunk) — compact index layout assumes decode/GQA shapes. kv_rows is the correct prefill path on this backend. |
+| f16 KV @128K | B70 community data: f16 KV 3× prefill vs q8_0. | **Rejected here.** 45.8s vs 44.0s q4_0 (their baseline was dense-mask prefill); VRAM 9,817 MiB at spill cliff. |
+| New drafters: foobarbif RadixArk GGUF, incoai RadixArk finetune (direct safetensors→GGUF conversion written for the test) | Acceptance is the tok/s ceiling (code ~85%, prose ~32%). | **Rejected.** foobarbif neutral (83.4 fresh / 53.8 prose); incoai worse prose (49.7 @ 26% acceptance). Shipping attn_mix remains best measured. |
+| Draft depth 4/5/6 defaults; probabilistic rejection for DFlash2 | More draft tokens/step; distribution-exact verify. | **Neutral.** Depth means flat across 3 code prompts (81.2/80.5/80.5); probabilistic identical to greedy-match for block-diffusion drafting (MTP gains do not transfer). |
+| Trailing-scale MULTI_ADD pipeline selection fix | Latent bug: SCALE dst fetched 2-param pipeline for 12-buffer dispatch (assert). Fires only when optimizer groups ADD+SCALE adjacently. | **Fixed** (upstream-shaped one-line fix in fork). |
+| K-store q4_0 in rms_norm kernel | Fuse K norm+rope+cache-store with in-kernel q4 quantization. | **Scoped out.** Requires rope-epilogue restructure for block amax + exact rounding parity vs cpy quantizer (AMD RNE pitfall history); ~10 nodes/graph not worth KV-corruption risk at depth. |
+
 ## Standing rules learned
 
 - Every number needs a raw artifact + log entry; single-run gate swings at temp 0.2 are expected
