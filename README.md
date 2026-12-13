@@ -130,14 +130,15 @@ greedy (temp 0) is the deterministic check.
 
 ### Fast first response at 250K filled
 
-Cold prefill decays quadratically (measured 2026-12-13, ubatch 1024: 513 tok/s
-at 2K context → 116 tok/s at 30K; fit projects ~108 min to fill 237K, 90% of it
-the quadratic term — see `docs/autonomous-log.md`). Never cold-fill twice:
+Cold prefill is linear since the QSA kv_rows fix (measured 2026-12-13: flat
+~680 tok/s; full 249K fill in 397 s — previously ~92 min projected under the old
+dense-mask scan). A prebuilt deep checkpoint (`slots/deep249k.bin`, 2.12 GB)
+ships in the slots dir: restore it for an instant 249K-filled session:
 
 1. **Same session:** the RAM prefix cache makes follow-ups prefill only new
-   tokens (measured: 9 tokens, 0.3 s after a restore).
-2. **After a restart:** save the slot once, restore in ~0.6 s per 21K tokens
-   (457 MB file; ~5.3 GB / ~7 s extrapolated at 250K), instead of re-prefilling:
+   tokens (measured: 9 tokens after a restore at 249K depth).
+2. **After a restart:** restore in 6.3 s at 249K filled (2.12 GB file, measured),
+   instead of the 397 s cold fill:
 
    ```powershell
    # save (once, at deep fill)
