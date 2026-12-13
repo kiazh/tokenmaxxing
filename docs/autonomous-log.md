@@ -9715,3 +9715,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Query-group indexer sharing (G=8, rep-token scoring) REJECTED: prefill 47.5s vs 48.5s baseline (noise) and needle retrieval broken (1805 vs 412; reps miss needle pools for later group tokens). Code reverted. Residual prefill slope (~680->617 tok/s by 164K) is not indexer/topk (also unfused==fused, tk4 flat) - likely expert working-set/host effects; not worth chasing vs 397s fill + 6.3s restore.
 
+- Topk deep verdict (249K needle3, adversarial repetitive filler): tk512 1/3 (643,6663,12123) and tk1024 1/3 (6313,6663,12410) - middle needle only for both; failure is depth-intrinsic, not topk. Deep decode identical (81.3 vs 80.4 tok/s, 55-tok samples); prefill tk512 383s vs tk1024 397s. tk1024 kept. Prebuilt deep249k.bin verified restore-compatible with current binary (7.3s).
+
