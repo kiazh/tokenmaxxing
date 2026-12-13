@@ -43,7 +43,7 @@ param(
     [int]$CtxCheckpoints = 4,
     [string]$SpecType = 'draft-mtp',
     [int]$SpecDraftMax = 4,
-    [ValidateRange(1, 2048)][int]$SpecDraftUb = 16,
+    [ValidateRange(1, 2048)][int]$SpecDraftUb = 64, # measured 2026-12-13: prefill -2%, fresh +2% vs 16 (needle-correct)
     [int]$MaxPredict = 0,
     [string]$ReasoningEffort = 'off',
     [switch]$NoSpec = $false,

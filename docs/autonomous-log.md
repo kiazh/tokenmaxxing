@@ -9717,3 +9717,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Topk deep verdict (249K needle3, adversarial repetitive filler): tk512 1/3 (643,6663,12123) and tk1024 1/3 (6313,6663,12410) - middle needle only for both; failure is depth-intrinsic, not topk. Deep decode identical (81.3 vs 80.4 tok/s, 55-tok samples); prefill tk512 383s vs tk1024 397s. tk1024 kept. Prebuilt deep249k.bin verified restore-compatible with current binary (7.3s).
 
+- SpecDraftUb 64 adopted (needle prefill 47.6 vs 48.5s, fresh 87.7; t16 neutral). Final-binary gate (per-task isolated runs): 7/8 pass (palindrome temp-0.2 coinflip), all other tasks pass with PLE+GDN+LoRA+kvrows+dub64 active.
+
