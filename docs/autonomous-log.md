@@ -9721,3 +9721,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Frugal ubatch 1536 adopted (32.9K prefill 44.0s vs 47.6s @1024, 42.3s @2048; 2048 VRAM 9,583 MiB too close to spill cliff, 1536 keeps headroom). SpecDraftUb 64 adopted earlier same day.
 
+- k_raw partial-row store adopted (fork 5dd956430): scatter_key set_rows replaces concat+zero-fill+full-row cpy (20 fewer dispatches/graph). Gate on final binary: 6/8 first pass (balanced syntax slip + palindrome coinflip), reruns balanced 3/3 + palindrome 2/2 - normal temp variance, no corruption. Conv-state SSM fusion scoped and skipped (n_rs_seq rollback-windows store active under speculative; fused kernel would need window-slot writes too - silent-corruption risk >> ~1-2% gain).
+
