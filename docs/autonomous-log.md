@@ -9736,3 +9736,5 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - Capture A/B on final binary: GGML_VK_DISABLE_GRAPHS=1 fresh 84.0/86.9 vs capture-on 86.5 - effect <=1-2% (quantize syncs limit replayability). Depth sweep flat; probabilistic neutral for DFlash2. Decode tok/s is acceptance+dispatch bound at ~85-90 fresh; no further config levers found.
 
+- incoai DFlash2 finetune converted+tested (direct safetensors->GGUF converter, template metadata, BF16->Q8_0): fresh 87.5 (neutral), prose 49.7 @26% acceptance vs attn_mix 32% - worse. Not adopted, artifacts deleted. Drafter frontier closed: shipping attn_mix remains best measured on this box.
+
