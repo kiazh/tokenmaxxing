@@ -7,21 +7,20 @@
 # http://127.0.0.1:8099/v1/chat/completions (OpenAI-compatible).
 #
 # These flags are the ones that were measured, not guessed:
-#   -ngl 99                    all weights on the GPU, including the experts
-#   -ot per_layer_token_embd=CPU
-#                              that tensor is 11.00 GiB and is read by GET_ROWS at
-#                              ~72 bytes/token, so it must stay a file-backed mapping
+#   -ngl 99                    everything on GPU except the CPU-resident PLE table and
+#                              (moe-cache profiles) the host-pinned MoE experts
+#   -ot per_layer_token_embd=CPU[,blk\.40 experts=Vulkan0]
+#                              the PLE table is 11.00 GiB and is read by GET_ROWS at
+#                              ~72 bytes/token, so it must stay a file-backed mapping;
+#                              one comma-separated -ot (a second -ot is dropped)
 #   --fit off                  otherwise llama.cpp silently shrinks -c to fit VRAM and
 #                              you get a fast number at a context you did not ask for
-#   -ub 256 -b 1024            keeps each dispatch small; the larger default wedged the
-#                              Vulkan device twice while prefilling long prompts
-#   -fa on -ctk q4_0 -ctv q4_0 the KV budget: q8_0 needs 2.85 GiB at 250K, q4_0 1.4
+#   -fa on -ctk q4_0 -ctv q4_0 the KV budget: q8_0 needs 2.85 GiB at 250K, q4_0 ~1.7
 #
-# CONTEXT SIZE IS A SPEED CLIFF, not a smooth trade (measured, docs/qwen4-speed-status.md):
-#   <= 73728   decode ~52 tok/s, prefill ~338 tok/s   <- interactive coding
-#   >= 81920   decode ~26 tok/s, prefill ~65 tok/s    <- long documents
-# Going from 98K to 262K is then free, so use either ~64K or the full 262K; 128K buys nothing.
-# Default is 65536 so a plain `qwen-serve.ps1` is fast. Use -Ctx 262144 for big documents.
+# Default context is 250000 (full window). -Frugal is the shipping profile: moe-cache
+# 3072 MiB + pinned host experts + DFlash2 depth 3, ub 1536 (kv_rows prefill made
+# prefill linear; the old context-cliff notes are historical — see autonomous-log.md).
+# Use -Ctx 131072 for more VRAM headroom; -Lite for busy desktops; -Max headless only.
 param(
     [int]$Ctx = 250000,
     [int]$Port = 8099,
@@ -125,7 +124,7 @@ if ($modeCount -gt 1) { throw "pass only one of -Frugal (7,999 MiB), -Max (8,415
 if ($Frugal -and -not $PSBoundParameters.ContainsKey('Ub')) { $Ub = 1536; if (-not $PSBoundParameters.ContainsKey('Batch')) { $Batch = 3072 } }
 if ($Ub -lt 1 -or $Batch -lt $Ub -or $CtxCheckpoints -lt 0 -or $SpecDraftMax -lt 0) { throw "require 1 <= Ub <= Batch, CtxCheckpoints >= 0 and SpecDraftMax >= 0" }
 
-# profile default for the offloaded-layer count: 8 for the IQ2-era expert-cache path, 14 for -Frugal
+# profile default for the offloaded-layer count: 8 for the IQ2-era expert-cache path, 15 for -Frugal
 $NcmoeResolved = if ($Ncmoe -gt 0) { $Ncmoe } elseif ($Frugal) { 15 } else { 8 }
 
 # IQ1_S / pruned / 1-bit builds keep their experts small enough to live on the GPU.
@@ -303,8 +302,9 @@ if ($expertsOnCpu) {
         # The 431 MiB draft weights come out of the moe-cache budget (3584 -> 3072 measured speed-neutral, VRAM in budget).
         if (-not $Max -and -not $PSBoundParameters.ContainsKey('SpecType')) { $SpecType = 'draft-dflash2' }
         $cacheSize = if ($Max) { 4000 } elseif ($SpecType -eq 'draft-dflash2') { 3072 } else { $MoeCacheMib }
-        $a += @('-ot', 'blk\.40\.ffn_(gate|up|down)_exps=Vulkan0',
-            '--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
+        # merge into the single -ot (a second -ot would be dropped with a warning)
+        $a[$a.IndexOf('-ot') + 1] = 'per_layer_token_embd=CPU,blk\.40\.ffn_(gate|up|down)_exps=Vulkan0'
+        $a += @('--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
         # Indexer budget 1024 (measured 2026-12-12): flips FA dense->sparse above ~16K filled (occ@21K 40.6 -> 67.1 tok/s);
         # 16K QA gate identical 9/10 vs 2048. Frugal only - Max keeps the trained 2048 budget.
         if (-not $Max) { $a += @('--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024') }
@@ -323,8 +323,8 @@ if ($expertsOnCpu) {
         $childEnv['GGML_VK_FORCE_STREAM_K'] = '1'
         if (-not $PSBoundParameters.ContainsKey('CtxCheckpoints')) { $emitCheckpoints = $false }
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = 6 }
-        $a += @('-ot', 'blk\.40\.ffn_(gate|up|down)_exps=Vulkan0',
-            '--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup',
+        $a[$a.IndexOf('-ot') + 1] = 'per_layer_token_embd=CPU,blk\.40\.ffn_(gate|up|down)_exps=Vulkan0'
+        $a += @('--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup',
             '--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024')
         if ($SpecType -ne 'none') { $a += @('-ctkd', 'q4_0', '-ctvd', 'q4_0', '--spec-draft-n-ubatch', "$SpecDraftUb") }
         Write-Host "experts: moe-cache 3080 MiB, pinned host experts, share 0, draft layer on GPU (lite: measured 7,492 MiB, 69.8 tok/s code at 250K)"
@@ -346,8 +346,10 @@ if (-not $NoSpec) {
     $a += @('--spec-type', $SpecType, '--spec-draft-n-max', "$SpecDraftMax")
     if ($SpecType -eq 'draft-dflash2') {
         # LLAMA_DRAFT_MODEL overrides the shipped attn_mix drafter (e.g. hc_mean Q8_0 for prose-heavy use at -SpecDraftMax 2)
-        $draftModel = if ($env:LLAMA_DRAFT_MODEL) { $env:LLAMA_DRAFT_MODEL } else { Join-Path (Split-Path -Parent $Model) 'Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf' }
-        if (-not (Test-Path -LiteralPath $draftModel)) { throw "DFlash2 draft model not found next to the target model: $draftModel (pass -SpecType draft-mtp to fall back)" }
+        $modelDir = Split-Path -Parent $Model
+        if (-not $modelDir) { $modelDir = '.' }
+        $draftModel = if ($env:LLAMA_DRAFT_MODEL) { $env:LLAMA_DRAFT_MODEL } else { Join-Path $modelDir 'Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf' }
+        if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $draftModel)) { throw "DFlash2 draft model not found next to the target model: $draftModel (pass -SpecType draft-mtp to fall back)" }
         $a += @('-md', $draftModel)
     }
     if ($SpecType -match 'draft-mtp') {
@@ -392,6 +394,9 @@ for ($i = 0; $i -lt 180; $i++) {
 }
 Write-Host ''
 if (-not $ok) { Write-Host 'did not become healthy'; exit 1 }
+
+# High priority for the host-side dispatch loop (host-mode did this by hand; make every launch do it).
+try { (Get-Process -Id $p.Id -ErrorAction Stop).PriorityClass = 'High' } catch {}
 
 $propsHeaders = @{}
 if ($ApiKey -ne '') { $propsHeaders['Authorization'] = "Bearer $ApiKey" }

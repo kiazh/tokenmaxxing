@@ -9701,6 +9701,8 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 - Probabilistic rejection sampling adopted in launcher (prose d3 +5-11%, code neutral, distribution-exact). Ngram drafting rejected on prose+code.
 - Shipping restored healthy: code ~80, gate ~82-83, prose 58-59 @SpecDraftMax1 / 48-54 @d3-probabilistic.
 - Shipping restored healthy.
+
+## 2026-12-13 - TTFT/prefill campaign + fusion stack
 - 2026-12-13 TTFT/prefill campaign (32,903-token prompt, ub1024 unless noted): baseline tk1024 ~197 s (deep log to 30,733 = 182.9 s); **tk256 = 128.3 s**; tk2048 = 245.2 s; unfused-indexer tk1024 = 202.7 s (identical chunk times to baseline - fused cells kernel is NOT the quadratic term); ub2048 = 197.7 s (neutral). Sparse-regime instant rates at ~30K context: tk256 ~206 tok/s, tk1024 ~116, tk2048 ~90. Chunk-time growth persists in sparse regime for all arms (tk1024 +0.7 s per 2,048-context step). Projected cold fill to 237K (sparse-slope integration, crude): tk1024 ~92 min, tk256 ~53 min - slot restore remains the practical TTFT answer (round-trip 0.6 s/21K measured earlier).
 - FA sparse-ratio override (`GGML_VK_FA_SPARSE_MIN_RATIO=2`, fork `7db22e258`): 203.3 s = neutral (threshold 16x is not the binding gate at tk1024). FA-sparse-disable arm pending.
 - LoRA-tail fusion `[MUL_MAT, SCALE, ADD]` (dense, fork `7db22e258`): greedy 2/3 bit-identical (3rd diverges at char 804 - FMA near-tie), fresh 85.6 vs 83.5 tok/s OFF (+2.5%, within noise; gate run pending). Env fallback `GGML_VK_LORA_TAIL_DISABLE=1`.
@@ -9738,3 +9740,15 @@ Host-side spike; the card was on another agent's 500K prefill (`v40c`) so no Vul
 
 - incoai DFlash2 finetune converted+tested (direct safetensors->GGUF converter, template metadata, BF16->Q8_0): fresh 87.5 (neutral), prose 49.7 @26% acceptance vs attn_mix 32% - worse. Not adopted, artifacts deleted. Drafter frontier closed: shipping attn_mix remains best measured on this box.
 
+
+## 2026-12-14 - Audit, doc/launcher fixes, slowdown mystery, research sweep
+
+- Audit subagent (holistic): gate 8/8 (code-audit-*.tsv = results/raw/qwen/), but measured gate mean 75.67 tok/s / fresh 67.8 (desktop apps held ~2.7 GB VRAM at the time) vs README 95/85-93. 13 doc inconsistencies listed and fixed:
+  - README: gate 89-100 mean 95.1 (code-final2), prose ~30-33% & mean len ~1.9, fill 370s (final ub1536; 397s was ub1024), GLU removed from do-not-set list (adopted; launcher sets it), DSpark/EAGLE wording, pin top-48 wording, needle-qa.tsv artifact added + cited.
+  - methodology: DFlash2 row noted "initially rejected, later adopted via attn_mix"; replay row -> adopted; EAGLE AngelSlim claim removed; fill 370s.
+  - qwen-serve.ps1: header comments rewritten (Ctx default 250000, Frugal profile), duplicate -ot merged into one comma-separated -ot (the second was dropped with a warning), relative-model/ConfigOnly crash fixed (Split-Path empty parent + draft Test-Path guarded), High priority after health.
+  - tests/test-qwen-profile.ps1: stale expectations updated (Frugal ub1536/d3/cache3072/DFlash2 default; merged -ot check; kvrows/conv2seg env check) -> 15/15 pass.
+  - tools/moe-pin.txt: dropped 48 dead layer-40 pins (1968 -> 1920).
+- Slowdown mystery (unresolved before reboot): fresh 67.7-70.7 today vs 85-93 yesterday; 32.9K needle prefill 49.1s vs 44.0s (-11%); gate mean 75.7 vs 95.1; same binary; acceptance slightly lower 70-82%. Ruled out: VRAM pressure (ctx131K 70.5; cache2048 64.8), priority (Normal 67.9 / High 70.5), capture off (68.9), curl pause (74.5 / 68.7), sustained-load warmup (67.5), raw TOP_K 6.44us vs 6.4 identical, HVCI 0, VBS running, driver unchanged (32.0.21045.29003), HAGS on, power Ultimate, CPU 5GHz turbo. ADL (atiadlxx.dll) context OK but OverdriveN perf/temp -> -8 unsupported (no direct clock/temp read). Reboot test requested from user.
+- Research subagent: docs/research-upstream-2026-12-14.md - fork base upstream 7a7142b20 (2026-12-04): #34164 PLE conv direct (HIGH prefill+dispatch), #34476 BF16 conv2d_dw, #33007 QSA row lists for decode (HIGH 250K decode), #34101 checkpoint thinning, #30738 q4_0 KV transpose; unset env levers (HC_DOWN_NORM, KEEPALIVE, MOE_CACHE_STATS, IN_GRAPH=0, ...); hypothesis: static pins only consulted in host candidate(), in-graph device assign (n_tokens<=256) has no pin mask -> test after reboot; shipped attn_mix Q8_0 drafter requant untested; kv_rows threshold (n_tokens>32) may hurt 40-200 token follow-ups; ranked big-idea list.
+- Prepared but not yet run: tools/qwen4-basaltlite.types (experts iq2_xs, dense q8_0, PLE iq4_nl, norms f16) and qwen4-budget.types (experts iq1_s) for a Basalt-style custom quant if a BF16 source download is ever worth it; UD-IQ2_XS shards download was paused mid-way (E:\models-ablit\stock\Qwen4-35B-A3B-UD-IQ2_XS-*.gguf partial, not resumable without -C).

@@ -10,19 +10,19 @@ artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 | Workload | tok/s | Draft acceptance | Notes |
 |---|---:|---:|---|
 | From-scratch code, sustained 400 tok | **85-93** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
-| Executable code gate (8 tasks) | **7-8/8**, tasks at 92-101 | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
-| Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~32% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
+| Executable code gate (8 tasks) | **7-8/8**, tasks 89-100 (mean 95.1) | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
+| Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~30-33% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
 | Decode @249K filled | 61-81 | - | Code-ish continuation vs short cached samples |
-| Prefill (kv_rows) | **~675 tok/s flat**; 32.9K in 44s, **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix |
+| Prefill (kv_rows) | **~675 tok/s flat**; 32.9K in 44s, **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix; 397s at the older ub1024 config |
 | TTFT after restart @249K | **6.3s slot restore** (prebuilt `slots/deep249k.bin`), then only new tokens prefill | - | Continuation prompt_ms 0.47s for 9 tokens at depth |
-| Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048); 100K multi-needle 3/3 at top_k 1024 | - | `results/raw/qwen/qa-topk1024.tsv` |
+| Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048, `qa-topk1024.tsv`); 100K multi-needle 3/3 at top_k 1024/512/256 (`needle-qa.tsv`); 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | - | `results/raw/qwen/` |
 
 Read tok/s together with acceptance: code drafts at ~85% because code is predictable;
-prose drafts at 33–41% because it is not, and tok/s follows acceptance almost linearly.
+prose drafts at ~30-33% because it is not, and tok/s follows acceptance almost linearly.
 Expert-cache hit rate couples the same way (the static pin set was fit on code-heavy
-usage — top-64/layer covers 79% of code-workload selections; prose routing is less
-covered, and in-graph hit counters are not exposed, so I report acceptance, measured
-from server logs, as the workload-coupling rate).
+usage — a top-64 profile covered 79% of code-workload selections and the shipped pins
+are top-48/layer; prose routing is less covered, and in-graph hit counters are not
+exposed, so I report acceptance, measured from server logs, as the workload-coupling rate).
 
 Prose-heavy use: DFlash depth is the knob - depth 2 measures ~65 prose / ~86 gate-mean,
 depth 3 (shipping) ~61 prose / ~101 gate, depth 5+ bleeds prose (43-47). Probability
@@ -32,7 +32,7 @@ same rate - measured neutral-negative on prose.
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
 Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer +
 kv_rows prefill + LoRA-tail/GDN/PLE/conv2seg/WO-gate fusions): fresh ~85-93, gate
-7-8/8 at ~97 mean, prose ~53-65. The 150 tok/s target is not met single-stream; measured
+7-8/8 at ~95 mean, prose ~53-65. The 150 tok/s target is not met single-stream; measured
 decomposition (2026-12-12): the step is dispatch/feed-bound, not ALU-bound - single-row
 decode is 16.8ms/token while a 4-row verify graph fences at 18.3ms, so rows 1->4 cost
 +1.5ms total. Remaining terms are per-dispatch overhead (~2859 dispatches/graph before
@@ -106,9 +106,11 @@ override defaults; `-Lora ''` serves the stock (censored) weights.
 
 The launcher sets the measured host fixes for you — static expert pinning
 (`tools\moe-pin.txt`), `GGML_LORA_DEVICE=1`, `GGML_SCHED_SYNC_ONCE=1`,
-`GGML_VK_SUBGROUP32=1`, temperature clamp 0.2, thinking off. Do not set
-`GGML_VK_GRAPH_REPLAY`, `GGML_VK_FUSION_CACHE`, `GGML_VK_MUL_MAT_ID_GLU` or
-`GGML_VK_DMMV_LARGE` — all measured neutral-to-regressing here (see Methodology).
+`GGML_VK_SUBGROUP32=1`, `GGML_VK_MUL_MAT_ID_GLU=1` (fused gate+up+swiglu vec-id GLU,
+adopted; also opt-out), `GGML_QSA_KVROWS_PREFILL=1`, `GGML_QSA_CONV2SEG=1`,
+temperature clamp 0.2, thinking off. Do not set
+`GGML_VK_GRAPH_REPLAY`, `GGML_VK_FUSION_CACHE` or `GGML_VK_DMMV_LARGE` — all measured
+neutral-to-regressing here (see Methodology).
 
 ### 5. Verify
 
@@ -117,7 +119,7 @@ pwsh -File tests\test-qwen-profile.ps1            # launcher argv contract (13 c
 python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gate vs :8099 (loopback, no key)
 ```
 
-Expect (reference box): code gate 7–8/8 at ~97 tok/s mean, from-scratch code
+Expect (reference box): code gate 7–8/8 at ~95 tok/s mean, from-scratch code
 85–93 tok/s, prose 53–65 tok/s (per-request depth 1–2 helps prose slightly).
 Single gate runs at temp 0.2 swing ±1 task — judge on repeats; palindrome
 greedy (temp 0) is the deterministic check.
@@ -177,7 +179,7 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 | VRAM | ≈8,000 MiB class (Frugal); Max profile (4,000 MiB cache + d6) ≈8,415 MiB — headless host only |
 | KV | q4_0 target + draft (≈1.7 GiB at 250K; only 10 of 40 layers carry KV — the other 30 are gated-delta-net with fixed 71 MiB recurrent state) |
 | Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning; draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
-| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~2.9 prose; MTP fallback via `-SpecType draft-mtp` |
+| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~1.9-2.0 prose; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
 | Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer |
@@ -238,7 +240,9 @@ the target verifies it. Measured on the shipping binary at depth 3: fresh 79 -> 
 gate ~82 -> ~101, prose ~50 -> ~61, occupancy@21K ~51 -> ~58. Depth sweep: n1 too shallow
 to pay verify cost, n5+ bleeds prose. The tap matters: the `attn_mix` feature (PR #33695
 port) beats the `hc_mean` stock tap on code; `hc_mean` is better on prose at depth 2.
-No DSpark/EAGLE checkpoint exists for this model (checked HF/GitHub 2026-12-12).
+No DSpark checkpoint exists for this model (checked HF/GitHub 2026-12-12); an EAGLE-3
+checkpoint exists for other bases but its sequential draft is projected below DFlash2
+here (see Methodology).
 
 **Dispatch-bound, proven.** Single-row decode costs 16.8 ms/token; a 4-row verify graph
 fences at 18.3 ms - rows 1->4 add only 1.5 ms. ALU is ~4-5 ms of the step; the rest is

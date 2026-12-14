@@ -25,7 +25,7 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Method | Their measurement / mechanism | Why it fails here (measured) |
 |---|---|---|
 | TurboQuant KV turbo3/4 (AtomicBot-ai) | WHT-rotated PolarQuant, ~4.3× smaller KV | Vulkan prefill collapse 42→7.3 tok/s by 5K tokens |
-| DFlash2 block draft (+attn_mix port, PR #33695) | parallel block draft, 66–78% acceptance here | Peak 64.3 fresh < MTP d3 69.6–72.4 (MoE verify wakes more experts per row) |
+| DFlash2 block draft (+attn_mix port, PR #33695) | parallel block draft, 66–78% acceptance here | **Initially rejected, later adopted (2026-12-12)** — with the stock tap peak was 64.3 fresh < MTP d3 69.6–72.4 (MoE verify wakes more experts per row); with the **attn_mix tap** at depth 3 it became the shipping drafter (fresh ~90, gate ~101, prose ~61) |
 | Baseten sa_spec (suffix automaton) | copy-based drafting, zero draft FLOPs | 55–64 tok/s vs MTP 83.6 on edit-class; acceptance too low off-copy |
 | External MTP sidecar ± Q2_K head | separate draft process | 47.7/55.0 — process/context overhead dominates; embedded wins |
 | CHiPS / hletrd / huihui baked abliterations | edited targets | CHiPS draft mismatch (30% acceptance); hletrd LRU 0/3 deterministic; huihui palindrome 0/4 |
@@ -44,19 +44,19 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Method | Their measurement | Blocker here |
 |---|---|---|
 | DSpark (parallel block + Markov head + confidence gate) | τ 3.2–6.2, +18–27% over DFlash/EAGLE-3; 129–136 tok/s on RTX PRO 6000 | No checkpoint for Qwen4-35B-A3B; training needs a 96 GB GPU (runtime already merged upstream) |
-| EAGLE-3 linear head | 1.25–2.3× on resident GPUs | Sequential draft scaling; AngelSlim checkpoint exists — projected ≤ current d3 on streamed MoE |
+| EAGLE-3 linear head | 1.25–2.3× on resident GPUs | Sequential draft scaling; no EAGLE-3 checkpoint for Qwen4-35B-A3B was found in the 2026-12-12 sweep — projected ≤ current DFlash2 d3 on streamed MoE |
 | Tree speculation (SpecInfer/JetSpec) | τ up to 10.8 at budget 256 (H100, resident) | No tree attention in llama.cpp; branches maximize distinct experts = worst case for moe-cache |
 | Routing-aware draft admission (Cascade/S2-MoE) | +7–14% over static-K; S2-MoE 1.2–2.9× under offload | Unbuilt here; prob-only p-min grids measured noise — routing-priced variant is the untested form |
 | Draft-phase expert prefetch (MoE-SpAc) | +42% at 17% cache ratio (4090, extreme constraint) | Full-residency control showed uploads ≈ 0 at my cache size — ceiling ~0 here |
 | Ada-KV / DMS / EchoKV / Sim-LLM / KVLink | KV capacity/retention papers | Capacity is not my binder (q4_0 fits 250K in 1.72 GiB); DMS/EchoKV need training; Sim-LLM/KVLink are multi-node/multi-request |
 | Fused gate+up+SiLU expert matvec (bc250/SYCL/OpenCL precedents) | gate+up one dispatch, +5.8% tg on RDNA1 | **Built here (IQ1_S variant), measured neutral** — fusion engages (gate 8/8), fresh 77.3 vs 78.5 off: forcing the F32 dual-A path forfeits MMVQ int-dot, eating the −400 dispatch savings. Kept opt-in (`GGML_VK_MUL_MAT_ID_GLU=1`); MMVQ-dual variant is the remaining form |
-| Command-buffer replay (upstream PR #24720 direction) | capture/replay decode graphs | Not in this tree; record is ~5.3 ms/graph (fusion checks 1.4 ms cacheable now) |
+| Command-buffer replay (upstream PR #34011 port, `643fa60cb`) | capture/replay decode graphs | **Adopted** — replay engages on verify graphs (26 buffers), +1–3%, greedy-identical; later A/B on the fused stack measured ≤1–2% (quantize syncs limit replayability). Opt-out `GGML_VK_DISABLE_GRAPHS` |
 
 ## Adopted / rejected 2026-12-13 (prefill + fusion stack)
 
 | Method | Mechanism | Local verdict (measured on RX 6700) |
 |---|---|---|
-| QSA kv_rows prefill (per-token gathered rows, `flash_attn_ext_rows` with one FA stream per query token) | Dense mask-scan FA in prefill dominates TTFT: sparse FA never engages for prefill shapes (`gqa_ratio==1 && N==1024` fails the Vulkan sparse gate), so every chunk scanned all KV. Gathering the indexer-selected rows per token makes prefill linear. | **Adopted.** 32.9K prefill 203s → 44–48s (~680 tok/s flat); 249K fill 397s; needle QA correct. Relaxing the sparse gate instead engages a compact path with decode-shaped index layout → wrong attention (needle 1098 vs 412). |
+| QSA kv_rows prefill (per-token gathered rows, `flash_attn_ext_rows` with one FA stream per query token) | Dense mask-scan FA in prefill dominates TTFT: sparse FA never engages for prefill shapes (`gqa_ratio==1 && N==1024` fails the Vulkan sparse gate), so every chunk scanned all KV. Gathering the indexer-selected rows per token makes prefill linear. | **Adopted.** 32.9K prefill 203s → 44–48s (~680 tok/s flat); 249K fill 370s at final ub1536 config (397s at ub1024); needle QA correct. Relaxing the sparse gate instead engages a compact path with decode-shaped index layout → wrong attention (needle 1098 vs 412). |
 | LoRA-tail epilogue `[MUL_MAT, SCALE, ADD]` | Every LoRA'd matmul ends SCALE+ADD; fold scale into matvec push constant, bias via existing BIAS0 slot. | **Adopted.** 156 fewer dispatches/graph; greedy 2/3 identical (3rd near-tie @804); gate 7/8 ~97 tok/s. |
 | GDN gated-norm fusion `[RMS_NORM, MULw, VIEW, SIGMOID, MUL]` | Sigmoid gate multiply as rms_norm epilogue (ADD_FUSION binding reused); gate contiguous at n_seqs=1 so flat indexing matches. | **Adopted.** 60 fewer nodes/graph; greedy **bit-identical** 3/3. |
 | SSM conv two-segment + fused rollback store (`qwen4_ssm_conv2seg` custom op) | Read state/x segments directly in conv kernel; second kernel writes rollback slots (windows semantics) — eliminates CONCAT materialization + SET_ROWS store. | **Adopted.** Greedy bit-identical 3/3; needle correct; prefill −2.5%. Requires `n_rs_seq>0` windows path replication in-kernel. |

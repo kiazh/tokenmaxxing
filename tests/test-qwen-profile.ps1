@@ -29,7 +29,7 @@ Check 'Frugal respects explicit depth 4' ((Flag $p '--spec-draft-n-max') -ceq '4
 Check 'explicit zero checkpoints is passed literally' ((Flag $p '--ctx-checkpoints') -ceq '0')
 Check 'credential redacted in preview' (((Flag $p '--api-key') -ceq '[redacted]') -and (($p | ConvertTo-Json -Depth 5) -notmatch 'FAKE_PREVIEW_KEY'))
 $p = Plan @{Frugal=$true}
-Check 'baseline ubatch 256, d3 (from-scratch depth), cache 3584' (((Flag $p '-ub') -eq '256') -and ((Flag $p '--spec-draft-n-max') -eq '3') -and ((Flag $p '--moe-cache-mib') -eq '3584'))
+Check 'Frugal default ubatch 1536, d3, DFlash2 cache 3072' (((Flag $p '-ub') -eq '1536') -and ((Flag $p '--spec-draft-n-max') -eq '3') -and ((Flag $p '--moe-cache-mib') -eq '3072') -and ((Flag $p '--spec-type') -ceq 'draft-dflash2'))
 $p = Plan @{Max=$true}
 Check 'Max keeps d6 (proven copy-code depth)' ((Flag $p '--spec-draft-n-max') -eq '6')
 Check 'baseline preserves live checkpoint behavior (server default)' ($null -eq (Flag $p '--ctx-checkpoints'))
@@ -43,4 +43,8 @@ Check 'preview leaves caller environment unchanged' ([Environment]::GetEnvironme
 Check 'launcher accepts a distinct draft microbatch (without changing target ubatch)' ((Get-Command -Name $launcher).Parameters.ContainsKey('SpecDraftUb'))
 $p = Plan @{Frugal=$true;Ub=256;SpecDraftUb=64}
 Check 'draft-only microbatch is 64 while target stays 256' (((Flag $p '--spec-draft-n-ubatch') -eq '64') -and ((Flag $p '-ub') -eq '256'))
+$p = Plan @{Frugal=$true}
+$otCount = @([string[]]$p.Argv | Where-Object { $_ -eq '-ot' }).Count
+Check 'single merged -ot carries PLE CPU + draft-layer experts' (($otCount -eq 1) -and ((Flag $p '-ot') -match 'per_layer_token_embd=CPU') -and ((Flag $p '-ot') -match 'blk\\\.40\\\.ffn'))
+Check 'Frugal sets kv_rows prefill + conv2seg env' (($p.Environment['GGML_QSA_KVROWS_PREFILL'] -eq '1') -and ($p.Environment['GGML_QSA_CONV2SEG'] -eq '1'))
 Write-Output "$count checks passed"
