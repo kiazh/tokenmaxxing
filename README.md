@@ -13,7 +13,7 @@ artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 | Executable code gate (8 tasks) | **7-8/8**, tasks 89-100 (mean 95.1) | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
 | Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~30-33% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
 | Decode @249K filled | 61-81 | - | Code-ish continuation vs short cached samples |
-| Prefill (kv_rows) | **~675 tok/s flat**; 32.9K in 44s, **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix; 397s at the older ub1024 config |
+| Prefill (kv_rows + PLE conv direct) | **~675-770 tok/s flat**; 32.9K in 43s (42.7s post-PLE-conv), **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix; 397s at the older ub1024 config |
 | TTFT after restart @249K | **6.3s slot restore** (prebuilt `slots/deep249k.bin`), then only new tokens prefill | - | Continuation prompt_ms 0.47s for 9 tokens at depth |
 | Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048, `qa-topk1024.tsv`); 100K multi-needle 3/3 at top_k 1024/512/256 (`needle-qa.tsv`); 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | - | `results/raw/qwen/` |
 
@@ -136,7 +136,8 @@ greedy (temp 0) is the deterministic check.
 ### Fast first response at 250K filled
 
 Cold prefill is linear since the QSA kv_rows fix (measured 2026-12-13 at shipping
-config: 32.9K in 44s, full 249K fill in 370s at ~675 tok/s flat — previously ~92 min
+config: 32.9K in 43s (42.7s with the PLE conv-direct port), full 249K fill in 370s at
+~675 tok/s flat - previously ~92 min
 projected under the old dense-mask scan). A prebuilt deep checkpoint
 (`slots/deep249k.bin`, 2.12 GB) ships in the slots dir: restore it for an instant
 249K-filled session:

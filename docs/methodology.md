@@ -71,6 +71,14 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Trailing-scale MULTI_ADD pipeline selection fix | Latent bug: SCALE dst fetched 2-param pipeline for 12-buffer dispatch (assert). Fires only when optimizer groups ADD+SCALE adjacently. | **Fixed** (upstream-shaped one-line fix in fork). |
 | K-store q4_0 in rms_norm kernel | Fuse K norm+rope+cache-store with in-kernel q4 quantization. | **Scoped out.** Requires rope-epilogue restructure for block amax + exact rounding parity vs cpy quantizer (AMD RNE pitfall history); ~10 nodes/graph not worth KV-corruption risk at depth. |
 
+## Adopted / rejected 2026-12-14 (upstream ports + pin investigation)
+
+| Method | Mechanism | Local verdict (measured on RX 6700) |
+|---|---|---|
+| PLE conv direct (upstream #34164 + #34476 BF16 conv_2d_dw), fork `cc762e095` | One depthwise conv (`ggml_conv_2d_dw_direct`) replaces im2col + mul_mat + permute chain in build_ple; PLE weight is F16 [4,8192]. | **Adopted** (probe-gated default). 32.9K needle prefill 42.7 s (770 tok/s) vs 44.0 s (748 tok/s) baseline = −2.7%; needle 412; 102K needle3 3/3; gate 8/8 at 82-95 tok/s. |
+| QSA kv_rows decode env gate `GGML_QSA_KVROWS_DECODE=1`, fork `ffb3996bf` | Reuse build_qsa_sel_rows (per-token row lists + small mask) for decode (`n_tokens <= 32`, single-stream cache), dropping the dense [n_kv, n_tokens] mask. | **Tested, left OFF** (env-gated). 102K needle3 pass; 33K on/off neutral (occ 84.9 vs 83.6, fresh 83.3 vs 79.6); 249K deep-slot greedy text degenerated to repetition (fp-order sensitivity, unproven) → not enabled. |
+| moe-cache in-graph pin mask, branch `fix-pin` (commit `78dbd02fe`, **reverted** `b5d6a3bc9`) | Confirmed static pins were ignored in-graph (device assign had no pin mask; apply_pins only on host path). Fix wired pin mask into device assign (logged 1152/384/384 pinned experts). | **Rejected (reverted).** A/B: pin-on 78.4/75.9 tok/s vs pin-off 86.3/86.9 → honoring the stale top-48/layer pin set costs ~10% (steals 1920 slots of the 3072 MiB cache). Branch kept for reference. |
+
 ## Standing rules learned
 
 - Every number needs a raw artifact + log entry; single-run gate swings at temp 0.2 are expected
