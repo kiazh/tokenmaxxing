@@ -1,0 +1,41 @@
+config	round	task	result	detail	tok_s	tokens
+u8	1	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	92.45554792808306	234
+u8	2	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	96.05216699914354	217
+u8	3	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.81667988163534	152
+u8	4	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	91.18714261289159	169
+u8	5	palindrome	PASS	ok	97.6604692022985	218
+u8	6	palindrome	PASS	ok	100.66109067741598	244
+u8	7	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	95.15679226453277	245
+u8	8	palindrome	PASS	ok	94.84665021145358	210
+u8	9	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	94.1304822970409	206
+u8	10	palindrome	PASS	ok	95.21410189184499	210
+u8	11	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	96.91791482299828	204
+u8	12	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	92.5154963456379	225
+u8	13	palindrome	FAIL	lps("cbbd") -> 'cb', want 'bb'	95.95955190103217	210
+u8	14	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.00351319511138	222
+u8	15	palindrome	PASS	ok	93.14595650190896	262
+u8	16	palindrome	PASS	ok	97.34764228242898	254
+u8	17	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.79715907269053	184
+u8	18	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	88.82712263512927	221
+u8	19	palindrome	PASS	ok	94.4801083793578	240
+u8	20	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	93.2066026647995	206
+u7cal	1	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	96.66993620399943	158
+u7cal	2	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	103.75582883063878	158
+u7cal	3	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	100.53771155400149	214
+u7cal	4	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	101.20459249680755	158
+u7cal	5	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	102.52599229814298	158
+u7cal	6	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	103.44034687435555	158
+u7cal	7	palindrome	FAIL	lps("babad") in ("bab","aba") raised TypeError: unsupported operand type(s) for -: 'str' and 'str'	94.16087840150198	198
+u7cal	8	palindrome	FAIL	lps("cbbd") -> 'bbd', want 'bb'	95.37546207592776	237
+u7cal	9	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	101.20309204453453	158
+u7cal	10	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	96.60214924201073	187
+u7cal	11	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	101.62595047773907	158
+u7cal	12	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	95.35656144894786	292
+u7cal	13	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.16971884708981	229
+u7cal	14	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.25607730625322	285
+u7cal	15	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	95.9163905468428	234
+u7cal	16	palindrome	FAIL	lps("cbbd") -> 'bbd', want 'bb'	96.16707802570197	240
+u7cal	17	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	96.9654678960176	220
+u7cal	18	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	97.81909987795903	232
+u7cal	19	palindrome	PASS	ok	98.12991819041778	237
+u7cal	20	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	100.82001741994561	231

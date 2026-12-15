@@ -1,0 +1,121 @@
+config	round	task	result	detail	tok_s	tokens
+u8	1	email	PASS	ok	93.01952608155247	59
+u8	1	merge	PASS	ok	97.57961887027196	97
+u8	1	palindrome	FAIL	lps("babad") in ("bab","aba") raised TypeError: string indices must be integers, not 'float'	89.70722962936993	175
+u8	1	balanced	PASS	ok	93.52470967901868	84
+u8	1	lru	PASS	ok	97.31449424534482	157
+u8	1	bsearch	PASS	ok	100.46668395125745	94
+u8	1	flatten	PASS	ok	103.8579223622085	53
+u8	1	roman	PASS	ok	103.51252501552688	154
+u8	2	email	PASS	ok	97.35921521758107	59
+u8	2	merge	PASS	ok	98.69202229206053	97
+u8	2	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	95.70484452726353	222
+u8	2	balanced	PASS	ok	93.74850111408104	87
+u8	2	lru	PASS	ok	94.44137637940555	165
+u8	2	bsearch	PASS	ok	100.87107050237046	94
+u8	2	flatten	PASS	ok	85.2363931837426	168
+u8	2	roman	PASS	ok	100.6974449833257	154
+u8	3	email	PASS	ok	97.65772986188168	59
+u8	3	merge	PASS	ok	98.30527661019575	100
+u8	3	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	93.23759750355218	210
+u8	3	balanced	PASS	ok	96.75946848316443	86
+u8	3	lru	PASS	ok	97.77266351537851	157
+u8	3	bsearch	PASS	ok	100.42990478597092	94
+u8	3	flatten	PASS	ok	102.82918687820477	53
+u8	3	roman	PASS	ok	101.37089224274155	154
+u8	4	email	PASS	ok	98.34042062571635	59
+u8	4	merge	PASS	ok	99.05699801576449	97
+u8	4	palindrome	PASS	ok	97.92525475931077	240
+u8	4	balanced	PASS	ok	92.20839096357767	96
+u8	4	lru	PASS	ok	94.34038240068661	165
+u8	4	bsearch	PASS	ok	100.78427505220732	94
+u8	4	flatten	PASS	ok	102.17575408653893	53
+u8	4	roman	PASS	ok	100.00149662103786	148
+u8	5	email	PASS	ok	98.20854075654441	59
+u8	5	merge	PASS	ok	98.29942003342181	100
+u8	5	palindrome	FAIL	lps("cbbd") -> 'cb', want 'bb'	96.5686256390163	210
+u8	5	balanced	PASS	ok	97.67463754471851	84
+u8	5	lru	PASS	ok	93.952550024107	168
+u8	5	bsearch	PASS	ok	101.24443563847682	94
+u8	5	flatten	PASS	ok	102.51193672647845	53
+u8	5	roman	PASS	ok	101.09408558336446	148
+u7cal	1	email	PASS	ok	95.14310835815803	59
+u7cal	1	merge	PASS	ok	99.60128361154256	97
+u7cal	1	palindrome	FAIL	lps("babad") in ("bab","aba") raised TypeError: string indices must be integers, not 'float'	96.87116551636498	187
+u7cal	1	balanced	PASS	ok	95.18134114647994	93
+u7cal	1	lru	PASS	ok	101.0594707423645	166
+u7cal	1	bsearch	PASS	ok	102.69253193406477	94
+u7cal	1	flatten	PASS	ok	87.32203174552772	111
+u7cal	1	roman	PASS	ok	102.30247431572683	154
+u7cal	2	email	PASS	ok	99.05775579530568	59
+u7cal	2	merge	PASS	ok	101.57709013379608	97
+u7cal	2	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	95.29901805200626	700
+u7cal	2	balanced	PASS	ok	99.38465333315771	84
+u7cal	2	lru	PASS	ok	100.6094611589436	157
+u7cal	2	bsearch	PASS	ok	103.19871634112835	94
+u7cal	2	flatten	PASS	ok	88.71435493715036	159
+u7cal	2	roman	PASS	ok	102.21202110713003	148
+u7cal	3	email	PASS	ok	100.05951816166514	59
+u7cal	3	merge	PASS	ok	90.0506004918352	137
+u7cal	3	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	94.16010064391023	378
+u7cal	3	balanced	PASS	ok	94.2757735079122	96
+u7cal	3	lru	PASS	ok	97.62559032974151	177
+u7cal	3	bsearch	PASS	ok	103.28238069219186	94
+u7cal	3	flatten	PASS	ok	95.41618328285196	165
+u7cal	3	roman	PASS	ok	104.14917050904864	174
+u7cal	4	email	PASS	ok	100.64691673376461	59
+u7cal	4	merge	PASS	ok	96.90910213357951	136
+u7cal	4	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	99.24184288941677	158
+u7cal	4	balanced	PASS	ok	101.6791764721736	84
+u7cal	4	lru	PASS	ok	96.9512725133113	175
+u7cal	4	bsearch	PASS	ok	102.98626960476527	94
+u7cal	4	flatten	PASS	ok	87.85149583144651	111
+u7cal	4	roman	PASS	ok	102.58576471653139	154
+u7cal	5	email	PASS	ok	100.28668158286965	59
+u7cal	5	merge	PASS	ok	92.46561604876746	137
+u7cal	5	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	99.04081806454056	158
+u7cal	5	balanced	PASS	ok	100.82513993553695	94
+u7cal	5	lru	PASS	ok	100.55511580597503	157
+u7cal	5	bsearch	PASS	ok	103.43584975331106	94
+u7cal	5	flatten	PASS	ok	87.19992326406754	101
+u7cal	5	roman	PASS	ok	102.62360946686029	154
+u6cal	1	email	PASS	ok	99.2044826742792	59
+u6cal	1	merge	PASS	ok	105.12801725373762	100
+u6cal	1	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	104.50872154436082	234
+u6cal	1	balanced	PASS	ok	104.28331041800396	104
+u6cal	1	lru	PASS	ok	103.97132420160801	165
+u6cal	1	bsearch	PASS	ok	109.19530107962451	94
+u6cal	1	flatten	PASS	ok	110.1727593615065	53
+u6cal	1	roman	PASS	ok	109.15496223452337	154
+u6cal	2	email	PASS	ok	91.79407998794909	40
+u6cal	2	merge	PASS	ok	107.39740293552902	100
+u6cal	2	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	105.04206316735363	239
+u6cal	2	balanced	PASS	ok	109.24326547398725	86
+u6cal	2	lru	PASS	ok	105.10927198370038	165
+u6cal	2	bsearch	PASS	ok	109.70655266622312	94
+u6cal	2	flatten	PASS	ok	111.70064227869311	53
+u6cal	2	roman	PASS	ok	109.68095745024033	154
+u6cal	3	email	PASS	ok	107.11423178781041	59
+u6cal	3	merge	PASS	ok	107.12256877755836	100
+u6cal	3	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	102.81392117918854	237
+u6cal	3	balanced	PASS	ok	104.16603459121404	104
+u6cal	3	lru	PASS	ok	104.23446143833388	165
+u6cal	3	bsearch	PASS	ok	108.42610760766537	94
+u6cal	3	flatten	PASS	ok	111.6315814330919	53
+u6cal	3	roman	PASS	ok	104.84323656932092	162
+u6cal	4	email	PASS	ok	106.78292504206878	59
+u6cal	4	merge	PASS	ok	107.18554575848391	100
+u6cal	4	palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	105.06448157449165	226
+u6cal	4	balanced	PASS	ok	103.12982742580353	96
+u6cal	4	lru	PASS	ok	99.79599175708049	175
+u6cal	4	bsearch	PASS	ok	109.3972213105787	94
+u6cal	4	flatten	PASS	ok	111.97822454218134	53
+u6cal	4	roman	PASS	ok	109.12405479311363	154
+u6cal	5	email	PASS	ok	106.37400366073297	59
+u6cal	5	merge	PASS	ok	107.15735353808687	100
+u6cal	5	palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	104.4639296231818	237
+u6cal	5	balanced	PASS	ok	103.4050746856758	96
+u6cal	5	lru	PASS	ok	104.49986618919573	165
+u6cal	5	bsearch	PASS	ok	109.20325073418637	94
+u6cal	5	flatten	PASS	ok	111.8207427477797	53
+u6cal	5	roman	PASS	ok	109.91245078185108	154

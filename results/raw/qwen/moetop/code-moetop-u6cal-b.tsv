@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens
+email	PASS	ok	105.46739330063843	59
+merge	PASS	ok	104.440735684762	100
+palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	99.93385089260713	198
+balanced	PASS	ok	91.66743056192136	97
+lru	PASS	ok	104.06827932980029	159
+bsearch	PASS	ok	108.38605013262723	94
+flatten	PASS	ok	111.51858285616247	53
+roman	PASS	ok	108.00462513924127	154

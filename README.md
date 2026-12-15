@@ -162,7 +162,8 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
    ```
 
    Caveat: a checkpoint is only valid under the identical server config
-   (KV type / window / binary); a mismatched file fails cleanly with HTTP 400.
+   (KV type / window / binary / speculative depth — the hybrid rollback-window state
+   is saved in the slot); a mismatched file fails cleanly with HTTP 400.
    The checkpoint-thinning port (#34101) keeps multi-turn slots compact: measured
    12-turn/24K-token chat went from 31 to 14 checkpoints, slot file 2.43 to 1.22 GiB,
    and save 1.93 to 1.12 s (`ckpt-thin-20261214.tsv`).

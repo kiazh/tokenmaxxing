@@ -83,6 +83,13 @@ host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming ove
 | Server checkpoint thinning (upstream #34101, fork `1181a3009`) | create_checkpoint only spaced old checkpoints once the list hit `n_ctx_checkpoints` (32); each hybrid checkpoint carries ~70 MiB of recurrent state, so every chat turn added one. Now keep current-task checkpoints, those in the last min-step (8192) tokens, the oldest one, and one per min-step span before that. | **Adopted.** 12-turn/24K-token chat: 31 -> 14 checkpoints, appendix 2,249.98 -> 1,014.56 MiB, slot 2.43 -> 1.22 GiB, save 1.93 -> 1.12 s; deep-slot restore/prefix replay verified (answer 13033). |
 | Custom Basalt-style combo: IQ1_S main + IQ4_NL PLE shard | Use Basalt's IQ4_NL PLE choice with my fastest Vulkan expert layout; total model 21.3GB vs 50.7GB. | **Speed neutral, quality worse evidence -> kept BF16 PLE.** Fresh 83.1 tok/s, prose 52.5/55.4, gate 7/8 (coinflip), needle 412, 32.9K prefill 42.75 s. Artifact `code-ple-iq4nl.tsv`. |
 
+## Adopted / rejected 2026-12-15 (MoE top-k reduction; custom model prep)
+
+| Method | Mechanism | Local verdict (measured on RX 6700) |
+|---|---|---|
+| MoE expert reduction with Watch-Your-Norms calibration (upstream #34752, fork `1cc3a295e`, opt-in `--moe-norm-cal`) | Override `qwen4exp.expert_used_count` r<8; scale routed weights by top-r / top-8 probability mass (Eq. 4 token_alpha). | **Speed win, quality regression -> NOT default (opt-in only).** Fresh tok/s: r8 83.1 -> r7 88.8 (+6.9%), r6 95.4-96.1 (+15-16%), r4 97.9-103.6 (+18-25%). Prose 52.5/55.4 -> 61.8/63.7 at r4. Deep qa3: 78.04 (r8) -> 79.49 (r7) / 77.18 (r6) / 82.68 (r4). Quality: palindrome pass baseline 7/20 vs r7 1/20, r6 0/8, r4 0/5 (+roman fail once); other 7 gate tasks 5/5 at r8/r7/r6. Needle 412 and deep q3 13033 pass all. Artifacts `moe-topk-summary-20261215.tsv`, `moe-topk-gate-5x.tsv`, `moe-topk-pal-20x.tsv`, `moetop/`. |
+| Custom RX6700 GGUF recipe (`tools/qwen4-rx6700.types`) | Hardware-optimal Vulkan type layout cloned from shipping IQ1_S + BF16 PLE (experts mixed IQ1_S/IQ1_M/IQ2_XXS/IQ2_XS, dense Q4_K/Q5_K/Q8_0, F32 norms, BF16 PLE); BF16 main shards 1+2 downloading (66.9GB); local BF16 PLE tensor verified byte-identical to Unsloth BF16 shard3 samples (first/mid/last 1 MiB; header only split metadata differs). | **In progress.** IQ4_NL PLE combo tested separately: speed neutral (83.1 tok/s, 42.75s 32.9K prefill), kept BF16 PLE. |
+
 ## Standing rules learned
 
 - Every number needs a raw artifact + log entry; single-run gate swings at temp 0.2 are expected

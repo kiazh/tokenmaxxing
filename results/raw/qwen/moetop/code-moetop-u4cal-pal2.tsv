@@ -1,0 +1,2 @@
+task	result	detail	tok_s	tokens
+palindrome	FAIL	lps("babad") in ("bab","aba") raised IndexError: string index out of range	107.96969081053649	418

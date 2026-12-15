@@ -1,0 +1,5 @@
+config	experts	norm_cal	fresh_tps	prose_story	prose_essay	deep_tps_qa3	gate_rounds	pal_pass	needle32k	q3_answer	verdict
+u8	8	false	83.1 (91.1/76.7/81.4)	52.5	55.4	78.04	36/40 tasks (rounds 7,7,7,8,7; 7 tasks 5/5)	7/20	412	13033	baseline (shipping)
+u7cal	7	true	88.8 (89.1/85.9/91.4)	55.3	58.3	79.49	8/8,8/8 + 7,7,7,7,7 (pal only fail; 7 tasks 5/5)	1/20	412	13033	rejected default (pal quality regression)
+u6cal	6	true	95.4 (97.4/93.3/95.6); ab 96.1	54.8	58.9	77.18	7/8,7/8 + 7,7,7,7,7 (pal only fail; 7 tasks 5/5)	0/3 standalone + 0/5 gate	412	13033	rejected default
+u4cal	4	true	103.6 (105.6/101.4/103.7); ab 97.9	61.8	63.7	82.68	7/8,6/8 (roman fail),7/8	0/3 standalone + pal failed a/b	412	13033	rejected default (+25% speed, quality loss)

@@ -1,0 +1,2 @@
+task	result	detail	tok_s	tokens
+palindrome	FAIL	lps("babad") in ("bab","aba") -> False, want True	97.0559289426962	158
