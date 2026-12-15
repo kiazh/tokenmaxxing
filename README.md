@@ -163,6 +163,9 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 
    Caveat: a checkpoint is only valid under the identical server config
    (KV type / window / binary); a mismatched file fails cleanly with HTTP 400.
+   The checkpoint-thinning port (#34101) keeps multi-turn slots compact: measured
+   12-turn/24K-token chat went from 31 to 14 checkpoints, slot file 2.43 to 1.22 GiB,
+   and save 1.93 to 1.12 s (`ckpt-thin-20261214.tsv`).
 
 ### 7. Troubleshooting
 
@@ -188,7 +191,7 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~1.9-2.0 prose; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port) |
 
 ## Method (what actually produces the numbers above)
 
