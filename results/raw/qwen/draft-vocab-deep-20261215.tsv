@@ -1,0 +1,4 @@
+arm	restore_s	qa3_pred_tps_runs	qa3_prompt_ms_runs	draft_accepted_generated	steps	note
+full	6.05	72.82 / 76.26	3497 / 3483	347/456	153	same session two runs; ms/step 44.9 / 42.8
+short40k	6.07 / 6.08	73.22 / 74.06	3506 / 3469	337/486	163	same session two runs; ms/step 41.9 / 41.4; acceptance 69.3% vs 76.1%
+short106k	6.14	73.47	3472	337/486	163	single run; identical accepted/generated to short40k

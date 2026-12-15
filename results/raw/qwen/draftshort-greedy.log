@@ -1,0 +1,16 @@
+[full] healthy=True exited=False time=08:19:48
+[full:code-tokenbucket] 83.9 tok/s pred_n=397 draft=277/357 acc=0.776 steps=120 ms/step=39.4 sha=72a9d734
+[full:code-parse-duration] 88.4 tok/s pred_n=223 draft=158/192 acc=0.823 steps=65 ms/step=38.8 sha=de4a7fa9
+[full:prose-story] 52.8 tok/s pred_n=400 draft=191/622 acc=0.307 steps=209 ms/step=36.3 sha=685051c6
+[full:prose-essay] 53.5 tok/s pred_n=400 draft=193/616 acc=0.313 steps=207 ms/step=36.1 sha=8d8108ca
+[short40k] healthy=True exited=False time=08:20:35
+[short40k:code-tokenbucket] 86.6 tok/s pred_n=361 draft=252/324 acc=0.778 steps=109 ms/step=38.3 sha=b0c901a4
+[short40k:code-parse-duration] 90.2 tok/s pred_n=223 draft=157/195 acc=0.805 steps=66 ms/step=37.4 sha=de4a7fa9
+[short40k:prose-story] 54.8 tok/s pred_n=400 draft=192/618 acc=0.311 steps=208 ms/step=35.1 sha=96aa9145
+[short40k:prose-essay] 55.0 tok/s pred_n=400 draft=192/615 acc=0.312 steps=208 ms/step=35.0 sha=0f8e4591
+[short106k] healthy=True exited=False time=08:21:20
+[short106k:code-tokenbucket] 86.1 tok/s pred_n=361 draft=252/324 acc=0.778 steps=109 ms/step=38.5 sha=b0c901a4
+[short106k:code-parse-duration] 89.2 tok/s pred_n=223 draft=157/195 acc=0.805 steps=66 ms/step=37.9 sha=de4a7fa9
+[short106k:prose-story] 55.4 tok/s pred_n=400 draft=192/618 acc=0.311 steps=208 ms/step=34.7 sha=96aa9145
+[short106k:prose-essay] 55.4 tok/s pred_n=400 draft=192/615 acc=0.312 steps=208 ms/step=34.7 sha=0f8e4591
+DONE

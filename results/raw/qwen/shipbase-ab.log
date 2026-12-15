@@ -1,0 +1,28 @@
+healthy=True exited=False pid=18916 time=08:11:47
+vram MiB: 9151
+[shipbase] prompt1: 78.7 tok/s  pred_n=400  wall=6.2s  {'draft_n': 366, 'draft_n_accepted': 277}
+[shipbase] prompt2: 76.2 tok/s  pred_n=97  wall=2.0s  {'draft_n': 90, 'draft_n_accepted': 66}
+[shipbase] prompt3: 73.3 tok/s  pred_n=116  wall=2.3s  {'draft_n': 114, 'draft_n_accepted': 77}
+[shipbase] mean 76.1 tok/s  min 73.3  max 78.7
+[shipbase:prose-story] 49.2 tok/s pred_n=400 wall=8.8s
+[shipbase:prose-essay] 52.3 tok/s pred_n=400 wall=8.3s
+[email     ] PASS   82.6 tok/s    1.3s  ok
+[merge     ] PASS   87.7 tok/s    1.5s  ok
+[palindrome] FAIL   88.2 tok/s    2.9s  lps("cbbd") -> 'cb', want 'bb'
+[balanced  ] PASS   93.8 tok/s    1.4s  ok
+[lru       ] PASS   91.5 tok/s    2.4s  ok
+[bsearch   ] PASS   93.0 tok/s    1.6s  ok
+[flatten   ] PASS   96.7 tok/s    1.0s  ok
+[roman     ] PASS   91.1 tok/s    2.3s  ok
+
+shipbase: 7/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\code-shipbase.tsv
+[shipbase] prompt_n=32890 prompt_ms=44815.934 pred/s=43.2 wall=45.0s answer='**412**' expect='412'
+[shipbase] deep restore=6.2s
+[shipbase] candidate full: len=249478 stored_len=249492 common_prefix=249431 first=[248045, 8678, 198, 24342, 286, 4879, 369, 716]
+[shipbase] candidate nobos: len=249477 stored_len=249492 common_prefix=0 first=[8678, 198, 24342, 286, 4879, 369, 716, 310]
+[shipbase] using full prefix=249431 suffix_tokens=47
+[shipbase:qa3] prompt_n=1580 prompt_ms=3497 prompt_tps=451.8 pred_n=500 pred_tps=72.82 draft=347/456 wall=10.4s
+```python | """RingBuffer: fixed-capacity circular buffer with O(1) operations.""" |  | from collections import deque |  |  | class RingBuffer: |     """Fixed-capacity circular buffer supporting O(1) append and popleft. |  |     When the buffer is full, appending overwrites the oldest element |     (FIFO eviction).  The ``grow`` method increases capacity in-place. |     """ |  |     def __init__(self, capacity=8): |         
+time=08:13:43
+DONE

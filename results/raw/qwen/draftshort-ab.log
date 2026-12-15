@@ -1,0 +1,73 @@
+[full] healthy=True exited=False time=08:15:45
+  log: 0.04.129.423 I common_speculative_init_result: loading draft model 'E:\models-ablit\stock\Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf'
+  log: 0.04.551.956 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+  log: 0.04.551.958 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+  log: 0.04.551.958 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=248077, n_extract=5
+  log: 0.04.551.963 I init: DFlash target layer input = attn_mix (checkpoint fallback)
+  log: 0.04.562.870 I init: DFlash target features via device buffer
+[full] prompt1: 87.9 tok/s  pred_n=400  wall=5.6s  {'draft_n': 334, 'draft_n_accepted': 287}
+[full] prompt2: 84.7 tok/s  pred_n=349  wall=4.7s  {'draft_n': 306, 'draft_n_accepted': 246}
+[full] prompt3: 88.5 tok/s  pred_n=148  wall=2.3s  {'draft_n': 123, 'draft_n_accepted': 106}
+[full] mean 87.0 tok/s  min 84.7  max 88.5
+[full:prose-story] 49.9 tok/s pred_n=400 wall=8.7s
+[full:prose-essay] 54.0 tok/s pred_n=400 wall=7.9s
+[email     ] PASS   85.6 tok/s    1.3s  ok
+[merge     ] PASS   91.5 tok/s    1.4s  ok
+[palindrome] FAIL   91.4 tok/s    3.0s  lps("babad") in ("bab","aba") raised IndexError: list index out of ran
+[balanced  ] PASS   87.6 tok/s    1.5s  ok
+[lru       ] PASS   90.3 tok/s    2.5s  ok
+[bsearch   ] PASS   96.6 tok/s    1.6s  ok
+[flatten   ] PASS   99.5 tok/s    1.0s  ok
+[roman     ] PASS   94.8 tok/s    2.1s  ok
+
+full: 7/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\draftshort-full.tsv
+[short40k] healthy=True exited=False time=08:16:51
+  log: 0.03.738.854 I common_speculative_init_result: loading draft model 'E:\models-ablit\custom\drafts\df2-attn_mix-Q8_0-short40k.gguf'
+  log: 0.04.296.231 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+  log: 0.04.296.233 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+  log: 0.04.296.233 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=248077, n_extract=5
+  log: 0.04.296.238 I init: DFlash target layer input = attn_mix (checkpoint fallback)
+  log: 0.04.307.020 I init: DFlash target features via device buffer
+[short40k] prompt1: 91.2 tok/s  pred_n=364  wall=5.0s  {'draft_n': 303, 'draft_n_accepted': 263}
+[short40k] prompt2: 79.7 tok/s  pred_n=400  wall=5.6s  {'draft_n': 388, 'draft_n_accepted': 269}
+[short40k] prompt3: 83.3 tok/s  pred_n=143  wall=2.3s  {'draft_n': 132, 'draft_n_accepted': 98}
+[short40k] mean 84.7 tok/s  min 79.7  max 91.2
+[short40k:prose-story] 53.0 tok/s pred_n=400 wall=8.1s
+[short40k:prose-essay] 52.7 tok/s pred_n=400 wall=8.1s
+[email     ] PASS   88.2 tok/s    1.2s  ok
+[merge     ] PASS   93.1 tok/s    1.4s  ok
+[palindrome] FAIL   87.4 tok/s    4.1s  lps("cbbd") -> 'cb', want 'bb'
+[balanced  ] PASS   88.9 tok/s    1.4s  ok
+[lru       ] PASS   96.5 tok/s    2.2s  ok
+[bsearch   ] PASS   99.4 tok/s    1.5s  ok
+[flatten   ] PASS  101.9 tok/s    0.9s  ok
+[roman     ] PASS   93.9 tok/s    2.1s  ok
+
+short40k: 7/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\draftshort-short40k.tsv
+[short106k] healthy=True exited=False time=08:17:58
+  log: 0.03.582.744 I common_speculative_init_result: loading draft model 'E:\models-ablit\custom\drafts\df2-attn_mix-Q8_0-short106k.gguf'
+  log: 0.04.171.439 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+  log: 0.04.171.441 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+  log: 0.04.171.441 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=248077, n_extract=5
+  log: 0.04.171.446 I init: DFlash target layer input = attn_mix (checkpoint fallback)
+  log: 0.04.182.035 I init: DFlash target features via device buffer
+[short106k] prompt1: 89.9 tok/s  pred_n=318  wall=4.5s  {'draft_n': 273, 'draft_n_accepted': 226}
+[short106k] prompt2: 76.7 tok/s  pred_n=323  wall=4.7s  {'draft_n': 324, 'draft_n_accepted': 214}
+[short106k] prompt3: 89.5 tok/s  pred_n=163  wall=2.3s  {'draft_n': 138, 'draft_n_accepted': 116}
+[short106k] mean 85.3 tok/s  min 76.7  max 89.9
+[short106k:prose-story] 54.1 tok/s pred_n=400 wall=7.9s
+[short106k:prose-essay] 52.2 tok/s pred_n=400 wall=8.1s
+[email     ] PASS   88.7 tok/s    1.2s  ok
+[merge     ] PASS   94.0 tok/s    1.4s  ok
+[palindrome] FAIL   90.7 tok/s    2.7s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] PASS   86.7 tok/s    1.4s  ok
+[lru       ] PASS   93.2 tok/s    2.3s  ok
+[bsearch   ] PASS   99.6 tok/s    1.4s  ok
+[flatten   ] PASS  101.5 tok/s    0.9s  ok
+[roman     ] PASS   95.3 tok/s    2.1s  ok
+
+short106k: 7/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\draftshort-short106k.tsv
+DONE

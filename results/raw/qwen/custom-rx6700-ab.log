@@ -1,0 +1,29 @@
+healthy=True exited=False pid=1036 time=08:08:43
+vram MiB: 9151
+[customrx] prompt1: 77.9 tok/s  pred_n=400  wall=6.5s  {'draft_n': 360, 'draft_n_accepted': 279}
+[customrx] prompt2: 76.6 tok/s  pred_n=400  wall=6.0s  {'draft_n': 379, 'draft_n_accepted': 272}
+[customrx] prompt3: 74.8 tok/s  pred_n=400  wall=6.1s  {'draft_n': 375, 'draft_n_accepted': 274}
+[customrx] mean 76.5 tok/s  min 74.8  max 77.9
+[customrx:prose-story] 46.3 tok/s pred_n=400 wall=9.4s
+[customrx:prose-essay] 46.4 tok/s pred_n=400 wall=9.3s
+[email     ] PASS   80.7 tok/s    1.4s  ok
+[1, 2, 3, 4, 5, 6, 7, 8]
+[merge     ] PASS   78.8 tok/s    3.7s  ok
+[palindrome] FAIL   78.2 tok/s    8.4s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] PASS   67.0 tok/s    3.3s  ok
+[lru       ] FAIL   81.3 tok/s    4.8s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS   89.2 tok/s    1.8s  ok
+[flatten   ] PASS   76.3 tok/s    2.6s  ok
+[roman     ] PASS   90.4 tok/s    3.0s  ok
+
+rx6700: 6/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\code-rx6700.tsv
+[customrx] prompt_n=32890 prompt_ms=46225.5 pred/s=48.1 wall=46.4s answer='412' expect='412'
+[customrx] deep restore=7.33s
+[customrx] candidate full: len=249478 stored_len=249492 common_prefix=249431 first=[248045, 8678, 198, 24342, 286, 4879, 369, 716]
+[customrx] candidate nobos: len=249477 stored_len=249492 common_prefix=0 first=[8678, 198, 24342, 286, 4879, 369, 716, 310]
+[customrx] using full prefix=249431 suffix_tokens=47
+[customrx:qa3] prompt_n=1580 prompt_ms=3658 prompt_tps=431.9 pred_n=500 pred_tps=67.86 draft=338/482 wall=11.1s
+```python | """RingBuffer: a fixed-capacity circular buffer supporting append, popleft, peek, len, and grow.""" |  | from collections import deque |  |  | class RingBuffer: |     """A list-backed buffer that grows to accommodate overflow, with queue-style helpers.""" |  |     def __init__(self, initial=None): |         self._data = deque(list(initial) if initial else []) |         self._capacity = len(self._data) if se
+time=08:11:07
+DONE

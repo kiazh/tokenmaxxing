@@ -1,0 +1,12 @@
+probe	metric	shipping	custom_rx6700	note
+fresh_speed	speed_probe_tps_mean	76.1	76.5	ship 78.7/76.2/73.3 (pred_n 400/97/116); custom 77.9/76.6/74.8 (all 400)
+fresh_speed	draft_accepted_generated	420/570	825/1114	ship prompt2/3 stopped at EOS early
+prose	story_tps	49.2	46.3	ship draft 183/645, custom 167/693
+prose	essay_tps	52.3	46.4	ship draft 195/609, custom 169/685
+gate	passed	7/8	6/8	palindrome fail both; custom also failed lru (619 tok, shipped lru 190 tok)
+gate	mean_task_tps	~90	~79	content differs; see code-shipbase.tsv / code-rx6700.tsv
+needle_32k	answer	412	412	prompt_ms 44815.9 vs 46225.5; pred/s 43.2 vs 48.1
+deep_249k	restore_s	6.2	7.33	shipping slot restored into custom model (KV came from shipping weights)
+deep_249k	qa3_pred_tps	72.82	67.86	prompt_ms 3497 vs 3658
+deep_249k	qa3_steps	153	162	draft 347/456 vs 338/482; ms/step 68.0 vs 68.5
+deviation	quantize	-	47.23 GiB	3 shards 4.40/4.68/38.15 GiB; expected 48353.18 MiB; type map 0 diffs vs shipping (912 tensors)

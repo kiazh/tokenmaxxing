@@ -1,0 +1,4 @@
+arm	draft_vocab	fresh_tps_mean (p1/p2/p3)	prose_story_essay_tps	gate	all_temp02_accepted_pct	greedy_ms_per_step_mean	parse_duration_greedy_tps	prose_greedy_tps (story/essay)	verdict
+full	248320	87.0 (87.9/84.7/88.5)	49.9/54.0	7/8 (palindrome fail)	60.1	37.65	88.4	52.8/53.5	baseline shipping draft (borrows target output head)
+short40k	40282	84.7 (91.2/79.7/83.3)	53.0/52.7	7/8 (palindrome fail)	57.6	36.45	90.2	54.8/55.0	-3.2% ms/step, prose greedy +2.8-3.8%, prose temp02 mean +1.7%; deep neutral (acceptance 337/486 vs 347/456)
+short106k	106056	85.3 (89.9/76.7/89.5)	54.1/52.2	7/8 (palindrome fail)	56.3	36.45	89.2	55.4/55.4	-3.2% ms/step, prose temp02 mean +2.3%; no edge over 40k; deep identical acceptance to 40k
