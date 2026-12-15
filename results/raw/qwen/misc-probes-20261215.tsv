@@ -1,0 +1,7 @@
+probe	config	metric	value	note
+keepalive	warm_off	pred_tps	86.5	prompt_ms=611 pred_n=200 draft=141/171
+keepalive	idle60_off	pred_tps	79.6	prompt_ms=329 pred_n=200 draft=134/194
+keepalive	warm_on5	pred_tps	90.8	prompt_ms=599 pred_n=200 draft=143/165
+keepalive	idle60_on5	pred_tps	81.0	prompt_ms=328 pred_n=200 draft=134/190
+indexer_topk_deep	tk1024	qa3_pred_tps	74.20	prompt_n=1580 prompt_ms=4066 pred_n=500 draft=347/456
+indexer_topk_deep	tk512	qa3_pred_tps	77.41	prompt_n=1580 prompt_ms=3694 pred_n=500 draft=350/447
