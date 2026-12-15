@@ -1,0 +1,4 @@
+arm	top_r_layers	norm_cal	fresh_tps_mean_runs (p1/p2/p3)	palindrome_pass	palindrome_fail_modes	verdict
+base	top8 all	false	85.2 (87.0/79.7/88.7)	4/20	13 bad-answer, 2 IndexError, 1 wrong-cbbd	baseline
+front7	blk 0-19 top7 + 20-40 top8	true	88.0 (90.4/86.8/86.8)	5/20	6 bad-answer, 5 wrong-cbbd, 4 IndexError	+3.3% fresh speed (within probe noise), palindrome 5/20 vs 4/20 = no evidence of loss; gain too small/uncertain -> not adopted
+back7	blk 0-19 top8 + 20-39 top7	true	85.5 (87.1/83.5/86.0)	3/20	13 bad-answer, 2 IndexError, 1 empty, 1 wrong-cbbd	+0.4% fresh speed, palindrome 3/20; no gain -> rejected

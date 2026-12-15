@@ -1,0 +1,19 @@
+[base] healthy=True exited=False time=08:29:40
+[ls-base] prompt1: 87.0 tok/s  pred_n=400  wall=5.5s  {'draft_n': 345, 'draft_n_accepted': 284}
+[ls-base] prompt2: 79.7 tok/s  pred_n=140  wall=2.3s  {'draft_n': 135, 'draft_n_accepted': 94}
+[ls-base] prompt3: 88.7 tok/s  pred_n=163  wall=2.4s  {'draft_n': 138, 'draft_n_accepted': 116}
+[ls-base] mean 85.2 tok/s  min 79.7  max 88.7
+[base] palindrome pass 4/20
+[front7] healthy=True exited=False time=08:31:01
+[ls-front7] prompt1: 90.4 tok/s  pred_n=400  wall=5.3s  {'draft_n': 336, 'draft_n_accepted': 286}
+[ls-front7] prompt2: 86.8 tok/s  pred_n=108  wall=1.8s  {'draft_n': 93, 'draft_n_accepted': 76}
+[ls-front7] prompt3: 86.8 tok/s  pred_n=154  wall=2.3s  {'draft_n': 135, 'draft_n_accepted': 109}
+[ls-front7] mean 88.0 tok/s  min 86.8  max 90.4
+[front7] palindrome pass 5/20
+[back7] healthy=True exited=False time=08:32:23
+[ls-back7] prompt1: 87.1 tok/s  pred_n=388  wall=5.4s  {'draft_n': 342, 'draft_n_accepted': 273}
+[ls-back7] prompt2: 83.5 tok/s  pred_n=136  wall=2.1s  {'draft_n': 126, 'draft_n_accepted': 93}
+[ls-back7] prompt3: 86.0 tok/s  pred_n=145  wall=2.2s  {'draft_n': 129, 'draft_n_accepted': 101}
+[ls-back7] mean 85.5 tok/s  min 83.5  max 87.1
+[back7] palindrome pass 3/20
+DONE
