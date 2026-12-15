@@ -46,5 +46,5 @@ Check 'draft-only microbatch is 64 while target stays 256' (((Flag $p '--spec-dr
 $p = Plan @{Frugal=$true}
 $otCount = @([string[]]$p.Argv | Where-Object { $_ -eq '-ot' }).Count
 Check 'single merged -ot carries PLE CPU + draft-layer experts' (($otCount -eq 1) -and ((Flag $p '-ot') -match 'per_layer_token_embd=CPU') -and ((Flag $p '-ot') -match 'blk\\\.40\\\.ffn'))
-Check 'Frugal sets kv_rows prefill + conv2seg env' (($p.Environment['GGML_QSA_KVROWS_PREFILL'] -eq '1') -and ($p.Environment['GGML_QSA_CONV2SEG'] -eq '1'))
+Check 'Frugal sets kv_rows prefill + decode + conv2seg env' (($p.Environment['GGML_QSA_KVROWS_PREFILL'] -eq '1') -and ($p.Environment['GGML_QSA_KVROWS_DECODE'] -eq '1') -and ($p.Environment['GGML_QSA_CONV2SEG'] -eq '1'))
 Write-Output "$count checks passed"

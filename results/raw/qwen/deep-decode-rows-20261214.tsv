@@ -1,0 +1,7 @@
+arm	run	mode	restore_s	prompt_n	prompt_ms	pred_n	pred_tps	draft_accepted	draft_n	note
+dense	r1	qa3	6.06	1580	3462	500	72.22	341	473	RingBuffer 500-tok prompt; true 249K depth via restored prefix; dense cast mask decode
+dense	r2	qa3	6.20	1580	3087	500	73.14	341	473	same seed/output
+decrows	r1	qa3	6.08	1580	3468	500	77.43	347	456	GGML_QSA_KVROWS_DECODE=1
+decrows	r2	qa3	6.22	1580	3084	500	78.65	347	456	same seed/output
+dense	r1	q3	6.16	1562	3401	8	45.15	4	9	answer=13033 correct (dequeue_1860 limit)
+decrows	r1	q3	6.15	1562	3025	8	47.87	4	9	answer=13033 correct (dequeue_1860 limit)

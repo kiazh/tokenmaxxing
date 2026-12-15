@@ -5,17 +5,17 @@ RX 6700 (10,224 MiB), i7-11700KF, 32 GiB RAM, Windows + Vulkan — with the desk
 Every number below is measured on this box (Parsec on, desktop loaded unless noted); raw
 artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
-## Results (2026-12-13, shipping configuration)
+## Results (2026-12-14, shipping configuration)
 
 | Workload | tok/s | Draft acceptance | Notes |
 |---|---:|---:|---|
 | From-scratch code, sustained 400 tok | **85-93** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
 | Executable code gate (8 tasks) | **7-8/8**, tasks 89-100 (mean 95.1) | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
 | Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~30-33% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
-| Decode @249K filled | 61-81 | - | Code-ish continuation vs short cached samples |
+| Decode @249K filled | **78.0** (77.4/78.7 repeats; 72.7 dense-mask on same prompt, **+7.3%**) | 341→347/456 drafted | True-deep 500-token prompt via restored prefix; QSA row-list decode (`deep-decode-rows-20261214.tsv`) |
 | Prefill (kv_rows + PLE conv direct) | **~675-770 tok/s flat**; 32.9K in 43s (42.7s post-PLE-conv), **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix; 397s at the older ub1024 config |
-| TTFT after restart @249K | **6.3s slot restore** (prebuilt `slots/deep249k.bin`), then only new tokens prefill | - | Continuation prompt_ms 0.47s for 9 tokens at depth |
-| Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048, `qa-topk1024.tsv`); 100K multi-needle 3/3 at top_k 1024/512/256 (`needle-qa.tsv`); 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | - | `results/raw/qwen/` |
+| TTFT after restart @249K | **6.1s slot restore + 3.1-3.5s checkpoint replay** (prebuilt `slots/deep249k.bin`) | - | 1,562-1,587 tokens replayed from latest usable checkpoint vs 350s fresh prefill; requires matching token prefix + LoRA config (restore fix 2026-12-14) |
+| Quality gate | 16K QA **9/10** (identical at top_k 1024 vs 2048, `qa-topk1024.tsv`); 100K multi-needle 3/3 at top_k 1024/512/256 (`needle-qa.tsv`); 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic); 8-task gate 7/8 twice with decode rows on + palindrome 2/3 reruns (`code-decrows*.tsv`) | - | `results/raw/qwen/` |
 
 Read tok/s together with acceptance: code drafts at ~85% because code is predictable;
 prose drafts at ~30-33% because it is not, and tok/s follows acceptance almost linearly.
@@ -31,8 +31,8 @@ same rate - measured neutral-negative on prose.
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
 Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer +
-kv_rows prefill + LoRA-tail/GDN/PLE/conv2seg/WO-gate fusions): fresh ~85-93, gate
-7-8/8 at ~95 mean, prose ~53-65. The 150 tok/s target is not met single-stream; measured
+kv_rows prefill + decode + LoRA-tail/GDN/PLE/conv2seg/WO-gate fusions + slot-restore
+LoRA fix): fresh ~85-93, gate 7-8/8 at ~95 mean, prose ~53-65. The 150 tok/s target is not met single-stream; measured
 decomposition (2026-12-12): the step is dispatch/feed-bound, not ALU-bound - single-row
 decode is 16.8ms/token while a 4-row verify graph fences at 18.3ms, so rows 1->4 cost
 +1.5ms total. Remaining terms are per-dispatch overhead (~2859 dispatches/graph before
@@ -107,15 +107,15 @@ override defaults; `-Lora ''` serves the stock (censored) weights.
 The launcher sets the measured host fixes for you — static expert pinning
 (`tools\moe-pin.txt`), `GGML_LORA_DEVICE=1`, `GGML_SCHED_SYNC_ONCE=1`,
 `GGML_VK_SUBGROUP32=1`, `GGML_VK_MUL_MAT_ID_GLU=1` (fused gate+up+swiglu vec-id GLU,
-adopted; also opt-out), `GGML_QSA_KVROWS_PREFILL=1`, `GGML_QSA_CONV2SEG=1`,
-temperature clamp 0.2, thinking off. Do not set
+adopted; also opt-out), `GGML_QSA_KVROWS_PREFILL=1`, `GGML_QSA_KVROWS_DECODE=1`,
+`GGML_QSA_CONV2SEG=1`, temperature clamp 0.2, thinking off. Do not set
 `GGML_VK_GRAPH_REPLAY`, `GGML_VK_FUSION_CACHE` or `GGML_VK_DMMV_LARGE` — all measured
 neutral-to-regressing here (see Methodology).
 
 ### 5. Verify
 
 ```powershell
-pwsh -File tests\test-qwen-profile.ps1            # launcher argv contract (13 checks)
+pwsh -File tests\test-qwen-profile.ps1            # launcher argv contract (15 checks)
 python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gate vs :8099 (loopback, no key)
 ```
 
@@ -142,10 +142,15 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 (`slots/deep249k.bin`, 2.12 GB) ships in the slots dir: restore it for an instant
 249K-filled session:
 
-1. **Same session:** the RAM prefix cache makes follow-ups prefill only new
-   tokens (measured: 9 tokens after a restore at 249K depth).
-2. **After a restart:** restore in 6.3 s at 249K filled (2.12 GB file, measured),
-   instead of the 370 s cold fill:
+1. **Same session:** the RAM prefix cache makes follow-ups prefill only the new
+   tokens when the request resends the matching prompt/history prefix.
+2. **After a restart:** restore takes 6.1 s at 249K filled (2.12 GB file, measured),
+   then the server replays from the latest usable context checkpoint: measured
+   3.1-3.5 s for 1,562-1,587 tokens when the prompt diverges just before the last
+   checkpoint, instead of the 370 s cold fill. The request token prefix must match
+   the saved slot's tokens (chat template included); the fork's 2026-12-14 fix also
+   restores the server's LoRA config so the shipped `--lora` adapter no longer clears
+   the restored cache.
 
    ```powershell
    # save (once, at deep fill)
@@ -183,7 +188,7 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~1.9-2.0 prose; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix |
 
 ## Method (what actually produces the numbers above)
 
