@@ -221,7 +221,14 @@ target *and* draft — no mismatch. A custom RX6700 GGUF built from BF16
 sources with a hardware-optimal type map (`tools/qwen4-rx6700.types`)
 reproduced the shipping byte layout exactly (0 type diffs) and measured no
 speed win (fresh 76.5 vs 76.1; prose 46.3/46.4 vs 49.2/52.3; gate 6/8 vs
-7/8) — not adopted (`custom-rx6700-vs-ship-20261215.tsv`).
+7/8) — not adopted (`custom-rx6700-vs-ship-20261215.tsv`). A leaner
+variant (all 120 non-blk.40 expert tensors re-quantized to IQ1_S,
+−1.03 GiB of 7.31 GiB expert bytes; blk.40 stays Q4_K because those
+tensors have no importance-matrix data and IQ1_S quantize bails without
+it; `tools/qwen4-rx6700-lean.types`) measured **gate 3/8**
+(merge/LRU/bsearch/flatten break) with draft acceptance collapsing
+75.7% → 45.6% — the UD mixed types are load-bearing for capability, so
+the lean build is rejected (`code-ln8.tsv`).
 
 ### 3.8 Sampling
 
@@ -408,11 +415,10 @@ training one needs datacenter BF16 capacity — 35B BF16 weights alone are
 70 GB). Wide-block verification, the standard remedy on resident GPUs,
 turns superlinearly expensive here because each verify row wakes new
 streamed experts (§1). The remaining lever is bytes per step: a model
-build that reads fewer bytes than the shipping UD-IQ1_S layout. The
-custom RX6700 recipe (§3.7) reproduced that layout exactly and therefore
-could not move the number; a leaner variant (all 123 expert tensors
-re-quantized to IQ1_S, −1.31 GiB of 7.31 GiB expert bytes by header
-audit) is built and awaiting A/B measurement.
+build that reads fewer bytes than the shipping UD-IQ1_S layout. Both
+forms I tested fail: the custom RX6700 recipe (§3.7) reproduced that
+layout exactly and therefore could not move the number, and the lean
+all-IQ1_S-experts variant broke capability (gate 3/8).
 
 ## Companion documents
 
