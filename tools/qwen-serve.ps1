@@ -42,6 +42,7 @@ param(
     [int]$CtxCheckpoints = 4,
     [string]$SpecType = 'draft-mtp',
     [int]$SpecDraftMax = 4,
+    [int]$TopR = 0,   # 1..7: route only top-R experts/layer + Watch-Your-Norms calibration (opt-in speed profile, default full 8; measured ladder in README 3.2b)
     [ValidateRange(1, 2048)][int]$SpecDraftUb = 64, # measured 2026-12-13: prefill -2%, fresh +2% vs 16 (needle-correct)
     [int]$MaxPredict = 0,
     [string]$ReasoningEffort = 'off',
@@ -310,7 +311,7 @@ if ($expertsOnCpu) {
         $a += @('--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')
         # Indexer budget 1024 (measured 2026-12-12): flips FA dense->sparse above ~16K filled (occ@21K 40.6 -> 67.1 tok/s);
         # 16K QA gate identical 9/10 vs 2048. Frugal only - Max keeps the trained 2048 budget.
-        if (-not $Max) { $a += @('--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024') }
+        if (-not $Max) { $ov = 'qwen4exp.attention.indexer.top_k=int:1024'; if ($TopR -gt 0) { $ov += ",qwen4exp.expert_used_count=int:$TopR" }; $a += @('--override-kv', $ov) }
         # The draft context sizes its KV from the target window, and without these flags it defaults
         # to f16: measured 610 MiB at 250K versus 171 MiB at q4_0, i.e. 439 MiB wasted.
         if ($SpecType -ne 'none') { $a += @('-ctkd', 'q4_0', '-ctvd', 'q4_0', '--spec-draft-n-ubatch', "$SpecDraftUb") }
@@ -327,13 +328,20 @@ if ($expertsOnCpu) {
         if (-not $PSBoundParameters.ContainsKey('CtxCheckpoints')) { $emitCheckpoints = $false }
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = 6 }
         $a[$a.IndexOf('-ot') + 1] = 'per_layer_token_embd=CPU,blk\.40\.ffn_(gate|up|down)_exps=Vulkan0'
+        $liteOv = 'qwen4exp.attention.indexer.top_k=int:1024'; if ($TopR -gt 0) { $liteOv += ",qwen4exp.expert_used_count=int:$TopR" }
         $a += @('--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup',
-            '--override-kv', 'qwen4exp.attention.indexer.top_k=int:1024')
+            '--override-kv', $liteOv)
         if ($SpecType -ne 'none') { $a += @('-ctkd', 'q4_0', '-ctvd', 'q4_0', '--spec-draft-n-ubatch', "$SpecDraftUb") }
         Write-Host "experts: moe-cache 3080 MiB, pinned host experts, share 0, draft layer on GPU (lite: measured 7,492 MiB, 69.8 tok/s code at 250K)"
     } else {
         Write-Host 'experts: GPU (IQ1_S: 6.89 GiB, fits alongside q4_0 KV at 250K)'
     }
+}
+if ($TopR -gt 0) {
+    if ($TopR -gt 7) { throw "-TopR must be 0 (off) or 1..7 (routed experts per layer; 8 is the trained count)" }
+    if ($Max) { $a += @('--override-kv', "qwen4exp.expert_used_count=int:$TopR") }
+    $a += @('--moe-norm-cal')
+    Write-Host "top-r : experts/layer $TopR + norm calibration (opt-in speed profile; quality ladder in README 3.2b)"
 }
 if ($Verbose) { $a += @('-v') }
 

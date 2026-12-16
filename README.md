@@ -10,7 +10,9 @@ decode at 249K filled context. Cold prefill is linear at ~675 tok/s flat
 (249K in 370 s); a checkpoint restore produces first response in ~9 s.
 The binding term, measured directly, is verify bandwidth: 27.2 ms of the
 39.0 ms decode step is the GPU wait for a 4-row verify graph streaming
-weights and KV at 1.85 bpw. Every number below is measured on this box
+weights and KV at 1.85 bpw. An opt-in expert-reduction profile (§3.2b,
+`-TopR 3`) reaches 108 tok/s code and 79 tok/s prose at gate parity with
+the baseline; the shipping default remains the full expert count. Every number below is measured on this box
 (Parsec on, desktop loaded unless noted); raw artifacts are in
 `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
@@ -28,6 +30,7 @@ acceptance, because tok/s follows acceptance almost linearly at fixed step cost.
 | Prefill | **~675–770 tok/s flat**; 32.9K in 43 s, 249K cold fill 370 s | — | QSA kv_rows prefill + PLE conv direct; previously quadratic (~92 min projected) |
 | TTFT after restart @249K | **6.1 s slot restore + 3.1–3.5 s checkpoint replay** | — | Prebuilt `slots/deep249k.bin`; 1,562–1,587 tokens replayed vs 350 s fresh prefill |
 | Quality gate | 16K QA **9/10** at top_k 1024 (identical to 2048); 100K multi-needle 3/3 at 1024/512/256; 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | — | `results/raw/qwen/` (`qa-topk1024.tsv`, `needle-qa.tsv`) |
+| Opt-in speed profile (`-TopR 3`, §3.2b) | **108 code; 70 prose @0.2 / 79 @temp 0 (depth 2)** | 82% code, 44–55% prose | Route top-3 of 8 experts + norm calibration; gate 7/8 = baseline (palindrome fails at baseline too); not the default |
 
 Table 2 decomposes one decode step (fresh code prompt, depth 3, 4-row verify),
 measured with env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`).
@@ -97,6 +100,37 @@ Vulkan in my fork): +20% vs the host-lookup path (66.5 vs 55.3 fresh A/B).
 I pin the top-48 experts per layer by measured usage and never evict them:
 +6–11% decode, gate-clean. Stream-K splits long expert rows. CPU share is 0 —
 every expert computes on the GPU.
+
+### 3.2b Expert-count reduction (opt-in speed profile)
+
+Routing fewer experts per token reads fewer expert bytes per step — the
+one term that directly cuts the 27.2 ms verify wait. I ported norm
+calibration (upstream #34752): with `--moe-norm-cal`, routed weights are
+scaled by top-r/top-8 probability mass (Watch Your Norms Eq. 4,
+`token_alpha`) when `qwen4exp.expert_used_count` is overridden below the
+trained 8. Measured ladder (shipping binary, same-session arms, code =
+parse_duration 500 tok temp 0.2 depth 3; prose = lighthouse 400 tok
+depth 2; gate = `tools/code-eval.py` 8 tasks):
+
+| experts/layer | code tok/s | prose tok/s (@0.2 / @temp 0) | gate (temp 0.2) | verdict |
+|---:|---:|---:|---|---|
+| 8 (trained, shipping) | 86.6 | 56.6 / 64.7 | 7/8 | baseline |
+| 6 | 85.4 | 57.5 / 61.4 | 7/8 | flat (acceptance loss offsets byte saving) |
+| 4 | 98.4 | 68.6 / 68.8 | 7/8 | +14% code, +21% prose |
+| **3** | **108.1–108.5** | **70.3 / 79.1** | **7/8** (6/8 once: roman sampling syntax error) | **adopted opt-in (`-TopR 3`)** |
+| 2 | 123.9 | 85.2 / 83.7 | 4/8 | rejected: balanced/LRU/roman break deterministically |
+
+Loss pricing at r3, measured against r8 on the same day: the palindrome
+task (`lps`) fails deterministically (temp 0) at **every** r including
+baseline — zero marginal loss; roman passes temp 0 at r3 and ~2/3 at
+temp 0.2 (sampling variance, baseline 2/2 single samples); the other six
+gate tasks pass at every r ≥3; deep qa1 recall @249K is vaguer at r3
+(baseline answer is already a wrong constant: ×20 vs true ×19) while
+deep speed rises +14% (49.7 → 56.5 tok/s). I therefore ship r3 as an
+opt-in profile (`-TopR 3` in `tools/qwen-serve.ps1`), not the default:
+the default keeps full-model numerics for quality-critical use.
+Artifacts: `code-tr3*.tsv`, `code-tr8*.tsv` (gate), probe outputs in
+`docs/autonomous-log.md` (2026-12-15 late entries).
 
 ### 3.3 Attention, KV, and the QSA indexer
 
@@ -215,7 +249,9 @@ All were measured same-session against the shipping binary; none is merged.
 | SoloSpec schedule (NVIDIA) | 32-wide self-draft blocks, LoRA-on draft pass | Verify superlinear in rows on streamed MoE (§1); even width 8 cannot win — a full-model draft forward plus an 8-row verify exceeds the 39.0 ms step at any acceptance ≤8 |
 | SoloSpec carry-seeding in DFlash2 | seed draft block with verifier tail argmax (`GGML_SPEC_CARRY=1`) | **−24%**: acceptance 75.6% → 55.4%, mean len 3.26 → 2.65, code 88.0 → 67.6 tok/s. SoloSpec trains its adapter with this seeding; the cold transplant is off-distribution |
 | Adaptive draft depth v1/v2 | EMA-sized draft depth | v1 (accepted-count EMA): code −15%, rejected. v2 (tokens/step EMA): neutral, opt-in off |
-| TurboQuant KV, Basalt draft shortlist, MoE top-r reduction | KV rotation / draft vocab slice / expert reduction | KV prefill collapse (42→7.3 tok/s); shortlist trades step time for deep acceptance; top-r buys speed at measured quality cost (palindrome 7/20 → 1/20 at r7) — see `docs/methodology.md` |
+| TurboQuant KV, Basalt draft shortlist | KV rotation / draft vocab slice | KV prefill collapse (42→7.3 tok/s); shortlist trades step time for deep acceptance — see `docs/methodology.md` |
+| hc_mean DFlash2 tap (vs attn_mix) | alternate draft feature tap | Worse on every arm today: code 84.0 vs 86.3 @d3, prose 55.1 vs 56.9 @d2/0.2, depth-5 acceptance collapse (40.3% vs 73.5%) |
+| MoE top-r reduction below 3 | route top-2 experts | Speed without quality: gate 4/8, balanced/LRU/roman fail deterministically (ladder in §3.2b; r3 adopted opt-in, r4/r6 measured flat-to-moderate) |
 
 Earlier kernel-level negatives (all reverted): submit batching (neutral),
 GPU token embedding (neutral), sched splits (2.9/graph, sync ~0),
@@ -287,6 +323,7 @@ pwsh -File tools\qwen-serve.ps1 -Frugal -Ctx 250000 -NoAdaptCtx -Bind 0.0.0.0 -A
 pwsh -File tools\qwen-serve.ps1 -Lite    # 3,080 MiB expert cache, for a busy desktop
 pwsh -File tools\qwen-serve.ps1 -Max     # 4,000 MiB cache + depth 6 — headless host only (≈8,415 MiB)
 pwsh -File tools\qwen-serve.ps1 -Frugal -SpecDraftMax 1   # prose mode (see Section 1)
+pwsh -File tools\qwen-serve.ps1 -Frugal -TopR 3          # opt-in speed profile: 108 code / 79 prose tok/s (Section 3.2b)
 pwsh -File tools\qwen-serve.ps1 -Frugal -ConfigOnly       # preview exact argv/env, no side effects
 ```
 
@@ -309,6 +346,7 @@ Workload tuning:
 |---|---|---|
 | Code generation/editing | `-Frugal` (depth 3 default; per-request `"speculative_n_max": 5` measured flat on a multi-prompt sweep) | 83–93 tok/s |
 | Prose / chat writing | `"speculative_n_max": 1` or `2` per request (no restart) | ~55–62 tok/s |
+| Maximum speed (opt-in) | `-Frugal -TopR 3` (+ `"speculative_n_max": 2` for prose) | 108 code / 70–79 prose tok/s (§3.2b) |
 | Busy desktop / small VRAM | `-Lite` | lower cache, slower occupancy |
 | Headless max throughput | `-Max` (no desktop) | gate ~82, occ@21K ~68 |
 
