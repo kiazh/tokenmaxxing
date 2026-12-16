@@ -130,7 +130,10 @@ deep speed rises +14% (49.7 → 56.5 tok/s). I therefore ship r3 as an
 opt-in profile (`-TopR 3` in `tools/qwen-serve.ps1`), not the default:
 the default keeps full-model numerics for quality-critical use.
 Artifacts: `code-tr3*.tsv`, `code-tr8*.tsv` (gate), probe outputs in
-`docs/autonomous-log.md` (2026-12-15 late entries).
+`docs/autonomous-log.md` (2026-12-15 late entries). The hc_mean draft tap
+trades code for prose at r3 (code 97.0, prose peak 89.1 at depth 3 /
+temp 0 only — temp 0.1 collapses it to 64.9) and wedged the server once
+in probing; attn_mix remains the balanced default drafter.
 
 ### 3.3 Attention, KV, and the QSA indexer
 
@@ -250,7 +253,7 @@ All were measured same-session against the shipping binary; none is merged.
 | SoloSpec carry-seeding in DFlash2 | seed draft block with verifier tail argmax (`GGML_SPEC_CARRY=1`) | **−24%**: acceptance 75.6% → 55.4%, mean len 3.26 → 2.65, code 88.0 → 67.6 tok/s. SoloSpec trains its adapter with this seeding; the cold transplant is off-distribution |
 | Adaptive draft depth v1/v2 | EMA-sized draft depth | v1 (accepted-count EMA): code −15%, rejected. v2 (tokens/step EMA): neutral, opt-in off |
 | TurboQuant KV, Basalt draft shortlist | KV rotation / draft vocab slice | KV prefill collapse (42→7.3 tok/s); shortlist trades step time for deep acceptance — see `docs/methodology.md` |
-| hc_mean DFlash2 tap (vs attn_mix) | alternate draft feature tap | Worse on every arm today: code 84.0 vs 86.3 @d3, prose 55.1 vs 56.9 @d2/0.2, depth-5 acceptance collapse (40.3% vs 73.5%) |
+| hc_mean DFlash2 tap (vs attn_mix) | alternate draft feature tap | Worse at r8 on every arm (code 84.0, prose 55.1, d5 acceptance 40.3% collapse); at r3 sharp prose peak 89.1 @d3/temp0 only (temp 0.1 → 64.9), code 97.0; one server wedge in probing |
 | MoE top-r reduction below 3 | route top-2 experts | Speed without quality: gate 4/8, balanced/LRU/roman fail deterministically (ladder in §3.2b; r3 adopted opt-in, r4/r6 measured flat-to-moderate) |
 
 Earlier kernel-level negatives (all reverted): submit batching (neutral),
@@ -403,7 +406,9 @@ turns superlinearly expensive here because each verify row wakes new
 streamed experts (§1). The remaining lever is bytes per step: a model
 build that reads fewer bytes than the shipping UD-IQ1_S layout. The
 custom RX6700 recipe (§3.7) reproduced that layout exactly and therefore
-could not move the number; a leaner variant is the untested form.
+could not move the number; a leaner variant (all 123 expert tensors
+re-quantized to IQ1_S, −1.31 GiB of 7.31 GiB expert bytes by header
+audit) is built and awaiting A/B measurement.
 
 ## Companion documents
 
