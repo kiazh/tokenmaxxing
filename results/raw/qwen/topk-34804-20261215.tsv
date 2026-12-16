@@ -1,0 +1,5 @@
+arm	binary	workload	n_predict	tok/s	prompt_ms	draft_acc	note
+tk-base1	base-trace	deep qa3 249K d3	500	74.54	4937	347/456	prompt_n 1580 (restored prefix)
+tk-topk1	topk34804	deep qa3 249K d3	500	70.14	5578	334/494	
+tk-base2	base-trace	deep qa3 249K d3	500	76.95	3234	347/456	repeat
+tk-topk2	topk34804	deep qa3 249K d3	500	69.86	3033	343/465	repeat
