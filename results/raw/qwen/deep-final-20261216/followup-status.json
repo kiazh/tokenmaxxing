@@ -1,0 +1,140 @@
+{
+  "started": "2026-12-16T14:42:34.7234368-05:00",
+  "probes": [
+    {
+      "tag": "needle3-192",
+      "mode": "needle3",
+      "n_predict": 192,
+      "exit": 0,
+      "index": null,
+      "restore_s": 6.15
+    },
+    {
+      "tag": "needle-57",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 57,
+      "restore_s": 6.2
+    },
+    {
+      "tag": "needle-190",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 190,
+      "restore_s": 6.22
+    },
+    {
+      "tag": "needle-380",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 380,
+      "restore_s": 6.11
+    },
+    {
+      "tag": "needle-570",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 570,
+      "restore_s": 6.11
+    },
+    {
+      "tag": "needle-760",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 760,
+      "restore_s": 6.11
+    },
+    {
+      "tag": "needle-1140",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 1140,
+      "restore_s": 6.13
+    },
+    {
+      "tag": "needle-1520",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 1520,
+      "restore_s": 6.11
+    },
+    {
+      "tag": "needle-1710",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 1710,
+      "restore_s": 6.11
+    },
+    {
+      "tag": "needle-1860",
+      "mode": "needle",
+      "n_predict": 24,
+      "exit": 0,
+      "index": 1860,
+      "restore_s": 6.16
+    }
+  ],
+  "restores": {
+    "needle3-192": {
+      "ok": true,
+      "seconds": 6.15,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6147.18}}"
+    },
+    "needle-57": {
+      "ok": true,
+      "seconds": 6.2,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6194.766}}"
+    },
+    "needle-190": {
+      "ok": true,
+      "seconds": 6.22,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6216.619}}"
+    },
+    "needle-380": {
+      "ok": true,
+      "seconds": 6.11,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6107.615}}"
+    },
+    "needle-570": {
+      "ok": true,
+      "seconds": 6.11,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6111.911}}"
+    },
+    "needle-760": {
+      "ok": true,
+      "seconds": 6.11,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6107.34}}"
+    },
+    "needle-1140": {
+      "ok": true,
+      "seconds": 6.13,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6128.672}}"
+    },
+    "needle-1520": {
+      "ok": true,
+      "seconds": 6.11,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6108.523}}"
+    },
+    "needle-1710": {
+      "ok": true,
+      "seconds": 6.11,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6108.641}}"
+    },
+    "needle-1860": {
+      "ok": true,
+      "seconds": 6.16,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6155.732}}"
+    }
+  },
+  "live_pid": 13124,
+  "error": null,
+  "finished": "2026-12-16T14:44:36.6525855-05:00"
+}

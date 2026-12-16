@@ -1,0 +1,126 @@
+{
+  "started": "2026-12-16T14:32:28.5259797-05:00",
+  "plan": {
+    "layer_top_r": "10-19:8",
+    "top_r_override": "-m E:\\models-ablit\\stock\\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf -ngl 99 -ot per_layer_token_embd=CPU,blk\\.40\\.ffn_(gate|up|down)_exps=Vulkan0 --fit off -fa on -ctk q4_0 -ctv q4_0 -np 1 -t 8 -ub 1536 -b 3072 --host 127.0.0.1 --port 8101 -c 250000 --reasoning off --lora E:\\models-ablit\\stock\\Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf -n 1024 --temp 0.2 --top-k 40 --top-p 0.95 --min-p 0.05 --repeat-penalty 1.05 --cpu-moe --moe-cache-mib 3072 --moe-cache-cpu-share 0 -lm none --no-warmup --override-kv qwen4exp.attention.indexer.top_k=int:1024,qwen4exp.expert_used_count=int:3 -ctkd q4_0 -ctvd q4_0 --spec-draft-n-ubatch 64 --moe-norm-cal --spec-type draft-dflash2 --spec-draft-n-max 3 -md E:\\models-ablit\\stock\\Qwen4-35B-A3B-DFlash2-attn_mix-Q8_0.gguf --slot-save-path C:\\Users\\kiash\\inkling-500k\\results\\raw\\qwen\\slots"
+  },
+  "old_slot": {
+    "existed": true,
+    "path": "C:\\Users\\kiash\\inkling-500k\\results\\raw\\qwen\\slots\\deep249k.bin",
+    "restore": {
+      "seconds": 7.16,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249492,\"n_read\":2117131432,\"timings\":{\"restore_ms\":7155.281}}"
+    },
+    "backup": "C:\\Users\\kiash\\inkling-500k\\results\\raw\\qwen\\slots\\deep249k-oldstack-20261213.bin"
+  },
+  "new_slot": {
+    "path": "C:\\Users\\kiash\\inkling-500k\\results\\raw\\qwen\\slots\\deep249k-final-20261216.bin",
+    "name": "deep249k-final-20261216.bin",
+    "built": true,
+    "bytes": 2116789460
+  },
+  "restores": {
+    "qa3-run1": {
+      "seconds": 6.08,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6076.966}}"
+    },
+    "qa3-run2": {
+      "seconds": 6.15,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6147.221}}"
+    },
+    "recent1860": {
+      "seconds": 6.11,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6109.099}}"
+    },
+    "needle190": {
+      "seconds": 6.13,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6126.968}}"
+    },
+    "needle950": {
+      "seconds": 6.12,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6114.989}}"
+    },
+    "needle1710": {
+      "seconds": 6.13,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6125.568}}"
+    },
+    "needle3": {
+      "seconds": 6.11,
+      "ok": true,
+      "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_restored\":249445,\"n_read\":2116789460,\"timings\":{\"restore_ms\":6111.7}}"
+    }
+  },
+  "probes": [
+    {
+      "exit": 0,
+      "restore_s": 6.08,
+      "mode": "qa3",
+      "tag": "qa3-run1",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.15,
+      "mode": "qa3",
+      "tag": "qa3-run2",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.11,
+      "mode": "recent1860",
+      "tag": "recent1860",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.13,
+      "mode": "needle190",
+      "tag": "needle190",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.12,
+      "mode": "needle950",
+      "tag": "needle950",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.13,
+      "mode": "needle1710",
+      "tag": "needle1710",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    },
+    {
+      "exit": 0,
+      "restore_s": 6.11,
+      "mode": "needle3",
+      "tag": "needle3",
+      "orchestrator_note": "stdout was captured in exit field by wrapper; python exited 0"
+    }
+  ],
+  "fatal": null,
+  "live_pid": 11172,
+  "fill_wall_outer_s": 319.01,
+  "save_new": {
+    "seconds": 5.08,
+    "ok": true,
+    "response": "{\"id_slot\":0,\"filename\":\"deep249k-final-20261216.bin\",\"n_saved\":249445,\"n_written\":2116789460,\"timings\":{\"save_ms\":5077.317}}"
+  },
+  "finished": "2026-12-16T14:40:25.3239427-05:00",
+  "orchestrator_error": "System.Management.Automation.RuntimeException: no probe succeeded; new slot was not promoted",
+  "resolved": true,
+  "resolution": "All probes exited 0; new slot restored and used successfully. Wrapper misread captured stdout as nonzero exit, so canonical promotion was done manually after verification.",
+  "canonical_slot_replaced": "2026-12-16 manual promotion after verification",
+  "canonical_slot_bytes": 2116789460,
+  "canonical_slot_sha256": "09fb16c86116ed6849df05600f5d4fd3b5d5a7964383dab6c4a15970025eb06a"
+}

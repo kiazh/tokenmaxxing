@@ -1,0 +1,11 @@
+tag	mode	slot	slot_tokens	common_prefix	restore_s	prompt_n	prompt_ms	prompt_tps	predicted_n	predicted_tps	draft_accepted	draft_n	wall_s	temperature	seed	expected	passed	answer	aborted
+needle3-192	needle3	deep249k.bin	249445	249431	6.15	1578	3107.5	507.8	192	82.23	125	195	5.48	0.0	42	1343,6663,11983	False	The user wants me to find the numeric default limit parameter values for dequeue_190, dequeue_950, and dequeue_1710.\n\nLooking at the code:\n- dequeue_190(buf, limit=1343)\n- dequeue_950(buf, limit=6663)\n- dequeue_1710(buf, limit=11983)\n\nLet me verify by checking the pattern. The limit formula seems to be: for module N, limit = 7 + 7*N (for N starting at 0). Let me check:\n- Module 0: limit=13 → 7 + 7*0 = 7? No, that's not right.\n\nLet me look more carefully. The limits seem to follow a pattern where each module increases by 7.\n\nModule 0: limit=13\nModule	
+needle-57	needle	deep249k.bin	249445	249431	6.2	1563	2704.6	577.91	7	28.04	0	18	2.99	0.0	42	412	False	4017	
+needle-190	needle	deep249k.bin	249445	249431	6.22	1564	2606.1	600.12	8	63.34	5	9	2.79	0.0	42	1343	False	13306	
+needle-380	needle	deep249k.bin	249445	249431	6.11	1564	2595.4	602.61	7	42.4	2	12	2.8	0.0	42	2673	True	2673	
+needle-570	needle	deep249k.bin	249445	249431	6.11	1564	2592.2	603.34	7	42.87	2	12	2.78	0.0	42	4003	True	4003	
+needle-760	needle	deep249k.bin	249445	249431	6.11	1564	2596.0	602.46	7	55.13	4	9	2.78	0.0	42	5333	True	5333	
+needle-1140	needle	deep249k.bin	249445	249431	6.13	1565	2603.8	601.04	7	42.51	2	12	2.85	0.0	42	7993	True	7993	
+needle-1520	needle	deep249k.bin	249445	249431	6.11	1565	2601.2	601.65	8	63.17	4	9	2.77	0.0	42	10653	True	10653	
+needle-1710	needle	deep249k.bin	249445	249431	6.11	1565	2597.0	602.62	8	49.96	3	12	2.79	0.0	42	11983	True	11983	
+needle-1860	needle	deep249k.bin	249445	249431	6.16	1565	2597.8	602.43	8	63.99	4	9	2.78	0.0	42	13033	True	13033	

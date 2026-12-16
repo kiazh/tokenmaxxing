@@ -1,0 +1,14 @@
+The user wants me to find the numeric default limit parameter values for dequeue_190, dequeue_950, and dequeue_1710.
+
+Looking at the code:
+- dequeue_190(buf, limit=1343)
+- dequeue_950(buf, limit=6663)
+- dequeue_1710(buf, limit=11983)
+
+Let me verify by checking the pattern. The limit formula seems to be: for module N, limit = 7 + 7*N (for N starting at 0). Let me check:
+- Module 0: limit=13 → 7 + 7*0 = 7? No, that's not right.
+
+Let me look more carefully. The limits seem to follow a pattern where each module increases by 7.
+
+Module 0: limit=13
+Module

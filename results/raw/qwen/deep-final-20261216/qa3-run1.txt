@@ -1,0 +1,72 @@
+```python
+"""RingBuffer: fixed-capacity circular buffer with grow support."""
+
+from collections import deque
+
+
+class RingBuffer:
+    """A fixed-capacity circular buffer backed by a deque.
+
+    Supports append, popleft, peek, __len__, and grow.
+    The underlying storage is a deque, which provides O(1) append/popleft
+    and avoids the need for manual index wrapping.
+    """
+
+    def __init__(self, capacity=8):
+        """Initialize with the given capacity (must be > 0).
+
+        Args:
+            capacity: Positive integer specifying the maximum number of
+                       items the buffer can hold at any time.
+
+        Raises:
+            ValueError: If capacity is not a positive integer.
+        """
+        if capacity <= 0:
+            raise ValueError("capacity must be a positive integer")
+        self.capacity = int(capacity)
+        self._data = deque(maxlen=self.capacity)
+
+    def append(self, item):
+        """Append an item to the back of the buffer.
+
+        If the buffer is full, the oldest item (front) is automatically
+        evicted to make room for the new one.
+
+        Args:
+            item: Any object to be stored in the buffer.
+
+        Returns:
+            None
+        """
+        self._data.append(item)
+
+    def popleft(self):
+        """Remove and return the front (oldest) item of the buffer.
+
+        Raises:
+            IndexError: If the buffer is empty.
+        """
+        if not self._data:
+            raise IndexError("popleft from an empty RingBuffer")
+        return self._data.popleft()
+
+    def peek(self):
+        """Return the front (oldest) item without removing it.
+
+        Raises:
+            IndexError: If the buffer is empty.
+        """
+        if not self._data:
+            raise IndexError("peek from an empty RingBuffer")
+        return self._data[0]
+
+    def __len__(self):
+        """Return the current number of items in the buffer."""
+        return len(self._data)
+
+    def grow(self, new_capacity=None):
+        """Increase the capacity of the buffer.
+
+        If new_capacity is not provided, it defaults to twice the current
+        capacity. Items are preserved in FIFO order;
