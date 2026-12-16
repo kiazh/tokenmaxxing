@@ -2,13 +2,14 @@ param(
     [string]$Arms = 'A_stock,B_rx6700,C_dense',
     [string]$Seeds = '51,52,53,54',
     [int]$Port = 8101,
+    [string]$OutDir = '',
     [switch]$SkipGate
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $launcher = Join-Path $PSScriptRoot 'qwen-serve.ps1'
-$resDir = Join-Path $root 'results/raw/qwen/quant-dense-ab-20261216'
+$resDir = if ($OutDir) { $OutDir } else { Join-Path $root 'results/raw/qwen/quant-dense-ab-20261216' }
 New-Item -ItemType Directory -Force -Path $resDir | Out-Null
 
 $lora = 'E:\models-ablit\stock\Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf'

@@ -1,0 +1,11 @@
+[email     ] PASS   96.4 tok/s    2.4s  ok
+[merge     ] PASS   99.7 tok/s    5.8s  ok
+[palindrome] FAIL  113.5 tok/s    6.7s  lps("babad") in ("bab","aba") raised NameError: name 'length' is not d
+[balanced  ] PASS  109.8 tok/s    1.5s  ok
+[lru       ] FAIL  112.2 tok/s    4.6s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  120.6 tok/s    2.0s  ok
+[flatten   ] FAIL  104.1 tok/s    3.8s  compile/exec error: RecursionError: maximum recursion depth exceeded
+[roman     ] PASS  105.1 tok/s    7.3s  ok
+
+C_dense-s51: 5/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-C_dense-s51.tsv

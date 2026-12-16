@@ -151,10 +151,16 @@ Quant layout audit (read-only, both shards parsed):
   paths (no `IQ1_S` in path → CPU-expert/default profile, ~20 tok/s) and seeds
   were parsed as one string; archived in
   `results/raw/qwen/quant-dense-ab-20261216-invalid-profile/`.
+- Output-head splice test: I copied stock's imatrix-quantized `output.weight`
+  (identical Q4_K shape/size) into the dense candidate, verified the SHA, and
+  reran seeds 51–52. Result: 5/8 and 4/8 (9/16 vs 8/16 before splice, still far
+  below stock's 14/16). So missing output-head imatrix is not the dominant
+  cause, and the candidate tensor was restored afterward. Speed on the splice
+  run was noisy (duration 93.3/102.6, limiter 109.4, story 60.5).
 - Next quant approach if resumed: regenerate a complete imatrix over all 912
-  tensors on the BF16 source and use the newer quantizer, or splice/test the
-  stock imatrix-quantized `output.weight`/`token_embd` before any layout
-  change. Stock remains the shipping quant.
+  tensors on the BF16 source and use the newer quantizer build 456
+  (`llama-fuse/build-vulkan/bin/llama-quantize.exe`), with stock-vs-rebuild
+  quality gates before any dense reallocation. Stock remains the shipping quant.
 - Artifacts: `results/raw/qwen/quant-dense-ab-20261216/` (`status.json`,
   `code-*.tsv`, server logs), `results/raw/qwen/rx6700-dense-20261216.log`,
   `tools/qwen4-rx6700-dense.types`, `tools/qwen-quant-dense-ab.ps1`.

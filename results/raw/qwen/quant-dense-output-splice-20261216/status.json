@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-16T18:29:26.7631029-05:00",
+  "arms": [
+    {
+      "finished": "2026-12-16T18:31:14.4964841-05:00",
+      "started": "2026-12-16T18:29:48.3176209-05:00",
+      "arm": "C_dense",
+      "model": "E:\\models-ablit\\custom\\IQ1_S-rx6700-dense\\Qwen4-35B-A3B-UD-IQ1_S-RX6700DENSE.gguf",
+      "ctx": 250112,
+      "pid": 19048
+    }
+  ],
+  "speed": [
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 93.31,
+      "predicted_n": 247,
+      "prompt_n": 58,
+      "prompt_tps": 69.93,
+      "draft_accepted": 164,
+      "draft_n": 246,
+      "acceptance": 0.6667,
+      "wall_s": 3.48,
+      "content_len": 824
+    },
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 102.6,
+      "predicted_n": 247,
+      "prompt_n": 4,
+      "prompt_tps": 61.4,
+      "draft_accepted": 164,
+      "draft_n": 246,
+      "acceptance": 0.6667,
+      "wall_s": 2.49,
+      "content_len": 824
+    },
+    {
+      "arm": "C_dense",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 109.41,
+      "predicted_n": 311,
+      "prompt_n": 47,
+      "prompt_tps": 117.06,
+      "draft_accepted": 219,
+      "draft_n": 273,
+      "acceptance": 0.8022,
+      "wall_s": 3.24,
+      "content_len": 1231
+    },
+    {
+      "arm": "C_dense",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 60.46,
+      "predicted_n": 399,
+      "prompt_n": 30,
+      "prompt_tps": 91.52,
+      "draft_accepted": 176,
+      "draft_n": 665,
+      "acceptance": 0.2647,
+      "wall_s": 6.94,
+      "content_len": 1814
+    }
+  ],
+  "gate": [
+    {
+      "arm": "C_dense",
+      "seed": "51",
+      "exit": 1,
+      "passed": 5,
+      "total": 8
+    },
+    {
+      "arm": "C_dense",
+      "seed": "52",
+      "exit": 1,
+      "passed": 4,
+      "total": 8
+    }
+  ],
+  "error": null,
+  "live_pid": 19724,
+  "finished": "2026-12-16T18:31:27.5729584-05:00"
+}

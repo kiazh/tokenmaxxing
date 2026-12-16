@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	94.42446385560976	125	stop	52	0.2	extended	off	
+merge	PASS	ok	97.95266092417855	306	stop	52	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	102.77987961079509	700	length	52	0.2	extended	off	
+balanced	FAIL	compile/exec error: SyntaxError: unterminated string literal (detected at line 2) (<gen>, line 2)	108.4200604538258	507	stop	52	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	109.66749282844599	236	stop	52	0.2	extended	off	
+bsearch	PASS	ok	125.45069674258953	167	stop	52	0.2	extended	off	
+flatten	PASS	ok	103.13555149371197	448	stop	52	0.2	extended	off	
+roman	FAIL	compile/exec error: SyntaxError: closing parenthesis ']' does not match opening parenthesis '(' on line 21 (<gen>, line 22)	98.53872289867934	700	length	52	0.2	extended	off	
