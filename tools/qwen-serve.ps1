@@ -42,7 +42,7 @@ param(
     [int]$CtxCheckpoints = 4,
     [string]$SpecType = 'draft-mtp',
     [int]$SpecDraftMax = 4,
-    [int]$TopR = 0,   # 1..7: route only top-R experts/layer + Watch-Your-Norms calibration (opt-in speed profile, default full 8; measured ladder in README 3.2b)
+    [int]$TopR = 0,   # routed experts/layer with norm calibration: 0=full 8 (Max default), 1..7; Frugal/Lite default to 3 when unset (README 3.2b)
     [ValidateRange(1, 2048)][int]$SpecDraftUb = 64, # measured 2026-12-13: prefill -2%, fresh +2% vs 16 (needle-correct)
     [int]$MaxPredict = 0,
     [string]$ReasoningEffort = 'off',
@@ -302,6 +302,10 @@ if ($expertsOnCpu) {
         # Depth default (2026-12-11, stock+LoRA): Frugal d3 from-scratch 69.6 vs d6 65.8,
         # gate 8/8 at 77.6 mean (no copy regression). Max keeps d6 (92.5 copy-code proven).
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = if ($Max) { 6 } else { 3 } }
+        # TopR default (Dec-16): Frugal routes top-3 experts + norm calibration (108 code / 79 prose tok/s,
+        # gate parity with baseline; ladder + loss pricing in README 3.2b). -TopR 0 restores the trained 8.
+        # Max keeps the full 8 unless -TopR is passed explicitly.
+        if (-not $Max -and -not $PSBoundParameters.ContainsKey('TopR')) { $TopR = 3 }
         # Frugal default spec: DFlash2 attn_mix drafter (measured 2026-12-12: fresh ~91, gate ~101, prose ~61 vs MTP ~79/82/50).
         # The 431 MiB draft weights come out of the moe-cache budget (3584 -> 3072 measured speed-neutral, VRAM in budget).
         if (-not $Max -and -not $PSBoundParameters.ContainsKey('SpecType')) { $SpecType = 'draft-dflash2' }
@@ -327,6 +331,7 @@ if ($expertsOnCpu) {
         $childEnv['GGML_VK_FORCE_STREAM_K'] = '1'
         if (-not $PSBoundParameters.ContainsKey('CtxCheckpoints')) { $emitCheckpoints = $false }
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = 6 }
+        if (-not $PSBoundParameters.ContainsKey('TopR')) { $TopR = 3 }
         $a[$a.IndexOf('-ot') + 1] = 'per_layer_token_embd=CPU,blk\.40\.ffn_(gate|up|down)_exps=Vulkan0'
         $liteOv = 'qwen4exp.attention.indexer.top_k=int:1024'; if ($TopR -gt 0) { $liteOv += ",qwen4exp.expert_used_count=int:$TopR" }
         $a += @('--cpu-moe', '--moe-cache-mib', '3080', '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup',
@@ -341,7 +346,7 @@ if ($TopR -gt 0) {
     if ($TopR -gt 7) { throw "-TopR must be 0 (off) or 1..7 (routed experts per layer; 8 is the trained count)" }
     if ($Max) { $a += @('--override-kv', "qwen4exp.expert_used_count=int:$TopR") }
     $a += @('--moe-norm-cal')
-    Write-Host "top-r : experts/layer $TopR + norm calibration (opt-in speed profile; quality ladder in README 3.2b)"
+    Write-Host "top-r : experts/layer $TopR + norm calibration (main profile default; -TopR 0 = full-8; ladder in README 3.2b)"
 }
 if ($Verbose) { $a += @('-v') }
 

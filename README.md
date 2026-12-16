@@ -10,9 +10,10 @@ decode at 249K filled context. Cold prefill is linear at ~675 tok/s flat
 (249K in 370 s); a checkpoint restore produces first response in ~9 s.
 The binding term, measured directly, is verify bandwidth: 27.2 ms of the
 39.0 ms decode step is the GPU wait for a 4-row verify graph streaming
-weights and KV at 1.85 bpw. An opt-in expert-reduction profile (§3.2b,
-`-TopR 3`) reaches 108 tok/s code and 79 tok/s prose at gate parity with
-the baseline; the shipping default remains the full expert count. Every number below is measured on this box
+weights and KV at 1.85 bpw. The Frugal/Lite default routes top-3 of 8
+experts with norm calibration (§3.2b, `-TopR 3`; `-TopR 0` restores the
+full count): 108 tok/s code and 79 tok/s prose at gate parity with the
+full-count baseline. Every number below is measured on this box
 (Parsec on, desktop loaded unless noted); raw artifacts are in
 `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
@@ -30,7 +31,7 @@ acceptance, because tok/s follows acceptance almost linearly at fixed step cost.
 | Prefill | **~675–770 tok/s flat**; 32.9K in 43 s, 249K cold fill 370 s | — | QSA kv_rows prefill + PLE conv direct; previously quadratic (~92 min projected) |
 | TTFT after restart @249K | **6.1 s slot restore + 3.1–3.5 s checkpoint replay** | — | Prebuilt `slots/deep249k.bin`; 1,562–1,587 tokens replayed vs 350 s fresh prefill |
 | Quality gate | 16K QA **9/10** at top_k 1024 (identical to 2048); 100K multi-needle 3/3 at 1024/512/256; 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | — | `results/raw/qwen/` (`qa-topk1024.tsv`, `needle-qa.tsv`) |
-| Opt-in speed profile (`-TopR 3`, §3.2b) | **108 code; 70 prose @0.2 / 79 @temp 0 (depth 2)** | 82% code, 44–55% prose | Route top-3 of 8 experts + norm calibration; gate 7/8 = baseline (palindrome fails at baseline too); not the default |
+| Main profile, Frugal/Lite default since Dec-16 (`-TopR 3`, §3.2b) | **108 code; 70 prose @0.2 / 79 @temp 0 (depth 2)** | 82% code, 44–55% prose | Route top-3 of 8 experts + norm calibration; gate 7/8 = baseline (palindrome fails at baseline too); `-TopR 0` restores full-8 |
 
 Table 2 decomposes one decode step (fresh code prompt, depth 3, 4-row verify),
 measured with env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`).
@@ -71,7 +72,7 @@ setting for prose-only use (`"speculative_n_max": 2`, no restart).
 | Window | 250,112 tokens allocated |
 | VRAM | ≈8,000 MiB (Frugal); Max profile (4,000 MiB cache + depth 6) ≈8,415 MiB, headless host only |
 | KV | q4_0 target + draft (≈1.7 GiB at 250K; only 10 of 40 layers carry KV — the other 30 are gated-delta-net with fixed 71 MiB recurrent state) |
-| Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning (`tools/moe-pin.txt`); draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
+| Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning (`tools/moe-pin.txt`); routed experts/layer **3** by default in Frugal/Lite (`-TopR 3` + norm calibration, §3.2b; `-TopR 0` = full 8); draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use); measured mean accepted length **3.27 code / 1.96 prose**; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense→sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, −93% indexer traffic at 250K) |
 | Sampling | Temperature clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
@@ -126,10 +127,13 @@ baseline — zero marginal loss; roman passes temp 0 at r3 and ~2/3 at
 temp 0.2 (sampling variance, baseline 2/2 single samples); the other six
 gate tasks pass at every r ≥3; deep qa1 recall @249K is vaguer at r3
 (baseline answer is already a wrong constant: ×20 vs true ×19) while
-deep speed rises +14% (49.7 → 56.5 tok/s). I therefore ship r3 as an
-opt-in profile (`-TopR 3` in `tools/qwen-serve.ps1`), not the default:
-the default keeps full-model numerics for quality-critical use.
-Artifacts: `code-tr3*.tsv`, `code-tr8*.tsv` (gate), probe outputs in
+deep speed rises +14% (49.7 → 56.5 tok/s). I therefore ship r3 as the Frugal/Lite default (Dec-16; `-TopR 0`
+restores full-8 numerics for quality-critical use; Max stays full-8
+unless `-TopR` is passed explicitly). The measured price, stated plainly:
+exact-string algorithm tasks that are already marginal at baseline
+(palindrome) stay marginal, roman drops to ~2/3 at temp 0.2 (temp 0
+intact), and deep recall gets vaguer on single samples — in exchange
+for +24% code and +25% prose tok/s. Artifacts: `code-tr3*.tsv`, `code-tr8*.tsv` (gate), probe outputs in
 `docs/autonomous-log.md` (2026-12-15 late entries). The hc_mean draft tap
 trades code for prose at r3 (code 97.0, prose peak 89.1 at depth 3 /
 temp 0 only — temp 0.1 collapses it to 64.9) and wedged the server once
@@ -326,7 +330,7 @@ pwsh -File tools\qwen-serve.ps1 -Frugal -Ctx 250000 -NoAdaptCtx -Bind 0.0.0.0 -A
 pwsh -File tools\qwen-serve.ps1 -Lite    # 3,080 MiB expert cache, for a busy desktop
 pwsh -File tools\qwen-serve.ps1 -Max     # 4,000 MiB cache + depth 6 — headless host only (≈8,415 MiB)
 pwsh -File tools\qwen-serve.ps1 -Frugal -SpecDraftMax 1   # prose mode (see Section 1)
-pwsh -File tools\qwen-serve.ps1 -Frugal -TopR 3          # opt-in speed profile: 108 code / 79 prose tok/s (Section 3.2b)
+pwsh -File tools\qwen-serve.ps1 -Frugal -TopR 3          # main profile default since Dec-16 (redundant; -TopR 0 = full-8)
 pwsh -File tools\qwen-serve.ps1 -Frugal -ConfigOnly       # preview exact argv/env, no side effects
 ```
 
