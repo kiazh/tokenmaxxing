@@ -15,6 +15,7 @@ results/raw/**/*.bin
 results/raw/m1-audit/bin/
 results/raw/m1-audit/*.bak
 research/spec-long/slots/
+node_modules/
 rust-engine/target*/
 atomic-vulkan.zip
 .gpu-owner-*

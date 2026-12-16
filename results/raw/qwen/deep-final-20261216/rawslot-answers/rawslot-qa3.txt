@@ -1,0 +1,83 @@
+```python
+"""RingBuffer: a fixed-capacity circular buffer supporting append, popleft,
+peek, len, and grow.
+
+The buffer is implemented as a plain list of capacity `cap`, with two
+invariants maintained at all times:
+
+  * `start` is the index (mod cap) of the oldest element.
+  * `end`   is the index (mod cap) of the next element to be appended.
+
+The number of stored elements is `(end - start) % cap`.
+
+"""
+
+
+class RingBuffer:
+    """A circular buffer with a fixed maximum capacity.
+
+    Parameters
+    ----------
+    cap : int, positive
+        Maximum number of elements the buffer may hold.
+
+    Attributes
+    ----------
+    capacity : int
+        The maximum number of elements (immutable).
+
+    Examples
+    --------
+    >>> rb = RingBuffer(4)
+    >>> rb.append(1); rb.append(2); rb.append(3)
+    >>> len(rb)
+    3
+    >>> rb.popleft()
+    1
+    >>> rb.peek()
+    2
+    """
+
+    def __init__(self, cap):
+        if not isinstance(cap, int):
+            raise TypeError("capacity must be an int")
+        if cap <= 0:
+            raise ValueError("capacity must be positive")
+        self.capacity = cap
+        self._items = [None] * cap
+        self.start = 0
+        self.end = 0
+
+    # ------------------------------------------------------------------
+    # internal helpers
+    # ------------------------------------------------------------------
+
+    def _size(self):
+        """Return the current number of stored elements."""
+        return (self.end - self.start) % self.capacity
+
+    def _is_empty(self):
+        """Return True when the buffer holds no elements."""
+        return self._size() == 0
+
+    def _is_full(self):
+        """Return True when the buffer holds `capacity` elements."""
+        return self._size() == self.capacity
+
+    # ------------------------------------------------------------------
+    # public API
+    # ------------------------------------------------------------------
+
+    def append(self, item):
+        """Append `item` to the back of the buffer.
+
+        Raises
+        ------
+        OverflowError
+            If the buffer is already full.
+
+        Returns
+        -------
+        None
+        """
+        if self._

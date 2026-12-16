@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-16T15:30:58.0439805-05:00",
+  "restore": {
+    "response": "{\"id_slot\":0,\"filename\":\"deep249k.bin\",\"n_restored\":249434,\"n_read\":2043487056,\"timings\":{\"restore_ms\":1438.794}}",
+    "wall_s": 1.443
+  },
+  "save": {
+    "wall_s": 2.127,
+    "response": "{\"id_slot\":0,\"filename\":\"save-opt-test.bin\",\"n_saved\":249434,\"n_written\":2043487056,\"timings\":{\"save_ms\":2124.258}}",
+    "bytes": 2043487056
+  },
+  "roundtrip_restore": {
+    "response": "{\"id_slot\":0,\"filename\":\"save-opt-test.bin\",\"n_restored\":249434,\"n_read\":2043487056,\"timings\":{\"restore_ms\":1342.224}}",
+    "wall_s": 1.345
+  },
+  "probe_exit": 0,
+  "error": null,
+  "live_pid": 1796,
+  "finished": "2026-12-16T15:31:40.3652207-05:00"
+}

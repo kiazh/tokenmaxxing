@@ -1,0 +1,9 @@
+{
+  "prompt_n": 249431,
+  "prompt_ms": 319181.3,
+  "prompt_tps": 781.5,
+  "predicted_n": 4,
+  "predicted_tps": 22.31,
+  "wall_s": 319.41,
+  "finish_reason": "limit"
+}

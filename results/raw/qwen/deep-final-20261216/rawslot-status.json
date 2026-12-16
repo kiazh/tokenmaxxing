@@ -1,0 +1,57 @@
+{
+  "started": "2026-12-16T15:23:48.6181972-05:00",
+  "fill": {
+    "prompt_n": 249431,
+    "prompt_ms": 319181.3,
+    "prompt_tps": 781.5,
+    "predicted_n": 4,
+    "predicted_tps": 22.31,
+    "wall_s": 319.41,
+    "finish_reason": "limit"
+  },
+  "save": {
+    "response": "{\"id_slot\":0,\"filename\":\"deep249k-rawprefix-20261216.bin\",\"n_saved\":249434,\"n_written\":2043487056,\"timings\":{\"save_ms\":4946.162}}",
+    "bytes": 2043487056,
+    "wall_s": 4.96
+  },
+  "restores": [
+    {
+      "result": {
+        "restore_ms": 1339.162,
+        "n_tokens": 249434,
+        "ok": true,
+        "wall_s": 1.341
+      },
+      "tag": "rawslot-recent1860"
+    },
+    {
+      "result": {
+        "restore_ms": 1384.321,
+        "n_tokens": 249434,
+        "ok": true,
+        "wall_s": 1.386
+      },
+      "tag": "rawslot-qa3"
+    }
+  ],
+  "probes": [
+    {
+      "tag": "rawslot-recent1860",
+      "mode": "recent1860",
+      "exit": 0,
+      "restore_s": 1.341
+    },
+    {
+      "tag": "rawslot-qa3",
+      "mode": "qa3",
+      "exit": 0,
+      "restore_s": 1.386
+    }
+  ],
+  "error": null,
+  "live_pid": 15788,
+  "canonical_bytes": 2043487056,
+  "canonical_sha256": "01de20ee1f260a73bd51cebabf21b35d0c9f1a2f07bd4d98cb60f31485a07cf2",
+  "promoted": "2026-12-16T15:30:10.8946819-05:00",
+  "finished": "2026-12-16T15:30:14.9875589-05:00"
+}
