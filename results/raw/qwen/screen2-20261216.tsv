@@ -1,0 +1,89 @@
+arm	seed	task	result	detail	tok_s	tokens
+l10-14-r8	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	104.32148924047128	276
+l10-14-r8	51	lru	PASS	ok	116.65960569053276	172
+l10-14-r8	51	roman	PASS	ok	106.20539831052848	291
+l10-14-r8	52	roman	FAIL	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'	104.63781315813131	214
+l10-14-r8	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	107.51231015951326	216
+l10-14-r8	54	lru	PASS	ok	118.29342025709103	172
+l10-14-r8	57	roman	PASS	ok	113.04414129897029	256
+l10-14-r8	58	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	109.19919605781064	223
+l10-14-r8	58	lru	PASS	ok	118.80073781510855	172
+l10-14-r8	60	roman	PASS	ok	114.70038522878386	252
+l10-14-r8	61	roman	PASS	ok	116.10929870850067	269
+l10-19-r4	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	112.91516152000604	243
+l10-19-r4	51	lru	PASS	ok	116.32107064362285	172
+l10-19-r4	51	roman	PASS	ok	112.36253284613412	255
+l10-19-r4	52	roman	PASS	ok	115.05562533687188	242
+l10-19-r4	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	115.01890694457968	203
+l10-19-r4	54	lru	PASS	ok	119.33882056525646	170
+l10-19-r4	57	roman	PASS	ok	112.90775815326721	269
+l10-19-r4	58	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	113.9500068201605	204
+l10-19-r4	58	lru	PASS	ok	118.91886566882715	170
+l10-19-r4	60	roman	PASS	ok	115.22179484261557	244
+l10-19-r4	61	roman	PASS	ok	119.64578839315706	240
+l10-19-r5	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	106.84865405163202	218
+l10-19-r5	51	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	110.37325798157782	164
+l10-19-r5	51	roman	PASS	ok	110.00203918874534	213
+l10-19-r5	52	roman	PASS	ok	113.62985921345243	269
+l10-19-r5	54	palindrome	FAIL	execution timed out	106.4228908902679	475
+l10-19-r5	54	lru	PASS	ok	113.95981541129669	175
+l10-19-r5	57	roman	PASS	ok	108.32838349708365	268
+l10-19-r5	58	palindrome	PASS	ok	115.16166567703075	174
+l10-19-r5	58	lru	PASS	ok	116.32759595936095	161
+l10-19-r5	60	roman	PASS	ok	112.97407577237719	239
+l10-19-r5	61	roman	PASS	ok	114.43167016554447	244
+l10-19-r6	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	115.8615480021539	228
+l10-19-r6	51	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	108.25256452317734	164
+l10-19-r6	51	roman	PASS	ok	114.08331093497664	251
+l10-19-r6	52	roman	PASS	ok	116.15459526163589	251
+l10-19-r6	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	118.56520701433818	232
+l10-19-r6	54	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	110.70246866505123	163
+l10-19-r6	57	roman	PASS	ok	111.97647315364057	267
+l10-19-r6	58	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	114.79452541860637	227
+l10-19-r6	58	lru	PASS	ok	112.35814783835407	172
+l10-19-r6	60	roman	PASS	ok	115.96972726239542	251
+l10-19-r6	61	roman	PASS	ok	109.25100690918437	262
+l15-19-r8	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	107.66471335830427	277
+l15-19-r8	51	lru	PASS	ok	116.85254742205021	161
+l15-19-r8	51	roman	PASS	ok	112.27275804547844	268
+l15-19-r8	52	roman	PASS	ok	107.89646255453268	271
+l15-19-r8	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	110.07410687323492	266
+l15-19-r8	54	lru	PASS	ok	113.645879439666	172
+l15-19-r8	57	roman	PASS	ok	115.78493224513875	253
+l15-19-r8	58	palindrome	PASS	ok	107.91448816356272	110
+l15-19-r8	58	lru	PASS	ok	119.10885730684453	161
+l15-19-r8	60	roman	PASS	ok	111.28891107172906	265
+l15-19-r8	61	roman	PASS	ok	118.71486812032862	247
+top3-nocal	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	87.72916262953542	700
+top3-nocal	51	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised TypeError: argument of type 'NoneType' is not a container or iterable	104.59385487909384	700
+top3-nocal	51	roman	FAIL	execution timed out	97.7902892144306	700
+top3-nocal	52	roman	FAIL	to_roman(1994) raised KeyError: 994	109.72506258566875	700
+top3-nocal	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	95.84747334953461	700
+top3-nocal	54	lru	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	94.88631967323269	700
+top3-nocal	57	roman	FAIL	to_roman(1994) -> 'MCMXLIV', want 'MCMXCIV'	97.12517082268815	513
+top3-nocal	58	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised TypeError: 'int' object is not subscriptable"	96.97612084417783	700
+top3-nocal	58	lru	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	108.03071596081963	700
+top3-nocal	60	roman	FAIL	to_roman(1994) raised KeyError: 1000	92.73132095038437	574
+top3-nocal	61	roman	FAIL	to_roman(1) -> '', want 'I'	110.61869876961622	700
+top4	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	111.51177848896494	244
+top4	51	lru	PASS	ok	113.37374692629255	165
+top4	51	roman	PASS	ok	114.58142064661315	240
+top4	52	roman	PASS	ok	116.54184379748	244
+top4	54	palindrome	FAIL	execution timed out	109.56753427747421	700
+top4	54	lru	PASS	ok	113.2867925082465	163
+top4	57	roman	PASS	ok	117.36589777196508	252
+top4	58	palindrome	PASS	ok	115.7929583467264	242
+top4	58	lru	PASS	ok	114.4738794632447	163
+top4	60	roman	PASS	ok	111.70724708136154	342
+top4	61	roman	PASS	ok	117.06696664073206	244
+top5	51	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	103.26590148198304	265
+top5	51	lru	PASS	ok	107.37650392578973	165
+top5	51	roman	PASS	ok	110.78662270372115	148
+top5	52	roman	PASS	ok	114.58101930339419	148
+top5	54	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	106.4480426628548	225
+top5	54	lru	PASS	ok	108.60071292394838	165
+top5	57	roman	PASS	ok	116.58348527518858	148
+top5	58	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	107.0812760050609	245
+top5	58	lru	PASS	ok	109.05375003534148	163
+top5	60	roman	PASS	ok	112.33465027243065	148
+top5	61	roman	PASS	ok	109.06898905706937	225

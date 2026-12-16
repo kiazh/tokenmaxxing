@@ -5,9 +5,12 @@ what they measured, what mechanism produced it, which of my binding constraints 
 and my measured verdict here. RX 6700 10 GB, Qwen4-35B-A3B UD-IQ1_S + SC117 P3 LoRA,
 moe-cache streaming, 250K context unless noted. Full dated evidence: `docs/autonomous-log.md`.
 
-Binding constraints today (2026-12-15 split, depth 3): verify GPU wait 27.2 ms/step
-(~100 GB/s effective of 384 peak), target record+submit 8.2 ms, accept 4.7 ms, draft
-pass 4.5 ms; draft acceptance (mean len 3.27 code / 1.96 prose); expert streaming over PCIe.
+Binding-constraint reference (historical 2026-12-15 split on full-expert depth 3;
+final step not re-decomposed): verify GPU wait 27.2 ms/step, target record+submit
+8.2 ms, accept 4.7 ms, draft pass 4.5 ms. After the 2026-12-16 sampler fixes the
+top-3 accept/sample phase fell from 2.6-2.8 to 1.0-1.1 ms/step (conditional clone
+plus dense penalty counts); verify GPU wait and expert streaming remain the largest
+terms. Final default routing: calibrated top-3 except layers 10-19 full-8.
 
 ## Adopted (mechanism ported, measured locally)
 
@@ -15,7 +18,7 @@ pass 4.5 ms; draft acceptance (mean len 3.27 code / 1.96 prose); expert streamin
 |---|---|---|
 | moe-cache in-graph lookup (ggml-org PR #33963, ported to Vulkan) | assign/book/fill inside the graph; zero per-layer host syncs in decode | +20% vs host lookup (66.5 vs 55.3 fresh A/B) |
 | sigmaSd qwen4exp Vulkan fusions (fork) | fused HC/GDN prologues, scale→silu chains | +20–26% vs build-tree binary, same prompt |
-| Static expert pinning (local inversion of moe-cache LRU) | top-48 experts/layer by measured usage, never evicted | +6–11% decode, gate-clean |
+| Static expert pinning (local inversion of moe-cache LRU) | top-48 experts/layer by measured usage, never evicted | Historical host-path claim +6-11%; **superseded 2026-12-14**: in-graph lookup ignores these pins and enforcing them cost ~10% (reverted). `moe-pin.txt` is still passed but provides no current speed claim |
 | BF16 PLE shard swap (external evidence, local A/B neutral) | full-precision per-layer embedding table instead of quantized | Neutral locally; kept (disk-only cost) |
 | vec-id token cap raise (ggml knob) | >8-row verify batches stay on MMV path instead of tiled GEMM cliff | +13% @K12, +8% @K24 (synth sweep); banked for long-block drafts |
 | Wave32 subgroups (PR #12087 direction) | RDNA2 native wave width instead of driver-default wave64 | +3–9% fresh over two A/Bs, gate 8/8 — adopted (`GGML_VK_SUBGROUP32`) |
@@ -110,8 +113,20 @@ pass 4.5 ms; draft acceptance (mean len 3.27 code / 1.96 prose); expert streamin
 
 
 | Upstream #34804 Vulkan Top-K rework (branch `topk-34804`, `75b88e30b` + `7f7f36553`) | New topk kernels (`topk_select` histogram, `topk_short`/`topk_rank` short rows, tile+merge for wide rows with few independent rows), tie-break by column index across fast paths and fused QSA; both commits cherry-picked clean. | **Ported, measured, NOT adopted (-7.5% deep).** Deep 249K qa3, same restored slot, interleaved pairs: base pred 74.54/76.95 tok/s (draft 347/456 both) vs topk 70.14/69.86 (draft 334/494, 343/465). The tie-break change alters sparse-indexer selections on equal scores, costing acceptance; the new tile paths do not pay on RDNA2 shapes here (few-row × 249K-wide at 10 FA layers). Prompt_ms noisy both ways (first-call/alloc effects). Artifact `topk-34804-20261215.tsv`. |
-| MoE top-r ladder re-priced (Dec-15 late, shipping binary `5a3b1dcea`, launcher `-TopR`) | Same #34752 mechanism (`qwen4exp.expert_used_count` + `--moe-norm-cal`), comma-joined into the single `--override-kv` (a duplicate `--override-kv` silently drops the indexer setting — caught in probe logs). | **r3 adopted as Frugal/Lite DEFAULT Dec-16 (launcher -TopR 3; -TopR 0 restores full-8; Max stays full-8 unless explicit); r2 rejected.** Back-to-back arms (code = parse_duration 500 tok d3 t0.2; prose = lighthouse 400 tok d2; gate = code-eval 8 tasks): r8 code 86.6, prose 56.6@0.2/64.7@t0, gate 7/8; r6 85.4, 57.5/61.4, 7/8 (flat); r4 98.4, 68.6/68.8, 7/8; **r3 108.1-108.5, 70.3/79.1, 7/8** (roman temp0 PASS, temp0.2 2/3; palindrome temp0 FAIL at r3 AND r8 — zero marginal loss; other 6 tasks pass all r>=3; deep qa1 vaguer at r3, baseline answer already a wrong constant, deep speed +14%); r2 123.9 code but gate **4/8** (balanced/LRU/roman deterministic breaks) — cliff between r3 and r2. Note the earlier 20-sample palindrome pricing (7/20 baseline) does not reproduce as an r-effect: palindrome fails deterministically at baseline today. hc_mean tap at r3: code 97.0, prose peak 89.1 @d3/temp0 only (t0.1 collapses to 64.9), one server wedge observed — stability asterisk. Artifacts: code-tr3*/code-tr4*/code-tr8* gate TSVs + probe outputs logged 2026-12-15 late. |
+| MoE top-r ladder re-priced (Dec-15 late, shipping binary `5a3b1dcea`, launcher `-TopR`) | Same #34752 mechanism (`qwen4exp.expert_used_count` + `--moe-norm-cal`), comma-joined into the single `--override-kv` (a duplicate `--override-kv` silently drops the indexer setting — caught in probe logs). | **Uniform r3 was adopted Dec-16 then superseded by the 12-seed extended test below: default is now calibrated top-3 with layers 10-19 full-8 (7.00/8 vs 6.33 uniform top-3 and 7.25 full-8); the zero-marginal-loss wording below is retracted for the extended suite; r2 rejected.** Back-to-back arms (code = parse_duration 500 tok d3 t0.2; prose = lighthouse 400 tok d2; gate = code-eval 8 tasks): r8 code 86.6, prose 56.6@0.2/64.7@t0, gate 7/8; r6 85.4, 57.5/61.4, 7/8 (flat); r4 98.4, 68.6/68.8, 7/8; **r3 108.1-108.5, 70.3/79.1, 7/8** (roman temp0 PASS, temp0.2 2/3; palindrome temp0 FAIL at r3 AND r8 — zero marginal loss; other 6 tasks pass all r>=3; deep qa1 vaguer at r3, baseline answer already a wrong constant, deep speed +14%); r2 123.9 code but gate **4/8** (balanced/LRU/roman deterministic breaks) — cliff between r3 and r2. Note the earlier 20-sample palindrome pricing (7/20 baseline) does not reproduce as an r-effect: palindrome fails deterministically at baseline today. hc_mean tap at r3: code 97.0, prose peak 89.1 @d3/temp0 only (t0.1 collapses to 64.9), one server wedge observed — stability asterisk. Artifacts: code-tr3*/code-tr4*/code-tr8* gate TSVs + probe outputs logged 2026-12-15 late. |
 
+
+## Adopted / rejected 2026-12-16 (routing quality and sampler host path)
+
+| Method | Mechanism | Local verdict (measured on RX 6700) |
+|---|---|---|
+| 12-seed extended paired routing test | Same binary/prompts/seeds 51-62, eight tasks plus behavioral edge cases, subprocess timeout; top-3 vs full-8. | **Uniform top-3 loses quality:** 6.33/8 vs full-8 7.25/8; task-level 0 top-3-only passes vs 11 full-8-only (Roman 6/12 vs 12/12, LRU 10/12 vs 12/12, palindrome 0/12 vs 3/12). Earlier parity wording retracted for this suite. |
+| Layer-10-19 full-8 hybrid (`LLAMA_MOE_TOP_R=10-19:8`, launcher `-MoeLayerTopR`) | Per-layer override keeps full routing in layers 10-19 while calibrated top-3 runs elsewhere; one 10-layer group at a time screened then 12-seed confirmed. | **Adopted as Frugal/Lite default:** 7.00/8 (84/96) vs 6.33 top-3 and 7.25 full-8; Roman 12/12, LRU 10/12, palindrome 2/12, other five 12/12. Pre-dense probes: 100.4 code / 71.2-71.9 story / 72.4-72.5 exposition tok/s. `-MoeLayerTopR ''` restores uniform top-3; `-TopR 0` full-8. Artifacts `routing-extended-summary-20261216.tsv`, `layer-screen-20261216.tsv`, `screen2-20261216.tsv`, per-seed `code-*` TSVs. |
+| Top-3 without norm calibration | Remove `--moe-norm-cal` so weights normalize to top-3 sum. | **Rejected:** 0/11 sensitivity checks, slower (94.5 tok/s code on 500 tokens) than calibrated top-3. Norm calibration is load-bearing. |
+| Uniform top-4/top-5, layers-10-19 r4/r5/r6, layers 10-14 or 15-19 full-8 | Screened on the same 11 checks where top-3 failed and full-8 passed. | **Not adopted:** top-4 9/11, top-5 8/11, 10-19 r4 8/11, r5 8/11, r6 6/11, 10-14 full-8 7/11, 15-19 full-8 9/11; none completed 12-seed confirmation stronger than the 10-19 hybrid. Artifacts `screen2-20261216.tsv`, `screen2-speed-20261216.tsv`. |
+| Conditional sampler clone (fork `053d5d32f`) | Clone sampler before verify only when `use_ckpt_tgt` can restore a target checkpoint; kill switch `GGML_SRV_ALWAYS_CLONE_SAMPLER=1`. | **Adopted:** output hashes identical on code/story/exposition; interleaved A/B +1.6%/+1.7%/+3.6%; clone timer 0.47 ms/step. Artifact `sampler-clone-frugal-ab.tsv`. |
+| Dense penalty-count mirror (fork `1cf9f3bcb`) | Dense `int32_t` vector mirrors `token_count` map, updated on accept/evict/reset/clone/copy; out-of-range fallback to map; kill switch `GGML_SMPL_NO_PEN_DENSE=1`. | **Adopted:** same-binary A/B output SHA-256 identical in all 12 runs; code +8.8%, story +6.6%, exposition +5.9%; accept/sample timer 2.6-2.8 -> 1.0-1.1 ms/step. `test-sampling` plus new dense edge tests pass under both paths. Artifact `dense-penalty-frugal-ab.tsv`. |
+| QA ground-truth scorer contraction handling | Expand English contractions during normalization; run 16K self-test when legacy 500K fixture absent. | **Fixed:** recorded 16K answers score 10/10 at both top_k 1024 and 2048 (earlier 9/10 was a scorer artifact); numeric scoring still keyword-based and can miss contradictions. |
 
 ## Standing rules learned
 

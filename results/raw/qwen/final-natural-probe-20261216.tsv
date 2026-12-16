@@ -1,0 +1,5 @@
+workload	temperature	draft_depth	ignore_eos	seed	tokens	tok_s	draft_n	draft_accepted	prompt_ms
+code_parse_duration_natural	0.2	3	0	42	190	107.42	168	133	451.2
+code_lru_module_natural	0.2	3	0	42	700	107.48	630	489	343.4
+story_lighthouse_temp0_natural	0.0	2	0	42	207	73.24	220	96	158.6
+essay_exposition_natural	0.2	2	0	42	400	76.5	406	196	273.9

@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	111.96262764704747	59	stop	57	0.2	extended	off	
+merge	PASS	ok	108.77906232448277	148	stop	57	0.2	extended	off	
+palindrome	PASS	ok	112.06762604494942	208	stop	57	0.2	extended	off	
+balanced	PASS	ok	108.2999833090614	86	stop	57	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	109.44814488772444	163	stop	57	0.2	extended	off	
+bsearch	PASS	ok	117.03766347518801	94	stop	57	0.2	extended	off	
+flatten	PASS	ok	110.1597316108357	56	stop	57	0.2	extended	off	
+roman	PASS	ok	116.19324002323866	208	stop	57	0.2	extended	off	

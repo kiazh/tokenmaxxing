@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	113.047867975683	59	stop	55	0.2	extended	off	
+merge	PASS	ok	95.18666540580627	154	stop	55	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.67771820262861	221	stop	55	0.2	extended	off	
+balanced	PASS	ok	107.21079377850658	106	stop	55	0.2	extended	off	
+lru	PASS	ok	107.60382779162617	164	stop	55	0.2	extended	off	
+bsearch	PASS	ok	116.60184607051778	94	stop	55	0.2	extended	off	
+flatten	PASS	ok	119.23761304642929	53	stop	55	0.2	extended	off	
+roman	PASS	ok	111.4697961440368	251	stop	55	0.2	extended	off	

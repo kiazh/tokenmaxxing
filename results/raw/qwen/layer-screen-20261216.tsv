@@ -1,0 +1,45 @@
+arm	seed	task	result	detail	tok_s	tokens
+g0-9	9	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.07184270272982	251
+g0-9	9	lru	FAIL	c=LruCache(1); c.put(7,8); c.put(9,10); (c.get(7),c.get(9)) raised KeyError: 8	108.3025462050301	179
+g0-9	9	roman	PASS	ok	109.24086700834782	241
+g0-9	9	roman	PASS	ok	106.78440595394619	292
+g0-9	9	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	104.90350348289435	215
+g0-9	9	lru	PASS	ok	103.47781982420565	194
+g0-9	9	roman	PASS	ok	105.94268830488032	290
+g0-9	9	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	106.48701837855431	213
+g0-9	9	lru	PASS	ok	111.01403807203307	193
+g0-9	9	roman	PASS	ok	103.59664814120869	338
+g0-9	9	roman	FAIL	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'	108.45653589824342	188
+g10-19	19	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	107.97547839652691	233
+g10-19	19	lru	PASS	ok	108.66177493478666	168
+g10-19	19	roman	PASS	ok	107.27225316251746	254
+g10-19	19	roman	PASS	ok	109.08489844487403	263
+g10-19	19	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	107.43297247585768	233
+g10-19	19	lru	PASS	ok	115.74499920281589	152
+g10-19	19	roman	PASS	ok	117.45047363180127	208
+g10-19	19	palindrome	PASS	ok	112.25057921298874	251
+g10-19	19	lru	PASS	ok	116.24397994752854	152
+g10-19	19	roman	PASS	ok	111.44751750654754	223
+g10-19	19	roman	PASS	ok	117.1671363729243	208
+g20-29	29	palindrome	PASS	ok	108.75767130002919	204
+g20-29	29	lru	PASS	ok	97.86526454560894	224
+g20-29	29	roman	FAIL	to_roman(3999) -> 'MMMCMXCVIV', want 'MMMCMXCIX'	109.99881539737265	144
+g20-29	29	roman	PASS	ok	116.052326178089	148
+g20-29	29	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.98859157638017	192
+g20-29	29	lru	PASS	ok	100.05198284408334	318
+g20-29	29	roman	PASS	ok	113.52331720513125	212
+g20-29	29	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	106.2613786195282	219
+g20-29	29	lru	FAIL	compile/exec error: SyntaxError: f-string: single '}' is not allowed (<gen>, line 41)	100.74405325854903	320
+g20-29	29	roman	PASS	ok	116.03455461675443	148
+g20-29	29	roman	PASS	ok	119.29823422382297	148
+g30-39	39	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	102.91757542732618	225
+g30-39	39	lru	PASS	ok	99.95093317825794	199
+g30-39	39	roman	PASS	ok	109.32482511388378	245
+g30-39	39	roman	PASS	ok	112.58189442844218	254
+g30-39	39	palindrome	FAIL	execution timed out	101.97932600936358	287
+g30-39	39	lru	PASS	ok	101.19687301662378	185
+g30-39	39	roman	PASS	ok	113.29545582226285	243
+g30-39	39	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	97.6086771645734	436
+g30-39	39	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised TypeError: cannot unpack non-iterable int object	101.2786870789786	233
+g30-39	39	roman	FAIL	to_roman(1994) -> 'CMCMXCXCIXIVI', want 'MCMXCIV'	103.93633998731657	523
+g30-39	39	roman	PASS	ok	105.39672335789474	283

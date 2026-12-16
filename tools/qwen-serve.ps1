@@ -43,6 +43,9 @@ param(
     [string]$SpecType = 'draft-mtp',
     [int]$SpecDraftMax = 4,
     [int]$TopR = 0,   # routed experts/layer with norm calibration: 0=full 8 (Max default), 1..7; Frugal/Lite default to 3 when unset (README 3.2b)
+    # Per-layer expert override passed as LLAMA_MOE_TOP_R (e.g. "10-19:8"). Frugal/Lite default to
+    # "10-19:8" when TopR resolves to 3; pass -MoeLayerTopR '' for uniform top-3 or -TopR 0 for full-8.
+    [string]$MoeLayerTopR = '',
     [ValidateRange(1, 2048)][int]$SpecDraftUb = 64, # measured 2026-12-13: prefill -2%, fresh +2% vs 16 (needle-correct)
     [int]$MaxPredict = 0,
     [string]$ReasoningEffort = 'off',
@@ -302,8 +305,9 @@ if ($expertsOnCpu) {
         # Depth default (2026-12-11, stock+LoRA): Frugal d3 from-scratch 69.6 vs d6 65.8,
         # gate 8/8 at 77.6 mean (no copy regression). Max keeps d6 (92.5 copy-code proven).
         if (-not $PSBoundParameters.ContainsKey('SpecDraftMax')) { $SpecDraftMax = if ($Max) { 6 } else { 3 } }
-        # TopR default (Dec-16): Frugal routes top-3 experts + norm calibration (108 code / 79 prose tok/s,
-        # gate parity with baseline; ladder + loss pricing in README 3.2b). -TopR 0 restores the trained 8.
+        # TopR default (Dec-16): Frugal/Lite route calibrated top-3 except layers 10-19 stay full-8
+        # (12-seed extended gate 7.00/8 vs 6.33 uniform top-3 and 7.25 full-8; README 3.2b).
+        # -TopR 0 restores the trained 8; -MoeLayerTopR '' gives uniform top-3. Max stays full-8.
         # Max keeps the full 8 unless -TopR is passed explicitly.
         if (-not $Max -and -not $PSBoundParameters.ContainsKey('TopR')) { $TopR = 3 }
         # Frugal default spec: DFlash2 attn_mix drafter (measured 2026-12-12: fresh ~91, gate ~101, prose ~61 vs MTP ~79/82/50).
@@ -346,7 +350,16 @@ if ($TopR -gt 0) {
     if ($TopR -gt 7) { throw "-TopR must be 0 (off) or 1..7 (routed experts per layer; 8 is the trained count)" }
     if ($Max) { $a += @('--override-kv', "qwen4exp.expert_used_count=int:$TopR") }
     $a += @('--moe-norm-cal')
-    Write-Host "top-r : experts/layer $TopR + norm calibration (main profile default; -TopR 0 = full-8; ladder in README 3.2b)"
+}
+if (-not $PSBoundParameters.ContainsKey('MoeLayerTopR') -and ($Frugal -or $Lite) -and $TopR -eq 3) {
+    $MoeLayerTopR = '10-19:8'
+}
+if ($TopR -gt 0 -and $MoeLayerTopR) {
+    $childEnv['LLAMA_MOE_TOP_R'] = $MoeLayerTopR
+}
+if ($TopR -gt 0) {
+    $layerNote = if ($MoeLayerTopR) { "; layers $MoeLayerTopR full-8" } else { '' }
+    Write-Host "top-r : experts/layer $TopR + norm calibration$layerNote (main profile default; -TopR 0 = full-8; layer arg in README 3.2b)"
 }
 if ($Verbose) { $a += @('-v') }
 

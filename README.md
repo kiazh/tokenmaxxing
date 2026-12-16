@@ -1,20 +1,22 @@
-# tokenmaxxing — Qwen4-35B-A3B at 250K context on a 10 GB RX 6700
+# tokenmaxxing - Qwen4-35B-A3B at 250K context on a 10 GB RX 6700
 
 ## Abstract
 
 I serve Qwen4-35B-A3B (35B MoE, 3B active) with a 250,112-token window on a single
 RX 6700 (10,224 MiB) under Windows/Vulkan, with the desktop remaining usable.
-**The default Frugal profile measured 107.8 tok/s for code and 70.2 tok/s
-for prose at temperature 0.2.** Greedy prose measured 78.9 tok/s on the
-same profile. The code gate typically passes **7/8**; repeatable **8/8**
-has not been established.
+**The default Frugal profile measured 107.5 tok/s for code (700-token natural
+run) and 75.6-76.5 tok/s for prose at temperature 0.2 on the final build.**
+On a 12-seed extended executable code gate the default averaged **7.00/8**,
+against 6.33/8 for uniform top-3 and 7.25/8 for full-8 routing; repeatable
+8/8 has not been established (one 8/8 in those 12 seeds).
 
-Frugal routes three of eight experts per token with norm calibration and
-uses the DFlash2 `attn_mix` drafter. In the [live run](results/raw/qwen/fast-frugal-live-20261216.tsv),
-I measured code at draft depth 3 and prose at per-request depth 2.
-The window was allocated for these short-prompt
-probes; the separate restored-prefix test measured 74–79 tok/s at 249K
-filled on the full-expert baseline. Raw artifacts are in
+Frugal uses calibrated top-3 expert routing except layers 10-19, which keep
+full-8 routing, plus the DFlash2 `attn_mix` drafter, conditional sampler
+cloning, and a dense penalty-count lookup. I measured code at draft depth 3
+and prose at per-request depth 2 in the [final natural-run probe](results/raw/qwen/final-natural-probe-20261216.tsv).
+The window was allocated for these short-prompt probes; the separate
+restored-prefix test measured 74-79 tok/s at 249K filled on the older
+full-expert baseline, not on the final profile. Raw artifacts are in
 [`results/raw/qwen/`](results/raw/qwen/), with dated evidence in
 [`docs/autonomous-log.md`](docs/autonomous-log.md).
 
@@ -26,18 +28,19 @@ eight executable tasks.
 
 | Workload | tok/s | Draft acceptance | Method (how the result is achieved) |
 |---|---:|---|---|
-| **Frugal code (main)** | **107.8** | 82.2% | 500 generated tokens, temperature 0.2, draft depth 3; three experts with norm calibration |
-| **Frugal prose (main)** | **70.2** at temperature 0.2; **78.9** at temperature 0 | 43.5% / 55.1% | Lighthouse prompt, 218 / 400 generated tokens, draft depth 2 via `speculative_n_max` |
-| Executable code gate (main) | **7/8 typical** | — | Palindrome is the recurring failure; some runs also fail Roman numerals (§3.2b). A [live follow-up](results/raw/qwen/fast-frugal-gate-followup.tsv) found no palindrome pass across eight request settings and two seeds. |
-| Prose peak (alternate draft, one prompt) | **89.1** | 56.7% | `hc_mean` at depth 3, temperature 0; code fell to 97.0 tok/s and one probe stalled |
-| Full-expert reference (`-TopR 0`) | **83–93** code; **54.4–54.8** prose at depth 3 or **60.9–61.0** at depth 2 | 75.6% code / 32% prose at depth 3 in the timed run | Historical measurements at temperature 0.2 |
-| Decode @249K filled | **74–79** (78.0 Dec-14 repeats 77.4/78.7; 74.5/77.0 Dec-15 pairs; 72.7 dense-mask, **+7.3%**) | 347/456 drafted | True-deep prompt via restored prefix; QSA row-list decode (`deep-decode-rows-20261214.tsv`) |
-| Prefill | **~675–770 tok/s flat**; 32.9K in 43 s, 249K cold fill 370 s | — | QSA kv_rows prefill + PLE conv direct; previously quadratic (~92 min projected) |
-| TTFT after restart @249K | **6.1 s slot restore + 3.1–3.5 s checkpoint replay** | — | Prebuilt `slots/deep249k.bin`; 1,562–1,587 tokens replayed vs 350 s fresh prefill |
-| Quality gate | 16K QA **9/10** at top_k 1024 (identical to 2048); 100K multi-needle 3/3 at 1024/512/256; 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | — | `results/raw/qwen/` (`qa-topk1024.tsv`, `needle-qa.tsv`) |
+| **Frugal code (main)** | **107.5** | 77.6% | 700 generated tokens (natural stop at budget), seed 42, depth 3, temperature 0.2; hybrid routing + dense sampler |
+| **Frugal prose (main)** | **75.6** (story, temp 0.2); **76.5** (essay, temp 0.2); **73.2** (story, temp 0) | 47.3% / 48.3% / 43.6% | Lighthouse story 182 tokens, coastal essay 400 tokens, greedy story 207 tokens; per-request depth 2, seed 42 |
+| Executable code gate (main) | **7.00/8 mean** across 12 fixed seeds (84/96) | — | Extended suite: palindrome 2/12, LRU 10/12, Roman numerals 12/12, other five 12/12. Uniform top-3 6.33/8; full-8 7.25/8. Repeatable 8/8 not established (one 8/8). |
+| Prose peak (alternate draft, one prompt, historical) | **89.1** | 56.7% | `hc_mean` at top-3 depth 3, temperature 0 on one prompt; code fell to 97.0 tok/s and one probe stalled; not re-measured on the final build |
+| Full-expert reference (`-TopR 0`) | **86.6** code; **57.0** story; **60.3** essay | 75.7% code / 38.3% story / 43.5% essay | Same-session conditional-clone binary, temperature 0.2, depth 3 code / 2 prose; gate 7.25/8 |
+| Decode @249K filled (historical full-expert) | **74–79** (78.0 Dec-14 repeats 77.4/78.7; 74.5/77.0 Dec-15 pairs; 72.7 dense-mask, **+7.3%**) | 347/456 drafted | Restored-prefix prompt; QSA row-list decode (`deep-decode-rows-20261214.tsv`); not re-measured on final hybrid |
+| Prefill | **~675–770 tok/s flat**; 32.9K in 43 s, 249K cold fill 370 s | — | QSA kv_rows prefill + PLE conv direct; historical |
+| TTFT after restart @249K | **6.1 s slot restore + 3.1–3.5 s checkpoint replay** | — | Prebuilt `slots/deep249k.bin`; 1,562–1,587 tokens replayed; configuration-locked to the older full-expert stack |
+| Quality gate (recorded answers / fixtures) | 16K QA **10/10** at top_k 1024 and 2048 after scorer correction (recorded answers); 100K multi-needle 3/3; 249K adversarial needles 1/3 at 512 and 1024 on one fixture | — | `qa-topk1024.tsv`, `qa-topk2048.tsv`, `needle-qa.tsv`; not re-run on final hybrid |
 
-Table 2 decomposes one decode step on the full-expert reference (fresh code prompt, depth 3, 4-row verify),
-measured with env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`).
+Table 2 is the historical decode-step decomposition on the full-expert reference
+(fresh code prompt, depth 3, 4-row verify), measured with env-gated host timers
+(`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`). It predates the final sampler fixes.
 
 | Phase | ms/step |
 |---|---:|
@@ -50,15 +53,22 @@ measured with env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`).
 
 The same step produces 3.27 tokens on code (75.6% acceptance) and 1.96 on prose
 (31.9%), so 83.7 code tok/s = 3.27/39.0 ms and 54.4 prose tok/s = 1.96/35.7 ms.
-Verify compute, not host record, is the largest term.
+Verify compute, not host record, is the largest reported term. Note that the
+listed subphase timers use overlapping scopes (top-level timers sum to more
+than elapsed); they are attribution evidence, not a closed budget.
 
-Table 3 gives the full-expert draft-depth sweep (same binary, temp 0.2, 400-token cap).
+On the final sampler path, conditional cloning removed the 0.47 ms clone and
+dense penalty counts cut the top-3 accept/sample phase from 2.6-2.8 ms to
+1.0-1.1 ms per step in a same-binary A/B (`dense-penalty-frugal-ab.tsv`).
+The final hybrid step was not re-decomposed.
+
+Table 3 gives the historical full-expert draft-depth sweep (temp 0.2, 400-token cap).
 
 | `--spec-draft-n-max` | code tok/s | prose tok/s | code mean len | prose mean len |
 |---:|---:|---:|---:|---:|
 | 1 | 66.3 | 54.6 | 1.87 | 1.90 |
 | 2 | 79.7 | **60.9** | 2.66 | 1.91 |
-| 3 (shipping) | **83.7** | 54.4 | 3.27 | 1.96 |
+| 3 (reference) | **83.7** | 54.4 | 3.27 | 1.96 |
 
 Rows 1→4 add only ~1.5 ms (the 4th verify row is nearly free on code and ~11%
 of the step on prose), but verify cost turns superlinear past 8 rows on
@@ -75,14 +85,14 @@ setting for prose-only use (`"speculative_n_max": 2`, no restart).
 | Window | 250,112 tokens allocated |
 | VRAM | ≈8,000 MiB (Frugal); Max profile (4,000 MiB cache + depth 6) ≈8,415 MiB, headless host only |
 | KV | q4_0 target + draft (≈1.7 GiB at 250K; only 10 of 40 layers carry KV — the other 30 are gated-delta-net with fixed 71 MiB recurrent state) |
-| Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning (`tools/moe-pin.txt`); routed experts/layer **3** by default in Frugal/Lite (`-TopR 3` + norm calibration, §3.2b; `-TopR 0` = full 8); draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
-| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use); measured mean accepted length **3.27 code / 1.96 prose**; MTP fallback via `-SpecType draft-mtp` |
-| Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense→sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, −93% indexer traffic at 250K) |
-| Sampling | Temperature clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), env-gated phase timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`) and FA tuning trace (`GGML_VK_FA_TRACE`) |
+| Experts | moe-cache 3,072 MiB GPU cache over host experts; Frugal/Lite default keeps layers **10-19 full-8** and routes calibrated **top-3** elsewhere (`-MoeLayerTopR '10-19:8'`; `-MoeLayerTopR ''` = uniform top-3; `-TopR 0` = full-8, §3.2b); draft layer (`blk.40`) experts GPU-resident; CPU share 0. `tools/moe-pin.txt` is still passed, but in-graph lookup ignores it (enforcing it cost ~10% and was reverted) |
+| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use); historical full-expert mean accepted length **3.27 code / 1.96 prose**, varies by prompt/run; MTP fallback via `-SpecType draft-mtp` |
+| Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense→sparse above ~16K filled; recorded 16K QA 10/10 at 1024 and 2048 after scorer correction; fused gather+score indexer (exact scores, −93% indexer traffic at 250K) |
+| Sampling | Temperature clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05`; dense penalty-count mirror in the CPU sampler (`GGML_SMPL_NO_PEN_DENSE=1` restores the map path) |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` at `1cf9f3bcb` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), conditional sampler clone (`053d5d32f`), dense penalty counts (`1cf9f3bcb`), env-gated phase timers and FA tuning trace |
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
-The 150 tok/s single-stream target is not met; Section 5 accounts for the gap.
+The 150 tok/s single-stream target is not met; Section 7 discusses the remaining terms.
 
 ## 3. Method
 
@@ -93,7 +103,8 @@ cannot all be resident, so they stream (§3.2); KV occupies ≈1.7 GiB because
 only 10 of 40 layers are attention layers; the PLE n-gram table is mmap'd on
 CPU (~72 bytes/token); gated-delta-net layers carry fixed 71 MiB recurrent
 state. Context is therefore a capacity problem, not a bandwidth problem:
-decode is nearly flat from 16K to 250K filled at Frugal occupancy.
+decode was nearly flat from 16K to 250K filled on the older full-expert
+configuration; depth has not been re-measured on the final hybrid.
 
 ### 3.2 Expert streaming (moe-cache)
 
@@ -101,46 +112,65 @@ Experts remain pinned in host RAM. A 3,584 MiB GPU cache (3,072 MiB in the
 Frugal arithmetic with the draft resident) holds the hot set; misses upload
 on demand. Assign/book/fill run **in-graph** (upstream PR #33963 ported to
 Vulkan in my fork): +20% vs the host-lookup path (66.5 vs 55.3 fresh A/B).
-I pin the top-48 experts per layer by measured usage and never evict them:
-+6–11% decode, gate-clean. Stream-K splits long expert rows. CPU share is 0 —
-every expert computes on the GPU.
+The launcher still passes `tools/moe-pin.txt`, but the in-graph slot assign
+does not apply those static pins: an earlier +6–11% claim came from the
+host-lookup path. Enforcing the stale top-48 set in-graph measured 78.4/75.9
+vs 86.3/86.9 tok/s without it and was reverted. Stream-K splits long expert
+rows. CPU share is 0 — every expert computes on the GPU.
 
-### 3.2b Expert-count reduction (Frugal/Lite default)
+### 3.2b Expert-count reduction and the layer-10-19 exception
 
-Routing fewer experts per token reads fewer expert bytes per step — the
-one term that directly cuts the 27.2 ms verify wait. I ported norm
-calibration (upstream #34752): with `--moe-norm-cal`, routed weights are
-scaled by top-r/top-8 probability mass (Watch Your Norms Eq. 4,
-`token_alpha`) when `qwen4exp.expert_used_count` is overridden below the
-trained 8. Measured ladder (shipping binary, same-session arms, code =
-parse_duration 500 tok temp 0.2 depth 3; prose = lighthouse 400 tok
-depth 2; gate = `tools/code-eval.py` 8 tasks):
+Routing fewer experts per token cuts expert reads and verify compute. With
+norm calibration (upstream #34752, `--moe-norm-cal`), top-r routed weights
+are scaled by top-r/top-8 probability mass (Watch Your Norms Eq. 4). I
+first shipped uniform top-3 across all target layers, then tested it against
+full-8 on the same binary with fixed seeds 51-62 on the extended executable
+suite (temperature 0.2, thinking off; each answer runs under a subprocess
+timeout). Uniform top-3 averaged **6.33/8** vs full-8 **7.25/8**. Across 96
+paired task runs top-3 won **0** and lost **11**: Roman numerals 6/12 vs
+12/12, LRU 10/12 vs 12/12, palindrome 0/12 vs 3/12; the other five tasks
+passed 12/12 in both arms. The earlier "parity" and "zero marginal loss"
+wording is retracted for this suite: uniform top-3 costs measurable code
+quality. Removing norm calibration is worse, not better: uniform no-cal
+top-3 failed 0/11 sensitivity checks and was slower (94.5 tok/s) in the
+screen. The historical per-task ladder at the bottom of this table remains
+the record of how top-r was first chosen, but its single-run 7/8 gate
+columns did not resolve this difference.
 
-| experts/layer | code tok/s | prose tok/s (@0.2 / @temp 0) | gate (temp 0.2) | verdict |
-|---:|---:|---:|---|---|
-| 8 (trained) | 86.6 | 56.6 / 64.7 | 7/8 | full-expert baseline |
-| 6 | 85.4 | 57.5 / 61.4 | 7/8 | flat (acceptance loss offsets byte saving) |
-| 4 | 98.4 | 68.6 / 68.8 | 7/8 | +14% code, +21% prose |
-| **3** | **108.1–108.5** | **70.3 / 79.1** | **7/8 typical** (6/8 and 8/8 also observed) | **Frugal/Lite default** |
-| 2 | 123.9 | 85.2 / 83.7 | 4/8 | rejected: balanced/LRU/roman break deterministically |
+A per-layer screen (`LLAMA_MOE_TOP_R`) kept full-8 in one 10-layer target
+block at a time. Layers 10-19 recovered **9/11** selected failure checks,
+vs 6-7/11 for each other single 10-layer block. Confirmation on all 12
+seeds and all eight tasks gave **7.00/8** for layers 10-19 full-8 with
+calibrated top-3 elsewhere: palindrome 2/12, LRU 10/12, Roman numerals
+12/12, other five 12/12. I therefore ship this hybrid as the Frugal/Lite
+default (`-TopR 3` + `LLAMA_MOE_TOP_R=10-19:8`, `-MoeLayerTopR '10-19:8'`);
+`-MoeLayerTopR ''` gives uniform top-3, `-TopR 0` gives full-8, and Max
+stays full-8 unless overridden.
 
-Loss pricing at r3, measured against r8 on the same day: the palindrome
-task (`lps`) fails deterministically (temp 0) at **every** r including
-baseline — zero marginal loss; roman passes temp 0 at r3 and ~2/3 at
-temp 0.2 (sampling variance, baseline 2/2 single samples); the other six
-gate tasks pass at every r ≥3; deep qa1 recall @249K is vaguer at r3
-(baseline answer is already a wrong constant: ×20 vs true ×19) while
-deep speed rises +14% (49.7 → 56.5 tok/s). I therefore ship r3 as the Frugal/Lite default (Dec-16; `-TopR 0`
-restores full-8 numerics for quality-critical use; Max stays full-8
-unless `-TopR` is passed explicitly). The measured price, stated plainly:
-exact-string algorithm tasks that are already marginal at baseline
-(palindrome) stay marginal, roman drops to ~2/3 at temp 0.2 (temp 0
-intact), and deep recall gets vaguer on single samples — in exchange
-for +24% code and +25% prose tok/s. Artifacts: `code-tr3*.tsv`, `code-tr8*.tsv` (gate), probe outputs in
-`docs/autonomous-log.md` (2026-12-15 late entries). The hc_mean draft tap
-trades code for prose at r3 (code 97.0, prose peak 89.1 at depth 3 /
-temp 0 only — temp 0.1 collapses it to 64.9) and wedged the server once
-in probing; attn_mix remains the balanced default drafter.
+| Routing | Gate mean (12 seeds) | Code tok/s | Story / essay tok/s | Verdict |
+|---|---:|---:|---:|---|
+| Calibrated top-3 + layers 10-19 full-8 | **7.00/8** | **100.4** (180-token probe) | **71.2-71.9 / 72.4-72.5** | **Frugal/Lite default** |
+| Uniform calibrated top-3 | 6.33/8 | 110.5 | 72.6 / 70.5 | Faster; measurable quality cost |
+| Full-8 (`-TopR 0`) | 7.25/8 | 86.6 | 57.0 / 60.3 | Quality reference |
+| Uniform no-cal top-3 | 0/11 screen | 94.5 (500 tokens) | 69.6 / 82.6 | Rejected: calibration load-bearing |
+
+These routing rows were measured on the conditional-clone binary before the
+dense sampler; probe output lengths differ with routing. The dense penalty
+lookup later improved all arms output-identically (+5.9-8.8%), and the final
+live hybrid measured 107.5 code / 75.6-76.5 prose tok/s (§3.6, Table 1).
+Other screens at 11 checks each: top-4 calibrated 9/11 (99.4 code on 500
+tokens), top-5 8/11; layers 10-19 at r4/r5/r6 passed 8/11, 8/11, 6/11;
+layers 10-14 full-8 7/11; layers 15-19 full-8 9/11. The full 10-19 block
+has the only completed 12-seed confirmation among the hybrid candidates.
+Artifacts: `routing-extended-summary-20261216.tsv`,
+`layer-screen-20261216.tsv`, `screen2-20261216.tsv`, and the per-seed gate TSVs.
+
+Historical ladder (uniform r, conditional-clone binary, single-run gate):
+r8 86.6 code / 56.6-64.7 prose, 7/8; r6 85.4, 57.5/61.4, 7/8; r4 98.4,
+68.6/68.8, 7/8; r3 108.1-108.5, 70.3/79.1, 7/8; r2 123.9, 85.2/83.7, 4/8
+(rejected: balanced/LRU/Roman break). The `hc_mean` draft tap at r3 peaked at
+89.1 prose on one prompt (depth 3, temp 0; temp 0.1 collapsed it to 64.9),
+with code at 97.0 and one server wedge; `attn_mix` remains the default.
 
 ### 3.3 Attention, KV, and the QSA indexer
 
@@ -149,9 +179,10 @@ rows) plus a direct PLE conv port: prefill is linear at ~675 tok/s flat
 (32.9K in 43 s; 249K in 370 s), replacing a quadratic dense-mask scan
 (~92 min projected). Above ~16K filled positions, `indexer.top_k=1024` flips
 flash-attention from dense to sparse; a fused gather+score indexer computes
-exact scores with −93% of the dense indexer traffic at 250K. Decode at 249K
-filled measures 74–79 tok/s with row-list decode, +7.3% over dense-mask on
-the same prompt.
+exact scores with −93% of the dense indexer traffic at 250K. On the older
+full-expert configuration, decode at 249K filled measured 74–79 tok/s with
+row-list decode, +7.3% over dense-mask on the same prompt; the final hybrid
+has not been re-measured at depth.
 
 ### 3.4 Speculative decoding (DFlash2)
 
@@ -173,23 +204,24 @@ projects below DFlash2 here (see `docs/methodology.md`).
 ### 3.5 Prefill and checkpoint restore
 
 Cold prefill is linear (§3.3). For fast first response at 249K filled, a
-prebuilt checkpoint (`slots/deep249k.bin`, 2.12 GB) restores in 6.1 s; the
-server then replays from the latest usable context checkpoint
-(3.1–3.5 s for 1,562–1,587 tokens) instead of the 370 s cold fill. Two
-conditions apply: the request token prefix must match the saved slot's
-tokens (chat template included), and the server configuration must be
-identical (KV type / window / binary / speculative depth), otherwise restore
-fails cleanly with HTTP 400. My 2026-12-14 fix restores the server's LoRA
-config with the slot, so the shipped `--lora` adapter no longer clears the
-restored cache. Checkpoint thinning (PR #34101 port) keeps multi-turn slots
-compact: 12-turn/24K-token chat went from 31 to 14 checkpoints, slot file
+prebuilt checkpoint (`slots/deep249k.bin`, 2.12 GB) restored in 6.1 s on the
+older full-expert stack; the server then replayed from the latest usable
+context checkpoint (3.1–3.5 s for 1,562–1,587 tokens) instead of the 370 s
+cold fill. Two conditions apply: the request token prefix must match the
+saved slot's tokens (chat template included), and the server configuration
+must be identical (KV type / window / binary / speculative depth, and thus
+the stack that produced the slot), otherwise restore fails cleanly with
+HTTP 400. My 2026-12-14 fix restores the server's LoRA config with the slot,
+so the shipped `--lora` adapter no longer clears the restored cache.
+Checkpoint thinning (PR #34101 port) keeps multi-turn slots compact:
+12-turn/24K-token chat went from 31 to 14 checkpoints, slot file
 2.43 → 1.22 GiB, save 1.93 → 1.12 s (`ckpt-thin-20261214.tsv`).
 
 ### 3.6 Host-path fixes found by phase timers
 
 Env-gated phase timers (`GGML_SPEC_TIMING`, `GGML_CTX_TIMING`,
 `GGML_SCHED_TIMING`, `GGML_SRV_TIMING`, `GGML_VK_*_TIMING`) attribute step
-cost before kernel work. Three fixes came from that attribution, in order:
+cost before kernel work. Five fixes came from that attribution, in order:
 
 1. **LoRA re-copy.** Adapter tensors inherited the streamed experts' host
    buffer type, so the scheduler re-copied 68 MB host→device every graph.
@@ -203,6 +235,21 @@ cost before kernel work. Three fixes came from that attribution, in order:
    Together: **fresh 64.3 → 75.1 tok/s (+17%), gate mean 69.3 → 79.6**, same session.
 3. **Wave32 subgroups** (`GGML_VK_SUBGROUP32=1`): RDNA2 native wave width vs
    the Windows driver's wave64 default. Two A/Bs: fresh +3–9%, gate +3%, 8/8.
+4. **Conditional sampler clone** (fork `053d5d32f`). The accept path cloned
+   the full sampler before verification even when partial acceptance could
+   not restore a target checkpoint; the clone was unused in that case. Only
+   clone when `use_ckpt_tgt` can restore, with `GGML_SRV_ALWAYS_CLONE_SAMPLER=1`
+   as kill switch. Same-session interleaved A/B, identical output hashes on
+   code/story/exposition: +1.6% / +1.7% / +3.6%; timer 0.47 ms/step.
+5. **Dense penalty-count lookup** (fork `1cf9f3bcb`). `llama_sampler_penalties_apply`
+   did a 248,320-entry `unordered_map::find` per candidate. A dense
+   `int32_t` mirror of `token_count` is updated on accept/evict/reset/clone/
+   copy, with out-of-range fallback to the original map path and kill switch
+   `GGML_SMPL_NO_PEN_DENSE=1`. New edge tests plus existing `test-sampling`
+   pass under both paths. Same-binary interleaved A/B on top-3, identical
+   output hashes on all 12 runs: code **+8.8%**, story **+6.6%**, exposition
+   **+5.9%**; `accept`/`sample` timer 2.6–2.8 ms → **1.0–1.1 ms** per step.
+   Artifact: `dense-penalty-frugal-ab.tsv`.
 
 Kernel fixes that predate the timers: bit-exact 1×N IQ1_S `mul_mat_vec_id`
 (0 ULP, +3–4%), a 16-column path fixing the 8-row Vulkan cliff (47.6 → 79.3
@@ -239,23 +286,32 @@ Thinking tokens draft at 20–40% acceptance vs ~85% direct, so thinking is
 off by default (explicit `reasoning_effort=xhigh` still works). Temperature
 is clamped server-side to 0.2 because the web UI otherwise overrides it to
 1.0 (acceptance ~48%). Sampling parameters: `--min-p 0.05`,
-`--repeat-penalty 1.05`.
+`--repeat-penalty 1.05`. The CPU sampler's penalty-count mirror is
+output-identical (§3.6); on live re-check seeds 51 and 52 all 16 task
+results, details, token counts, and finish reasons matched the pre-change
+hybrid artifacts.
 
 ## 4. Measurement protocol
 
 I settle ~10 s after load, run one GPU job at a time, and record
-desktop/Parsec state with every number. Comparisons are same-session,
-interleaved A/B on two binaries or two settings, with repeats; single-run
-gate swings at temp 0.2 are expected and judged on repeats (palindrome at
-temp 0 is the deterministic check). Quality is judged by *executable* tests
-(`tools/code-eval.py`, 8 tasks): a retrieval harness cannot see token-level
-damage. Every claim in this document traces to a TSV in
-`results/raw/qwen/` and a dated entry in `docs/autonomous-log.md`.
+desktop/Parsec state with every number. Current comparisons are same-session,
+fixed-seed paired runs with repeats; routing quality is judged on 12 fixed
+seeds (51-62) of the extended executable suite at temperature 0.2, not on a
+single 8/8 run or a temperature-0 probe. `tools/code-eval.py` runs each
+generated answer in a subprocess with a 5 s timeout; this is a guard against
+hangs, not a security sandbox. The 16K QA scorer checks recorded answers
+with contraction-aware phrasing and heuristic negation; numeric scoring
+remains keyword-based and can accept an answer that also states a wrong
+number. Every current claim in this document traces to a TSV in
+`results/raw/qwen/` and a dated entry in `docs/autonomous-log.md`; older
+historical sections keep their original qualifications.
 
 ## 5. Negative results
 
-Table 4 lists candidates I ported or built, measured, and rejected.
-All were measured same-session against the shipping binary; none is merged.
+Table 4 lists candidates and routing variants I ported, built, or screened
+and rejected. The routing/sampler screens and A/Bs were sequential runs on
+the same binary; older single-arm comparisons keep their historical session
+caveats. None of the rejected experimental branches is merged into shipping.
 
 | Candidate | Mechanism | Measured verdict here |
 |---|---|---|
@@ -270,7 +326,9 @@ All were measured same-session against the shipping binary; none is merged.
 | Adaptive draft depth v1/v2 | EMA-sized draft depth | v1 (accepted-count EMA): code −15%, rejected. v2 (tokens/step EMA): neutral, opt-in off |
 | TurboQuant KV, Basalt draft shortlist | KV rotation / draft vocab slice | KV prefill collapse (42→7.3 tok/s); shortlist trades step time for deep acceptance — see `docs/methodology.md` |
 | hc_mean DFlash2 tap (vs attn_mix) | alternate draft feature tap | Worse at r8 on every arm (code 84.0, prose 55.1, d5 acceptance 40.3% collapse); at r3 sharp prose peak 89.1 @d3/temp0 only (temp 0.1 → 64.9), code 97.0; one server wedge in probing |
-| MoE top-r reduction below 3 | route top-2 experts | Speed without quality: gate 4/8, balanced/LRU/roman fail deterministically (ladder in §3.2b; r3 adopted opt-in, r4/r6 measured flat-to-moderate) |
+| MoE top-r reduction below 3 | route top-2 experts | Speed without quality: gate 4/8, balanced/LRU/Roman fail deterministically; rejected (uniform r3 also removed as default after the 12-seed result in §3.2b) |
+| Uniform top-3 without norm calibration | `-TopR 3` with `--moe-norm-cal` removed | 0/11 sensitivity checks, slower (94.5 tok/s code on 500 tokens); norm calibration is required |
+| Top-4/top-5 and partial layer-r variants | calibrated r4/r5, layers 10-19 r4/r5/r6, layers 10-14 or 15-19 full-8 | Screened 6-9/11 on the sensitivity set; none beat the confirmed 10-19 full-8 hybrid on full 12-seed evidence, so not adopted |
 
 Earlier kernel-level negatives (all reverted): submit batching (neutral),
 GPU token embedding (neutral), sched splits (2.9/graph, sync ~0),
@@ -340,34 +398,40 @@ Configures and builds `llama-server` into `llama-fuse\build-vulkan\bin\`
 # Desktop shortcut "Turn On Qwen Server" (host-mode), or directly:
 pwsh -File tools\qwen-serve.ps1 -Frugal -Ctx 250000 -NoAdaptCtx -Bind 0.0.0.0 -ApiKey <secret>
 pwsh -File tools\qwen-serve.ps1 -Lite    # 3,080 MiB expert cache, for a busy desktop
-pwsh -File tools\qwen-serve.ps1 -Max     # 4,000 MiB cache + depth 6 — headless host only (≈8,415 MiB)
-pwsh -File tools\qwen-serve.ps1 -Frugal -SpecDraftMax 1   # prose mode (see Section 1)
-pwsh -File tools\qwen-serve.ps1 -Frugal -TopR 3          # main profile default since Dec-16 (redundant; -TopR 0 = full-8)
+pwsh -File tools\qwen-serve.ps1 -Max     # 4,000 MiB cache + depth 6 — headless host only (≈8,415 MiB); full-8
+pwsh -File tools\qwen-serve.ps1 -Frugal -MoeLayerTopR ''  # uniform calibrated top-3 (faster, lower gate quality)
+pwsh -File tools\qwen-serve.ps1 -Frugal -TopR 0           # all layers full-8 (quality reference)
 pwsh -File tools\qwen-serve.ps1 -Frugal -ConfigOnly       # preview exact argv/env, no side effects
 ```
 
-Endpoints: web UI + OpenAI-compatible API on `:8099` (loopback by default;
-non-loopback binds require `-ApiKey`). Explicit `-Model <path>` /
-`-Lora <path>` override defaults; `-Lora ''` serves the stock weights.
+The Frugal/Lite default is calibrated top-3 plus `LLAMA_MOE_TOP_R=10-19:8`
+(layers 10-19 full-8). `-MoeLayerTopR '10-19:8'` is redundant; an explicit
+`-TopR` other than 3 does not inherit the hybrid default. Endpoints: web UI
++ OpenAI-compatible API on `:8099` (loopback by default; non-loopback binds
+require `-ApiKey`). Explicit `-Model <path>` / `-Lora <path>` override
+defaults; `-Lora ''` serves the stock weights.
 
-The launcher sets the measured host fixes: static expert pinning
-(`tools\moe-pin.txt`), `GGML_LORA_DEVICE=1`, `GGML_SCHED_SYNC_ONCE=1`,
-`GGML_VK_SUBGROUP32=1`, `GGML_VK_MUL_MAT_ID_GLU=1` (fused gate+up+swiglu
-vec-id GLU, adopted; also opt-out), `GGML_QSA_KVROWS_PREFILL=1`,
-`GGML_QSA_KVROWS_DECODE=1`, `GGML_QSA_CONV2SEG=1`, temperature clamp 0.2,
-thinking off. I do not set `GGML_VK_GRAPH_REPLAY`, `GGML_VK_FUSION_CACHE`,
-or `GGML_VK_DMMV_LARGE` — all measured neutral-to-regressing here (see
-Methodology).
+The launcher sets the measured host fixes: `GGML_LORA_DEVICE=1`,
+`GGML_SCHED_SYNC_ONCE=1`, `GGML_VK_SUBGROUP32=1`, `GGML_VK_MUL_MAT_ID_GLU=1`
+(fused gate+up+swiglu vec-id GLU, adopted; also opt-out),
+`GGML_QSA_KVROWS_PREFILL=1`, `GGML_QSA_KVROWS_DECODE=1`,
+`GGML_QSA_CONV2SEG=1`, temperature clamp 0.2, thinking off, and the
+conditionally cloned, dense-penalty sampler in the binary. It also passes
+`GGML_MOE_CACHE_PIN=tools\moe-pin.txt`, but the in-graph lookup ignores
+those pins (enforcing them was reverted, §3.2). I do not set
+`GGML_VK_GRAPH_REPLAY`, `GGML_VK_FUSION_CACHE`, or `GGML_VK_DMMV_LARGE` —
+all measured neutral-to-regressing here (see Methodology).
 
-Workload tuning:
+Workload tuning (short-prompt probes, 250,112-token window allocated):
 
 | Workload | Settings | Expected |
 |---|---|---|
-| Code generation/editing | `-Frugal` (depth 3 default; per-request `"speculative_n_max": 5` measured flat on a multi-prompt sweep) | 83–93 tok/s |
-| Prose / chat writing | `"speculative_n_max": 1` or `2` per request (no restart) | ~55–62 tok/s |
-| Maximum speed (opt-in) | `-Frugal -TopR 3` (+ `"speculative_n_max": 2` for prose) | 108 code / 70–79 prose tok/s (§3.2b) |
-| Busy desktop / small VRAM | `-Lite` | lower cache, slower occupancy |
-| Headless max throughput | `-Max` (no desktop) | gate ~82, occ@21K ~68 |
+| Code generation/editing | `-Frugal` default (depth 3; 700-token natural run measured 107.5 tok/s) | ~107 tok/s in the final live probe |
+| Prose / chat writing | per-request `"speculative_n_max": 2` (no restart); story and essay at 75.6-76.5 tok/s temp 0.2 | ~75-77 tok/s; greedy story 73.2 tok/s |
+| Uniform top-3 (speed opt-in, lower quality) | `-Frugal -MoeLayerTopR ''` | ~119 code / 76 prose on dense sampler; gate 6.33/8 |
+| Full-8 quality reference | `-Frugal -TopR 0` | 86.6 code / 57-60 prose; gate 7.25/8 |
+| Busy desktop / small VRAM | `-Lite` (same hybrid routing default) | lower cache, slower occupancy |
+| Headless max throughput | `-Max` (no desktop, full-8) | historical gate ~82, occ@21K ~68 |
 
 ### 6.6 Verify
 
@@ -412,19 +476,32 @@ Invoke-RestMethod -Method Post -ContentType application/json `
 
 ## 7. Limitations
 
-The 150 tok/s single-stream target is not met. The step decomposition
-(Table 2) shows why: at fixed step cost, tok/s = accepted tokens / step
-time, and acceptance is a drafter-training property. Every alternative
-checkpoint I measured drafts worse (MTP stack baseline 69.6 fresh;
-DSpark/EAGLE-3/SoloSpec adapters are not released for this base, and
-training one needs datacenter BF16 capacity — 35B BF16 weights alone are
-70 GB). Wide-block verification, the standard remedy on resident GPUs,
-turns superlinearly expensive here because each verify row wakes new
-streamed experts (§1). The remaining lever is bytes per step: a model
-build that reads fewer bytes than the shipping UD-IQ1_S layout. Both
-forms I tested fail: the custom RX6700 recipe (§3.7) reproduced that
-layout exactly and therefore could not move the number, and the lean
-all-IQ1_S-experts variant broke capability (gate 3/8).
+The 150 tok/s single-stream target is not met, and 100 tok/s prose has not
+been measured. On the final short-prompt probes the default measured 107.5
+code and 75.6-76.5 prose tok/s. Table 2's historical decomposition shows the
+step-cost trade: tok/s = accepted tokens / step time. Verify GPU wait was
+the largest reported term (~17 ms/step at top-3); the sampler host phase is
+now ~1 ms/step after the dense penalty lookup, and acceptance remains a
+drafter-training property. Every alternative checkpoint I measured drafts
+worse (MTP baseline 69.6 fresh; DSpark/EAGLE-3/SoloSpec adapters are not
+released for this base, and training one needs datacenter BF16 capacity —
+35B BF16 weights alone are 70 GB). Wide-block verification, the standard
+remedy on resident GPUs, turns superlinearly expensive here because each
+verify row wakes new streamed experts (§1). The remaining bytes-per-step
+lever was not moved: the custom RX6700 recipe (§3.7) reproduced the shipping
+layout exactly, and the lean all-IQ1_S-experts variant broke capability
+(gate 3/8).
+
+Quality limitations remain. On the 12-seed extended code gate the default
+averaged 7.00/8, with palindrome failures in every routing tested (hybrid
+2/12, uniform top-3 0/12, full-8 3/12); LRU failed 2/12 on the hybrid, and
+repeatable 8/8 is unestablished. The 16K QA recorded answers score 10/10
+after the scorer correction, but the final hybrid was not re-run on QA, the
+249K adversarial needle fixture still scores 1/3, and the final hybrid's
+speed and retrieval at filled 249K context are unmeasured. The 700-token
+code and 182/400-token prose probes are short-prompt rates with the window
+allocated, not broad-workload averages or evidence of sustained deep-context
+quality.
 
 ## Companion documents
 
@@ -439,12 +516,13 @@ all-IQ1_S-experts variant broke capability (gate 3/8).
 
 ## Repository map
 
-- `tools/qwen-serve.ps1` — shipping launcher (Frugal/Lite/Max; pinning,
-  LoRA-device, sync-once, wave32 envs; temp clamp; force-no-thinking)
+- `tools/qwen-serve.ps1` — shipping launcher (Frugal/Lite/Max; hybrid
+  routing default; LoRA-device, sync-once, wave32 envs; temp clamp;
+  force-no-thinking)
 - `tools/build-fuse.ps1` — builds the llama-fuse fork binary the launcher prefers
-- `tools/code-eval.py` — executable 8-task gate (the quality bar)
-- `tools/moe-pin.txt` — shipped top-48/layer static pin set
-- `tests/test-qwen-profile.ps1` — launcher contract tests
+- `tools/code-eval.py` — executable eight-task gate plus `--extended` cases and fixed seeds
+- `tools/moe-pin.txt` — legacy top-48/layer pin file (still passed, ignored by in-graph lookup)
+- `tests/test-qwen-profile.ps1` — launcher contract tests (24 checks)
 
 ## Credits
 

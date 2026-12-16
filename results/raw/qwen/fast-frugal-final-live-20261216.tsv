@@ -1,0 +1,6 @@
+workload	temperature	draft_depth	ignore_eos	seed	tokens	tok_s	draft_n	draft_accepted	prompt_ms
+code_parse_duration	0.2	3	1	42	500	103.08	466	343	355.2
+story_lighthouse_natural	0.2	2	0	42	182	75.61	186	88	163.2
+story_lighthouse_fixed400	0.2	2	1	42	400	90.57	343	227	142.3
+story_lighthouse_temp0_fixed400	0.0	2	1	42	400	85.99	358	219	146.4
+essay_exposition_fixed400	0.2	2	1	42	400	76.52	406	196	271.3
