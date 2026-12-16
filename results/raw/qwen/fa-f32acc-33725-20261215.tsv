@@ -1,0 +1,17 @@
+arm	binary	spec	workload	n_predict	tok/s	prompt_ms	note
+sp-c-base	base	d3	code	500	86.32	1220.38	first call pays capture
+sp-c-fa	fa33725	d3	code	500	73.53	1199.26	
+sp-c-base2	base	d3	code	500	87.22	400.61	warm repeat
+sp-c-fa2	fa33725	d3	code	500	74.24	401.38	warm repeat
+rc-base	base	d3	code	300	83.27	402.50	recheck, later session
+rc-fa	fa33725	d3	code	300	74.57	403.97	
+rc-base2	base	d3	code	300	83.66	400.71	recheck repeat
+rc-fa2	fa33725	d3	code	300	74.87	406.30	
+ns-base1	base	none	code	300	58.23	5609.20	no-spec, shader compile
+ns-fa1	fa33725	none	code	300	58.00	5581.94	
+ns-base2	base	none	code	300	58.87	256.12	warm
+ns-fa2	fa33725	none	code	300	58.50	253.44	warm
+deep-base	base	d3	deep qa3 249K	500	73.72	5047	draft 347/456, prompt_n 1580 (restored prefix)
+deep-fa	fa33725	d3	deep qa3 249K	500	75.64	4933	draft 351/443, prompt_n 1580
+fa-trace-base	base	d3	code	120	73.56	4473	FA path 0=SCALAR Br4/Bc32/rs4/gqa4
+fa-trace-fa	fa33725	d3	code	120	69.42	4486	same tuning tuple, f32acc1
