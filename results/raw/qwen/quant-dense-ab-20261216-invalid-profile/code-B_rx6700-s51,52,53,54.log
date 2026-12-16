@@ -1,0 +1,5 @@
+usage: code-eval.py [-h] --tag TAG [--ids IDS] [--n-predict N_PREDICT]
+                    [--temp TEMP] [--thinking THINKING]
+                    [--thinking-budget THINKING_BUDGET] [--server SERVER]
+                    [--seed SEED] [--extended] [--out OUT]
+code-eval.py: error: argument --seed: invalid int value: '51,52,53,54'

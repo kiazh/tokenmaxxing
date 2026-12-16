@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	80.36315408019485	700	length	53	0.2	extended	off	
+merge	PASS	ok	114.2705347490018	309	stop	53	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	107.83444219742219	700	length	53	0.2	extended	off	
+balanced	FAIL	"is_balanced(""([]{})"") -> False, want True"	109.79760641218022	115	stop	53	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	106.33135976542867	246	stop	53	0.2	extended	off	
+bsearch	FAIL	bsearch([-3,0,7],7) raised IndexError: list index out of range	98.76032077697202	230	stop	53	0.2	extended	off	
+flatten	PASS	ok	103.42440170301123	158	stop	53	0.2	extended	off	
+roman	FAIL	to_roman(1994) raised IndexError: string index out of range	85.04657214304103	373	stop	53	0.2	extended	off	

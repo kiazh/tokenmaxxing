@@ -1,0 +1,11 @@
+[email     ] PASS   88.5 tok/s    2.6s  ok
+[merge     ] PASS  104.3 tok/s    2.7s  ok
+[palindrome] FAIL  108.1 tok/s    7.1s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] FAIL  112.6 tok/s    6.8s  is_balanced("([]{})") raised TypeError: set expected at most 1 argumen
+[lru       ] FAIL  111.9 tok/s    4.6s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  113.4 tok/s    2.5s  ok
+[flatten   ] FAIL  101.3 tok/s    7.5s  compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)
+[roman     ] FAIL  109.0 tok/s    7.1s  compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)
+
+C_dense-s51: 3/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-C_dense-s51.tsv

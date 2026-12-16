@@ -1,0 +1,11 @@
+[email     ] PASS   96.9 tok/s    2.0s  ok
+[merge     ] PASS  106.2 tok/s    3.0s  ok
+[palindrome] FAIL  105.3 tok/s    5.9s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] PASS  103.6 tok/s    6.8s  ok
+[lru       ] FAIL  107.8 tok/s    2.9s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  110.9 tok/s    2.5s  ok
+[flatten   ] FAIL  113.4 tok/s    3.1s  compile/exec error: RecursionError: maximum recursion depth exceeded
+[roman     ] PASS   94.6 tok/s    4.9s  ok
+
+C_dense-s53: 5/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-C_dense-s53.tsv

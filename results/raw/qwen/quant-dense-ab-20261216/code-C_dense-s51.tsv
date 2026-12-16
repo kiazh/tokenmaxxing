@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	88.45913188107095	178	stop	51	0.2	extended	off	
+merge	PASS	ok	104.34890513556427	223	stop	51	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.07437743592536	700	length	51	0.2	extended	off	
+balanced	FAIL	"is_balanced(""([]{})"") raised TypeError: set expected at most 1 argument, got 3"	112.64099461837102	700	length	51	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	111.86190288898757	437	stop	51	0.2	extended	off	
+bsearch	PASS	ok	113.36677653241038	205	stop	51	0.2	extended	off	
+flatten	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	101.27364283176753	700	length	51	0.2	extended	off	
+roman	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	108.97505453429768	700	length	51	0.2	extended	off	

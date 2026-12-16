@@ -1,0 +1,179 @@
+# V8 simulator eval
+
+## What this is
+
+This is a standing local-model coding eval built from the
+[r/LocalLLM V8 simulator post](https://www.reddit.com/r/LocalLLM/comments/1ygnv4x/qwen435ba3b_mxfp8_built_a_fully_interactive_v8/).
+The original author gave Qwen4-35B-A3B a detailed Korean Markdown spec and asked
+for a fully interactive Three.js + TypeScript 90-degree V8 simulator built from
+scratch. The spec is stored verbatim in `SPEC.md`; the evaluation contract
+(`SPEC.md`, `rubric.md`, `grade.mjs`) is frozen across compared runs.
+
+The point of this eval is to measure **the model's output**, not to edit the
+generated application or relax the grader. Refinement passes must be model
+turns (reasoning/feedback loops); human fixes to the generated app are not
+allowed.
+
+## Model stack evaluated
+
+- **Model:** `Qwen4-35B-A3B` stock Unsloth `UD-IQ1_S` (mixed expert types) + SC117 P3 rank-2 LoRA.
+- **Engine:** llama.cpp fork `kiazh/llama.cpp` branch `tokenmaxxing-overnight-20261212` at `f984d0e20`.
+- **Host:** RX 6700 10 GB / Windows 11 / Vulkan, 250,112-token window, Frugal profile
+  (moe-cache 3,072 MiB, pinned host experts, layers 10–19 full-8, calibrated top-3 elsewhere,
+  DFlash2 depth 3, temperature clamp 0.2).
+- **Agent harness:** OpenCode V2.4.2 `run --standalone --auto --format json`, local
+  OpenAI-compatible provider at `http://127.0.0.1:8099/v1`, model output limit 16,384.
+- The eval machine has ~10 GB VRAM and streams experts; the Reddit author used
+  MXFP8 on a 32 GB RTX 5090 with Basalt and reasoning effort `xhigh`, so raw
+  speed is not comparable.
+
+## Grader
+
+`grade.mjs` builds the project (`npm run build`), runs `tsc --noEmit` and the
+project's own tests, starts `vite preview`, drives headless Chrome (SwiftShader)
+at 1920×1080, and records screenshots, DOM/control interactions, HUD fields,
+console/page errors, and source evidence. `rubric.md` maps the spec's completion
+conditions to those checks. Headless SwiftShader FPS (single digits) is a
+runtime observation, not the spec's RTX 5090 target.
+
+## Run 1 — baseline from scratch
+
+Command: OpenCode `run` with `SPEC.md` in `C:\v8-eval\run-qwen4-20261216`, initial
+session `sesv8evalqwen420261216`, log in `results/raw/qwen/v8-eval-20261216/opencode.jsonl`
+(3.4 MB), summary in `run-summary.json`.
+
+- Ran **75.8 min / 144 tool calls** and wrote 16 TypeScript modules plus a polished
+  Korean UI and HUD.
+- Got stuck on its own kinematics test: **81 repetitions of the same rod-length
+  diagnosis over 63.5 min** (15:54–16:57), with no further file edits to the
+  geometry after the loop began. The session was killed; no final Korean report
+  was emitted.
+- Frozen-grader re-grade of the baseline snapshot: **52/55 boolean checks**.
+  - Hard gate passed: build, typecheck, preview load, no page/console errors,
+    WebGL canvas, Korean UI, HUD, RPM/crank/slow-motion controls, camera controls.
+  - Failed: `project_tests_pass` (the model's own tests **4/9 failed**:
+    `verifyKinematics` false; piston pin off-axis by 144.57; rod length 152.64 vs
+    150; two cylinders in power phase at once), `cylinder_focus_control` and
+    `cylinder_focus_changes` (no cylinder 1–8 options). Initial grader defects
+    (animation timing and diagram detection) were fixed once in the frozen
+    harness and both runs were re-graded with it.
+- Source inspection found: bank axes in X-Y instead of Y-Z, exploded offsets
+  overwritten every frame, heads/valve covers created but not added to the
+  scene graph, Section View clipping not enabled, Cylinder Focus with no 1–8
+  options, valves never lifting, and broken per-cylinder particle indexing.
+- Artifacts: `runs/20261216-qwen4-iq1s/` (`grade.json`, `screenshots/`,
+  `contact-sheet.png`, `project/` source snapshot).
+
+## Run 1b — refinement pass (model-authored fixes only)
+
+The first OpenCode repair session repeated one shell command 50 times without
+editing a file and was killed. I switched to a targeted direct-API refinement loop:
+send the model one current file + exact failing test/instruction with
+`enable_thinking=true, reasoning_effort=medium/low`, apply only the model's
+returned TypeScript, run `vitest` / `npm run build`, repeat. Every code change in
+the repair workspace came from the model; the 16 calls and measured decode rates
+are logged in `results/raw/qwen/v8-eval-20261216/refinement/refinement-log.tsv`
+(raw responses alongside).
+
+Measured outputs:
+
+- Fixed `EngineKinematics.ts`: cylinder axes now `u_bank0=(0,+sin45,cos45)`,
+  `u_bank1=(0,-sin45,cos45)` (Y-Z plane, perpendicular to crank X), constant
+  rod length, slider-crank formula, English comments.
+- Fixed the model-authored test file: **12/12 tests pass** (`npx vitest run`).
+- Fixed `EngineBlock.ts` (Y-Z bank groups, heads/valve covers added), `main.ts`
+  (per-cylinder X stations, smooth non-drifting time-based exploded view, valve
+  phase), `SceneManager.ts` (`localClippingEnabled=true`), `CameraController.ts`
+  (framing/views), `EngineControls.ts` (Cylinder Focus 1–8, block-opacity slider,
+  Web Audio synth sound, MediaRecorder recording), `EngineHUD.ts`, and
+  `CombustionEffect.ts` (per-cylinder particle systems).
+- Decode speed during these 16 direct-API calls: **108.7–124.5 tok/s**
+  (mean ~114 tok/s), versus the 107.5 tok/s code baseline — no tok/s regression.
+- Build and typecheck pass; runtime errors 0.
+
+### Repaired grade (same spec, frozen rubric)
+
+`runs/20261216-qwen4-iq1s-repaired/grade.json` (screenshots, contact sheet and
+source snapshot in the same directory). **All 55 boolean checks pass** on the
+frozen grader. The last two model-only patches were: a SPEC §5 reference-variable
+mapping comment (`source_kinematics_variables`) and time-based exploded-view
+smoothing (`1 - exp(-8*dt)`) so it is frame-rate independent.
+
+Key measured changes:
+
+| Check | Baseline | Repaired |
+|---|---|---|
+| `project_tests_pass` | false (4/9 failed) | **true (12/12)** |
+| `animation_changes` (resumed, RPM 8000) | false | **true** (meanAbs 1.454) |
+| `exploded_changes` (paused diff) | no persistent effect | **true** (meanAbs 8.417) |
+| `xray_changes` (paused diff) | partial | **true** (meanAbs 5.555) |
+| `section_changes` (paused diff) | no clipping | **true** (meanAbs 7.285) |
+| Cylinder Focus | only "없음" option | **8 cylinder options + tracking button** |
+| `cylinder_diagram_8` | detection bug | **true** |
+| Camera presets tested | 3 | **4** (incl. cylinder tracking) |
+
+Visual state: baseline looked like dark abstract overlapping cylinders; repaired
+shows a readable V-block with heads, valve covers, exploded parts, real clipping,
+translucent X-ray internals, and per-cylinder colored combustion effects. It is
+still a procedural low-poly model, not a photoreal engineering assembly.
+
+## Quant route (iso-tok/s) — candidate built and rejected
+
+Quant layout audit (read-only, both shards parsed):
+
+- 80.8% of file bytes is the BF16 PLE table; routed experts are 7,056 MiB across
+  blk.0–39: blk.0–23 gate/up IQ1_S + down IQ2_XXS; blk.24–31 gate/up IQ1_M + down
+  IQ2_XXS; blk.32–39 gate/up IQ2_XXS + down IQ2_XS; blk.40 (MTP) is Q4_K 432 MiB
+  and is unused by the default DFlash2 path while still pinned to Vulkan.
+- Candidate `tools/qwen4-rx6700-dense.types`: shrink unused blk.40 MTP experts
+  Q4_K→Q2_K (−180 MiB), raise every-token shared experts Q5_K→Q6_K (+15.94 MiB)
+  and 15 GDN `attn_qkv_gate` tensors Q4_K→Q5_K (+45 MiB). Net **−119.06 MiB**,
+  routed-expert bytes and active bytes/token unchanged. Quantize dry-run:
+  `48234.12 MiB` (7.1770 BPW), output 50,588,147,776 bytes.
+- **Same-session A/B (4 prompts + extended code gate seeds 51–54 per arm; same
+  Frugal command line via `IQ1_S` hardlink aliases):**
+
+| Arm | Duration code tok/s | Limiter code | Lighthouse story | Extended gate |
+|---|---:|---:|---:|---:|
+| A stock UD-IQ1_S | **107.19** mean (103.03/111.34) | **109.91** | **62.32** | **28/32** (7/8 each seed) |
+| B exact-layout BF16 rebuild | 103.13 (100.30/105.97) | 101.12 | 52.06 | 15/32 |
+| C dense candidate | 98.89 (96.34/101.44) | 96.84 | 57.67 | 16/32 |
+
+- Candidate C is **rejected**: duration code −7.7%, limiter −11.9%, story −7.5%
+  vs stock; acceptance dropped (duration 335/490 vs 274/366; limiter 267/394
+  vs 220/279), and the code gate collapsed to 16/32. The exact-layout BF16
+  rebuild control B also lost quality (15/32), so the dominant cause is the
+  BF16-source rebuild path (missing imatrix coverage for `output.weight`,
+  `token_embd.weight`, `output_hc_*` and blk.40 tensors, plus the quantize
+  binary logged build 318 vs build 456 for the earlier custom build), not the
+  dense reallocation itself.
+- The first A/B attempt was discarded after the launcher misclassified custom
+  paths (no `IQ1_S` in path → CPU-expert/default profile, ~20 tok/s) and seeds
+  were parsed as one string; archived in
+  `results/raw/qwen/quant-dense-ab-20261216-invalid-profile/`.
+- Next quant approach if resumed: regenerate a complete imatrix over all 912
+  tensors on the BF16 source and use the newer quantizer, or splice/test the
+  stock imatrix-quantized `output.weight`/`token_embd` before any layout
+  change. Stock remains the shipping quant.
+- Artifacts: `results/raw/qwen/quant-dense-ab-20261216/` (`status.json`,
+  `code-*.tsv`, server logs), `results/raw/qwen/rx6700-dense-20261216.log`,
+  `tools/qwen4-rx6700-dense.types`, `tools/qwen-quant-dense-ab.ps1`.
+
+## Reproduce
+
+```powershell
+# 1. Run the model on SPEC.md in an isolated workspace
+$env:QWEN_API_KEY = '<llama-server api key>'
+pwsh -File evals/v8-simulator/run-opencode.ps1 `
+  -WorkDir 'C:\v8-eval\run-qwen4-20261216' `
+  -ResultDir 'results/raw/qwen/v8-eval-20261216' `
+  -SessionId 'sesv8evalqwen420261216' -TimeoutMinutes 30
+
+# 2. Grade with the frozen harness
+node evals/v8-simulator/grade.mjs `
+  --dir 'C:\v8-eval\run-qwen4-20261216' `
+  --out 'evals/v8-simulator/runs/20261216-qwen4-iq1s-repaired'
+
+# 3. Direct targeted refinement calls are archived in
+#    results/raw/qwen/v8-eval-20261216/refinement/ (refinement-log.tsv)
+```

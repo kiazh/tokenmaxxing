@@ -550,6 +550,27 @@ returned another module's value. The 700-token code and 182/400-token prose
 probes are short-prompt rates with the window allocated, not broad-workload
 averages or evidence of sustained deep-context quality.
 
+## 8. Evaluations
+
+- **V8 Three.js simulator eval** (`evals/v8-simulator/`): built from the LocalLLM
+  Qwen4-35B-A3B V8 simulator prompt (`SPEC.md`, verbatim), with a frozen rubric
+  and Playwright grader (`grade.mjs`, 55 boolean checks) and full baseline/repaired
+  runs (screenshots, `grade.json`, source snapshots).
+  - **Baseline from scratch:** **52/55** checks on the frozen grader, model tests
+    4/9 failed, 63.5-min repetition loop, no final report.
+  - **Model-only refinement pass** (direct-API reasoning turns + targeted
+    single-file test feedback; 18 model-authored patches, 108.7–124.5 tok/s per
+    call): **55/55 checks**, **12/12 tests pass**, build/typecheck/runtime clean,
+    working exploded/X-ray/Section/Cylinder Focus/camera views, English comments.
+    Still procedural low-poly geometry, not photoreal.
+- **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
+  successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
+  code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost
+  quality (15/32). Root cause: missing imatrix coverage for `output.weight`,
+  `token_embd`, `output_hc_*`/blk.40 plus an older quantize binary in the dense
+  build. Stock UD-IQ1_S remains the shipping quant; artifacts in
+  `results/raw/qwen/quant-dense-ab-20261216/` and `evals/v8-simulator/README.md`.
+
 ## Companion documents
 
 - **`docs/methodology.md`** — the harvest record: every external method

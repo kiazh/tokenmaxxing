@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	FAIL	"validate_email(""a.b+c@example.co.uk"") -> False, want True"	96.13627204776408	345	stop	52	0.2	extended	off	
+merge	PASS	ok	97.25062936412199	256	stop	52	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.81815708678248	71	stop	52	0.2	extended	off	
+balanced	FAIL	"is_balanced(""([]{})"") -> False, want True"	110.4496611629039	119	stop	52	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	106.73862794594412	700	length	52	0.2	extended	off	
+bsearch	PASS	ok	114.69372068997689	135	stop	52	0.2	extended	off	
+flatten	FAIL	flatten([1,[2,[3,[4]]]]) -> [], want [1, 2, 3, 4]	73.29069032714688	310	stop	52	0.2	extended	off	
+roman	FAIL	to_roman(1994) -> 'MC', want 'MCMXCIV'	109.28086934416783	700	length	52	0.2	extended	off	

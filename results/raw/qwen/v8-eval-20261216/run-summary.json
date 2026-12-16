@@ -1,0 +1,29 @@
+{
+  "events": 563,
+  "first_ts": "2026-12-16T15:41:56.269000",
+  "last_ts": "2026-12-16T16:57:41.408000",
+  "elapsed_min": 75.75,
+  "types": {
+    "step_start": 145,
+    "text": 130,
+    "tool_use": 144,
+    "step_finish": 144
+  },
+  "tools": {
+    "shell": 119,
+    "edit": 15,
+    "read": 10
+  },
+  "text_events": 130,
+  "unique_texts": 51,
+  "loop_phrase_counts": {
+    "rod length varies": 81,
+    "dot(q,v)": 84,
+    "fundamental issue": 81
+  },
+  "termination": "killed by evaluator after detecting repeated loop; no final report emitted",
+  "loop_first_ts": "2026-12-16T15:54:09.626000",
+  "loop_last_ts": "2026-12-16T16:57:40.878000",
+  "loop_span_min": 63.52,
+  "loop_text_count": 81
+}

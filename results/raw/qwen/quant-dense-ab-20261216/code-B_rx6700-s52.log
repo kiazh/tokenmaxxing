@@ -1,0 +1,11 @@
+[email     ] FAIL   96.1 tok/s    4.2s  validate_email("a.b+c@example.co.uk") -> False, want True
+[merge     ] PASS   97.3 tok/s    3.2s  ok
+[palindrome] FAIL  108.8 tok/s    1.2s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] FAIL  110.4 tok/s    1.6s  is_balanced("([]{})") -> False, want True
+[lru       ] FAIL  106.7 tok/s    7.3s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  114.7 tok/s    1.8s  ok
+[flatten   ] FAIL   73.3 tok/s    4.8s  flatten([1,[2,[3,[4]]]]) -> [], want [1, 2, 3, 4]
+[roman     ] FAIL  109.3 tok/s    7.1s  to_roman(1994) -> 'MC', want 'MCMXCIV'
+
+B_rx6700-s52: 2/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-B_rx6700-s52.tsv

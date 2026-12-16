@@ -1,0 +1,347 @@
+```ts
+// FILE SceneManager.ts
+
+/**
+ * scene/SceneManager.ts
+ *
+ * SPEC §2: Three.js latest stable version, WebGL-based GPU acceleration.
+ * SPEC §7: Rendering — metallic PBR materials, shadows, ambient occlusion,
+ *          environment lighting and studio lights, soft highlights.
+ * SPEC §11: Performance — ResizeObserver-based screen size handling.
+ */
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+export interface SceneOptions {
+  /** High-resolution rendering (SPEC §7: "high-resolution rendering support") */
+  highRes: boolean;
+}
+
+/**
+ * SceneManager — scene, lighting, and camera management.
+ * ResizeObserver-based screen size handling (SPEC §11).
+ */
+export class SceneManager {
+  readonly scene: THREE.Scene;
+  readonly renderer: THREE.WebGLRenderer;
+  readonly camera: THREE.PerspectiveCamera;
+  readonly controls: OrbitControls;
+
+  private canvas: HTMLCanvasElement;
+  private resizeObserver: ResizeObserver;
+
+  /** Lighting — SPEC §7: environment lighting and studio lights */
+  private hemiLight: THREE.HemisphereLight;
+  private ambientLight: THREE.AmbientLight;
+  private keyLight: THREE.DirectionalLight;
+  private fillLight: THREE.DirectionalLight;
+  private rimSpot: THREE.SpotLight;
+
+  constructor(canvas: HTMLCanvasElement, options: SceneOptions = { highRes: false }) {
+    this.canvas = canvas;
+
+    // Renderer — WebGL GPU acceleration (SPEC §2)
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance', // NVIDIA RTX 5090 performance (SPEC §2)
+    });
+
+    // High-resolution — SPEC §7
+    const pixelRatio = options.highRes
+      ? Math.min(window.devicePixelRatio * 2, 4)
+      : Math.min(window.devicePixelRatio, 2);
+    this.renderer.setPixelRatio(pixelRatio);
+
+    // Shadows — SPEC §7: "shadows and ambient occlusion"
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Tone mapping — soft highlights (SPEC §7)
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.25;
+
+    // Output color space — SRGB (PBR material consistency)
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    // Section View clipping — enable local clipping so clipping planes actually clip
+    this.renderer.localClippingEnabled = true;
+
+    // Scene
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0x0a0c12);
+    this.scene.fog = new THREE.Fog(0x0a0c12, 800, 2000);
+
+    // Camera — corrected V8 geometry: engine spans x [-150,150], y [-200,200], z [-80,320]
+    this.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 3000);
+    this.camera.position.set(520, 320, 560);
+
+    // OrbitControls — SPEC §7: mouse drag 360° rotation, wheel zoom, right-click pan
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.05;
+    this.controls.minDistance = 60;
+    this.controls.maxDistance = 1600;
+    this.controls.target.set(0, 50, 110);
+
+    // Lighting — SPEC §7: environment lighting and studio lights
+
+    // Hemisphere light — sky/ground fill
+    this.hemiLight = new THREE.HemisphereLight(0xd4e8ff, 0x2a2a3a, 0.6);
+    this.scene.add(this.hemiLight);
+
+    // Ambient light — base illumination to avoid engine being too dark
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.25);
+    this.scene.add(this.ambientLight);
+
+    // Key directional light — main studio light with shadows
+    this.keyLight = new THREE.DirectionalLight(0xffeedd, 1.8);
+    this.keyLight.position.set(300, 400, 250);
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.width = 2048;
+    this.keyLight.shadow.mapSize.height = 2048;
+    this.keyLight.shadow.camera.near = 1;
+    this.keyLight.shadow.camera.far = 1000;
+    this.keyLight.shadow.camera.left = -300;
+    this.keyLight.shadow.camera.right = 300;
+    this.keyLight.shadow.camera.top = 300;
+    this.keyLight.shadow.camera.bottom = -300;
+    this.keyLight.shadow.bias = -0.0005;
+    this.scene.add(this.keyLight);
+
+    // Fill directional light — reduce harsh shadows from the opposite side
+    this.fillLight = new THREE.DirectionalLight(0x8899bb, 0.6);
+    this.fillLight.position.set(-200, 150, -150);
+    this.scene.add(this.fillLight);
+
+    // Rim spot light — edge highlight for metallic surfaces
+    this.rimSpot = new THREE.SpotLight(0xffffff, 0.8, 600, Math.PI / 8, 0.4);
+    this.rimSpot.position.set(-250, 300, -200);
+    this.scene.add(this.rimSpot);
+
+    // Studio environment — PMREMGenerator (SPEC §7: studio lighting)
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x8899aa);
+    const envTexture = pmrem.fromScene(envScene, 0.04).texture;
+    this.scene.environment = envTexture;
+    pmrem.dispose();
+
+    // ResizeObserver — SPEC §11: "ResizeObserver-based screen size handling"
+    this.resizeObserver = new ResizeObserver(() => this.onResize());
+    this.resizeObserver.observe(canvas.parentElement ?? document.body);
+
+    this.onResize();
+  }
+
+  private onResize(): void {
+    const parent = this.canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+  }
+
+  /** Render loop — requestAnimationFrame (SPEC §11) */
+  render(): void {
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Cleanup */
+  dispose(): void {
+    this.resizeObserver.disconnect();
+    this.renderer.dispose();
+  }
+}
+```
+
+```ts
+// FILE CameraController.ts
+
+/**
+ * scene/CameraController.ts
+ *
+ * SPEC §7: Camera — mouse drag 360° rotation, wheel zoom, right-click pan.
+ * Engine full view / front / side / top / crankshaft zoom / specific cylinder tracking.
+ * Camera transitions are smooth animations (SPEC §7).
+ */
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { getCylinderAxis } from '../core/EngineKinematics';
+
+/** Camera view names (English) */
+export type CameraViewName =
+  | 'full'      // Engine full view
+  | 'front'     // Front view
+  | 'side'      // Side view
+  | 'top'       // Top view
+  | 'crank'     // Crankshaft zoom
+  | 'cylinder'; // Specific cylinder tracking
+
+export interface CameraTransition {
+  targetPosition: THREE.Vector3;
+  targetLookAt: THREE.Vector3;
+  durationMs: number;
+}
+
+/**
+ * CameraController — camera transitions and cylinder tracking.
+ * Linked with OrbitControls, smooth animation (SPEC §7).
+ */
+export class CameraController {
+  private controls: OrbitControls;
+  private camera: THREE.PerspectiveCamera;
+
+  /** Current transition state */
+  private transition: CameraTransition | null = null;
+  private transitionStart = 0;
+
+  /** Cylinder tracking target (SPEC §7: specific cylinder tracking camera) */
+  private trackedCylinder: number = -1;
+
+  constructor(camera: THREE.PerspectiveCamera, controls: OrbitControls) {
+    this.camera = camera;
+    this.controls = controls;
+  }
+
+  /**
+   * View transition — smooth animation (SPEC §7).
+   * @param viewName Camera view
+   * @param cylinderId For specific cylinder tracking (viewName='cylinder')
+   */
+  setView(viewName: CameraViewName, cylinderId = -1): void {
+    // Corrected V8 geometry: engine spans x [-150,150], y [-200,200], z [-80,320]
+    // Crank axis is X, cylinders are tilted in the Y-Z plane.
+
+    let targetPos: THREE.Vector3;
+    let targetLookAt = new THREE.Vector3(0, 50, 110); // Engine center default
+
+    switch (viewName) {
+      case 'full':
+        // Engine full view — default offset
+        targetPos = new THREE.Vector3(520, 320, 560);
+        targetLookAt = new THREE.Vector3(0, 50, 110);
+        break;
+
+      case 'front':
+        // Front view — looking along X axis from positive side
+        targetPos = new THREE.Vector3(650, 150, 220);
+        targetLookAt = new THREE.Vector3(0, 40, 100);
+        break;
+
+      case 'side':
+        // Side view — looking along Z axis from positive side
+        targetPos = new THREE.Vector3(0, 180, 650);
+        targetLookAt = new THREE.Vector3(0, 60, 130);
+        break;
+
+      case 'top':
+        // Top view — looking down Y axis
+        targetPos = new THREE.Vector3(0, 700, 120);
+        targetLookAt = new THREE.Vector3(0, 0, 100);
+        break;
+
+      case 'crank':
+        // Crankshaft zoom — close-up on crank axis area
+        targetPos = new THREE.Vector3(240, 60, 180);
+        targetLookAt = new THREE.Vector3(0, 0, 60); // Crank center
+        break;
+
+      case 'cylinder':
+        // Specific cylinder tracking — based on cylinder axis (SPEC §7)
+        if (cylinderId >= 1 && cylinderId <= 8) {
+          const axis = getCylinderAxis(cylinderId);
+
+          // Bank order: odd cylinders (1,3,5,7) and even cylinders (2,4,6,8)
+          // x offsets for bank order: [-120, -40, 40, 120]
+          const bankOffsets = [-120, -40, 40, 120];
+
+          // Determine which bank and position within bank
+          const isOdd = cylinderId % 2 === 1; // 1,3,5,7 are odd
+          const bankIndex = Math.floor((cylinderId - 1) / 2); // 0-3 for each bank
+
+          // Calculate target position: xOffset * X + axis * 140 + small offset
+          const xOffset = isOdd ? bankOffsets[bankIndex] : bankOffsets[bankIndex];
+          const cylinderCenter = new THREE.Vector3(
+            xOffset,
+            60,
+            100
+          );
+
+          // Position camera along the cylinder axis direction
+          targetPos = axis.clone().multiplyScalar(200)
+            .add(cylinderCenter)
+            .add(new THREE.Vector3(0, 80, 0)); // Small upward offset for better viewing angle
+
+          // Look at the cylinder center
+          targetLookAt = cylinderCenter.clone();
+        } else {
+          // Invalid cylinder — fallback to full view
+          targetPos = new THREE.Vector3(520, 320, 560);
+          targetLookAt = new THREE.Vector3(0, 50, 110);
+        }
+        break;
+
+      default:
+        targetPos = new THREE.Vector3(520, 320, 560);
+        targetLookAt = new THREE.Vector3(0, 50, 110);
+    }
+
+    this.transition = {
+      targetPosition: targetPos,
+      targetLookAt,
+      durationMs: 1500, // Smooth transition (SPEC §7)
+    };
+    this.transitionStart = performance.now();
+    this.trackedCylinder = viewName === 'cylinder' ? cylinderId : -1;
+  }
+
+  /**
+   * Per-frame update — transition interpolation.
+   * @param nowMs Current time (ms)
+   */
+  update(nowMs: number): void {
+    if (!this.transition) return;
+
+    const elapsed = nowMs - this.transitionStart;
+    const progress = Math.min(1, elapsed / this.transition.durationMs);
+
+    // easeInOutCubic — smooth animation (SPEC §7)
+    const eased = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-progress + 2, 3) / 2;
+
+    // Camera position interpolation
+    const startPos = this.camera.position.clone();
+    const endPos = this.transition.targetPosition;
+    this.camera.position.lerpVectors(startPos, endPos, eased);
+
+    // LookAt interpolation — OrbitControls target
+    const startTarget = this.controls.target.clone();
+    const endTarget = this.transition.targetLookAt;
+    this.controls.target.lerpVectors(startTarget, endTarget, eased);
+
+    if (progress >= 1) {
+      this.transition = null;
+    }
+  }
+
+  /** Cylinder tracking state */
+  getTrackedCylinder(): number {
+    return this.trackedCylinder;
+  }
+
+  /** Cancel transition (when user manually operates) */
+  cancelTransition(): void {
+    this.transition = null;
+  }
+}
+```

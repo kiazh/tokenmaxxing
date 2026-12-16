@@ -1,0 +1,11 @@
+[email     ] FAIL   80.4 tok/s    9.3s  compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)
+[merge     ] PASS  114.3 tok/s    3.2s  ok
+[palindrome] FAIL  107.8 tok/s    7.1s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] FAIL  109.8 tok/s    1.6s  is_balanced("([]{})") -> False, want True
+[lru       ] FAIL  106.3 tok/s    3.0s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] FAIL   98.8 tok/s    3.0s  bsearch([-3,0,7],7) raised IndexError: list index out of range
+[flatten   ] PASS  103.4 tok/s    2.1s  ok
+[roman     ] FAIL   85.0 tok/s    5.0s  to_roman(1994) raised IndexError: string index out of range
+
+B_rx6700-s53: 2/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-B_rx6700-s53.tsv

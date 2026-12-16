@@ -1,0 +1,9 @@
+{
+  "name": "v8-simulator-eval-harness",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}

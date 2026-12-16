@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	96.89957000815808	137	stop	53	0.2	extended	off	
+merge	PASS	ok	106.15026631699835	266	stop	53	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	105.25361017993266	558	stop	53	0.2	extended	off	
+balanced	PASS	ok	103.56494824908081	641	stop	53	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	107.77206254631908	236	stop	53	0.2	extended	off	
+bsearch	PASS	ok	110.85883848997346	207	stop	53	0.2	extended	off	
+flatten	FAIL	compile/exec error: RecursionError: maximum recursion depth exceeded	113.379925966818	291	stop	53	0.2	extended	off	
+roman	PASS	ok	94.58821618594493	404	stop	53	0.2	extended	off	

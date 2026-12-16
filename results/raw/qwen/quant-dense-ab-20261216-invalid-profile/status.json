@@ -1,0 +1,195 @@
+{
+  "started": "2026-12-16T18:03:48.2353129-05:00",
+  "arms": [
+    {
+      "model": "E:\\models-ablit\\stock\\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+      "arm": "A_stock",
+      "pid": 12464,
+      "finished": "2026-12-16T18:04:29.9789508-05:00",
+      "started": "2026-12-16T18:04:11.1148900-05:00",
+      "ctx": 250112
+    },
+    {
+      "model": "E:\\models-ablit\\custom\\rx6700\\Qwen4-35B-A3B-RX6700-00001-of-00003.gguf",
+      "arm": "B_rx6700",
+      "pid": 9688,
+      "finished": "2026-12-16T18:06:20.0938888-05:00",
+      "started": "2026-12-16T18:04:57.1183635-05:00",
+      "ctx": 250112
+    }
+  ],
+  "speed": [
+    {
+      "arm": "A_stock",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 102.54,
+      "predicted_n": 397,
+      "prompt_n": 58,
+      "prompt_tps": 71.61,
+      "draft_accepted": 274,
+      "draft_n": 366,
+      "acceptance": 0.7486,
+      "wall_s": 4.69,
+      "content_len": 1371
+    },
+    {
+      "arm": "A_stock",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 109.34,
+      "predicted_n": 397,
+      "prompt_n": 4,
+      "prompt_tps": 52.99,
+      "draft_accepted": 274,
+      "draft_n": 366,
+      "acceptance": 0.7486,
+      "wall_s": 3.73,
+      "content_len": 1371
+    },
+    {
+      "arm": "A_stock",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 107.96,
+      "predicted_n": 313,
+      "prompt_n": 47,
+      "prompt_tps": 113.2,
+      "draft_accepted": 220,
+      "draft_n": 279,
+      "acceptance": 0.7885,
+      "wall_s": 3.31,
+      "content_len": 1377
+    },
+    {
+      "arm": "A_stock",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 61.01,
+      "predicted_n": 391,
+      "prompt_n": 30,
+      "prompt_tps": 87.68,
+      "draft_accepted": 181,
+      "draft_n": 630,
+      "acceptance": 0.2873,
+      "wall_s": 6.77,
+      "content_len": 1789
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 20.62,
+      "predicted_n": 318,
+      "prompt_n": 58,
+      "prompt_tps": 19.08,
+      "draft_accepted": 230,
+      "draft_n": 348,
+      "acceptance": 0.6609,
+      "wall_s": 18.42,
+      "content_len": 886
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 22.71,
+      "predicted_n": 318,
+      "prompt_n": 4,
+      "prompt_tps": 23.16,
+      "draft_accepted": 230,
+      "draft_n": 348,
+      "acceptance": 0.6609,
+      "wall_s": 14.17,
+      "content_len": 886
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 25.21,
+      "predicted_n": 400,
+      "prompt_n": 47,
+      "prompt_tps": 26.49,
+      "draft_accepted": 304,
+      "draft_n": 379,
+      "acceptance": 0.8021,
+      "wall_s": 17.6,
+      "content_len": 1684
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 11.74,
+      "predicted_n": 371,
+      "prompt_n": 30,
+      "prompt_tps": 28.53,
+      "draft_accepted": 167,
+      "draft_n": 812,
+      "acceptance": 0.2057,
+      "wall_s": 32.62,
+      "content_len": 1663
+    },
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 17.79,
+      "predicted_n": 368,
+      "prompt_n": 58,
+      "prompt_tps": 18.0,
+      "draft_accepted": 251,
+      "draft_n": 464,
+      "acceptance": 0.5409,
+      "wall_s": 23.86,
+      "content_len": 1225
+    },
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 19.37,
+      "predicted_n": 368,
+      "prompt_n": 4,
+      "prompt_tps": 23.9,
+      "draft_accepted": 251,
+      "draft_n": 464,
+      "acceptance": 0.5409,
+      "wall_s": 19.14,
+      "content_len": 1225
+    },
+    {
+      "arm": "C_dense",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 21.89,
+      "predicted_n": 400,
+      "prompt_n": 47,
+      "prompt_tps": 26.1,
+      "draft_accepted": 290,
+      "draft_n": 433,
+      "acceptance": 0.6697,
+      "wall_s": 20.04,
+      "content_len": 1724
+    }
+  ],
+  "gate": [
+    {
+      "arm": "A_stock",
+      "seed": "51,52,53,54",
+      "exit": 2,
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "arm": "B_rx6700",
+      "seed": "51,52,53,54",
+      "exit": 2,
+      "passed": 0,
+      "total": 0
+    }
+  ],
+  "error": null,
+  "live_pid": null
+}

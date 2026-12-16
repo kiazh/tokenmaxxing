@@ -1,0 +1,11 @@
+[email     ] PASS   93.6 tok/s    8.1s  ok
+[merge     ] PASS  103.4 tok/s    4.1s  ok
+[palindrome] FAIL   99.4 tok/s    5.5s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] FAIL  109.5 tok/s    2.9s  is_balanced("([]{})") -> False, want True
+[lru       ] FAIL  111.3 tok/s    4.5s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  111.9 tok/s    2.2s  ok
+[flatten   ] FAIL   96.3 tok/s    2.1s  flatten([1,[2,[3,[4]]]]) raised UnboundLocalError: cannot access local
+[roman     ] PASS  106.9 tok/s    3.7s  ok
+
+B_rx6700-s51: 4/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-B_rx6700-s51.tsv

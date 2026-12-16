@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	81.64298516127946	190	stop	54	0.2	extended	off	
+merge	PASS	ok	113.03636986155502	208	stop	54	0.2	extended	off	
+palindrome	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	110.86463950911231	700	length	54	0.2	extended	off	
+balanced	FAIL	"is_balanced(""([]{})"") raised KeyError: '['"	111.32982067478969	120	stop	54	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	103.90111713072311	296	stop	54	0.2	extended	off	
+bsearch	PASS	ok	120.17172859055577	114	stop	54	0.2	extended	off	
+flatten	FAIL	flatten([1,[2,[3,[4]]]]) raised RecursionError: maximum recursion depth exceeded	92.29289074688097	312	stop	54	0.2	extended	off	
+roman	FAIL	to_roman(1994) -> 'MCMCAIIII', want 'MCMXCIV'	101.31124873723283	700	length	54	0.2	extended	off	

@@ -1,0 +1,11 @@
+[email     ] PASS  125.9 tok/s    1.1s  ok
+[merge     ] PASS  120.4 tok/s    1.7s  ok
+[palindrome] FAIL  122.0 tok/s    2.4s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] PASS  124.5 tok/s    1.3s  ok
+[lru       ] PASS  121.2 tok/s    2.3s  ok
+[bsearch   ] PASS  129.8 tok/s    1.4s  ok
+[flatten   ] PASS  121.7 tok/s    1.0s  ok
+[roman     ] PASS  115.3 tok/s    3.0s  ok
+
+A_stock-s53: 7/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-A_stock-s53.tsv

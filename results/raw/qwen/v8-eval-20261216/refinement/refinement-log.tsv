@@ -1,0 +1,19 @@
+step	file	effort	finish	pred_n	tok_s	elapsed_s	applied	result
+1_kinematics_no_think	src/core/EngineKinematics.ts	off	stop	3779		40.4	no	left axis bug and added undefined var; discarded
+2_kinematics_reason	src/core/EngineKinematics.ts	medium	stop	3467	112.3	36.3	yes	corrected Y-Z bank axes; rod length invariant
+3_test_rewrite	src/core/EngineKinematics.test.ts	medium	stop	2813	108.7	32.8	yes	11/12 tests pass
+4_test_fix_a	src/core/EngineKinematics.test.ts	low	stop	2813	115.3	28.2	yes	no effective change
+5_test_fix_b	src/core/EngineKinematics.test.ts	medium	stop	2815	116.2	27.9	yes	wrap-around duration failure
+6_test_fix_c	src/core/EngineKinematics.test.ts	medium	stop	2984	112.3	30.1	yes	est assertion failure
+7_test_fix_d	src/core/EngineKinematics.test.ts	low	stop	2715	117.3	27.8	yes	12/12 tests pass
+8_engine_block	src/components/EngineBlock.ts	medium	stop	3475	110.3	36.4	yes	Y-Z bank groups; heads/covers added; clipping
+9_main_assembly	src/main.ts	medium	stop	4167	110.4	43.3	yes	per-cylinder x offsets; smooth exploded factor; valve phase
+10_scene_camera	src/scene/SceneManager.ts + CameraController.ts	medium	stop	3393	109.7	35.4	yes	localClippingEnabled; framing/lighting
+11_controls	src/controls/EngineControls.ts	medium	stop	5347	108.9	54.0	yes	cylinder focus options, opacity, audio, recording
+12_controls_compile_fix	src/controls/EngineControls.ts	low	stop	5351	116.3	52.8	yes	replaced nonexistent isRunning()
+13_combustion	src/effects/CombustionEffect.ts	medium	stop	1982	109.4	21.3	yes	per-cylinder points and chamber positions
+14_combustion_compile_fix	src/effects/CombustionEffect.ts	low	stop	1971	124.5	18.9	yes	local geometry/material/points; cyl axis id fix
+15_main_opacity_patch	src/main.ts	low	stop	4184	117.3	41.0	yes	wired blockOpacity slider
+16_hud_focus_patch	src/ui/EngineHUD.ts	low	stop	3652	116.3	35.9	yes	dispatch change event on diagram click
+17_kinematics_docs	src/core/EngineKinematics.ts	low	stop	3647	117.1	35.9	yes	added SPEC reference-variable mapping comment
+18_main_timed_explode	src/main.ts	low	stop	4273	114.3	42.6	yes	time-based exploded factor using exp(-8*dt)

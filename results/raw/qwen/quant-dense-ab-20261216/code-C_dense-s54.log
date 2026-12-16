@@ -1,0 +1,11 @@
+[email     ] PASS   81.6 tok/s    2.9s  ok
+[merge     ] PASS  113.0 tok/s    2.4s  ok
+[palindrome] FAIL  110.9 tok/s    6.9s  compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)
+[balanced  ] FAIL  111.3 tok/s    1.7s  is_balanced("([]{})") raised KeyError: '['
+[lru       ] FAIL  103.9 tok/s    3.5s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  120.2 tok/s    1.6s  ok
+[flatten   ] FAIL   92.3 tok/s    3.9s  flatten([1,[2,[3,[4]]]]) raised RecursionError: maximum recursion dept
+[roman     ] FAIL  101.3 tok/s    7.6s  to_roman(1994) -> 'MCMCAIIII', want 'MCMXCIV'
+
+C_dense-s54: 3/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-C_dense-s54.tsv

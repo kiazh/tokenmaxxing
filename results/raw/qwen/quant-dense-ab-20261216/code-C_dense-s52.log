@@ -1,0 +1,11 @@
+[email     ] PASS   92.8 tok/s    2.0s  ok
+[merge     ] PASS  110.7 tok/s    3.3s  ok
+[palindrome] FAIL  107.7 tok/s    7.1s  lps("babad") in ("bab","aba") -> False, want True
+[balanced  ] PASS  113.8 tok/s    1.6s  ok
+[lru       ] FAIL  114.4 tok/s    5.3s  c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2)
+[bsearch   ] PASS  111.0 tok/s    2.6s  ok
+[flatten   ] FAIL   98.7 tok/s    5.9s  flatten([1,[2,[3,[4]]]]) raised RecursionError: maximum recursion dept
+[roman     ] PASS   94.8 tok/s    8.0s  ok
+
+C_dense-s52: 5/8 code tasks pass
+wrote C:\Users\kiash\inkling-500k\results\raw\qwen\quant-dense-ab-20261216\code-C_dense-s52.tsv

@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	93.57438487559493	700	length	51	0.2	extended	off	
+merge	PASS	ok	103.36620739418632	364	stop	51	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	99.41038235514603	489	stop	51	0.2	extended	off	
+balanced	FAIL	"is_balanced(""([]{})"") -> False, want True"	109.51949383316106	259	stop	51	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised AttributeError: 'collections.OrderedDict' object has no attribute 'move_to_front'	111.32253557748963	421	stop	51	0.2	extended	off	
+bsearch	PASS	ok	111.88615112314149	167	stop	51	0.2	extended	off	
+flatten	FAIL	flatten([1,[2,[3,[4]]]]) raised UnboundLocalError: cannot access local variable 'result' where it is not associated with a value	96.32656965806059	146	stop	51	0.2	extended	off	
+roman	PASS	ok	106.9104355374211	328	stop	51	0.2	extended	off	

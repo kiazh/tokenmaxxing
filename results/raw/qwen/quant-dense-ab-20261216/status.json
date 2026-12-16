@@ -1,0 +1,288 @@
+{
+  "started": "2026-12-16T18:09:12.8876505-05:00",
+  "arms": [
+    {
+      "started": "2026-12-16T18:09:30.8672010-05:00",
+      "ctx": 250112,
+      "pid": 19664,
+      "arm": "A_stock",
+      "finished": "2026-12-16T18:10:47.1471016-05:00",
+      "model": "E:\\models-ablit\\stock\\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf"
+    },
+    {
+      "started": "2026-12-16T18:11:10.4186266-05:00",
+      "ctx": 250112,
+      "pid": 20320,
+      "arm": "B_rx6700",
+      "finished": "2026-12-16T18:13:43.0496802-05:00",
+      "model": "E:\\models-ablit\\custom\\IQ1_S-rx6700\\Qwen4-35B-A3B-IQ1_S-RX6700-00001-of-00003.gguf"
+    },
+    {
+      "started": "2026-12-16T18:14:06.0256922-05:00",
+      "ctx": 250112,
+      "pid": 11716,
+      "arm": "C_dense",
+      "finished": "2026-12-16T18:16:47.7197517-05:00",
+      "model": "E:\\models-ablit\\custom\\IQ1_S-rx6700-dense\\Qwen4-35B-A3B-UD-IQ1_S-RX6700DENSE.gguf"
+    }
+  ],
+  "speed": [
+    {
+      "arm": "A_stock",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 103.03,
+      "predicted_n": 397,
+      "prompt_n": 58,
+      "prompt_tps": 67.75,
+      "draft_accepted": 274,
+      "draft_n": 366,
+      "acceptance": 0.7486,
+      "wall_s": 4.71,
+      "content_len": 1371
+    },
+    {
+      "arm": "A_stock",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 111.34,
+      "predicted_n": 397,
+      "prompt_n": 4,
+      "prompt_tps": 59.18,
+      "draft_accepted": 274,
+      "draft_n": 366,
+      "acceptance": 0.7486,
+      "wall_s": 3.66,
+      "content_len": 1371
+    },
+    {
+      "arm": "A_stock",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 109.91,
+      "predicted_n": 313,
+      "prompt_n": 47,
+      "prompt_tps": 101.07,
+      "draft_accepted": 220,
+      "draft_n": 279,
+      "acceptance": 0.7885,
+      "wall_s": 3.31,
+      "content_len": 1377
+    },
+    {
+      "arm": "A_stock",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 62.32,
+      "predicted_n": 391,
+      "prompt_n": 30,
+      "prompt_tps": 88.99,
+      "draft_accepted": 181,
+      "draft_n": 630,
+      "acceptance": 0.2873,
+      "wall_s": 6.62,
+      "content_len": 1789
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 100.3,
+      "predicted_n": 500,
+      "prompt_n": 58,
+      "prompt_tps": 69.47,
+      "draft_accepted": 342,
+      "draft_n": 471,
+      "acceptance": 0.7261,
+      "wall_s": 5.81,
+      "content_len": 1745
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 105.97,
+      "predicted_n": 500,
+      "prompt_n": 4,
+      "prompt_tps": 54.39,
+      "draft_accepted": 342,
+      "draft_n": 471,
+      "acceptance": 0.7261,
+      "wall_s": 4.82,
+      "content_len": 1745
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 101.12,
+      "predicted_n": 400,
+      "prompt_n": 47,
+      "prompt_tps": 106.67,
+      "draft_accepted": 272,
+      "draft_n": 380,
+      "acceptance": 0.7158,
+      "wall_s": 4.39,
+      "content_len": 1672
+    },
+    {
+      "arm": "B_rx6700",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 52.06,
+      "predicted_n": 400,
+      "prompt_n": 30,
+      "prompt_tps": 87.17,
+      "draft_accepted": 143,
+      "draft_n": 765,
+      "acceptance": 0.1869,
+      "wall_s": 8.03,
+      "content_len": 1790
+    },
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 1,
+      "tok_s": 96.34,
+      "predicted_n": 500,
+      "prompt_n": 58,
+      "prompt_tps": 70.52,
+      "draft_accepted": 335,
+      "draft_n": 490,
+      "acceptance": 0.6837,
+      "wall_s": 6.01,
+      "content_len": 1580
+    },
+    {
+      "arm": "C_dense",
+      "task": "duration_code",
+      "run": 2,
+      "tok_s": 101.44,
+      "predicted_n": 500,
+      "prompt_n": 4,
+      "prompt_tps": 55.27,
+      "draft_accepted": 335,
+      "draft_n": 490,
+      "acceptance": 0.6837,
+      "wall_s": 5.03,
+      "content_len": 1580
+    },
+    {
+      "arm": "C_dense",
+      "task": "limiter_code",
+      "run": 1,
+      "tok_s": 96.84,
+      "predicted_n": 400,
+      "prompt_n": 47,
+      "prompt_tps": 109.43,
+      "draft_accepted": 267,
+      "draft_n": 394,
+      "acceptance": 0.6777,
+      "wall_s": 4.55,
+      "content_len": 1717
+    },
+    {
+      "arm": "C_dense",
+      "task": "story_lighthouse",
+      "run": 1,
+      "tok_s": 57.67,
+      "predicted_n": 386,
+      "prompt_n": 30,
+      "prompt_tps": 87.48,
+      "draft_accepted": 164,
+      "draft_n": 663,
+      "acceptance": 0.2474,
+      "wall_s": 7.05,
+      "content_len": 1714
+    }
+  ],
+  "gate": [
+    {
+      "arm": "A_stock",
+      "seed": "51",
+      "exit": 1,
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "arm": "A_stock",
+      "seed": "52",
+      "exit": 1,
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "arm": "A_stock",
+      "seed": "53",
+      "exit": 1,
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "arm": "A_stock",
+      "seed": "54",
+      "exit": 1,
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "arm": "B_rx6700",
+      "seed": "51",
+      "exit": 1,
+      "passed": 4,
+      "total": 8
+    },
+    {
+      "arm": "B_rx6700",
+      "seed": "52",
+      "exit": 1,
+      "passed": 2,
+      "total": 8
+    },
+    {
+      "arm": "B_rx6700",
+      "seed": "53",
+      "exit": 1,
+      "passed": 2,
+      "total": 8
+    },
+    {
+      "arm": "B_rx6700",
+      "seed": "54",
+      "exit": 1,
+      "passed": 7,
+      "total": 8
+    },
+    {
+      "arm": "C_dense",
+      "seed": "51",
+      "exit": 1,
+      "passed": 3,
+      "total": 8
+    },
+    {
+      "arm": "C_dense",
+      "seed": "52",
+      "exit": 1,
+      "passed": 5,
+      "total": 8
+    },
+    {
+      "arm": "C_dense",
+      "seed": "53",
+      "exit": 1,
+      "passed": 5,
+      "total": 8
+    },
+    {
+      "arm": "C_dense",
+      "seed": "54",
+      "exit": 1,
+      "passed": 3,
+      "total": 8
+    }
+  ],
+  "error": null,
+  "live_pid": 14900,
+  "finished": "2026-12-16T18:17:01.0247629-05:00"
+}
