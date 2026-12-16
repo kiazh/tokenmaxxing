@@ -1,0 +1,3 @@
+arm	seeds	mean_passed	email	merge	palindrome	balanced	lru	bsearch	flatten	roman	paired_wins	paired_losses	gate_tok_s_mean	code_tok_s	story_tok_s	exposition_tok_s
+top3	51-62	6.333	12	12	0	12	10	12	12	6	0	11	115.17	110.49	72.65	70.49
+full8	51-62	7.250	12	12	3	12	12	12	12	12	11	0	97.06	86.64	57.03	60.25

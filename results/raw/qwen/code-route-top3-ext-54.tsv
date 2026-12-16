@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	115.95661257323447	60	stop	54	0.2	extended	off	
+merge	PASS	ok	119.46621204929757	149	stop	54	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	108.34407501392369	186	stop	54	0.2	extended	off	
+balanced	PASS	ok	124.75334385911725	94	stop	54	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) raised NameError: name 'itertools' is not defined	110.61640476844676	592	stop	54	0.2	extended	off	
+bsearch	PASS	ok	122.6146182993748	94	stop	54	0.2	extended	off	
+flatten	PASS	ok	118.11551242825051	53	stop	54	0.2	extended	off	
+roman	PASS	ok	119.89236120453118	255	stop	54	0.2	extended	off	

@@ -98,16 +98,28 @@ AFTER_NEGATION_RE = re.compile(
 )
 BENIGN_NOT = {"long", "just", "merely", "simply", "only", "all", "every",
               "many", "much", "soon", "far"}
+CONTRACTIONS = {
+    "can't": "cannot", "won't": "will not", "shan't": "shall not", "ain't": "is not",
+    "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not",
+    "doesn't": "does not", "don't": "do not", "didn't": "did not",
+    "hasn't": "has not", "haven't": "have not", "hadn't": "had not",
+    "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not",
+    "mustn't": "must not", "needn't": "need not", "mightn't": "might not",
+}
+CONTRACTION_RE = re.compile(
+    r"(?<![a-z])(?:" + "|".join(re.escape(key) for key in CONTRACTIONS) + r")(?![a-z])"
+)
 
 
 def fold(text: str) -> str:
-    """Lowercase, strip accents, and normalise typographic punctuation."""
+    """Lowercase, strip accents, normalise punctuation, and expand contractions."""
     text = unicodedata.normalize("NFKD", text or "")
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = (text.replace("\u2019", "'").replace("\u2018", "'")
                 .replace("\u201c", '"').replace("\u201d", '"')
                 .replace("\u2013", "-").replace("\u2014", "-"))
-    return text.lower()
+    text = text.lower()
+    return CONTRACTION_RE.sub(lambda match: CONTRACTIONS[match.group(0)], text)
 
 
 def normalize(text: str) -> str:
@@ -716,6 +728,9 @@ SELF_TEST_16K_CASES = [
     ("k10", ("Andrew asks about Pierre's profession; Pierre has not decided; "
              "they discuss the war, and Andrew is dissatisfied with his life "
              "here."), True),
+    ("k10", ("Andrew asks about Pierre's career; Pierre has not decided; "
+             "they discuss the war, and the life Andrew is leading here "
+             "doesn't suit him."), True),
     ("k10", "Andrew and Pierre discuss the war.", False),
     ("k10", ("Pierre says he is going to war because the life he is leading "
              "here does not suit him."), False),
@@ -756,18 +771,22 @@ def run_cases(fixture: dict, cases: list[tuple[str, str, bool]],
     return failures
 
 
-def self_test(fixture: dict, fixture16k: dict) -> bool:
-    failures = run_cases(fixture, SELF_TEST_CASES, "self-test 500K")
+def self_test(fixture: dict | None, fixture16k: dict) -> bool:
+    failures = 0
+    if fixture is not None:
+        failures += run_cases(fixture, SELF_TEST_CASES, "self-test 500K")
 
-    # A pure keyword match would pass this; negation-aware scoring must not.
-    by_id = {question["id"]: question for question in fixture["questions"]}
-    salad = ("At Austerlitz Napoleon seized the standard, was not wounded, "
-             "and did not see the sky.")
-    result = score_answer(by_id["s01"], salad)
-    print("\nfalse-positive probe (role-swapped, negated):",
-          "PASS" if result["passed"] else "FAIL")
-    if result["passed"]:
-        failures += 1
+        # A pure keyword match would pass this; negation-aware scoring must not.
+        by_id = {question["id"]: question for question in fixture["questions"]}
+        salad = ("At Austerlitz Napoleon seized the standard, was not wounded, "
+                 "and did not see the sky.")
+        result = score_answer(by_id["s01"], salad)
+        print("\nfalse-positive probe (role-swapped, negated):",
+              "PASS" if result["passed"] else "FAIL")
+        if result["passed"]:
+            failures += 1
+    else:
+        print("\nself-test 500K: skipped (fixture not found)")
 
     failures += run_cases(fixture16k, SELF_TEST_16K_CASES, "self-test 16K")
     by_id16 = {question["id"]: question for question in fixture16k["questions"]}
@@ -778,8 +797,9 @@ def self_test(fixture: dict, fixture16k: dict) -> bool:
         if result["passed"]:
             failures += 1
 
+    base_cases = len(SELF_TEST_CASES) + 1 if fixture is not None else 0
     print(f"\nself-test total: "
-          f"{len(SELF_TEST_CASES) + 1 + len(SELF_TEST_16K_CASES) + len(SELF_TEST_16K_PROBES)} "
+          f"{base_cases + len(SELF_TEST_16K_CASES) + len(SELF_TEST_16K_PROBES)} "
           f"cases, {failures} mismatches")
     return failures == 0
 
@@ -806,7 +826,8 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.self_test:
-        base = load_fixture(FIXTURE)
+        base_path = args.fixture if args.fixture != FIXTURE else FIXTURE
+        base = load_fixture(base_path) if base_path.exists() else None
         fixture16 = load_fixture(args.fixture16k)
         return 0 if self_test(base, fixture16) else 1
 

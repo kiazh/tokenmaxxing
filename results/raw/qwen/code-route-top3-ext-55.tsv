@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	117.14205161397922	60	stop	55	0.2	extended	off	
+merge	PASS	ok	117.25841492812714	198	stop	55	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"	111.66080637332537	442	stop	55	0.2	extended	off	
+balanced	PASS	ok	103.5688546032085	98	stop	55	0.2	extended	off	
+lru	PASS	ok	117.86740393976906	174	stop	55	0.2	extended	off	
+bsearch	PASS	ok	124.44318365806761	94	stop	55	0.2	extended	off	
+flatten	PASS	ok	119.49682644005165	53	stop	55	0.2	extended	off	
+roman	PASS	ok	119.35179338940839	256	stop	55	0.2	extended	off	
