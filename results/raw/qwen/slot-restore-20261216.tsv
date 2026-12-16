@@ -1,0 +1,9 @@
+stage	run	wall_s	restore_ms	n_tokens	n_bytes	note
+pre_batched	1	6.19	6151.953	249445	2116789460	old buffered per-tensor llama_io_read_file restore; 181 tensors; file_read 5680.9ms
+pre_batched	2	6.37	6332.726	249445	2116789460	second restore same server
+direct_io_attempt	1	153.66	153619.824	249445	2116789460	GGML_SLOT_DIRECT_IO=1 rejected (file_read 152728ms)
+direct_io_attempt	2	153.28	153242.127	249445	2116789460	second direct attempt rejected
+batched	1	1.59	1589.296	249445	2116789460	state read once into host buffer + llama_io_read_host batched tensor_set_n
+batched	2	1.47	1472.744	249445	2116789460	recent1860 probe after restore: answer 13033 PASS
+live_final	1	1.469	1445.593	249445	2116789460	live server final binary
+live_final	2	1.253	1249.020	249445	2116789460	live server final binary

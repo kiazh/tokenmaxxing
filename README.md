@@ -36,9 +36,9 @@ eight executable tasks.
 | Full-expert reference (`-TopR 0`) | **86.6** code; **57.0** story; **60.3** essay | 75.7% code / 38.3% story / 43.5% essay | Same-session conditional-clone binary, temperature 0.2, depth 3 code / 2 prose; gate 7.25/8 |
 | Decode @249K filled (final hybrid) | **90.7 mean** (88.9 / 92.6) | 334/493 drafted | Rebuilt slot (249,445 tokens) + 1,580 replay tokens; qa3 500-token RingBuffer prompt, depth 3, temp 0.2, seed 7; 2 repeats. Historical full-expert row-list was 77.4–78.7 (dense-mask 72.2–73.1). |
 | Prefill | **~675–770 tok/s flat**; 32.9K in 43 s; final cold fill **249,438 tokens in 318.6 s (783 tok/s avg)** | — | QSA kv_rows prefill + PLE conv direct |
-| TTFT after restart @249K | **6.1 s slot restore + 2.6–3.1 s replay** | — | Rebuilt `slots/deep249k.bin` on final hybrid (249,445 tokens); 1,562–1,580 tokens replayed; old slot archived as `deep249k-oldstack-20261213.bin`. Configuration-locked to final stack. |
+| TTFT after restart @249K | **1.25-1.59 s slot restore + 2.6-3.1 s replay** | - | Batched host-memory slot load (`llama_io_read_host`) cut restore from 6.08-6.22 s across 17 restores; rebuilt `slots/deep249k.bin` (249,445 tokens); 1,562-1,580 tokens replayed; old slot archived as `deep249k-oldstack-20261213.bin`; recent-1860 answer 13033 verified after restore. Configuration-locked to final stack. |
 | Quality gate (recorded answers / fixtures) | 16K QA **10/10** at top_k 1024 and 2048 after scorer correction (recorded answers); 100K multi-needle 3/3; 249K adversarial needles 1/3 at 512 and 1024 on one older fixture | — | `qa-topk1024.tsv`, `qa-topk2048.tsv`, `needle-qa.tsv`; final hybrid 16K QA not re-run |
-| Deep retrieval @249K (final hybrid, rebuilt slot) | Single needles **7/9** (fail at ~3% and ~10%; pass 20%–98%); recent `dequeue_1860` = 13033 pass; combined 10/50/90 question lists all three correct values (1343, 6663, 11983) but ignores the comma-only format and truncates at 192 tokens | — | Code-library fixture; `deep-final-20261216.tsv`, `deep-followup-20261216.tsv` |
+| Deep retrieval @249K (final hybrid, rebuilt slot) | Single needles **7/9** (fail at ~3% and ~10%; pass 20%-98%); recent `dequeue_1860` = 13033 pass; combined 10/50/90 lists all three correct values (1343, 6663, 11983) but ignores comma-only format and truncates at 192 tokens; explicit "not another module's definition" wording recovered 190=1343, and a quote prompt returned 57's signature with limit=412 | — | Code-library fixture; `deep-final-20261216.tsv`, `deep-followup-20261216.tsv`, `deep-query-20261216.tsv` |
 
 Table 2 is the historical decode-step decomposition on the full-expert reference
 (fresh code prompt, depth 3, 4-row verify), measured with env-gated host timers
@@ -91,7 +91,7 @@ setting for prose-only use (`"speculative_n_max": 2`, no restart).
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use); historical full-expert mean accepted length **3.27 code / 1.96 prose**, varies by prompt/run; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense→sparse above ~16K filled; recorded 16K QA 10/10 at 1024 and 2048 after scorer correction; fused gather+score indexer (exact scores, −93% indexer traffic at 250K) |
 | Sampling | Temperature clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05`; dense penalty-count mirror in the CPU sampler (`GGML_SMPL_NO_PEN_DENSE=1` restores the map path) |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` at `19e9679cc` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), conditional sampler clone (`b472516e4`), dense penalty counts (`19e9679cc`), env-gated phase timers and FA tuning trace |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` at `4b9f7e346` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), conditional sampler clone (`b472516e4`), dense penalty counts (`19e9679cc`), batched slot restore (`4b9f7e346`), env-gated phase timers and FA tuning trace |
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
 The 150 tok/s single-stream target is not met; Section 7 discusses the remaining terms.
@@ -106,7 +106,7 @@ only 10 of 40 layers are attention layers; the PLE n-gram table is mmap'd on
 CPU (~72 bytes/token); gated-delta-net layers carry fixed 71 MiB recurrent
 state. Context is therefore a capacity problem more than a pure bandwidth
 problem: the final hybrid measured 90.7 tok/s at 249K filled on the qa3
-prompt (§3.3), with the rebuilt slot restoring in 6.1 s plus ~2.6-3.1 s replay.
+prompt (§3.3), with the rebuilt slot restoring in 1.25-1.59 s plus ~2.6-3.1 s replay.
 
 ### 3.2 Expert streaming (moe-cache)
 
@@ -210,26 +210,32 @@ projects below DFlash2 here (see `docs/methodology.md`).
 Cold prefill is linear (§3.3). For fast first response at 249K filled, a
 prebuilt checkpoint (`slots/deep249k.bin`, 2.12 GB) rebuilt on the final
 hybrid stack now holds 249,445 tokens (2,116,789,460 bytes) and restores in
-**6.08–6.22 s** across 17 restores. On the first matching request the server
-replays from the latest usable context checkpoint (**2.60–3.14 s for
-1,562–1,580 tokens**, prompt_n 1,562–1,580) instead of re-filling. The old
-slot is archived as `slots/deep249k-oldstack-20261213.bin`; it also restored
-under the final binary (7.16 s, 249,492 tokens) but is not used for
-measurements. Two conditions apply: the request token prefix must match the
-saved slot's tokens (chat template included), and the server configuration
-must be identical (KV type / window / binary / speculative depth / routing
-stack), otherwise restore fails cleanly with HTTP 400. My 2026-12-14 fix
-restores the server's LoRA config with the slot, so the shipped `--lora`
-adapter no longer clears the restored cache. Checkpoint thinning (PR #34101
-port) keeps multi-turn slots compact: 12-turn/24K-token chat went from 31 to
-14 checkpoints, slot file 2.43 → 1.22 GiB, save 1.93 → 1.12 s
-(`ckpt-thin-20261214.tsv`).
+**1.25–1.59 s** (four measurements: test 1.59/1.47 s, live 1.47/1.25 s).
+Before the restore optimization it took 6.08–6.22 s across 17 restores;
+profiling showed 5.7 s in per-read file I/O and only 0.27 s in Vulkan tensor
+writes across 181 tensors. `state_seq_load_file` now reads the payload once
+into a host buffer and applies it via `llama_io_read_host`, which batches
+tensor writes with `ggml_backend_tensor_set_n` (fork `4b9f7e346`). Direct
+unbuffered I/O was tested and rejected at 153 s. On the first matching request
+the server replays from the latest usable context checkpoint (**2.60–3.14 s
+for 1,562–1,580 tokens**, prompt_n 1,562–1,580) instead of re-filling; after
+restore the recent-context question returned 13033 correctly. The old slot is
+archived as `slots/deep249k-oldstack-20261213.bin`; it also restored under the
+final binary (7.16 s, 249,492 tokens) but is not used for measurements. Two
+conditions apply: the request token prefix must match the saved slot's tokens
+(chat template included), and the server configuration must be identical (KV
+type / window / binary / speculative depth / routing stack), otherwise restore
+fails cleanly with HTTP 400. My 2026-12-14 fix restores the server's LoRA
+config with the slot, so the shipped `--lora` adapter no longer clears the
+restored cache. Checkpoint thinning (PR #34101 port) keeps multi-turn slots
+compact: 12-turn/24K-token chat went from 31 to 14 checkpoints, slot file
+2.43 → 1.22 GiB, save 1.93 → 1.12 s (`ckpt-thin-20261214.tsv`).
 
 ### 3.6 Host-path fixes found by phase timers
 
 Env-gated phase timers (`GGML_SPEC_TIMING`, `GGML_CTX_TIMING`,
 `GGML_SCHED_TIMING`, `GGML_SRV_TIMING`, `GGML_VK_*_TIMING`) attribute step
-cost before kernel work. Five fixes came from that attribution, in order:
+cost before kernel work. Six fixes came from that attribution, in order:
 
 1. **LoRA re-copy.** Adapter tensors inherited the streamed experts' host
    buffer type, so the scheduler re-copied 68 MB host→device every graph.
@@ -258,6 +264,12 @@ cost before kernel work. Five fixes came from that attribution, in order:
    output hashes on all 12 runs: code **+8.8%**, story **+6.6%**, exposition
    **+5.9%**; `accept`/`sample` timer 2.6–2.8 ms → **1.0–1.1 ms** per step.
    Artifact: `dense-penalty-frugal-ab.tsv`.
+6. **Batched slot restore** (fork `4b9f7e346`). Slot restore read the state
+   file through per-read file I/O and applied 181 tensors one at a time.
+   Reading the payload once into host memory and using `llama_io_read_host`
+   cut 249K restore from **6.08–6.22 s to 1.25–1.59 s**; restored recent
+   context still answered 13033. Direct/unbuffered I/O was 153 s and rejected.
+   Artifacts: `slot-restore-20261216.tsv`, `deep-final-20261216/`.
 
 Kernel fixes that predate the timers: bit-exact 1×N IQ1_S `mul_mat_vec_id`
 (0 ULP, +3–4%), a 16-column path fixing the 8-row Vulkan cliff (47.6 → 79.3
@@ -513,9 +525,12 @@ and ~10% depth) by returning another module's limit, while passing from
 ~20% through ~98%; recent-context `dequeue_1860` = 13033 passed; and the
 combined 10/50/90 question listed all three correct values but ignored the
 requested comma-only format and truncated at 192 tokens while verifying.
-The 700-token code and 182/400-token prose probes are short-prompt rates
-with the window allocated, not broad-workload averages or evidence of
-sustained deep-context quality.
+Query wording shifts the early misses: "not another module's definition"
+recovered `dequeue_190` = 1343, and a quote-the-signature prompt returned
+`dequeue_57` with `limit=412`, while a plain single-value question still
+returned another module's value. The 700-token code and 182/400-token prose
+probes are short-prompt rates with the window allocated, not broad-workload
+averages or evidence of sustained deep-context quality.
 
 ## Companion documents
 

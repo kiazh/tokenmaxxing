@@ -1,0 +1,5 @@
+The user is asking me to locate `dequeue_57` and quote its full definition signature line exactly as written. Looking at the code, I can see:
+
+```python
+# utilities module 57: queue helpers
+def dequeue_57(buf, limit=412):
