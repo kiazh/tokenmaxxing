@@ -1,0 +1,5 @@
+arm	binary	carry	workload	tok/s	ms_per_tok	acc	mean_len	note
+cy-off1	carrybuild	off	code d3 NP500	87.95	11.37	346/457	3.26	task162 eval (2nd gen)
+cy-on1	carrybuild	on	code d3 NP500	67.52	14.81	311/561	2.65	
+cy-off2	carrybuild	off	code d3 NP500	88.32	11.32	346/457	3.26	repeat
+cy-on2	carrybuild	on	code d3 NP500	67.62	14.79	311/561	2.65	repeat
