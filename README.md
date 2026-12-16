@@ -91,7 +91,7 @@ setting for prose-only use (`"speculative_n_max": 2`, no restart).
 | Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use); historical full-expert mean accepted length **3.27 code / 1.96 prose**, varies by prompt/run; MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense→sparse above ~16K filled; recorded 16K QA 10/10 at 1024 and 2048 after scorer correction; fused gather+score indexer (exact scores, −93% indexer traffic at 250K) |
 | Sampling | Temperature clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05`; dense penalty-count mirror in the CPU sampler (`GGML_SMPL_NO_PEN_DENSE=1` restores the map path) |
-| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` at `f984d0e20` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), conditional sampler clone (`b472516e4`), dense penalty counts (`19e9679cc`), batched slot restore (`4b9f7e346`), batched slot save (`f984d0e20`), env-gated phase timers and FA tuning trace |
+| Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` at `5a335f305` (in `llama-fuse/`), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port), conditional sampler clone (`b472516e4`), dense penalty counts (`19e9679cc`), batched slot restore (`4b9f7e346`), batched slot save (`f984d0e20`), fast penalty apply (`5a335f305`), env-gated phase timers and FA tuning trace |
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
 The 150 tok/s single-stream target is not met; Section 7 discusses the remaining terms.
@@ -241,7 +241,7 @@ compact: 12-turn/24K-token chat went from 31 to 14 checkpoints, slot file
 
 Env-gated phase timers (`GGML_SPEC_TIMING`, `GGML_CTX_TIMING`,
 `GGML_SCHED_TIMING`, `GGML_SRV_TIMING`, `GGML_VK_*_TIMING`) attribute step
-cost before kernel work. Seven fixes came from that attribution, in order:
+cost before kernel work. Eight fixes came from that attribution, in order:
 
 1. **LoRA re-copy.** Adapter tensors inherited the streamed experts' host
    buffer type, so the scheduler re-copied 68 MB host→device every graph.
@@ -287,6 +287,16 @@ cost before kernel work. Seven fixes came from that attribution, in order:
    slot restored in 1.345 s and passed the recent-1860 = 13033 probe.
    Artifacts: `deep-final-20261216/save-opt-status.json`,
    `save-opt-probe.jsonl`.
+8. **Fast penalty apply** (fork `5a335f305`). `llama_sampler_penalties_apply`
+   still scanned all 248,320 candidates even though only the active
+   `token_count` keys are penalized. When the candidate array is the full
+   vocabulary in token-id order (verified at every touched id, with the old
+   path as fallback and `GGML_SMPL_NO_PEN_FAST=1` kill switch), apply penalties
+   directly at those indices. Same-session old/new/old/new A/B, stock model:
+   duration code **109.35 -> 111.94 tok/s (+2.4%)**, limiter **111.65 -> 115.48
+   (+3.4%)**, lighthouse story **63.89 -> 66.03 (+3.3%)**; all five probe
+   outputs SHA-256 identical; `test-sampling` passes. Artifact:
+   `results/raw/qwen/sampler-fast-ab-20261216/`.
 
 Kernel fixes that predate the timers: bit-exact 1×N IQ1_S `mul_mat_vec_id`
 (0 ULP, +3–4%), a 16-column path fixing the 8-row Vulkan cliff (47.6 → 79.3
@@ -463,7 +473,8 @@ Workload tuning (short-prompt probes, 250,112-token window allocated):
 
 | Workload | Settings | Expected |
 |---|---|---|
-| Code generation/editing | `-Frugal` default (depth 3; 700-token natural run measured 107.5 tok/s) | ~107 tok/s in the final live probe |
+| Code generation/editing | `-Frugal` default (depth 3; 700-token natural run measured 107.5 tok/s before fast penalties) | ~110-112 tok/s in same-session A/B |
+| Sampler fast-path A/B (2026-12-16) | old vs new binary, stock model, 3 prompts | duration code **111.94** (old 109.35, +2.4%); limiter **115.48** (old 111.65, +3.4%); story **66.03** (old 63.89, +3.3%); output hashes identical |
 | Prose / chat writing | per-request `"speculative_n_max": 2` (no restart); story and essay at 75.6-76.5 tok/s temp 0.2 | ~75-77 tok/s; greedy story 73.2 tok/s |
 | Uniform top-3 (speed opt-in, lower quality) | `-Frugal -MoeLayerTopR ''` | ~119 code / 76 prose on dense sampler; gate 6.33/8 |
 | Full-8 quality reference | `-Frugal -TopR 0` | 86.6 code / 57-60 prose; gate 7.25/8 |
