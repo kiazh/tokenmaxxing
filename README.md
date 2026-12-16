@@ -5,13 +5,13 @@ RX 6700 (10,224 MiB), i7-11700KF, 32 GiB RAM, Windows + Vulkan — with the desk
 Every number below is measured on this box (Parsec on, desktop loaded unless noted); raw
 artifacts in `results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
 
-## Results (2026-12-14, shipping configuration)
+## Results (shipping configuration, updated 2026-12-15)
 
 | Workload | tok/s | Draft acceptance | Notes |
 |---|---:|---:|---|
 | From-scratch code, sustained 400 tok | **85-93** | ~85% (mean len ~3.7) | DFlash2 attn_mix depth 3 |
 | Executable code gate (8 tasks) | **7-8/8**, tasks 89-100 (mean 95.1) | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coinflip |
-| Prose (400 tok, depth 3 / per-request depth 2) | **53-65** | ~30-33% | Acceptance is the gap, not the hardware; `speculative_n_max` per request |
+| Prose (400 tok, temp 0.2, depth 3 / depth 2) | **54.4-54.8 @ d3**, **60.9-61.0 @ d2** (2026-12-15, 2 runs each) | 32% @ d3, 45% @ d2 | Prose prefers depth 2; code prefers depth 3 (83.7 vs 79.7). The 4th verify row is nearly free on code and ~11% of the step on prose. Acceptance is the gap, not the hardware |
 | Decode @249K filled | **78.0** (77.4/78.7 repeats; 72.7 dense-mask on same prompt, **+7.3%**) | 341→347/456 drafted | True-deep 500-token prompt via restored prefix; QSA row-list decode (`deep-decode-rows-20261214.tsv`) |
 | Prefill (kv_rows + PLE conv direct) | **~675-770 tok/s flat**; 32.9K in 43s (42.7s post-PLE-conv), **249K cold fill 370s** | - | Was quadratic (~92 min projected) before the kv_rows fix; 397s at the older ub1024 config |
 | TTFT after restart @249K | **6.1s slot restore + 3.1-3.5s checkpoint replay** (prebuilt `slots/deep249k.bin`) | - | 1,562-1,587 tokens replayed from latest usable checkpoint vs 350s fresh prefill; requires matching token prefix + LoRA config (restore fix 2026-12-14) |
@@ -28,6 +28,38 @@ Prose-heavy use: DFlash depth is the knob - depth 2 measures ~65 prose / ~86 gat
 depth 3 (shipping) ~61 prose / ~101 gate, depth 5+ bleeds prose (43-47). Probability
 truncation does not substitute: it raises acceptance rate but loses tokens/step at the
 same rate - measured neutral-negative on prose.
+
+### Decode step budget, measured 2026-12-15
+
+Env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`) now split a decode step on the
+shipping config (fresh code prompt, depth 3, 4-row verify):
+
+| Phase | ms/step |
+|---|---:|
+| target process (record + submit) | 8.2 |
+| target verify GPU wait (`tgt_sync`) | 27.2 |
+| accept / rollback | 4.7 |
+| draft pass (block decode + lattice sample) | 4.5 - of which decode 1.2, sample 3.3 |
+| process hook (target features for the drafter) | 0.4 |
+
+Verify compute is the largest term, not host record. The same step produces 3.27 tokens on
+code (75.6% acceptance) and 1.96 on prose (31.9%), so tok/s tracks acceptance at fixed step
+cost: 83.7 code = 3.27/39.0 ms, 54.4 prose = 1.96/35.7 ms.
+
+Depth sweep on that binary (same session, temp 0.2, 400 tok, 2 runs per arm):
+
+| `--spec-draft-n-max` | code tok/s | prose tok/s | code mean len | prose mean len |
+|---:|---:|---:|---:|---:|
+| 1 | 66.3 | 54.6 | 1.87 | 1.9 |
+| 2 | 79.7 | **60.9** | 2.66 | 1.91 |
+| 3 (shipping) | **83.7** | 54.4 | 3.27 | 1.96 |
+
+Per-sequence adaptive depth (`GGML_SPEC_ADAPTIVE=1`, EMA of tokens/step, drop the deepest
+slot when it stops paying) was built and measured: code 83.2, prose 55.9 - **neutral**, so it
+is opt-in and off by default. Upstream `#33745` (fused Vulkan MoE gate+up / down+sum, covers
+IQ1_S/IQ2_XXS) was ported with a kill switch and measured **speed-neutral** here: no-spec
+decode 56.5-57.7 tok/s on and off (2 runs each) - the step is verify-bandwidth bound on
+RDNA2 at 1.85 bpw, not dispatch bound. Kept on branch `moe-fused-33745`.
 
 Baseline at session start on the same file: 69.6 fresh, 77.6 gate (MTP stack).
 Today's shipping (DFlash2 drafter + indexer top_k 1024 + fused gather-score indexer +
@@ -189,7 +221,7 @@ projected under the old dense-mask scan). A prebuilt deep checkpoint
 | VRAM | ≈8,000 MiB class (Frugal); Max profile (4,000 MiB cache + d6) ≈8,415 MiB — headless host only |
 | KV | q4_0 target + draft (≈1.7 GiB at 250K; only 10 of 40 layers carry KV — the other 30 are gated-delta-net with fixed 71 MiB recurrent state) |
 | Experts | moe-cache 3,072 MiB GPU cache over host-pinned experts + static top-48/layer pinning; draft layer (`blk.40`) experts GPU-resident; CPU share 0 |
-| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal) - acceptance length ~3.7 code / ~1.9-2.0 prose; MTP fallback via `-SpecType draft-mtp` |
+| Speculation | **DFlash2** drafter (`attn_mix` tap, Q8_0 431 MiB, depth **3** Frugal; depth **2** for prose-only use) - measured acceptance length **3.27 code / 1.96 prose** (75.6% / 31.9%); MTP fallback via `-SpecType draft-mtp` |
 | Indexer | `indexer.top_k=1024` (Frugal/Lite): flips flash-attention dense->sparse above ~16K filled; 16K QA identical 9/10 vs trained 2048; fused gather+score indexer (exact scores, -93% indexer traffic at 250K) |
 | Sampling | Temp clamped to 0.2 server-side, thinking off by default, `--min-p 0.05 --repeat-penalty 1.05` |
 | Binary | [kiazh/llama.cpp](https://github.com/kiazh/llama.cpp) `tokenmaxxing-overnight-20261212` (llama-fuse), incl. command-buffer capture/replay (PR #34011 port), QSA kv_rows prefill + decode row lists, LoRA-tail/GDN/PLE/WO epilogue fusions, two-segment SSM conv custom op, fused gather+score indexer, slot-restore LoRA fix, checkpoint thinning (PR #34101 port) |
@@ -254,14 +286,18 @@ No DSpark checkpoint exists for this model (checked HF/GitHub 2026-12-12); an EA
 checkpoint exists for other bases but its sequential draft is projected below DFlash2
 here (see Methodology).
 
-**Dispatch-bound, proven.** Single-row decode costs 16.8 ms/token; a 4-row verify graph
+**Step cost, re-measured.** Single-row decode costs 16.8 ms/token; a 4-row verify graph
 fences at 18.3 ms - rows 1->4 add only 1.5 ms. ALU is ~4-5 ms of the step; the rest is
-~2,859 dispatches, ~1,400 pipeline barriers, and host feed. Measured negatives (all
+~2,859 dispatches, ~1,400 pipeline barriers, and host feed. The 2026-12-15 split (table
+above) puts 27.2 ms of a 39 ms step in the verify wait and 8.2 ms in record+submit, which
+is why kernel-level wins on gate+up/down+sum (`#33745`, measured neutral) do not move the
+number: the bytes still have to arrive. Measured negatives (all
 reverted): submit batching (neutral), GPU token embedding (neutral), sched splits
 (2.9/graph, sync ~0), narrow/skip barriers (neutral / crash), allocator no-reuse
 (16.5 GiB workspace), codegen epilogue fusion (slower: churn + AMD pipeline-create cost),
-HC_UP_PRE Q4_K variant (neutral-negative; the Q8_0 original never fired - `w_up` is Q4_K).
-Adopted: command-buffer capture/replay (replay engages, +1-3%, greedy-identical).
+HC_UP_PRE Q4_K variant (neutral-negative; the Q8_0 original never fired - `w_up` is Q4_K),
+fused MoE expert kernels (neutral, see table). Adopted: command-buffer capture/replay
+(replay engages, +1-3%, greedy-identical).
 
 **Benchmark hygiene.** Settle ~10 s after load, one GPU job at a time, desktop/Parsec state
 recorded with every number, and quality judged by *executable* tests — a retrieval harness

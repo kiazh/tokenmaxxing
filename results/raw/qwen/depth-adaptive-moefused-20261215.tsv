@@ -1,0 +1,21 @@
+arm	spec_n_max	adaptive	code_tps	prose_tps	code_acc	code_mean_len	prose_acc	prose_mean_len	note
+b0	3	off	83.74	54.84	0.75556	3.27	0.31944	1.96	same binary, same session (21:10), NP=500
+d1	1	off	66.30	54.63	0.87218	1.87	-	-	prose acceptance line truncated
+d2	2	off	80.38	60.27	0.83155	2.66	0.45455	1.91	first d2 arm (NP=500)
+e3a	3	off	83.65	54.50	-	-	-	-	NP=400 repeat
+e3b	3	off	83.92	54.36	-	-	-	-	NP=400 repeat
+e2a	2	off	79.78	60.99	-	-	-	-	NP=400 repeat
+e2b	2	off	79.71	60.88	-	-	-	-	NP=400 repeat
+a1	3	on (ema accept, decay 0.5)	70.16	58.93	0.70241	2.80	0.61053	2.25	code depth clipped by noisy EMA -> rejected
+b1	3	on (ema accept, decay 0.9)	78.45	55.04	0.72688	3.11	-	-	depth_hist prose 92/106 at d2, still -6% code
+f1	3	on (ema tokens/step, frac 0.80)	83.21	55.88	0.75000	3.24	0.37549	1.77	prose 64/66 blocks at d2, code unaffected
+f1b	3	on (same)	83.31	55.68	0.75000	3.24	-	-	repeat
+f1c	3	on (same)	83.15	55.97	0.75000	3.24	0.37549	1.77	repeat
+moe_fused_on	3	off	83.85	-	0.78070	-	-	-	branch moe-fused-33745: fused MoE gate+up/down+sum, NP=500
+moe_fused_on2	3	off	84.79	-	-	-	-	-	repeat
+nospec_on	0	off	56.53	-	-	-	-	-	no speculation, fused MoE on (300 tok, 2nd call)
+nospec_on2	0	off	57.66	-	-	-	-	-	repeat
+nospec_off	0	off	56.73	-	-	-	-	-	no speculation, fused MoE off
+nospec_off2	0	off	57.70	-	-	-	-	-	repeat
+nospec_off3	0	off	57.59	-	-	-	-	-	repeat
+nospec_off4	0	off	57.66	-	-	-	-	-	repeat

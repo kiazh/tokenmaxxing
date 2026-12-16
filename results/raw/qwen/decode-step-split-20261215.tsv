@@ -1,0 +1,9 @@
+phase	ms_per_step	note
+target_process	8.19	record + submit of the 4-row verify graph (GGML_SRV_TIMING)
+target_sync	27.16	GPU wait for the verify graph to finish - largest term
+accept	4.65	accept/rollback bookkeeping
+draft_total	4.45	dflash2 draft() wall, of which:
+draft_decode	1.16	one llama_process of the 4-token noise block
+draft_sample	3.29	lattice walk + per-token selector scoring on host
+process_hook	0.38	copy target features into the draft KV
+step_ms	39.0	total: 83.7 tok/s at 3.27 accepted tokens per step
