@@ -1,0 +1,7 @@
+arm	binary	workload	n_predict	tok/s	ms_per_tok	eval_ms	prompt_ms	draft_acc	mean_len	compute_buf_vulkan0_mib	compute_buf_host_mib	note
+bs-base1	base-trace	code d3	500	88.13	11.35	5662.19	1163.06	346/457	3.26	-	-	first measured call (task 162, 2nd gen)
+bs-buf1	bufshare	code d3	500	85.51	11.69	5835.61	2135.42	346/457	3.26	-	-	first-prompt_ms includes shared-buffer growth
+bs-base2	base-trace	code d3	500	88.12	11.35	5662.52	403.32	346/457	3.26	-	-	warm repeat
+bs-buf2	bufshare	code d3	500	85.59	11.68	5829.91	400.86	346/457	3.26	-	-	warm repeat
+lv-base	base-trace	verbose boot	8	-	-	-	-	-	-	736.37+62.92+62.92 -> 796.37+62.92+62.92	247.15+0.78+0.78	sched_reserve INFO lines, -lv 4
+lv-buf	bufshare	verbose boot	8	-	-	-	-	-	-	736.37 shared -> 796.37 shared	247.15 shared	'sharing the compute buffers of the parent context'
