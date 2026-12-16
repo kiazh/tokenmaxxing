@@ -372,14 +372,15 @@ Workload tuning:
 ### 6.6 Verify
 
 ```powershell
-pwsh -File tests\test-qwen-profile.ps1            # launcher argv contract (15 checks)
-python tools\code-eval.py --tag verify --n-predict 700   # executable 8-task gate vs :8099 (loopback, no key)
+pwsh -File tests\test-qwen-profile.ps1
+python tools\code-eval.py --tag verify --n-predict 700 --seed 42 --extended
 ```
 
-Expect on the reference box: code gate 7–8/8 at ~95 tok/s mean, from-scratch
-code 83–93 tok/s, prose 54.4 @d3 / 60.9 @d2. Single gate runs at temp 0.2
-swing ±1 task — judge on repeats; palindrome greedy (temp 0) is the
-deterministic check.
+For a keyed server, set `QWEN_API_KEY` in the client environment.
+`--extended` keeps the eight task prompts and adds behavioral cases. Omit it
+to run the original cases. Use the same seeds for paired comparisons and
+keep results from each suite separate. The launcher test checks the resolved
+arguments, including routing defaults; it does not run the model.
 
 ### 6.7 Fast first response at 250K filled
 

@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite
+email	PASS	ok	114.50152054137871	60	stop	52	0.2	extended
+merge	PASS	ok	113.46552066490794	201	stop	52	0.2	extended
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	101.25188462980572	193	stop	52	0.2	extended
+balanced	PASS	ok	121.79761821175303	86	stop	52	0.2	extended
+lru	PASS	ok	105.92678933840682	258	stop	52	0.2	extended
+bsearch	PASS	ok	120.84576442092789	94	stop	52	0.2	extended
+flatten	PASS	ok	116.553773876713	53	stop	52	0.2	extended
+roman	FAIL	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'	112.89838228653036	198	stop	52	0.2	extended

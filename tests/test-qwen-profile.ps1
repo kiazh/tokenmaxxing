@@ -30,11 +30,24 @@ Check 'explicit zero checkpoints is passed literally' ((Flag $p '--ctx-checkpoin
 Check 'credential redacted in preview' (((Flag $p '--api-key') -ceq '[redacted]') -and (($p | ConvertTo-Json -Depth 5) -notmatch 'FAKE_PREVIEW_KEY'))
 $p = Plan @{Frugal=$true}
 Check 'Frugal default ubatch 1536, d3, DFlash2 cache 3072' (((Flag $p '-ub') -eq '1536') -and ((Flag $p '--spec-draft-n-max') -eq '3') -and ((Flag $p '--moe-cache-mib') -eq '3072') -and ((Flag $p '--spec-type') -ceq 'draft-dflash2'))
+Check 'Frugal defaults to calibrated top-3 with one combined override' (
+    ((Flag $p '--override-kv') -ceq 'qwen4exp.attention.indexer.top_k=int:1024,qwen4exp.expert_used_count=int:3') -and
+    (@($p.Argv | Where-Object { $_ -eq '--override-kv' }).Count -eq 1) -and
+    ($p.Argv -contains '--moe-norm-cal'))
+$p = Plan @{Frugal=$true;TopR=0}
+Check 'Frugal -TopR 0 preserves the indexer budget at full routing' (
+    ((Flag $p '--override-kv') -ceq 'qwen4exp.attention.indexer.top_k=int:1024') -and
+    ($p.Argv -notcontains '--moe-norm-cal'))
 $p = Plan @{Max=$true}
 Check 'Max keeps d6 (proven copy-code depth)' ((Flag $p '--spec-draft-n-max') -eq '6')
+Check 'Max keeps full routing unless overridden' (
+    ($null -eq (Flag $p '--override-kv')) -and ($p.Argv -notcontains '--moe-norm-cal'))
 Check 'baseline preserves live checkpoint behavior (server default)' ($null -eq (Flag $p '--ctx-checkpoints'))
 $p = Plan @{Lite=$true;Ub=64;SpecDraftMax=3;CtxCheckpoints=4}
 Check 'Lite honors explicit ubatch, depth and checkpoints' (((Flag $p '-ub') -eq '64') -and ((Flag $p '--spec-draft-n-max') -eq '3') -and ((Flag $p '--ctx-checkpoints') -eq '4'))
+Check 'Lite defaults to calibrated top-3' (
+    ((Flag $p '--override-kv') -ceq 'qwen4exp.attention.indexer.top_k=int:1024,qwen4exp.expert_used_count=int:3') -and
+    ($p.Argv -contains '--moe-norm-cal'))
 $p = Plan @{Max=$true;Ub=192;SpecDraftMax=3}
 Check 'Max honors explicit ubatch and d3' (((Flag $p '-ub') -eq '192') -and ((Flag $p '--spec-draft-n-max') -eq '3'))
 $p = Plan @{}

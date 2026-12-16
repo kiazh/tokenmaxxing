@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite
+email	PASS	ok	108.7064667450336	60	stop	51	0.2	extended
+merge	PASS	ok	110.91328332506349	172	stop	51	0.2	extended
+palindrome	FAIL	execution timed out	107.67992450099008	281	stop	51	0.2	extended
+balanced	PASS	ok	116.28622829038723	86	stop	51	0.2	extended
+lru	PASS	ok	115.7004853070966	165	stop	51	0.2	extended
+bsearch	PASS	ok	118.87475458115183	94	stop	51	0.2	extended
+flatten	PASS	ok	114.12418467048836	53	stop	51	0.2	extended
+roman	FAIL	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'	102.20118520757441	565	stop	51	0.2	extended
