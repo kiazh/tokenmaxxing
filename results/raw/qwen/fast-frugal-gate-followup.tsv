@@ -1,0 +1,33 @@
+stage	setting	seed	task	passed	tok_s	tokens	detail
+pilot	default	42	palindrome	False	108.272211807944	253	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	default	42	roman	True	115.4674384123825	252	ok
+pilot	no-penalty	42	palindrome	False	116.0446191560655	489	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	no-penalty	42	roman	False	120.02510985561834	240	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'
+pilot	code-check	42	palindrome	False	91.02887663539066	361	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	code-check	42	roman	False	107.94446276597888	563	to_roman(1994) -> 'MCMCCCXCXXX', want 'MCMXCIV'
+pilot	code-check-no-penalty	42	palindrome	False	123.42250609398624	225	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	code-check-no-penalty	42	roman	True	127.10064213284294	325	ok
+pilot	code-check-no-penalty	43	palindrome	False	117.96921972194599	208	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	code-check-no-penalty	43	roman	False	124.9552761007124	323	to_roman(1994) -> 'CMCDXCXLIXIVDLI', want 'MCMXCIV'
+pilot	code-check	43	palindrome	False	102.41907746398135	202	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+pilot	code-check	43	roman	True	119.53870820771489	282	ok
+pilot	no-penalty	43	palindrome	False	120.14677240196416	262	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"
+pilot	no-penalty	43	roman	False	117.64253210955616	267	to_roman(1994) -> 'MDCCCCLXXXXIIII', want 'MCMXCIV'
+pilot	default	43	palindrome	False	107.48115818774245	207	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"
+pilot	default	43	roman	True	119.35861416433991	248	ok
+tune	cool	42	palindrome	False	109.76020878830826	253	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+tune	cool	42	roman	True	118.64347493975653	252	ok
+tune	greedy	42	palindrome	False	108.8496965904815	303	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"
+tune	greedy	42	roman	True	117.3384870237438	256	ok
+tune	narrow	42	palindrome	False	109.24295068677836	253	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+tune	narrow	42	roman	True	117.26999196396866	252	ok
+tune	more-repetition-penalty	42	palindrome	False	108.30924641047355	282	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+tune	more-repetition-penalty	42	roman	True	103.30624912975715	300	ok
+tune	more-repetition-penalty	43	palindrome	False	112.62495015140826	258	"lps(""babad"") in (""bab"",""aba"") -> False, want True"
+tune	more-repetition-penalty	43	roman	True	105.59220427840414	309	ok
+tune	narrow	43	palindrome	False	107.25267585013364	207	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"
+tune	narrow	43	roman	True	119.63877807636347	248	ok
+tune	greedy	43	palindrome	False	108.61754324380898	303	"lps(""babad"") in (""bab"",""aba"") raised IndexError: string index out of range"
+tune	greedy	43	roman	True	117.78508609858842	256	ok
+tune	cool	43	palindrome	False	110.24077043599766	241	"lps(""cbbd"") -> 'c', want 'bb'"
+tune	cool	43	roman	True	116.42462852364912	243	ok

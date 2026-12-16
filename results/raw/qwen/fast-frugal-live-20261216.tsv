@@ -1,0 +1,4 @@
+workload	temperature	draft_depth	seed	generated_tokens	decode_tok_s	draft_accept_pct
+parse_duration	0.2	3	42	500	107.8	82.2
+lighthouse	0.2	2	42	218	70.2	43.5
+lighthouse	0.0	2	42	400	78.9	55.1

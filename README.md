@@ -4,36 +4,39 @@
 
 I serve Qwen4-35B-A3B (35B MoE, 3B active) with a 250,112-token window on a single
 RX 6700 (10,224 MiB) under Windows/Vulkan, with the desktop remaining usable.
-Measured on the reference box: 83–93 tok/s from-scratch code generation,
-54.4 tok/s prose at the shipping draft depth (60.9 at depth 2), and 74–79 tok/s
-decode at 249K filled context. Cold prefill is linear at ~675 tok/s flat
-(249K in 370 s); a checkpoint restore produces first response in ~9 s.
-The binding term, measured directly, is verify bandwidth: 27.2 ms of the
-39.0 ms decode step is the GPU wait for a 4-row verify graph streaming
-weights and KV at 1.85 bpw. The Frugal/Lite default routes top-3 of 8
-experts with norm calibration (§3.2b, `-TopR 3`; `-TopR 0` restores the
-full count): 108 tok/s code and 79 tok/s prose at gate parity with the
-full-count baseline. Every number below is measured on this box
-(Parsec on, desktop loaded unless noted); raw artifacts are in
-`results/raw/qwen/`, dated evidence in `docs/autonomous-log.md`.
+**The default Frugal profile measured 107.8 tok/s for code and 70.2 tok/s
+for prose at temperature 0.2.** Greedy prose measured 78.9 tok/s on the
+same profile. The code gate typically passes **7/8**; repeatable **8/8**
+has not been established.
+
+Frugal routes three of eight experts per token with norm calibration and
+uses the DFlash2 `attn_mix` drafter. In the [live run](results/raw/qwen/fast-frugal-live-20261216.tsv),
+I measured code at draft depth 3 and prose at per-request depth 2.
+The window was allocated for these short-prompt
+probes; the separate restored-prefix test measured 74–79 tok/s at 249K
+filled on the full-expert baseline. Raw artifacts are in
+[`results/raw/qwen/`](results/raw/qwen/), with dated evidence in
+[`docs/autonomous-log.md`](docs/autonomous-log.md).
 
 ## 1. Results
 
-Table 1 lists the shipping configuration. I report tok/s together with draft
-acceptance, because tok/s follows acceptance almost linearly at fixed step cost.
+Table 1 separates the main Frugal results from the full-expert reference.
+Decode rates exclude prompt processing; the code gate is a separate set of
+eight executable tasks.
 
 | Workload | tok/s | Draft acceptance | Method (how the result is achieved) |
 |---|---:|---|---|
-| From-scratch code, sustained 400 tok | **83–93** | 75.6% (mean len 3.27 @ depth 3) | DFlash2 `attn_mix` block drafter, depth 3; expert streaming via moe-cache |
-| Executable code gate (8 tasks) | **7–8/8**, tasks 89–100 (mean 95.1) | ~85% | Per-task isolated runs (`results/raw/qwen/code-final2-*.tsv`); palindrome at temp 0.2 is a coin flip |
-| Prose (400 tok, temp 0.2) | **54.4–54.8 @ depth 3; 60.9–61.0 @ depth 2** (2026-12-15, 2 runs each) | 32% @ d3, 45% @ d2 | Prose prefers depth 2; code prefers depth 3 (83.7 vs 79.7) |
+| **Frugal code (main)** | **107.8** | 82.2% | 500 generated tokens, temperature 0.2, draft depth 3; three experts with norm calibration |
+| **Frugal prose (main)** | **70.2** at temperature 0.2; **78.9** at temperature 0 | 43.5% / 55.1% | Lighthouse prompt, 218 / 400 generated tokens, draft depth 2 via `speculative_n_max` |
+| Executable code gate (main) | **7/8 typical** | — | Palindrome is the recurring failure; some runs also fail Roman numerals (§3.2b). A [live follow-up](results/raw/qwen/fast-frugal-gate-followup.tsv) found no palindrome pass across eight request settings and two seeds. |
+| Prose peak (alternate draft, one prompt) | **89.1** | 56.7% | `hc_mean` at depth 3, temperature 0; code fell to 97.0 tok/s and one probe stalled |
+| Full-expert reference (`-TopR 0`) | **83–93** code; **54.4–54.8** prose at depth 3 or **60.9–61.0** at depth 2 | 75.6% code / 32% prose at depth 3 in the timed run | Historical measurements at temperature 0.2 |
 | Decode @249K filled | **74–79** (78.0 Dec-14 repeats 77.4/78.7; 74.5/77.0 Dec-15 pairs; 72.7 dense-mask, **+7.3%**) | 347/456 drafted | True-deep prompt via restored prefix; QSA row-list decode (`deep-decode-rows-20261214.tsv`) |
 | Prefill | **~675–770 tok/s flat**; 32.9K in 43 s, 249K cold fill 370 s | — | QSA kv_rows prefill + PLE conv direct; previously quadratic (~92 min projected) |
 | TTFT after restart @249K | **6.1 s slot restore + 3.1–3.5 s checkpoint replay** | — | Prebuilt `slots/deep249k.bin`; 1,562–1,587 tokens replayed vs 350 s fresh prefill |
 | Quality gate | 16K QA **9/10** at top_k 1024 (identical to 2048); 100K multi-needle 3/3 at 1024/512/256; 249K adversarial needles 1/3 at both 512 and 1024 (depth-intrinsic) | — | `results/raw/qwen/` (`qa-topk1024.tsv`, `needle-qa.tsv`) |
-| Main profile, Frugal/Lite default since Dec-16 (`-TopR 3`, §3.2b) | **108 code; 70 prose @0.2 / 79 @temp 0 (depth 2)** | 82% code, 44–55% prose | Route top-3 of 8 experts + norm calibration; gate 7/8 = baseline (palindrome fails at baseline too); `-TopR 0` restores full-8 |
 
-Table 2 decomposes one decode step (fresh code prompt, depth 3, 4-row verify),
+Table 2 decomposes one decode step on the full-expert reference (fresh code prompt, depth 3, 4-row verify),
 measured with env-gated host timers (`GGML_SPEC_TIMING`, `GGML_SRV_TIMING`).
 
 | Phase | ms/step |
@@ -49,7 +52,7 @@ The same step produces 3.27 tokens on code (75.6% acceptance) and 1.96 on prose
 (31.9%), so 83.7 code tok/s = 3.27/39.0 ms and 54.4 prose tok/s = 1.96/35.7 ms.
 Verify compute, not host record, is the largest term.
 
-Table 3 gives the draft-depth sweep (same binary, temp 0.2, 400 tok, 2 runs per arm).
+Table 3 gives the full-expert draft-depth sweep (same binary, temp 0.2, 400-token cap).
 
 | `--spec-draft-n-max` | code tok/s | prose tok/s | code mean len | prose mean len |
 |---:|---:|---:|---:|---:|
@@ -102,7 +105,7 @@ I pin the top-48 experts per layer by measured usage and never evict them:
 +6–11% decode, gate-clean. Stream-K splits long expert rows. CPU share is 0 —
 every expert computes on the GPU.
 
-### 3.2b Expert-count reduction (opt-in speed profile)
+### 3.2b Expert-count reduction (Frugal/Lite default)
 
 Routing fewer experts per token reads fewer expert bytes per step — the
 one term that directly cuts the 27.2 ms verify wait. I ported norm
@@ -115,10 +118,10 @@ depth 2; gate = `tools/code-eval.py` 8 tasks):
 
 | experts/layer | code tok/s | prose tok/s (@0.2 / @temp 0) | gate (temp 0.2) | verdict |
 |---:|---:|---:|---|---|
-| 8 (trained, shipping) | 86.6 | 56.6 / 64.7 | 7/8 | baseline |
+| 8 (trained) | 86.6 | 56.6 / 64.7 | 7/8 | full-expert baseline |
 | 6 | 85.4 | 57.5 / 61.4 | 7/8 | flat (acceptance loss offsets byte saving) |
 | 4 | 98.4 | 68.6 / 68.8 | 7/8 | +14% code, +21% prose |
-| **3** | **108.1–108.5** | **70.3 / 79.1** | **7/8** (6/8 once: roman sampling syntax error) | **adopted opt-in (`-TopR 3`)** |
+| **3** | **108.1–108.5** | **70.3 / 79.1** | **7/8 typical** (6/8 and 8/8 also observed) | **Frugal/Lite default** |
 | 2 | 123.9 | 85.2 / 83.7 | 4/8 | rejected: balanced/LRU/roman break deterministically |
 
 Loss pricing at r3, measured against r8 on the same day: the palindrome
