@@ -5,8 +5,9 @@ what they measured, what mechanism produced it, which of my binding constraints 
 and my measured verdict here. RX 6700 10 GB, Qwen4-35B-A3B UD-IQ1_S + SC117 P3 LoRA,
 moe-cache streaming, 250K context unless noted. Full dated evidence: `docs/autonomous-log.md`.
 
-Binding constraints today: verify GPU execution ~19 ms/step (~100 GB/s effective of 384 peak),
-host record ~16 ms/step, draft acceptance (τ≈3.6 at d3), expert streaming over PCIe.
+Binding constraints today (2026-12-15 split, depth 3): verify GPU wait 27.2 ms/step
+(~100 GB/s effective of 384 peak), target record+submit 8.2 ms, accept 4.7 ms, draft
+pass 4.5 ms; draft acceptance (mean len 3.27 code / 1.96 prose); expert streaming over PCIe.
 
 ## Adopted (mechanism ported, measured locally)
 
