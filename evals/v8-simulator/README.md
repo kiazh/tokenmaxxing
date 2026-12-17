@@ -862,7 +862,7 @@ Only configs + `EngineSpec.ts` (5.2 KB) + `EngineKinematics.ts` (2.3 KB) +
 `style.css`/`index.html` existed; no app. Ungraded. Temp 0.1 rejected (did not
 prevent write loop); server reverted to temp 0.2.
 
-### Run 18 - sixth English-SPEC sample at reverted temp 0.2 (launched)
+### Run 18 result - sixth English-SPEC sample at reverted temp 0.2 (aborted, debug.ts loop after failing kinematics tests)
 
 Clean sample of the best fresh config: SC117 full + MLF v3.2 0.5, top-3
 hybrid, 250,112 ctx, temp 0.2 (both `--temp` and `LLAMA_CLAMP_TEMP`, verified
@@ -870,9 +870,29 @@ in argv), xhigh + 2,048 budget + 32,768 output limit, English `SPEC.en.md`.
 Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r6-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05r620261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r6-en/`. Launched
-~09:20 local; watchdog + completion monitor (`watch-run18.py`) active. Run 8
-remains best fresh (52/55 frozen, 58/71 strict, 0.867); refined track stays
-55/55 frozen, 71/71 strict (1.000 PASS).
+09:19 local; watchdog killed it at 09:43 local (`LOOP DETECTED max_tool=10`)
+after 73 steps / 127.9k output tokens / 24.4 min. It had written all 16 source
+modules + `tests/EngineKinematics.test.ts` + `index.html`, noticed a dropped
+`buildCylinderAxes` and restored it, then hit failing kinematics tests and
+entered an alternating `write debug.ts` / `npx tsx debug.ts` loop (5 pairs,
+declining output-token length 5.7k→6.5k→6.9k per write). No build check, no
+screenshots, no report; tests failing; ungraded.
+
+### Run 19 - seventh English-SPEC sample at best config (launched)
+
+Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
+top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
+limit, English `SPEC.en.md`). Workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r7-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05r720261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r7-en/`. Launched
+~09:45 local; watchdog + completion monitor (`watch-run19.py`) active. Note:
+`llama-server --help` confirms `--dry-multiplier/--dry-base/--dry-allowed-length/
+--dry-penalty-last-n` are available, but DRY/repeat penalties act within the
+current generation, not across turns, so they are not expected to break the
+observed cross-step repeat loops; not pursued. Run 8 remains best fresh (52/55
+frozen, 58/71 strict, 0.867); refined track stays 55/55 frozen, 71/71 strict
+(1.000 PASS).
 
 ## Reproduce
 

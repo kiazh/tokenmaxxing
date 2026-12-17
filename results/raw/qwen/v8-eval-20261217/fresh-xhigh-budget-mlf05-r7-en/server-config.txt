@@ -1,0 +1,1 @@
+server --temp 0.2 clamp 0.2; lora-scaled 0.5; top-3 hybrid; ctx 250112

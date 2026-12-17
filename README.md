@@ -639,9 +639,12 @@ averages or evidence of sustained deep-context quality.
     `tools/qwen-serve.ps1` and restarted the server at temp 0.1; Run 17 was
     aborted at 29 steps after a ~5-min stall and a 10× identical
     `EngineKinematics.ts` write loop, so temp 0.1 is rejected and the server
-    reverted to 0.2. Run 18 (running): sixth English-SPEC sample with the best
-    config (SC117 + MLF 0.5, top-3, xhigh + 2,048 budget, temp 0.2). A 30-minute
-    automation continues autonomous work.
+    reverted to 0.2. Run 18 (sixth English-SPEC sample at temp 0.2) was killed
+    at 73 steps after entering a `debug.ts` write/run loop on failing kinematics
+    tests (all 16 source modules + tests + index.html written; ungraded). Run 19
+    (running): seventh English-SPEC sample with the best config (SC117 + MLF
+    0.5, top-3, xhigh + 2,048 budget, temp 0.2). A 30-minute automation
+    continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost
