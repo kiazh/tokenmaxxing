@@ -1,0 +1,463 @@
+{
+  "url": "http://127.0.0.1:4180/",
+  "webgl": {
+    "dt": 1.51,
+    "rafFrames": 4,
+    "fpsRaf": 2.7,
+    "drawCalls": 2456,
+    "primitives": 749365.3333333335,
+    "drawCallsPerFrame": 614,
+    "primitivesPerFrame": 187341
+  },
+  "dom": {
+    "title": "Three.js V8 엔진 인터랙티브 3D 시뮬레이터",
+    "bodyText": "V8 4-stroke 엔진 시뮬레이터 90° V8 · 크로스플레인 크랭크축 · 4-stroke gasoline 실시간 정보 현재 RPM 1200 RPM 크랭크 각도 657° 캠축 각도 329° 현재 점화 실린더 #2 피스톤 위치 (#1) 175.3 mm 피스톤 왕복 속도 (#1) 570.3 mm/s 8개 실린더 상태 다이어그램 #1 압축 #3 흡기 #5 배기 #7 흡기 #2 흡기 #4 배기 #6 흡기 #8 압축 흡기 압축 연소 배기 점화 순서 (FIRING ORDER) 1 8 4 3 6 5 7 2 이 프로젝트는 Three.js + TypeScript 기반이며, 모든 부품은 코드(procedural)로 생성됩니다. 사운드: 합성(synthesized) — 실제 엔진 녹음 아님 FPS: 3 제어 패널 Engine Controls 엔진 기본 제어 정지 초기화 회전 방향 정방향 (CW) RPM 1200 크랭크축 각도 (0–720°) 657° 슬로우 모션 1x (실시간) 0.5x 0.25x 0.1x 스텝 (1도) ◀ 1° 1° ▶ 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 커넥팅 로드 크랭크축 캠축 밸브 연소 이펙트 블록 불투명도 20% 고급 기능 분해 (Exploded View) X-ray 모드 단면 보기 (Section View) 단면 보기 (Section View) OFF 종단 (Z plane) 횡단 (X plane) 실린더 포커스 없음 #1 #2 #3 #4 #5 #6 #7 #8 카메라 뷰 전체 엔진 뷰 정면 (Front) 측면 (Side) 상단 (Top) 크랭크축 클로즈업 실린더 추적 확장 기능 사운드 켜기/끄기 녹음 시작/정지 교육 모드 (단일 실린더) OFF (전체) #1 #2 #3 #4 #5 #6 #7 #8 분해 애니메이션 재조립 고해상도 PNG 스크린샷 360° 자동 회전",
+    "canvases": [
+      {
+        "id": "",
+        "cls": "",
+        "w": 820,
+        "h": 720,
+        "x": 220,
+        "y": 0
+      }
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "btn-start-stop",
+        "type": null,
+        "text": "정지",
+        "x": 1048,
+        "y": 54,
+        "w": 28,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-reset",
+        "type": null,
+        "text": "초기화",
+        "x": 1078,
+        "y": 54,
+        "w": 37,
+        "h": 18
+      },
+      {
+        "tag": "INPUT",
+        "id": "rpm-slider",
+        "type": "range",
+        "text": "1200",
+        "x": 1050,
+        "y": 105,
+        "w": 224,
+        "h": 14
+      },
+      {
+        "tag": "INPUT",
+        "id": "crank-slider",
+        "type": "range",
+        "text": "657",
+        "x": 1050,
+        "y": 141,
+        "w": 224,
+        "h": 14
+      },
+      {
+        "tag": "SELECT",
+        "id": "slow-motion",
+        "type": null,
+        "text": "1x (실시간)\n0.5x\n0.25x\n0.1x",
+        "x": 1048,
+        "y": 176,
+        "w": 224,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-step-back",
+        "type": null,
+        "text": "◀ 1°",
+        "x": 1090,
+        "y": 196,
+        "w": 33,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-step-fwd",
+        "type": null,
+        "text": "1° ▶",
+        "x": 1125,
+        "y": 196,
+        "w": 33,
+        "h": 18
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-block",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1143,
+        "y": 238,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-heads",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1257,
+        "y": 238,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-pistons",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1143,
+        "y": 257,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-rods",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1257,
+        "y": 257,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-crankshaft",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1143,
+        "y": 276,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-camshafts",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1257,
+        "y": 276,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-valves",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1143,
+        "y": 295,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "opt-combustion",
+        "type": "checkbox",
+        "text": "on",
+        "x": 1257,
+        "y": 295,
+        "w": 12,
+        "h": 12
+      },
+      {
+        "tag": "INPUT",
+        "id": "block-opacity",
+        "type": "range",
+        "text": "20",
+        "x": 1093,
+        "y": 316,
+        "w": 30,
+        "h": 14
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-explode",
+        "type": null,
+        "text": "분해 (Exploded View)",
+        "x": 1048,
+        "y": 357,
+        "w": 96,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-xray",
+        "type": null,
+        "text": "X-ray 모드",
+        "x": 1146,
+        "y": 357,
+        "w": 52,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-section",
+        "type": null,
+        "text": "단면 보기 (Section View)",
+        "x": 1048,
+        "y": 377,
+        "w": 124,
+        "h": 21
+      },
+      {
+        "tag": "SELECT",
+        "id": "section-mode",
+        "type": null,
+        "text": "OFF\n종단 (Z plane)\n횡단 (X plane)",
+        "x": 1048,
+        "y": 414,
+        "w": 224,
+        "h": 18
+      },
+      {
+        "tag": "SELECT",
+        "id": "focus-cyl",
+        "type": null,
+        "text": "없음\n#1\n#2\n#3\n#4\n#5\n#6\n#7\n#8",
+        "x": 1048,
+        "y": 448,
+        "w": 224,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "전체 엔진 뷰",
+        "x": 1048,
+        "y": 487,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "정면 (Front)",
+        "x": 1161,
+        "y": 487,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "측면 (Side)",
+        "x": 1048,
+        "y": 504,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "상단 (Top)",
+        "x": 1161,
+        "y": 504,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "크랭크축 클로즈업",
+        "x": 1048,
+        "y": 521,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": null,
+        "text": "실린더 추적",
+        "x": 1161,
+        "y": 521,
+        "w": 111,
+        "h": 15
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-sound",
+        "type": null,
+        "text": "사운드 켜기/끄기",
+        "x": 1048,
+        "y": 556,
+        "w": 78,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-record",
+        "type": null,
+        "text": "녹음 시작/정지",
+        "x": 1128,
+        "y": 556,
+        "w": 69,
+        "h": 18
+      },
+      {
+        "tag": "SELECT",
+        "id": "edu-cyl",
+        "type": null,
+        "text": "OFF (전체)\n#1\n#2\n#3\n#4\n#5\n#6\n#7\n#8",
+        "x": 1048,
+        "y": 590,
+        "w": 224,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-disassemble",
+        "type": null,
+        "text": "분해 애니메이션",
+        "x": 1048,
+        "y": 610,
+        "w": 76,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-reassemble",
+        "type": null,
+        "text": "재조립",
+        "x": 1126,
+        "y": 610,
+        "w": 37,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-screenshot",
+        "type": null,
+        "text": "고해상도 PNG 스크린샷",
+        "x": 1048,
+        "y": 630,
+        "w": 107,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-autorotate",
+        "type": null,
+        "text": "360° 자동 회전",
+        "x": 1157,
+        "y": 630,
+        "w": 70,
+        "h": 18
+      }
+    ],
+    "fixed": [
+      {
+        "tag": "DIV",
+        "id": "canvas-container",
+        "cls": "",
+        "x": 220,
+        "y": 0,
+        "w": 820,
+        "h": 720,
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  "metrics": {
+    "crop28_72": {
+      "meanLum": 71.24,
+      "stdLum": 53.37,
+      "brightFrac": 0.2323,
+      "darkFrac": 0,
+      "coverage": 0.5428,
+      "brightCoverage": 0.5337,
+      "silverFrac": 0.2644,
+      "saturatedFrac": 0.0307,
+      "edgeDensity": 0.104,
+      "clipFrac": 0.0003,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.794,
+      "bboxAspect": 1.255,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.792,
+      "brightBboxAspect": 1.258,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.017
+    },
+    "crop25_100": {
+      "meanLum": 54.67,
+      "stdLum": 48.24,
+      "brightFrac": 0.1498,
+      "darkFrac": 0,
+      "coverage": 0.3935,
+      "brightCoverage": 0.3477,
+      "silverFrac": 0.1645,
+      "saturatedFrac": 0.0428,
+      "edgeDensity": 0.1254,
+      "clipFrac": 0.0001,
+      "bboxWidthFrac": 0.983,
+      "bboxHeightFrac": 0.996,
+      "bboxAspect": 0.987,
+      "brightBboxWidthFrac": 0.969,
+      "brightBboxHeightFrac": 0.892,
+      "brightBboxAspect": 1.086,
+      "centerOffsetX": 0.002,
+      "centerOffsetY": -0.002
+    },
+    "full": {
+      "meanLum": 48.47,
+      "stdLum": 44.29,
+      "brightFrac": 0.1174,
+      "darkFrac": 0.0009,
+      "coverage": 0.3505,
+      "brightCoverage": 0.2798,
+      "silverFrac": 0.1264,
+      "saturatedFrac": 0.0448,
+      "edgeDensity": 0.1352,
+      "clipFrac": 0.0001,
+      "bboxWidthFrac": 0.992,
+      "bboxHeightFrac": 0.996,
+      "bboxAspect": 0.996,
+      "brightBboxWidthFrac": 0.99,
+      "brightBboxHeightFrac": 0.892,
+      "brightBboxAspect": 1.11,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": -0.002
+    },
+    "full1080": {
+      "meanLum": 46.77,
+      "stdLum": 42.88,
+      "brightFrac": 0.1071,
+      "darkFrac": 0.0003,
+      "coverage": 0.2932,
+      "brightCoverage": 0.2572,
+      "silverFrac": 0.1212,
+      "saturatedFrac": 0.0291,
+      "edgeDensity": 0.099,
+      "clipFrac": 0.0003,
+      "bboxWidthFrac": 0.992,
+      "bboxHeightFrac": 0.996,
+      "bboxAspect": 0.996,
+      "brightBboxWidthFrac": 0.992,
+      "brightBboxHeightFrac": 0.894,
+      "brightBboxAspect": 1.11,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": -0.002
+    }
+  },
+  "errs": []
+}

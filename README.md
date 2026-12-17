@@ -652,10 +652,25 @@ averages or evidence of sustained deep-context quality.
     **44/55 frozen, 33/68 strict (0.559)** — basically a black/empty viewport
     (meanLum 13.8, coverage 0.8%, dark 99.2%), 0/0 camera presets, all visual
     toggles diff 0, HUD missing piston fields, panels 50.9% width, strict
-    criticals on WebGL viewport/autoplay/start/kinematics. Run 21 (running):
-    ninth English-SPEC sample with the best config (SC117 + MLF 0.5, top-3,
-    xhigh + 2,048 budget, temp 0.2). A 30-minute automation continues
-    autonomous work.
+    criticals on WebGL viewport/autoplay/start/kinematics. Run 21 (ninth
+    English-SPEC sample) was stopped on operator return at 106 steps (ungraded);
+    the 30-minute automation was removed. Operator then posted a reference-tier
+    target (three-panel dark studio hero render: analog tach, live plots,
+    callouts, ≥13 component toggles, display controls) plus its source
+    (`aydintb/v8-engine`, Qwen4-35B-A3B MXFP8 1M, 37 tests). Because v2 strict
+    (1.000 refined / 0.867 fresh-best) was far too lenient, a **strict v3
+    reference-tier grader** (`strict-grade-v3.mjs`, `STRICT_V3_RUBRIC.md`) was
+    added: 45 checks calibrated to that reference implementation's measured
+    render and to the target screenshot's product UI. Calibration:
+    `aydintb` reference **35/45, 0.796** (passes all engine-fidelity, framing,
+    dark-glass, part-inspect, pause/resume & interaction checks; fails product-
+    tier UI items + starts stopped + RPM 0..4000); our refined build **22/45,
+    0.524** (white 64%-wide canvas, edge density 0.106 vs ref 0.168, saturated
+    3.1%, 8 toggles, no gauge/plots/callouts/pause/display sliders/part
+    inspector, no stand/timing chain); fresh-best Run 8 **17/45, 0.476**.
+    Artifacts: `evals/v8-simulator/runs/reference-aydintb-v8-engine-strict-v3/`,
+    `…/20261217-qwen4-iq1s-refined-20261217/strict-v3/`,
+    `…/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en/strict-v3/`.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

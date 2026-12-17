@@ -1,0 +1,285 @@
+{
+  "url": "http://127.0.0.1:4190/",
+  "webgl": {
+    "dt": 1.51,
+    "rafFrames": 4,
+    "fpsRaf": 2.6,
+    "drawCalls": 3284,
+    "primitives": 822272,
+    "drawCallsPerFrame": 821,
+    "primitivesPerFrame": 205568
+  },
+  "dom": {
+    "title": "90° Cross-Plane V8 — Interactive Engine Simulation",
+    "bodyText": "90° CROSS-PLANE V8 INTERACTIVE ENGINE SIMULATION · FIRING 1-8-4-3-6-5-7-2 0 RPM 0° CYCLE 0–720° 0° CAM (½ SPEED) START PAUSE ENGINE SPEED 800 RPM SLOW MOTION 100% CRANK ANGLE (MANUAL) 0.0° INSPECTION CUTAWAY X-RAY EXPLODED VIEW ASSEMBLE CAMERA VIEWS FRONT SIDE TOP VALVES CRANK RESET CYLINDER STROKES CYL 1 PWR CYL 2 PWR CYL 3 INT CYL 4 CMP CYL 5 EXH CYL 6 INT CYL 7 EXH CYL 8 CMP FIRING ORDER 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 WASD move · Q/E down/up · drag to orbit · scroll to zoom · click a part to inspect · X = x-ray 24 FPS",
+    "canvases": [
+      {
+        "id": "",
+        "cls": "",
+        "w": 1280,
+        "h": 720,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "btn-start",
+        "type": null,
+        "text": "START",
+        "x": 31,
+        "y": 173,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-pause",
+        "type": null,
+        "text": "PAUSE",
+        "x": 168,
+        "y": 173,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "INPUT",
+        "id": "s-rpm",
+        "type": "range",
+        "text": "800",
+        "x": 31,
+        "y": 244,
+        "w": 266,
+        "h": 18
+      },
+      {
+        "tag": "INPUT",
+        "id": "s-speed",
+        "type": "range",
+        "text": "100",
+        "x": 31,
+        "y": 291,
+        "w": 266,
+        "h": 18
+      },
+      {
+        "tag": "INPUT",
+        "id": "s-crank",
+        "type": "range",
+        "text": "0",
+        "x": 31,
+        "y": 338,
+        "w": 266,
+        "h": 18
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-cutaway",
+        "type": null,
+        "text": "CUTAWAY",
+        "x": 31,
+        "y": 406,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-xray",
+        "type": null,
+        "text": "X-RAY",
+        "x": 168,
+        "y": 406,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-explode",
+        "type": null,
+        "text": "EXPLODED VIEW",
+        "x": 31,
+        "y": 441,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-assemble",
+        "type": null,
+        "text": "ASSEMBLE",
+        "x": 168,
+        "y": 441,
+        "w": 130,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-view-front",
+        "type": null,
+        "text": "FRONT",
+        "x": 31,
+        "y": 495,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-view-side",
+        "type": null,
+        "text": "SIDE",
+        "x": 122,
+        "y": 495,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-view-top",
+        "type": null,
+        "text": "TOP",
+        "x": 213,
+        "y": 495,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-view-valvetrain",
+        "type": null,
+        "text": "VALVES",
+        "x": 31,
+        "y": 530,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-view-crank",
+        "type": null,
+        "text": "CRANK",
+        "x": 122,
+        "y": 530,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btn-camera",
+        "type": null,
+        "text": "RESET",
+        "x": 213,
+        "y": 530,
+        "w": 84,
+        "h": 28
+      },
+      {
+        "tag": "BUTTON",
+        "id": "part-close",
+        "type": null,
+        "text": "×",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "fixed": [
+      {
+        "tag": "DIV",
+        "id": "panel",
+        "cls": "",
+        "x": 14,
+        "y": 14,
+        "w": 300,
+        "h": 692,
+        "bg": "rgba(16, 20, 26, 0.88)"
+      }
+    ]
+  },
+  "metrics": {
+    "crop28_72": {
+      "meanLum": 71.42,
+      "stdLum": 66.89,
+      "brightFrac": 0.2319,
+      "darkFrac": 0.2658,
+      "coverage": 0.7006,
+      "brightCoverage": 0.5182,
+      "silverFrac": 0.1452,
+      "saturatedFrac": 0.1494,
+      "edgeDensity": 0.1676,
+      "clipFrac": 0.0007,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.965,
+      "bboxAspect": 1.032,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.965,
+      "brightBboxAspect": 1.032,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.029
+    },
+    "crop25_100": {
+      "meanLum": 57.98,
+      "stdLum": 58.92,
+      "brightFrac": 0.1515,
+      "darkFrac": 0.4029,
+      "coverage": 0.5765,
+      "brightCoverage": 0.4638,
+      "silverFrac": 0.0955,
+      "saturatedFrac": 0.1003,
+      "edgeDensity": 0.1301,
+      "clipFrac": 0.0004,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.979,
+      "bboxAspect": 1.017,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.967,
+      "brightBboxAspect": 1.03,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.015
+    },
+    "full": {
+      "meanLum": 52.33,
+      "stdLum": 53.65,
+      "brightFrac": 0.1213,
+      "darkFrac": 0.4019,
+      "coverage": 0.5457,
+      "brightCoverage": 0.3845,
+      "silverFrac": 0.0749,
+      "saturatedFrac": 0.1418,
+      "edgeDensity": 0.1567,
+      "clipFrac": 0.0002,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.979,
+      "bboxAspect": 1.017,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.967,
+      "brightBboxAspect": 1.03,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.015
+    },
+    "full1080": {
+      "meanLum": 53.33,
+      "stdLum": 53.34,
+      "brightFrac": 0.1197,
+      "darkFrac": 0.4083,
+      "coverage": 0.567,
+      "brightCoverage": 0.4497,
+      "silverFrac": 0.0728,
+      "saturatedFrac": 0.104,
+      "edgeDensity": 0.1348,
+      "clipFrac": 0.0002,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.985,
+      "bboxAspect": 1.011,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.977,
+      "brightBboxAspect": 1.019,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.008
+    }
+  },
+  "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -5,6 +5,12 @@ stay unchanged for historical comparability. `strict-grade.mjs` is a companion
 diagnostics grader that answers the question the frozen checklist cannot:
 *what is actually wrong with the model's output?*
 
+> **v3 reference-tier grader:** after the operator flagged the v2 bar as too
+> lenient and supplied the reference-tier artifact/source, a new
+> `strict-grade-v3.mjs` (45 checks, calibrated to `aydintb/v8-engine@90d8262`
+> and the target screenshot) was added. See `STRICT_V3_RUBRIC.md`. v2 remains
+> the functional-diagnostics rubric below; frozen `grade.mjs` is unchanged.
+
 It drives the app in headless Chrome (SwiftShader) at 1280x720 and 1920x1080,
 instruments WebGL draw calls/primitives and canvas export APIs, measures
 motion-only pixel diffs in the central engine region (side panels and top HUD

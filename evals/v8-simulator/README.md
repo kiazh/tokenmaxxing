@@ -993,3 +993,31 @@ node evals/v8-simulator/strict-grade.mjs `
 # 3. Direct targeted refinement calls are archived in
 #    results/raw/qwen/v8-eval-20261216/refinement/ (refinement-log.tsv)
 ```
+
+
+## Strict v3 reference-tier grader (2026-12-17)
+
+Operator supplied a target-tier result screenshot (three-panel dark studio V8
+"KINEMATIC SIM" hero render with analog tach, live plots, 3D callouts,
+component checklist, display controls) and its source repository
+`https://github.com/aydintb/v8-engine` (Qwen 4 35B A3B Basalt MXFP8 1M + OpenCode,
+37 tests) after judging the v2 strict grader too lenient. We cloned/built that
+repo at `@90d8262`, ran it in the same headless Chrome harness, and calibrated a
+new 45-check reference-tier grader (`strict-grade-v3.mjs`, rubric:
+`STRICT_V3_RUBRIC.md`). Frozen `grade.mjs`/`rubric.md`/`SPEC.md` are untouched;
+v2 `strict-grade.mjs` remains the lenient functional diagnostics score.
+
+Calibration (all graded 2026-12-17 by v3 at 1280x720 SwiftShader):
+
+| build | v2 strict | v3 pass | v3 weighted | key v3 gaps |
+|---|---|---|---|---|
+| `aydintb/v8-engine@90d8262` reference impl | — | **35/45** | **0.796** | starts stopped; RPM 0..4000 (spec 0..8000); no 1° step; no component checklist/display sliders/analog gauge/live plots/callouts/audio |
+| our refined build (`…-refined-20261217`) | 71/71 = 1.000 | **22/45** | **0.524** | full-bleed canvas (64% wide @720p), white page/no dark studio, edge density 0.106 vs ref 0.168, coverage 54%, contrast 53.2, saturated 3.1% vs 14.9%, static 35.9% panels, only 8 toggles, no analog gauge/plots/callouts/pause/display sliders/part inspector, no stand/timing chain/throttle/shadow rig, 7 tests |
+| our fresh best Run 8 (`…-mlf05-en`) | 58/71 = 0.867 | **17/45** | **0.476** | plus dim/flat render (meanLum 31, silver 0.6%), detail 0.070, coverage 39.6%, 50.3% panels, 27 clipped controls, exploded restore dirty, 97k prims, 13 tests |
+
+Artifacts: `runs/reference-aydintb-v8-engine-strict-v3/` (includes calibration
+probe JSON + ref-1280.png), `runs/20261217-qwen4-iq1s-refined-20261217/strict-v3/`,
+`runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en/strict-v3/`. Note v3 is an
+aspirational target-tier diagnostic reported alongside the frozen gate, never a
+replacement for it; even the reference implementation does not fully pass the
+product-tier tier.
