@@ -1,21 +1,21 @@
 {
-  "started": "2026-12-17T06:17:19.327Z",
+  "started": "2026-12-17T07:21:15.721Z",
   "projectDir": "C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-r2-20261217",
   "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-r2-en\\strict",
-  "port": 4196,
+  "port": 4206,
   "baseUrl": null,
   "build": {
     "cmd": "npm run build",
     "exit": 0,
-    "ms": 2551,
-    "stdout": "vite v7.3.8 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   6.17 kB │ gzip:   1.97 kB\ndist/assets/index-Frnu1Pmt.css    5.23 kB │ gzip:   1.69 kB\ndist/assets/index-DUlbeL4q.js   569.23 kB │ gzip: 146.15 kB\n✓ built in 912ms\n",
+    "ms": 2514,
+    "stdout": "vite v7.3.8 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   6.17 kB │ gzip:   1.97 kB\ndist/assets/index-Frnu1Pmt.css    5.23 kB │ gzip:   1.69 kB\ndist/assets/index-DUlbeL4q.js   569.23 kB │ gzip: 146.15 kB\n✓ built in 879ms\n",
     "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 build\nnpm notice run tsc --noEmit && vite build\n",
     "error": null
   },
   "typecheck": {
     "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-r2-20261217\\node_modules\\typescript\\bin\\tsc\" --noEmit",
     "exit": 0,
-    "ms": 992,
+    "ms": 977,
     "stdout": "",
     "stderr": "",
     "error": null
@@ -23,18 +23,18 @@
   "tests": {
     "cmd": "npm test",
     "exit": 0,
-    "ms": 1162,
-    "stdout": "\n RUN  v4.1.12 C:/v8-eval/run-qwen4-fresh-xhigh-budget-r2-20261217\n\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  01:17:23\n   Duration  441ms (transform 37ms, setup 0ms, import 71ms, tests 234ms, environment 0ms)\n\n",
+    "ms": 1164,
+    "stdout": "\n RUN  v4.1.12 C:/v8-eval/run-qwen4-fresh-xhigh-budget-r2-20261217\n\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  02:21:19\n   Duration  441ms (transform 37ms, setup 0ms, import 71ms, tests 229ms, environment 0ms)\n\n",
     "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
     "error": null
   },
   "serve": {
     "up": true,
-    "url": "http://127.0.0.1:4196/"
+    "url": "http://127.0.0.1:4206/"
   },
   "browser": {
     "name": "chrome-headless-swiftshader",
-    "loadMs": 4424
+    "loadMs": 4399
   },
   "runtime": {
     "pageErrors": [],
@@ -258,8 +258,8 @@
       "category": "functional",
       "severity": "critical",
       "pass": true,
-      "detail": "served at http://127.0.0.1:4196/",
-      "measured": "http://127.0.0.1:4196/",
+      "detail": "served at http://127.0.0.1:4206/",
+      "measured": "http://127.0.0.1:4206/",
       "threshold": true
     },
     {
@@ -380,11 +380,11 @@
       "category": "visual",
       "severity": "major",
       "pass": true,
-      "detail": "~162832 primitives/frame across ~538 draw calls (scene detail proxy; SwiftShader 8.7 rAF fps)",
+      "detail": "~162832 primitives/frame across ~538 draw calls (scene detail proxy; SwiftShader 8.6 rAF fps)",
       "measured": {
-        "dt": 1.5,
+        "dt": 1.51,
         "rafFrames": 13,
-        "fpsRaf": 8.7,
+        "fpsRaf": 8.6,
         "drawCalls": 6994,
         "primitives": 2116816,
         "drawCallsPerFrame": 538,
@@ -424,10 +424,10 @@
       "category": "layout",
       "severity": "major",
       "pass": false,
-      "detail": "side panels occupy 56.0% of width at 1280x720 (reference ~37%); free centre 358..922px",
+      "detail": "side panels occupy 51.6% of width at 1280x720 (reference ~37%); free centre 320..940px",
       "measured": {
-        "panelWidthFrac720": 0.56,
-        "panelWidthFrac1080": 0.56,
+        "panelWidthFrac720": 0.516,
+        "panelWidthFrac1080": 0.344,
         "clipped720": 17,
         "clipped1080": 9
       },
@@ -700,9 +700,9 @@
       "category": "motion",
       "severity": "major",
       "pass": true,
-      "detail": "RPM 500 -> 1500 raised measured crank speed 87.1 -> 502 deg/s (ratio 5.76x, expected ~3x)",
+      "detail": "RPM 500 -> 1500 raised measured crank speed 87.1 -> 502.3 deg/s (ratio 5.77x, expected ~3x)",
       "measured": {
-        "ratio": 5.76,
+        "ratio": 5.77,
         "low": {
           "speed": 87.1,
           "samples": [
@@ -711,7 +711,7 @@
               "v": 40
             },
             {
-              "t": 94,
+              "t": 93,
               "v": 50
             },
             {
@@ -719,47 +719,47 @@
               "v": 60
             },
             {
-              "t": 278,
+              "t": 277,
               "v": 60
             },
             {
-              "t": 373,
+              "t": 375,
               "v": 70
             },
             {
-              "t": 468,
+              "t": 467,
               "v": 80
             },
             {
-              "t": 560,
+              "t": 561,
               "v": 90
             },
             {
-              "t": 655,
+              "t": 657,
               "v": 100
             },
             {
-              "t": 746,
-              "v": 100
-            },
-            {
-              "t": 842,
+              "t": 749,
               "v": 110
             },
             {
-              "t": 936,
+              "t": 841,
+              "v": 110
+            },
+            {
+              "t": 937,
               "v": 120
             },
             {
-              "t": 1031,
+              "t": 1029,
               "v": 130
             },
             {
-              "t": 1124,
+              "t": 1123,
               "v": 140
             },
             {
-              "t": 1215,
+              "t": 1216,
               "v": 140
             },
             {
@@ -771,7 +771,7 @@
               "v": 160
             },
             {
-              "t": 1498,
+              "t": 1497,
               "v": 170
             }
           ],
@@ -783,8 +783,8 @@
             10,
             10,
             10,
-            0,
             10,
+            0,
             10,
             10,
             10,
@@ -797,78 +797,79 @@
           "last": 170
         },
         "high": {
-          "speed": 502,
+          "speed": 502.3,
           "samples": [
             {
-              "t": 4,
-              "v": 300
+              "t": 6,
+              "v": 290
             },
             {
-              "t": 93,
-              "v": 330
+              "t": 94,
+              "v": 320
             },
             {
-              "t": 184,
-              "v": 330
+              "t": 186,
+              "v": 350
             },
             {
-              "t": 281,
-              "v": 0
+              "t": 277,
+              "v": 350
             },
             {
-              "t": 377,
-              "v": 30
+              "t": 374,
+              "v": 20
             },
             {
-              "t": 469,
-              "v": 60
+              "t": 468,
+              "v": 50
             },
             {
-              "t": 564,
-              "v": 90
+              "t": 563,
+              "v": 80
             },
             {
-              "t": 655,
-              "v": 90
+              "t": 658,
+              "v": 110
             },
             {
-              "t": 752,
-              "v": 120
+              "t": 748,
+              "v": 110
             },
             {
-              "t": 844,
-              "v": 150
+              "t": 843,
+              "v": 140
             },
             {
-              "t": 937,
-              "v": 180
+              "t": 938,
+              "v": 170
             },
             {
-              "t": 1032,
-              "v": 210
+              "t": 1030,
+              "v": 200
             },
             {
-              "t": 1124,
-              "v": 240
+              "t": 1125,
+              "v": 230
             },
             {
               "t": 1214,
-              "v": 240
+              "v": 230
             },
             {
-              "t": 1311,
-              "v": 270
+              "t": 1310,
+              "v": 260
             },
             {
               "t": 1404,
-              "v": 300
+              "v": 290
             },
             {
-              "t": 1498,
-              "v": 330
+              "t": 1499,
+              "v": 320
             }
           ],
           "steps": [
+            30,
             30,
             0,
             390,
@@ -880,14 +881,13 @@
             30,
             30,
             30,
-            30,
             0,
             30,
             30,
             30
           ],
-          "first": 300,
-          "last": 330
+          "first": 290,
+          "last": 320
         },
         "lowHudRpm": 500,
         "highHudRpm": 1500
@@ -911,7 +911,7 @@
       "category": "motion",
       "severity": "major",
       "pass": true,
-      "detail": "1x vs 0.1x at 100 RPM: measured 173.9 vs 18.7 deg/s (ratio 9.3x, expected ~10x)",
+      "detail": "1x vs 0.1x at 100 RPM: measured 168.9 vs 18.4 deg/s (ratio 9.18x, expected ~10x)",
       "measured": {
         "slow1": {
           "ok": true,
@@ -920,80 +920,79 @@
           "optionText": "1x (실시간)"
         },
         "speed1x": {
-          "speed": 173.9,
+          "speed": 168.9,
           "samples": [
             {
-              "t": 4,
-              "v": 46
+              "t": 6,
+              "v": 36
             },
             {
-              "t": 98,
-              "v": 66
+              "t": 100,
+              "v": 56
             },
             {
-              "t": 191,
-              "v": 86
+              "t": 192,
+              "v": 76
             },
             {
-              "t": 286,
-              "v": 106
+              "t": 283,
+              "v": 76
             },
             {
-              "t": 379,
-              "v": 126
+              "t": 381,
+              "v": 96
             },
             {
-              "t": 469,
-              "v": 126
+              "t": 473,
+              "v": 116
             },
             {
-              "t": 564,
-              "v": 146
+              "t": 567,
+              "v": 136
             },
             {
-              "t": 658,
-              "v": 166
+              "t": 662,
+              "v": 156
             },
             {
-              "t": 753,
-              "v": 186
+              "t": 755,
+              "v": 156
             },
             {
               "t": 847,
-              "v": 206
+              "v": 176
             },
             {
-              "t": 943,
-              "v": 226
+              "t": 941,
+              "v": 196
             },
             {
-              "t": 1033,
-              "v": 226
+              "t": 1045,
+              "v": 216
             },
             {
-              "t": 1125,
-              "v": 246
+              "t": 1147,
+              "v": 236
             },
             {
-              "t": 1219,
-              "v": 266
+              "t": 1240,
+              "v": 256
             },
             {
-              "t": 1314,
-              "v": 286
+              "t": 1331,
+              "v": 256
             },
             {
-              "t": 1411,
-              "v": 306
-            },
-            {
-              "t": 1499,
-              "v": 306
+              "t": 1427,
+              "v": 276
             }
           ],
           "steps": [
             20,
             20,
+            0,
+            20,
+            20,
             20,
             20,
             0,
@@ -1003,14 +1002,10 @@
             20,
             20,
             0,
-            20,
-            20,
-            20,
-            20,
-            0
+            20
           ],
-          "first": 46,
-          "last": 306
+          "first": 36,
+          "last": 276
         },
         "slow01b": {
           "ok": true,
@@ -1019,75 +1014,71 @@
           "optionText": "0.1x"
         },
         "speed01x": {
-          "speed": 18.7,
+          "speed": 18.4,
           "samples": [
             {
-              "t": 3,
-              "v": 330
+              "t": 4,
+              "v": 300
             },
             {
               "t": 100,
-              "v": 332
+              "v": 302
             },
             {
-              "t": 192,
-              "v": 334
+              "t": 195,
+              "v": 304
             },
             {
-              "t": 285,
-              "v": 336
+              "t": 286,
+              "v": 306
             },
             {
-              "t": 380,
-              "v": 338
+              "t": 382,
+              "v": 308
             },
             {
-              "t": 476,
-              "v": 340
+              "t": 474,
+              "v": 308
             },
             {
-              "t": 565,
-              "v": 340
+              "t": 569,
+              "v": 310
             },
             {
-              "t": 662,
-              "v": 342
+              "t": 663,
+              "v": 312
             },
             {
               "t": 756,
-              "v": 344
+              "v": 314
             },
             {
-              "t": 851,
-              "v": 346
+              "t": 852,
+              "v": 316
             },
             {
-              "t": 944,
-              "v": 348
+              "t": 941,
+              "v": 316
             },
             {
-              "t": 1037,
-              "v": 350
+              "t": 1038,
+              "v": 318
             },
             {
-              "t": 1128,
-              "v": 350
+              "t": 1132,
+              "v": 320
             },
             {
-              "t": 1223,
-              "v": 352
+              "t": 1225,
+              "v": 322
             },
             {
-              "t": 1316,
-              "v": 354
+              "t": 1320,
+              "v": 324
             },
             {
-              "t": 1407,
-              "v": 356
-            },
-            {
-              "t": 1501,
-              "v": 358
+              "t": 1414,
+              "v": 326
             }
           ],
           "steps": [
@@ -1095,23 +1086,22 @@
             2,
             2,
             2,
-            2,
             0,
             2,
             2,
             2,
             2,
-            2,
             0,
+            2,
             2,
             2,
             2,
             2
           ],
-          "first": 330,
-          "last": 358
+          "first": 300,
+          "last": 326
         },
-        "ratio": 9.3
+        "ratio": 9.18
       },
       "threshold": "1x speed > 3x 0.1x speed"
     },
@@ -1120,7 +1110,7 @@
       "category": "motion",
       "severity": "major",
       "pass": true,
-      "detail": "crank range found: crank-slider | 크랭크축 각도 (0–720°) 456° 크랭크축 각도 (0–720°) 456°",
+      "detail": "crank range found: crank-slider | 크랭크축 각도 (0–720°) 422° 크랭크축 각도 (0–720°) 422°",
       "measured": {
         "id": "crank-slider",
         "min": "0",
@@ -1147,13 +1137,13 @@
       "category": "motion",
       "severity": "major",
       "pass": false,
-      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0.035",
+      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0.032",
       "measured": {
         "h90": 90,
         "h270": 270,
         "diff": {
-          "meanAbs": 0.035,
-          "changedFrac": 0.0007
+          "meanAbs": 0.032,
+          "changedFrac": 0.0006
         }
       },
       "threshold": "HUD 90±2/270±2 and diff>=0.3"
@@ -1420,10 +1410,10 @@
       "category": "hud",
       "severity": "minor",
       "pass": true,
-      "detail": "left panel pixel diff between crank 45° and 315°: 5.932 (22.52% px)",
+      "detail": "left panel pixel diff between crank 45° and 315°: 6.586 (25.21% px)",
       "measured": {
-        "meanAbs": 5.932,
-        "changedFrac": 0.2252
+        "meanAbs": 6.586,
+        "changedFrac": 0.2521
       },
       "threshold": "panel visually updates"
     },
@@ -1458,7 +1448,7 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": true,
-      "detail": "Exploded View visibly moves parts (diff 1.855, 6.7% px)",
+      "detail": "Exploded View visibly moves parts (diff 1.688, 6.1% px)",
       "measured": {
         "r1": {
           "clicked": true,
@@ -1466,15 +1456,15 @@
         },
         "r2": {
           "clicked": true,
-          "label": "분해 애니메이션 | btn-disassemble"
+          "label": "조립 (조립) | btn-explode"
         },
         "effect": {
-          "meanAbs": 1.855,
-          "changedFrac": 0.067
+          "meanAbs": 1.688,
+          "changedFrac": 0.061
         },
         "restore": {
-          "meanAbs": 1.028,
-          "changedFrac": 0.0437
+          "meanAbs": 0.935,
+          "changedFrac": 0.0397
         }
       },
       "threshold": "diff>=0.8 & changedFrac>=0.015"
@@ -1484,10 +1474,10 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": false,
-      "detail": "Exploded View does not return cleanly: residual diff 1.028 vs effect 1.855",
+      "detail": "Exploded View does not return cleanly: residual diff 0.935 vs effect 1.688",
       "measured": {
-        "meanAbs": 1.028,
-        "changedFrac": 0.0437
+        "meanAbs": 0.935,
+        "changedFrac": 0.0397
       },
       "threshold": "residual <= max(0.8, 14% of effect)"
     },
@@ -1496,7 +1486,7 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": true,
-      "detail": "X-ray toggle changes render (diff 6.032, 26.0% px, restore 0.217)",
+      "detail": "X-ray toggle changes render (diff 5.715, 25.7% px, restore 0.08)",
       "measured": {
         "r1": {
           "clicked": true,
@@ -1507,12 +1497,12 @@
           "label": "X-ray 모드 | btn-xray"
         },
         "effect": {
-          "meanAbs": 6.032,
-          "changedFrac": 0.2598
+          "meanAbs": 5.715,
+          "changedFrac": 0.2569
         },
         "restore": {
-          "meanAbs": 0.217,
-          "changedFrac": 0.0089
+          "meanAbs": 0.08,
+          "changedFrac": 0.0015
         }
       },
       "threshold": "diff>=0.6 & changedFrac>=0.012"
@@ -1522,7 +1512,7 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": false,
-      "detail": "Section View produced little/no visible change (diff 0.16, 0.19% px)",
+      "detail": "Section View produced little/no visible change (diff 0.146, 0.18% px)",
       "measured": {
         "kind": "select",
         "r1": {
@@ -1538,8 +1528,8 @@
           "value": "off"
         },
         "effect": {
-          "meanAbs": 0.16,
-          "changedFrac": 0.0019
+          "meanAbs": 0.146,
+          "changedFrac": 0.0018
         },
         "restore": {
           "meanAbs": 0,
@@ -1553,21 +1543,22 @@
       "category": "visual_toggle",
       "severity": "minor",
       "pass": true,
-      "detail": "block opacity slider changes render (diffs 9.466/0.116)",
+      "detail": "block opacity slider changes render (diffs 5.913/5.554)",
       "measured": {
         "r1": {
           "ok": true,
           "tag": "input",
-          "value": "0"
+          "value": "20"
         },
         "effect": {
-          "meanAbs": 9.466,
-          "changedFrac": 0.379
+          "meanAbs": 5.913,
+          "changedFrac": 0.2595
         },
         "effect2": {
-          "meanAbs": 0.116,
-          "changedFrac": 0
+          "meanAbs": 5.554,
+          "changedFrac": 0.2958
         },
+        "saved": "100",
         "min": "0",
         "max": "100",
         "step": "1"
@@ -1585,8 +1576,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 5.775,
-            "changedFrac": 0.2444
+            "meanAbs": 5.256,
+            "changedFrac": 0.2223
           },
           "control": "opt-block | 엔진 블록"
         },
@@ -1594,8 +1585,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.419,
-            "changedFrac": 0.0092
+            "meanAbs": 0.38,
+            "changedFrac": 0.0083
           },
           "control": "opt-heads | 실린더 헤드"
         },
@@ -1603,8 +1594,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.52,
-            "changedFrac": 0.0232
+            "meanAbs": 0.473,
+            "changedFrac": 0.0211
           },
           "control": "opt-pistons | 피스톤"
         },
@@ -1612,8 +1603,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.058,
-            "changedFrac": 0.0024
+            "meanAbs": 0.053,
+            "changedFrac": 0.0022
           },
           "control": "opt-rods | 연킹 로드"
         },
@@ -1648,8 +1639,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.058,
-            "changedFrac": 0.0005
+            "meanAbs": 0.051,
+            "changedFrac": 0.0004
           },
           "control": "opt-combustion | 연소 이펙트"
         }
@@ -1670,8 +1661,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 5.775,
-              "changedFrac": 0.2444
+              "meanAbs": 5.256,
+              "changedFrac": 0.2223
             },
             "control": "opt-block | 엔진 블록"
           },
@@ -1679,8 +1670,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.419,
-              "changedFrac": 0.0092
+              "meanAbs": 0.38,
+              "changedFrac": 0.0083
             },
             "control": "opt-heads | 실린더 헤드"
           },
@@ -1688,8 +1679,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.52,
-              "changedFrac": 0.0232
+              "meanAbs": 0.473,
+              "changedFrac": 0.0211
             },
             "control": "opt-pistons | 피스톤"
           },
@@ -1697,8 +1688,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.058,
-              "changedFrac": 0.0024
+              "meanAbs": 0.053,
+              "changedFrac": 0.0022
             },
             "control": "opt-rods | 연킹 로드"
           },
@@ -1733,8 +1724,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.058,
-              "changedFrac": 0.0005
+              "meanAbs": 0.051,
+              "changedFrac": 0.0004
             },
             "control": "opt-combustion | 연소 이펙트"
           }
@@ -1747,23 +1738,23 @@
       "category": "visual",
       "severity": "major",
       "pass": false,
-      "detail": "default view hides internals: only 1/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: pistons(diff 0), rods(diff 0), crankshaft(diff 0), camshaft(diff 0), valves(diff 0)",
+      "detail": "default view hides internals: only 1/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: pistons(diff 0), rods(diff 0), camshaft(diff 0), valves(diff 0), combustion(diff 0)",
       "measured": {
         "internalVisibleDefault": 1,
         "weakDefault": [
           "pistons(diff 0)",
           "rods(diff 0)",
-          "crankshaft(diff 0)",
           "camshaft(diff 0)",
-          "valves(diff 0)"
+          "valves(diff 0)",
+          "combustion(diff 0)"
         ],
         "visDefault": {
           "block": {
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.739,
-              "changedFrac": 0.0034
+              "meanAbs": 8.759,
+              "changedFrac": 0.3069
             },
             "control": "opt-block | 엔진 블록"
           },
@@ -1771,8 +1762,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.229,
-              "changedFrac": 0.0011
+              "meanAbs": 0.564,
+              "changedFrac": 0.0164
             },
             "control": "opt-heads | 실린더 헤드"
           },
@@ -1798,8 +1789,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0,
-              "changedFrac": 0
+              "meanAbs": 0.935,
+              "changedFrac": 0.0397
             },
             "control": "opt-crankshaft | 크랭크축"
           },
@@ -1825,8 +1816,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.079,
-              "changedFrac": 0.0005
+              "meanAbs": 0,
+              "changedFrac": 0
             },
             "control": "opt-combustion | 연소 이펙트"
           }
@@ -1839,10 +1830,10 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": true,
-      "detail": "block toggle diff 5.775, cylinder-head toggle diff 0.419 (distinct effects)",
+      "detail": "block toggle diff 5.256, cylinder-head toggle diff 0.38 (distinct effects)",
       "measured": {
-        "blockDiff": 5.775,
-        "headDiff": 0.419
+        "blockDiff": 5.256,
+        "headDiff": 0.38
       },
       "threshold": "head toggle effect differs from full block hide"
     },
@@ -1851,7 +1842,7 @@
       "category": "visual_toggle",
       "severity": "major",
       "pass": true,
-      "detail": "Cylinder Focus 3 highlights/filters parts (diff 3.099)",
+      "detail": "Cylinder Focus 3 highlights/filters parts (diff 15.123)",
       "measured": {
         "found": true,
         "set": {
@@ -1861,8 +1852,8 @@
           "text": "#3"
         },
         "diff": {
-          "meanAbs": 3.099,
-          "changedFrac": 0.0782
+          "meanAbs": 15.123,
+          "changedFrac": 0.6101
         },
         "selected": "없음 #1 #2 #3 #4 #5 #6 #7 #8 | focus-cyl | 실린더 포커스"
       },
@@ -1879,32 +1870,32 @@
           "label": "정면 (Front)",
           "clicked": true,
           "diff": {
-            "meanAbs": 7.656,
-            "changedFrac": 0.1547
+            "meanAbs": 20.669,
+            "changedFrac": 0.7247
           }
         },
         {
           "label": "측면 (Side)",
           "clicked": true,
           "diff": {
-            "meanAbs": 2.933,
-            "changedFrac": 0.0743
+            "meanAbs": 12.796,
+            "changedFrac": 0.5518
           }
         },
         {
           "label": "상단 (Top)",
           "clicked": true,
           "diff": {
-            "meanAbs": 3.085,
-            "changedFrac": 0.0487
+            "meanAbs": 31.759,
+            "changedFrac": 0.7662
           }
         },
         {
           "label": "실린더 추적",
           "clicked": true,
           "diff": {
-            "meanAbs": 7.691,
-            "changedFrac": 0.1451
+            "meanAbs": 27.222,
+            "changedFrac": 0.8782
           }
         }
       ],
@@ -1915,13 +1906,13 @@
       "category": "visual",
       "severity": "major",
       "pass": false,
-      "detail": "full-view preset leaves engine poorly framed: coverage 2.6% (need 42%), bright bbox 78.1% x 49.2% (need 60% x 50%), centerX -0.217",
+      "detail": "full-view preset leaves engine poorly framed: coverage 17.1% (need 42%), bright bbox 70.6% x 72.3% (need 60% x 50%), centerX -0.052",
       "measured": {
-        "coverage": 0.0265,
-        "brightBboxWidthFrac": 0.781,
-        "brightBboxHeightFrac": 0.492,
-        "brightBboxAspect": 1.589,
-        "centerOffsetX": -0.217
+        "coverage": 0.171,
+        "brightBboxWidthFrac": 0.706,
+        "brightBboxHeightFrac": 0.723,
+        "brightBboxAspect": 0.977,
+        "centerOffsetX": -0.052
       },
       "threshold": "coverage>=0.42, bright bboxW>=0.60/H>=0.50, |centerX|<=0.12"
     },
@@ -1954,10 +1945,10 @@
       "category": "optional",
       "severity": "minor",
       "pass": true,
-      "detail": "auto-rotate moves camera while stopped (diff 2.151)",
+      "detail": "auto-rotate moves camera while stopped (diff 8.139)",
       "measured": {
-        "meanAbs": 2.151,
-        "changedFrac": 0.0547
+        "meanAbs": 8.139,
+        "changedFrac": 0.2995
       },
       "threshold": "diff>=0.15"
     },
@@ -2039,8 +2030,8 @@
       "category": "functional",
       "severity": "minor",
       "pass": true,
-      "detail": "Korean characters in DOM: 336",
-      "measured": 336,
+      "detail": "Korean characters in DOM: 334",
+      "measured": 334,
       "threshold": ">=20"
     },
     {
@@ -2161,10 +2152,10 @@
       "id": "ui_panel_width_budget",
       "category": "layout",
       "severity": "major",
-      "detail": "side panels occupy 56.0% of width at 1280x720 (reference ~37%); free centre 358..922px",
+      "detail": "side panels occupy 51.6% of width at 1280x720 (reference ~37%); free centre 320..940px",
       "measured": {
-        "panelWidthFrac720": 0.56,
-        "panelWidthFrac1080": 0.56,
+        "panelWidthFrac720": 0.516,
+        "panelWidthFrac1080": 0.344,
         "clipped720": 17,
         "clipped1080": 9
       },
@@ -2382,13 +2373,13 @@
       "id": "manual_crank_slider_works",
       "category": "motion",
       "severity": "major",
-      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0.035",
+      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0.032",
       "measured": {
         "h90": 90,
         "h270": 270,
         "diff": {
-          "meanAbs": 0.035,
-          "changedFrac": 0.0007
+          "meanAbs": 0.032,
+          "changedFrac": 0.0006
         }
       },
       "threshold": "HUD 90±2/270±2 and diff>=0.3"
@@ -2478,10 +2469,10 @@
       "id": "exploded_restores_cleanly",
       "category": "visual_toggle",
       "severity": "major",
-      "detail": "Exploded View does not return cleanly: residual diff 1.028 vs effect 1.855",
+      "detail": "Exploded View does not return cleanly: residual diff 0.935 vs effect 1.688",
       "measured": {
-        "meanAbs": 1.028,
-        "changedFrac": 0.0437
+        "meanAbs": 0.935,
+        "changedFrac": 0.0397
       },
       "threshold": "residual <= max(0.8, 14% of effect)"
     },
@@ -2489,7 +2480,7 @@
       "id": "section_effect_visible",
       "category": "visual_toggle",
       "severity": "major",
-      "detail": "Section View produced little/no visible change (diff 0.16, 0.19% px)",
+      "detail": "Section View produced little/no visible change (diff 0.146, 0.18% px)",
       "measured": {
         "kind": "select",
         "r1": {
@@ -2505,8 +2496,8 @@
           "value": "off"
         },
         "effect": {
-          "meanAbs": 0.16,
-          "changedFrac": 0.0019
+          "meanAbs": 0.146,
+          "changedFrac": 0.0018
         },
         "restore": {
           "meanAbs": 0,
@@ -2528,8 +2519,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 5.775,
-              "changedFrac": 0.2444
+              "meanAbs": 5.256,
+              "changedFrac": 0.2223
             },
             "control": "opt-block | 엔진 블록"
           },
@@ -2537,8 +2528,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.419,
-              "changedFrac": 0.0092
+              "meanAbs": 0.38,
+              "changedFrac": 0.0083
             },
             "control": "opt-heads | 실린더 헤드"
           },
@@ -2546,8 +2537,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.52,
-              "changedFrac": 0.0232
+              "meanAbs": 0.473,
+              "changedFrac": 0.0211
             },
             "control": "opt-pistons | 피스톤"
           },
@@ -2555,8 +2546,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.058,
-              "changedFrac": 0.0024
+              "meanAbs": 0.053,
+              "changedFrac": 0.0022
             },
             "control": "opt-rods | 연킹 로드"
           },
@@ -2591,8 +2582,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.058,
-              "changedFrac": 0.0005
+              "meanAbs": 0.051,
+              "changedFrac": 0.0004
             },
             "control": "opt-combustion | 연소 이펙트"
           }
@@ -2604,23 +2595,23 @@
       "id": "default_view_exposes_internals",
       "category": "visual",
       "severity": "major",
-      "detail": "default view hides internals: only 1/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: pistons(diff 0), rods(diff 0), crankshaft(diff 0), camshaft(diff 0), valves(diff 0)",
+      "detail": "default view hides internals: only 1/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: pistons(diff 0), rods(diff 0), camshaft(diff 0), valves(diff 0), combustion(diff 0)",
       "measured": {
         "internalVisibleDefault": 1,
         "weakDefault": [
           "pistons(diff 0)",
           "rods(diff 0)",
-          "crankshaft(diff 0)",
           "camshaft(diff 0)",
-          "valves(diff 0)"
+          "valves(diff 0)",
+          "combustion(diff 0)"
         ],
         "visDefault": {
           "block": {
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.739,
-              "changedFrac": 0.0034
+              "meanAbs": 8.759,
+              "changedFrac": 0.3069
             },
             "control": "opt-block | 엔진 블록"
           },
@@ -2628,8 +2619,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.229,
-              "changedFrac": 0.0011
+              "meanAbs": 0.564,
+              "changedFrac": 0.0164
             },
             "control": "opt-heads | 실린더 헤드"
           },
@@ -2655,8 +2646,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0,
-              "changedFrac": 0
+              "meanAbs": 0.935,
+              "changedFrac": 0.0397
             },
             "control": "opt-crankshaft | 크랭크축"
           },
@@ -2682,8 +2673,8 @@
             "found": true,
             "toggled": true,
             "diff": {
-              "meanAbs": 0.079,
-              "changedFrac": 0.0005
+              "meanAbs": 0,
+              "changedFrac": 0
             },
             "control": "opt-combustion | 연소 이펙트"
           }
@@ -2695,13 +2686,13 @@
       "id": "camera_full_view_frames_engine",
       "category": "visual",
       "severity": "major",
-      "detail": "full-view preset leaves engine poorly framed: coverage 2.6% (need 42%), bright bbox 78.1% x 49.2% (need 60% x 50%), centerX -0.217",
+      "detail": "full-view preset leaves engine poorly framed: coverage 17.1% (need 42%), bright bbox 70.6% x 72.3% (need 60% x 50%), centerX -0.052",
       "measured": {
-        "coverage": 0.0265,
-        "brightBboxWidthFrac": 0.781,
-        "brightBboxHeightFrac": 0.492,
-        "brightBboxAspect": 1.589,
-        "centerOffsetX": -0.217
+        "coverage": 0.171,
+        "brightBboxWidthFrac": 0.706,
+        "brightBboxHeightFrac": 0.723,
+        "brightBboxAspect": 0.977,
+        "centerOffsetX": -0.052
       },
       "threshold": "coverage>=0.42, bright bboxW>=0.60/H>=0.50, |centerX|<=0.12"
     },
@@ -2726,8 +2717,8 @@
   ],
   "metrics": {
     "region": {
-      "x0": 0.28,
-      "x1": 0.72,
+      "x0": 0.25,
+      "x1": 0.734,
       "y0": 0.08,
       "y1": 0.98,
       "layout": {
@@ -2889,10 +2880,10 @@
             "h": 33
           }
         ],
-        "leftPanelRight": 358,
-        "rightPanelLeft": 922,
-        "freeWidthFrac": 0.44,
-        "panelWidthFrac": 0.56,
+        "leftPanelRight": 320,
+        "rightPanelLeft": 940,
+        "freeWidthFrac": 0.484,
+        "panelWidthFrac": 0.516,
         "scrollHeights": [
           {
             "id": "hud-panel",
@@ -2938,9 +2929,9 @@
       }
     },
     "webgl": {
-      "dt": 1.5,
+      "dt": 1.51,
       "rafFrames": 13,
-      "fpsRaf": 8.7,
+      "fpsRaf": 8.6,
       "drawCalls": 6994,
       "primitives": 2116816,
       "drawCallsPerFrame": 538,
@@ -3046,7 +3037,7 @@
           "power": true,
           "exhaust": true
         },
-        "textSample": "V8 4-stroke 엔진 시뮬레이터 90° V8 · 크로스플레인 크랭크축 · 4-stroke gasoline 실시간 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠축 각도 0° 현재 firing 실린더 — 피스톤 위치 (#1)], 205.0 mm 피스톤 왕복 속도 (#1) 0.0 mm/s 8개 실린더 상태 다이어그램 #1 압축 #3 압축 #5 흡기 #7 흡기 #2 흡기 #4 흡기 #6 압축 #8 압축 흡기 압축 연소 배기 点火 순서 (FIRING ORDER) 1 8 4 3 6 5 7 2 이 프로젝트는 Three.js + TypeScript 기반이며, 모든 부품은 코드(procedural)로 생성됩니다. 사운드: 합성(synthesized) — 실제 엔진 녹음 아님 FPS: 8 제어 패널 Engine Controls 엔진 기본 제어 시작 초기화 회전 방향 정방향 (CW) RPM 0 크랭크축 각도 (0–720°) 0° 슬로우 모션 1x (실시간) 0.5x 0.25x 0.1x 스텝 (1도) ◀ 1° 1° ▶ 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연킹 로드 크랭크축 캠축 밸브 연소 이펙트 블록 불투명도 100% 고급 기능 분해 (Exploded View) X-ray 모드 섀션 뷰 (Section) OFF 종단 (Z plane) 횡단 (X plane) 실린더 포커스 없음 #1 #2 #3 #4 #5 #6 #7 #8 카메라 뷰 전체 엔진 뷰 정면 (Front) 측면 (Side) 상단 (Top) 크랭크축 클로즈업 실린더 추적 확장 기능 사운드 켜기/끄기 녹음 시작/정지 교육 모드 (단일 실린더) OFF (전체) #1 #2 #3 #4 #5 #6 #7 #8 분해 애니메이션 재조립 고해상도 PNG 스크린샷 360° 자동 회전 마우스 드래그: 360° 회전 · 휠: 줌 · 우클릭 드래그: 패닝"
+        "textSample": "V8 4-stroke 엔진 시뮬레이터 90° V8 · 크로스플레인 크랭크축 · 4-stroke gasoline 실시간 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠축 각도 0° 현재 firing 실린더 — 피스톤 위치 (#1)], 205.0 mm 피스톤 왕복 속도 (#1) 0.0 mm/s 8개 실린더 상태 다이어그램 #1 압축 #3 압축 #5 흡기 #7 흡기 #2 흡기 #4 흡기 #6 압축 #8 압축 흡기 압축 연소 배기 点火 순서 (FIRING ORDER) 1 8 4 3 6 5 7 2 이 프로젝트는 Three.js + TypeScript 기반이며, 모든 부품은 코드(procedural)로 생성됩니다. 사운드: 합성(synthesized) — 실제 엔진 녹음 아님 FPS: 9 제어 패널 Engine Controls 엔진 기본 제어 시작 초기화 회전 방향 정방향 (CW) RPM 0 크랭크축 각도 (0–720°) 0° 슬로우 모션 1x (실시간) 0.5x 0.25x 0.1x 스텝 (1도) ◀ 1° 1° ▶ 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연킹 로드 크랭크축 캠축 밸브 연소 이펙트 블록 불투명도 100% 고급 기능 분해 (Exploded View) X-ray 모드 섀션 뷰 (Section) OFF 종단 (Z plane) 횡단 (X plane) 실린더 포커스 없음 #1 #2 #3 #4 #5 #6 #7 #8 카메라 뷰 전체 엔진 뷰 정면 (Front) 측면 (Side) 상단 (Top) 크랭크축 클로즈업 실린더 추적 확장 기능 사운드 켜기/끄기 녹음 시작/정지 교육 모드 (단일 실린더) OFF (전체) #1 #2 #3 #4 #5 #6 #7 #8 분해 애니메이션 재조립 고해상도 PNG 스크린샷 360° 자동 회전 마우스 드래그: 360° 회전 · 휠: 줌 · 우클릭 드래그: 패닝"
       },
       "hud1": {
         "rpm": 0,
@@ -3178,7 +3169,7 @@
             "v": 40
           },
           {
-            "t": 94,
+            "t": 93,
             "v": 50
           },
           {
@@ -3186,47 +3177,47 @@
             "v": 60
           },
           {
-            "t": 278,
+            "t": 277,
             "v": 60
           },
           {
-            "t": 373,
+            "t": 375,
             "v": 70
           },
           {
-            "t": 468,
+            "t": 467,
             "v": 80
           },
           {
-            "t": 560,
+            "t": 561,
             "v": 90
           },
           {
-            "t": 655,
+            "t": 657,
             "v": 100
           },
           {
-            "t": 746,
-            "v": 100
-          },
-          {
-            "t": 842,
+            "t": 749,
             "v": 110
           },
           {
-            "t": 936,
+            "t": 841,
+            "v": 110
+          },
+          {
+            "t": 937,
             "v": 120
           },
           {
-            "t": 1031,
+            "t": 1029,
             "v": 130
           },
           {
-            "t": 1124,
+            "t": 1123,
             "v": 140
           },
           {
-            "t": 1215,
+            "t": 1216,
             "v": 140
           },
           {
@@ -3238,7 +3229,7 @@
             "v": 160
           },
           {
-            "t": 1498,
+            "t": 1497,
             "v": 170
           }
         ],
@@ -3250,8 +3241,8 @@
           10,
           10,
           10,
-          0,
           10,
+          0,
           10,
           10,
           10,
@@ -3270,78 +3261,79 @@
       },
       "highHudRpm": 1500,
       "highSpeed": {
-        "speed": 502,
+        "speed": 502.3,
         "samples": [
           {
-            "t": 4,
-            "v": 300
+            "t": 6,
+            "v": 290
           },
           {
-            "t": 93,
-            "v": 330
+            "t": 94,
+            "v": 320
           },
           {
-            "t": 184,
-            "v": 330
+            "t": 186,
+            "v": 350
           },
           {
-            "t": 281,
-            "v": 0
+            "t": 277,
+            "v": 350
           },
           {
-            "t": 377,
-            "v": 30
+            "t": 374,
+            "v": 20
           },
           {
-            "t": 469,
-            "v": 60
+            "t": 468,
+            "v": 50
           },
           {
-            "t": 564,
-            "v": 90
+            "t": 563,
+            "v": 80
           },
           {
-            "t": 655,
-            "v": 90
+            "t": 658,
+            "v": 110
           },
           {
-            "t": 752,
-            "v": 120
+            "t": 748,
+            "v": 110
           },
           {
-            "t": 844,
-            "v": 150
+            "t": 843,
+            "v": 140
           },
           {
-            "t": 937,
-            "v": 180
+            "t": 938,
+            "v": 170
           },
           {
-            "t": 1032,
-            "v": 210
+            "t": 1030,
+            "v": 200
           },
           {
-            "t": 1124,
-            "v": 240
+            "t": 1125,
+            "v": 230
           },
           {
             "t": 1214,
-            "v": 240
+            "v": 230
           },
           {
-            "t": 1311,
-            "v": 270
+            "t": 1310,
+            "v": 260
           },
           {
             "t": 1404,
-            "v": 300
+            "v": 290
           },
           {
-            "t": 1498,
-            "v": 330
+            "t": 1499,
+            "v": 320
           }
         ],
         "steps": [
+          30,
           30,
           0,
           390,
@@ -3353,14 +3345,13 @@
           30,
           30,
           30,
-          30,
           0,
           30,
           30,
           30
         ],
-        "first": 300,
-        "last": 330
+        "first": 290,
+        "last": 320
       }
     },
     "slowMotion": {
@@ -3371,80 +3362,79 @@
         "optionText": "1x (실시간)"
       },
       "speed1x": {
-        "speed": 173.9,
+        "speed": 168.9,
         "samples": [
           {
-            "t": 4,
-            "v": 46
+            "t": 6,
+            "v": 36
           },
           {
-            "t": 98,
-            "v": 66
+            "t": 100,
+            "v": 56
           },
           {
-            "t": 191,
-            "v": 86
+            "t": 192,
+            "v": 76
           },
           {
-            "t": 286,
-            "v": 106
+            "t": 283,
+            "v": 76
           },
           {
-            "t": 379,
-            "v": 126
+            "t": 381,
+            "v": 96
           },
           {
-            "t": 469,
-            "v": 126
+            "t": 473,
+            "v": 116
           },
           {
-            "t": 564,
-            "v": 146
+            "t": 567,
+            "v": 136
           },
           {
-            "t": 658,
-            "v": 166
+            "t": 662,
+            "v": 156
           },
           {
-            "t": 753,
-            "v": 186
+            "t": 755,
+            "v": 156
           },
           {
             "t": 847,
-            "v": 206
+            "v": 176
           },
           {
-            "t": 943,
-            "v": 226
+            "t": 941,
+            "v": 196
           },
           {
-            "t": 1033,
-            "v": 226
+            "t": 1045,
+            "v": 216
           },
           {
-            "t": 1125,
-            "v": 246
+            "t": 1147,
+            "v": 236
           },
           {
-            "t": 1219,
-            "v": 266
+            "t": 1240,
+            "v": 256
           },
           {
-            "t": 1314,
-            "v": 286
+            "t": 1331,
+            "v": 256
           },
           {
-            "t": 1411,
-            "v": 306
-          },
-          {
-            "t": 1499,
-            "v": 306
+            "t": 1427,
+            "v": 276
           }
         ],
         "steps": [
           20,
           20,
+          0,
+          20,
+          20,
           20,
           20,
           0,
@@ -3454,14 +3444,10 @@
           20,
           20,
           0,
-          20,
-          20,
-          20,
-          20,
-          0
+          20
         ],
-        "first": 46,
-        "last": 306
+        "first": 36,
+        "last": 276
       },
       "slow01b": {
         "ok": true,
@@ -3470,75 +3456,71 @@
         "optionText": "0.1x"
       },
       "speed01x": {
-        "speed": 18.7,
+        "speed": 18.4,
         "samples": [
           {
-            "t": 3,
-            "v": 330
+            "t": 4,
+            "v": 300
           },
           {
             "t": 100,
-            "v": 332
+            "v": 302
           },
           {
-            "t": 192,
-            "v": 334
+            "t": 195,
+            "v": 304
           },
           {
-            "t": 285,
-            "v": 336
+            "t": 286,
+            "v": 306
           },
           {
-            "t": 380,
-            "v": 338
+            "t": 382,
+            "v": 308
           },
           {
-            "t": 476,
-            "v": 340
+            "t": 474,
+            "v": 308
           },
           {
-            "t": 565,
-            "v": 340
+            "t": 569,
+            "v": 310
           },
           {
-            "t": 662,
-            "v": 342
+            "t": 663,
+            "v": 312
           },
           {
             "t": 756,
-            "v": 344
+            "v": 314
           },
           {
-            "t": 851,
-            "v": 346
+            "t": 852,
+            "v": 316
           },
           {
-            "t": 944,
-            "v": 348
+            "t": 941,
+            "v": 316
           },
           {
-            "t": 1037,
-            "v": 350
+            "t": 1038,
+            "v": 318
           },
           {
-            "t": 1128,
-            "v": 350
+            "t": 1132,
+            "v": 320
           },
           {
-            "t": 1223,
-            "v": 352
+            "t": 1225,
+            "v": 322
           },
           {
-            "t": 1316,
-            "v": 354
+            "t": 1320,
+            "v": 324
           },
           {
-            "t": 1407,
-            "v": 356
-          },
-          {
-            "t": 1501,
-            "v": 358
+            "t": 1414,
+            "v": 326
           }
         ],
         "steps": [
@@ -3546,30 +3528,29 @@
           2,
           2,
           2,
-          2,
           0,
           2,
           2,
           2,
           2,
-          2,
           0,
+          2,
           2,
           2,
           2,
           2
         ],
-        "first": 330,
-        "last": 358
+        "first": 300,
+        "last": 326
       },
-      "ratio": 9.3
+      "ratio": 9.18
     },
     "manualCrank": {
       "h90": 90,
       "h270": 270,
       "diff": {
-        "meanAbs": 0.035,
-        "changedFrac": 0.0007
+        "meanAbs": 0.032,
+        "changedFrac": 0.0006
       }
     },
     "step1": {
@@ -3585,15 +3566,15 @@
       },
       "r2": {
         "clicked": true,
-        "label": "분해 애니메이션 | btn-disassemble"
+        "label": "조립 (조립) | btn-explode"
       },
       "effect": {
-        "meanAbs": 1.855,
-        "changedFrac": 0.067
+        "meanAbs": 1.688,
+        "changedFrac": 0.061
       },
       "restore": {
-        "meanAbs": 1.028,
-        "changedFrac": 0.0437
+        "meanAbs": 0.935,
+        "changedFrac": 0.0397
       }
     },
     "xray": {
@@ -3606,12 +3587,12 @@
         "label": "X-ray 모드 | btn-xray"
       },
       "effect": {
-        "meanAbs": 6.032,
-        "changedFrac": 0.2598
+        "meanAbs": 5.715,
+        "changedFrac": 0.2569
       },
       "restore": {
-        "meanAbs": 0.217,
-        "changedFrac": 0.0089
+        "meanAbs": 0.08,
+        "changedFrac": 0.0015
       }
     },
     "section": {
@@ -3629,8 +3610,8 @@
         "value": "off"
       },
       "effect": {
-        "meanAbs": 0.16,
-        "changedFrac": 0.0019
+        "meanAbs": 0.146,
+        "changedFrac": 0.0018
       },
       "restore": {
         "meanAbs": 0,
@@ -3641,16 +3622,17 @@
       "r1": {
         "ok": true,
         "tag": "input",
-        "value": "0"
+        "value": "20"
       },
       "effect": {
-        "meanAbs": 9.466,
-        "changedFrac": 0.379
+        "meanAbs": 5.913,
+        "changedFrac": 0.2595
       },
       "effect2": {
-        "meanAbs": 0.116,
-        "changedFrac": 0
+        "meanAbs": 5.554,
+        "changedFrac": 0.2958
       },
+      "saved": "100",
       "min": "0",
       "max": "100",
       "step": "1"
@@ -3661,8 +3643,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.739,
-            "changedFrac": 0.0034
+            "meanAbs": 8.759,
+            "changedFrac": 0.3069
           },
           "control": "opt-block | 엔진 블록"
         },
@@ -3670,8 +3652,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.229,
-            "changedFrac": 0.0011
+            "meanAbs": 0.564,
+            "changedFrac": 0.0164
           },
           "control": "opt-heads | 실린더 헤드"
         },
@@ -3697,8 +3679,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0,
-            "changedFrac": 0
+            "meanAbs": 0.935,
+            "changedFrac": 0.0397
           },
           "control": "opt-crankshaft | 크랭크축"
         },
@@ -3724,8 +3706,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.079,
-            "changedFrac": 0.0005
+            "meanAbs": 0,
+            "changedFrac": 0
           },
           "control": "opt-combustion | 연소 이펙트"
         }
@@ -3735,8 +3717,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 5.775,
-            "changedFrac": 0.2444
+            "meanAbs": 5.256,
+            "changedFrac": 0.2223
           },
           "control": "opt-block | 엔진 블록"
         },
@@ -3744,8 +3726,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.419,
-            "changedFrac": 0.0092
+            "meanAbs": 0.38,
+            "changedFrac": 0.0083
           },
           "control": "opt-heads | 실린더 헤드"
         },
@@ -3753,8 +3735,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.52,
-            "changedFrac": 0.0232
+            "meanAbs": 0.473,
+            "changedFrac": 0.0211
           },
           "control": "opt-pistons | 피스톤"
         },
@@ -3762,8 +3744,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.058,
-            "changedFrac": 0.0024
+            "meanAbs": 0.053,
+            "changedFrac": 0.0022
           },
           "control": "opt-rods | 연킹 로드"
         },
@@ -3798,8 +3780,8 @@
           "found": true,
           "toggled": true,
           "diff": {
-            "meanAbs": 0.058,
-            "changedFrac": 0.0005
+            "meanAbs": 0.051,
+            "changedFrac": 0.0004
           },
           "control": "opt-combustion | 연소 이펙트"
         }
@@ -3814,8 +3796,8 @@
         "text": "#3"
       },
       "diff": {
-        "meanAbs": 3.099,
-        "changedFrac": 0.0782
+        "meanAbs": 15.123,
+        "changedFrac": 0.6101
       },
       "selected": "없음 #1 #2 #3 #4 #5 #6 #7 #8 | focus-cyl | 실린더 포커스"
     },
@@ -3831,32 +3813,32 @@
           "label": "정면 (Front)",
           "clicked": true,
           "diff": {
-            "meanAbs": 7.656,
-            "changedFrac": 0.1547
+            "meanAbs": 20.669,
+            "changedFrac": 0.7247
           }
         },
         {
           "label": "측면 (Side)",
           "clicked": true,
           "diff": {
-            "meanAbs": 2.933,
-            "changedFrac": 0.0743
+            "meanAbs": 12.796,
+            "changedFrac": 0.5518
           }
         },
         {
           "label": "상단 (Top)",
           "clicked": true,
           "diff": {
-            "meanAbs": 3.085,
-            "changedFrac": 0.0487
+            "meanAbs": 31.759,
+            "changedFrac": 0.7662
           }
         },
         {
           "label": "실린더 추적",
           "clicked": true,
           "diff": {
-            "meanAbs": 7.691,
-            "changedFrac": 0.1451
+            "meanAbs": 27.222,
+            "changedFrac": 0.8782
           }
         }
       ]
@@ -3874,8 +3856,8 @@
         "label": "360° 자동 회전 | btn-autorotate"
       },
       "diff": {
-        "meanAbs": 2.151,
-        "changedFrac": 0.0547
+        "meanAbs": 8.139,
+        "changedFrac": 0.2995
       }
     },
     "sound": {
@@ -4076,10 +4058,10 @@
           "h": 33
         }
       ],
-      "leftPanelRight": 358,
-      "rightPanelLeft": 922,
-      "freeWidthFrac": 0.44,
-      "panelWidthFrac": 0.56,
+      "leftPanelRight": 320,
+      "rightPanelLeft": 940,
+      "freeWidthFrac": 0.484,
+      "panelWidthFrac": 0.516,
       "scrollHeights": [
         {
           "id": "hud-panel",
@@ -4210,10 +4192,10 @@
           "h": 33
         }
       ],
-      "leftPanelRight": 538,
-      "rightPanelLeft": 1382,
-      "freeWidthFrac": 0.44,
-      "panelWidthFrac": 0.56,
+      "leftPanelRight": 320,
+      "rightPanelLeft": 1580,
+      "freeWidthFrac": 0.656,
+      "panelWidthFrac": 0.344,
       "scrollHeights": [
         {
           "id": "hud-panel",
@@ -4322,42 +4304,42 @@
         "tiles": [
           {
             "text": "#1 연소/동력",
-            "bg": "rgba(250, 39, 6, 0.18)",
+            "bg": "rgba(242, 41, 11, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#3 압축",
-            "bg": "rgba(105, 23, 229, 0.18)",
+            "bg": "rgba(112, 24, 219, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#5 흡기",
-            "bg": "rgba(14, 56, 235, 0.18)",
+            "bg": "rgba(18, 54, 235, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#7 압축",
-            "bg": "rgba(105, 23, 229, 0.18)",
+            "bg": "rgba(112, 24, 219, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#2 압축",
-            "bg": "rgba(105, 23, 229, 0.18)",
+            "bg": "rgba(112, 24, 219, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#4 흡기",
-            "bg": "rgba(14, 56, 235, 0.18)",
+            "bg": "rgba(18, 54, 235, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#6 압축",
-            "bg": "rgba(105, 23, 229, 0.18)",
+            "bg": "rgba(112, 24, 219, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#8 연소/동력",
-            "bg": "rgba(250, 39, 6, 0.18)",
+            "bg": "rgba(242, 41, 11, 0.18)",
             "color": "rgb(230, 237, 243)"
           }
         ]
@@ -4377,12 +4359,12 @@
           },
           {
             "text": "#3 연소/동력",
-            "bg": "rgba(250, 37, 10, 0.18)",
+            "bg": "rgba(243, 36, 21, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#5 압축",
-            "bg": "rgba(97, 24, 237, 0.18)",
+            "bg": "rgba(93, 26, 237, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
@@ -4397,12 +4379,12 @@
           },
           {
             "text": "#4 압축",
-            "bg": "rgba(97, 24, 237, 0.18)",
+            "bg": "rgba(93, 26, 237, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#6 연소/동력",
-            "bg": "rgba(250, 37, 10, 0.18)",
+            "bg": "rgba(243, 36, 21, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
@@ -4477,12 +4459,12 @@
           },
           {
             "text": "#3 배기",
-            "bg": "rgba(90, 91, 106, 0.18)",
+            "bg": "rgba(86, 93, 108, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#5 연소/동력",
-            "bg": "rgba(250, 37, 10, 0.18)",
+            "bg": "rgba(254, 37, 5, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
@@ -4497,12 +4479,12 @@
           },
           {
             "text": "#4 연소/동력",
-            "bg": "rgba(250, 37, 10, 0.18)",
+            "bg": "rgba(254, 37, 5, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
             "text": "#6 배기",
-            "bg": "rgba(90, 91, 106, 0.18)",
+            "bg": "rgba(86, 93, 108, 0.18)",
             "color": "rgb(230, 237, 243)"
           },
           {
@@ -4756,6 +4738,6 @@
     },
     "weightedScore": 0.667,
     "verdict": "FAIL (critical)",
-    "generatedAt": "2026-12-17T06:19:17.143Z"
+    "generatedAt": "2026-12-17T07:23:18.629Z"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-refined-20261217\\strict",
+  "summary": {
+    "counts": {
+      "total": 66,
+      "passed": 63,
+      "failed": 3
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 15,
+        "fail": 0
+      },
+      "major": {
+        "pass": 35,
+        "fail": 3
+      },
+      "minor": {
+        "pass": 13,
+        "fail": 0
+      }
+    },
+    "weightedScore": 0.963,
+    "verdict": "FAIL (major)",
+    "generatedAt": "2026-12-17T06:34:48.287Z"
+  },
+  "failures": [
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0389 vs ref 0.1216 (32%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "exploded_restores_cleanly",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View does not return cleanly: residual diff 1.513 vs effect 3.718"
+    },
+    {
+      "id": "paused_visual_toggles",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "toggle test error: Error: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts load"
+    }
+  ]
+}

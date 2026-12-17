@@ -1,0 +1,11 @@
+Fix these real behavioral defects in EngineSimulation.ts. Keep the public API and comments clean English/Korean; do not remove existing features.
+
+1. Default state MUST auto-run on page load, as the spec requires: default `rpm = 1200`, `running = true`, `timeScale = 0.1` (slow motion so motion is visible and controlled). Add optional `running?: boolean` and `timeScale?: number` to EngineSimulationOptions and honor them in the constructor (`rpm = opts.rpm ?? 1200`, `running = opts.running ?? true`, `timeScale = opts.timeScale ?? 0.1`). Keep direction = 1.
+
+2. Starting from a stopped state must actually move the engine. In `start(rpm?)`, set `running = true`; if `rpm !== undefined` set it; otherwise if `this.rpm <= 0` set `this.rpm = 1200`. In `toggleRunning()`: when toggling to running, if `this.rpm <= 0` set `this.rpm = 1200`; when toggling off, set omega to 0 and keep the crank angle frozen. `stop()` freezes at the current angle. `reset()` must restore the initial auto-running state (crank 0, totalRotation 0, accumulator 0, running = true, rpm = 1200, timeScale = 0.1, omega = 0, refresh states).
+
+3. HUD "current firing cylinder" must be meaningful at every crank angle, including while stopped or manually cranked: change `get firingCylinder()` so it ALWAYS returns `this.cycle.firingCylinderAt(this.cycleAngleDeg)` (remove the `if (!this.running || this.rpm <= 0) return 0` gate). The 720-degree firing order is 1-8-4-3-6-5-7-2, advancing every 90 degrees.
+
+4. HUD piston velocity must always show the kinematic velocity corresponding to the current crank angle at the engine's RPM setting, even when paused/manually cranked: in `getPistonState(cylinderId)`, compute the nominal angular velocity `omega = (2 * Math.PI * this.rpm) / 60 * this.timeScale * this.direction` and pass that to `this.kinematics.computePistonState(cyl, this.crankAngleRad, omega)` instead of passing 0 while stopped. Position remains correct. Default rpm is 1200 so velocity is non-zero and follows d(position)/dt while sampling the crank slider.
+
+5. Preserve `setCrankAngleDeg(deg)` (0..720 clamp/wrap), `stepByDegrees`, `setRpm(0..8000)`, `setTimeScale(0.01..1)`, `omega` getter, cached cylinder states, and fixed-timestep update.

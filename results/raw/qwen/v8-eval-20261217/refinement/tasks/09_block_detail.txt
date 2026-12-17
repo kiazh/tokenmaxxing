@@ -1,0 +1,14 @@
+Improve the visual mechanical detail and opacity behavior of EngineBlock.ts. The refined engine looks clean but too smooth: central-crop edge density is 0.038 vs reference 0.1216. Add lots of crisp, high-contrast mechanical detail so the block reads like a detailed V8, without breaking existing API/tests.
+
+Requirements:
+1. Keep existing materials/parts and public methods (`setOpacity`, `setClippingPlane`, `setSubPartVisible`, `getSubPart`), names `CylinderHead_0` and `CylinderHead_1` in subParts, and the existing crankcase/banks/liners/heads/oil pan/valve covers/intake manifold/exhaust manifold structure. Make sure `setOpacity(opacity)` updates every block material including materials created for new details (push them into `this.materials`) and sets `depthWrite = opacity >= 0.98` and `transparent = opacity < 1` so semi-transparent cutaway works cleanly; keep `setClippingPlane` applying to all materials.
+2. Add substantial visible high-contrast detail using a mix of brighter machined-aluminum and darker gunmetal materials (sharp roughness/metalness contrast, alternating light/dark so edges read under studio lighting). Add at least:
+   - perimeter bolts/nuts along valve covers, timing cover, oil pan rails and intake plenum (many small hex/cylinder bolt heads; use InstancedMesh or a few merged BufferGeometries if possible to limit draw calls);
+   - cooling ribs/fins on the oil pan sides and block/crankcase exterior;
+   - raised ribs/label plates on valve covers and timing cover, plus a timing cover with crank pulley/damper and bolt circle;
+   - intake plenum runners/curved-ish tubes feeding each bank (cylinders visible from outside), throttle body plate;
+   - exhaust manifold header pipes per cylinder on both outside faces (curved elbows/tubes) with flanges;
+   - spark plug coils/ignition modules on top of valve covers, fuel rail/injector lines, dipstick tube, sensors/connectors, small bracket/hose details.
+3. Keep total added draw calls moderate: aim to stay under ~760 draw calls/frame total (currently ~538); prefer a few merged geometries or InstancedMesh for repeated bolts/fins rather than hundreds of individual meshes. Keep primitive count high (current ~160k/frame; more is fine).
+4. All new parts must be attached to `this.group` (so exploded view moves the block group) and respect opacity/clipping; any subparts that belong to head covers can optionally be hidden with the head subparts.
+5. Return the complete file, clean TypeScript that compiles with strict settings and passes existing tests.

@@ -1,0 +1,10 @@
+Second detail/contrast pass on EngineBlock.ts. The previous detail pass raised central-crop edge density from 0.039 to 0.070, but the reference is 0.1216 and the strict threshold is 0.0948. Add roughly 40–60% more visible high-contrast mechanical detail while keeping the file compiling and draw calls under ~760/frame (currently ~590 draw calls/frame, ~179k primitives/frame).
+
+Keep all existing methods, subparts/materials arrays, opacity/clipping behavior, and helpers. Add crisp contrast (bright machined aluminum vs dark gunmetal/black gasket/seam materials, sharp roughness differences) in places that read strongly from the current 3/4 front view:
+- black/dark gasket seams and thin shadow gaps around valve covers, head/block joint, oil pan rail, timing cover, intake plenum joints;
+- more/larger cooling fins and ribs on both banks and pan sides with alternating light/dark material;
+- an accessory drive on the front: ribbed crank pulley grooves, alternator or starter motor cylinder with bracket, belt loops/tubes, tensioner pulley, small bolts;
+- fuller intake runners (thicker curved tubes per bank), fuel rail with visible injectors, throttle linkage/spring, and spark plug wires/ignition harness tubes (a few contrasting dark cables looping over each valve cover);
+- engine mount brackets, oil filter canister, coolant hose elbows, sensors/connectors, and a few raised plates with bolt circles;
+- more bright hex bolts/nuts around head/valve cover/pan/timing perimeters (InstancedMesh/merged geometry).
+Use merged BufferGeometries/InstancedMesh for repeated details to control draw calls. Do not remove any existing detail or change public API. Return the complete file.

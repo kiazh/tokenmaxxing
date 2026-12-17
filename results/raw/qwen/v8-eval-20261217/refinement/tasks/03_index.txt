@@ -1,0 +1,15 @@
+Fix index.html language contamination, default auto-run UI state, and Section View control. Return the complete HTML document.
+
+1. Remove ALL Chinese/Japanese characters and mixed-language typos; use clean Korean (with optional English in parentheses):
+   - Change `点火 순서 (Firing Order)` to `점화 순서 (Firing Order)`.
+   - Change `섀션 뷰 (Section)` to `단면 보기 (Section View)`.
+   - Check every Korean string for typos/contamination and fix them (e.g. use 정상 Korean: 제어 패널, 엔진 기본 제어, 회전 방향, 슬로우 모션, 스텝, 모델 표시 옵션, 고급 기능, 확장 기능, 실린더 포커스, 카메라 뷰, 사운드, 녹음, 스크린샷, 자동 회전, 재조립, 분해 애니메이션, 교육 모드 etc.). No Hanja/Chinese characters anywhere.
+
+2. Default auto-run UI values (engine rotates at 1200 RPM and 0.1x slow motion by default):
+   - RPM output `#rpm-value` starts as `1200`; `#rpm-slider` has `value="1200"` (keep min 0 max 8000 step 100).
+   - Slow-motion select `#slow-motion`: make the `0.1x` option selected by default (`<option value="0.1" selected>0.1x</option>`), keep 1x/0.5x/0.25x/0.1x options.
+   - Start/stop button `#btn-start-stop` starts with text `정지` and class `btn btn-primary stop` (because the engine starts running), and `#crank-value` starts `0°`; `#crank-slider` value 0 min 0 max 720.
+
+3. Add a clickable Section View toggle BUTTON in the advanced features block, next to the Exploded View / X-ray buttons:
+   `<button id="btn-section" class="btn">단면 보기 (Section View)</button>`
+   Keep the existing `<select id="section-mode">` with OFF / 종단 (Z plane) / 횡단 (X plane) options and its `단면 보기 (Section View)` label (so both the button and select exist). Keep all existing element IDs and the overall panel structure (left HUD panel, center viewport, right control panel). Do not remove any existing feature controls.

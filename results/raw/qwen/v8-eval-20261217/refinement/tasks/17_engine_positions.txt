@@ -1,0 +1,14 @@
+Fix missing spatial placement of camshafts and valves in EngineModel.ts. Return the complete file.
+
+Current bug: Camshaft and ValveAssembly groups are created and added to `this.group` but never positioned/oriented; all camshafts and all 16 valves sit at (0,0,0), overlapping inside the center, so toggling their visibility barely changes the render and exploded view drifts them. Cylinders are spread along Z via `cyl.pinZ` (after main.ts sets pinSpacingZ=0.10: pinZ = -0.15, -0.05, 0.05, 0.15).
+
+Fix in the EngineModel constructor:
+1. Camshafts (one per bank 0/1, bank 0 = cylinders 1,3,5,7, bank 1 = 2,4,6,8): position the camshaft group at the bank's valve-cover center, same formula EngineBlock uses for ValveCover: `dirX = bank === 0 ? 1 : -1; bankAngle = 45 * Math.PI / 180; pos = (dirX*sin(bankAngle)*0.36, cos(bankAngle)*0.36, 0)`. Keep its shaft axis along Z so `cam.update()` rotation.z = crankAngle/2 still works. Store `basePos: cam.group.position.clone()` (already).
+2. Valves (16: intake/exhaust per cylinder): orient each valve group so its local +Y axis aligns with the cylinder axis `cyl.axisU`:
+   `valve.group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cyl.axisU.clone().normalize());`
+   and position it near the cylinder head/valve seat, spread along Z with `cyl.pinZ`:
+   `const lateral = new THREE.Vector3(-cyl.axisU.y, cyl.axisU.x, 0).normalize();`
+   `valve.group.position.copy(cyl.axisU.clone().multiplyScalar(0.255)).addScaledVector(lateral, kind === "intake" ? 0.018 : -0.018); valve.group.position.z = cyl.pinZ;`
+   This puts valve heads near the deck/head (~0.255 along axis), stems/springs extending outward toward the camshafts at 0.36. Ensure the 2 valves per cylinder are side-by-side and the 16 valves spread across the engine length.
+3. ValveAssembly.update() only changes internal stemGroup/springGroup positions, NOT the valve group's own position — so valves are STATIC-position parts for exploded-view purposes: change their part entry to `basePos: valve.group.position.clone(), kinematicDriven: false`. This prevents exploded offsets from accumulating and guarantees exact restore. (Pistons and rods remain kinematicDriven: true because their update() resets group.position each frame; crankshaft/camshafts/block/combustion remain static with basePos.)
+4. Keep everything else (update order, exploded-view logic, dispose, public fields) intact.

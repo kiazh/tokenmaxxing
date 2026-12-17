@@ -1,0 +1,6 @@
+Tune the studio lighting/backdrop in SceneManager.ts. The previous refinement went too bright and flat: mean luminance 92.5 vs reference 52.0, dark pixels 0% vs 35%, edge density only 0.038. Keep the RoomEnvironment/PMREM environment, localClippingEnabled=true, and all existing API, but adjust:
+
+1. Background/fog: use a darker neutral cool-slate studio backdrop, e.g. `new THREE.Color(0x252e38)` and `new THREE.Fog(0x252e38, 7, 18)`. Target central-crop meanLum around 45–60 (not 90+), darkFrac around 25–40% (not 0), keeping low saturation (slate, not colored) so it does not count as silver.
+2. Tone mapping/exposure: around 1.15–1.2 (from 1.35) with environmentIntensity around 1.0–1.1.
+3. Lighting contrast for crisp metallic edges: keep ambient moderate (~0.35–0.45), hemisphere ~0.5–0.6, key directional ~3.0 from upper front-left (strong specular/highlight on aluminum), fill lower ~0.7 from opposite, rim/back ~1.2 cool light from behind to outline edges. The engine must still read as bright silver metal (silverFrac >= 15%, brightFrac >= 7%) but with more shading contrast and visible geometry edges, not a flat gray scene.
+4. Do not change renderer, camera controller, mount/update/dispose, or other settings. Return the complete file.

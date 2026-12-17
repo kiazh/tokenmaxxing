@@ -184,13 +184,21 @@ crank phase) and handle single-button Start/Stop toggles, record/staged button
 name collisions, mixed Korean/English labels (`camshaft 각도`, `1번 흡입`),
 and per-cylinder HUD telemetry rows.
 
-Run 7 parser follow-ups (no thresholds changed): firing labels may contain
-`firing`; piston labels may carry `(#1)` suffix/punctuation; cylinder tiles may
-be `#1`; power stroke may be `연소/동력`; Section may be a `<select>` with
-off/non-off options; `섀션` accepted as a section synonym; rods label/id;
+Run 7 parser/state follow-ups (no thresholds changed): firing labels may
+contain `firing`; piston labels may carry `(#1)` suffix/punctuation; cylinder
+tiles may be `#1`; power stroke may be `연소/동력`; Section may be a `<select>`
+with off/non-off options; `섀션` accepted as a section synonym; rods label/id;
 teaching `<select>` with cylinder options; cam half-speed unwraps a 0–360 HUD
 crank relation (HUD wrap still fails `hud_manual_angle_applied`); full-view
-camera wait 2.2 s.
+camera wait 2.2 s. Also fixed test-ordering/state artifacts found on the
+refined build: `layoutInPage` detects static grid/flex side panels (not only
+fixed/absolute overlays, so CSS-grid panels are measured at their real width);
+`exploded_restores_cleanly` clicks the same control by id/index for restore
+instead of picking a different "분해 애니메이션" button; default-view visibility
+runs before X-ray/opacity tests mutate state; opacity slider handles both
+0..1 and 0..100 ranges and restores its original value; `stop_freezes_engine`
+waits until transient toast overlays are hidden before diffing; restores save
+`08b-exploded-restored.png` for diagnostics.
 
 ## Findings on the current repaired artifact (55/55 frozen grade)
 

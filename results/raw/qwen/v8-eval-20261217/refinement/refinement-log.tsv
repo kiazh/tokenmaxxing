@@ -1,0 +1,17 @@
+01_sim	src/core/EngineSimulation.ts	low	stop	2104	100.8	20.9	yes	fence
+02_hud	src/ui/EngineHUD.ts	low	stop	1541	103.4	14.9	yes	fence
+03_index	index.html	low	stop	1882	106.7	17.6	yes	fence
+05_scene	src/scene/SceneManager.ts	low	stop	1859	102.0	18.2	yes	fence
+06_css	src/style.css	low	stop	3293	102.0	32.3	yes	fence
+07_camera	src/scene/CameraController.ts	low	stop	1521	103.8	14.7	yes	fence
+04_controls	src/controls/EngineControls.ts	low	stop	6910	103.3	66.9	yes	fence
+08_scene_tune	src/scene/SceneManager.ts	low	stop	1873	102.8	18.2	yes	fence
+10_camera2	src/scene/CameraController.ts	low	stop	1541	105.5	14.6	yes	fence
+11_controls_toast	src/controls/EngineControls.ts	low	stop	7004	103.5	67.6	yes	fence
+09_block_detail	src/components/EngineBlock.ts	low	stop	10721	110.6	97.0	yes	fence
+13_explode_fix	src/core/EngineModel.ts	low	stop	3202	96.7	33.1	yes	fence
+15_scene_contrast	src/scene/SceneManager.ts	low	stop	1963	102.5	19.1	yes	fence
+16_controls_opacity	src/controls/EngineControls.ts	low	stop	7004	103.2	67.9	yes	fence
+14_block_detail2	src/components/EngineBlock.ts	low	stop	17224	107.6	160.0	yes	fence
+17_engine_positions	src/core/EngineModel.ts	low	stop	3463	101.5	34.1	yes	fence
+18_main_pinspace	src/main.ts	low	stop	857	105.1	8.2	yes	fence

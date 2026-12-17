@@ -1,0 +1,28 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-refined-20261217\\strict",
+  "summary": {
+    "counts": {
+      "total": 71,
+      "passed": 71,
+      "failed": 0
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 15,
+        "fail": 0
+      },
+      "major": {
+        "pass": 42,
+        "fail": 0
+      },
+      "minor": {
+        "pass": 14,
+        "fail": 0
+      }
+    },
+    "weightedScore": 1,
+    "verdict": "PASS",
+    "generatedAt": "2026-12-17T07:16:00.709Z"
+  },
+  "failures": []
+}

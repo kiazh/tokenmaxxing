@@ -1,0 +1,7 @@
+Increase lighting contrast and darken the studio backdrop in SceneManager.ts to make the mechanical edges read more like the reference video. Current metrics: meanLum 90.2 (ref 52), darkFrac 0% (ref 35%), edgeDensity 0.0701 (need >= 0.0948). Keep RoomEnvironment/PMREM, localClippingEnabled=true, API, shadows, and the engine bright silver.
+
+Adjust:
+1. Backdrop/fog to a dark cool slate, around `0x151b22` (fog matching, e.g. `new THREE.Fog(0x151b22, 6, 16)`), so dark pixels reach roughly 25–40% and silhouette contrast rises. Avoid pure black and avoid colored light leaks.
+2. Exposure ~1.15–1.2; environmentIntensity ~0.9–1.0.
+3. Lighting: lower ambient to ~0.18–0.25 and hemisphere to ~0.35–0.45 for deeper shadows, strong key directional ~3.2–3.6 from upper-left-front (shadows on), fill ~0.45–0.6 from opposite, rim/back ~1.4–1.7 cool from behind. Add a second warm/cool accent light only if helpful. Metallic surfaces should still hit bright silver highlights (silverFrac >= 0.16, brightFrac >= 0.08, meanLum >= 45) while shadows and crevices darken for stronger gradients.
+4. Do not change camera or other manager behavior. Return the complete file.

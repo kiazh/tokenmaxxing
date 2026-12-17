@@ -1,0 +1,13 @@
+Fix these HUD defects in EngineHUD.ts. Keep the existing class structure, ids/classes and update logic.
+
+1. Fix the live info row labels so they are clean Korean, with no English mixing or stray punctuation:
+   - `"firing"` label must be `"현재 점화 실린더"` (contains Korean 점화 + 실린더, no English "firing").
+   - `"pistonPos"` label must be `"피스톤 위치 (#1)"` (remove the stray `],`).
+   - `"pistonVel"` label must be `"피스톤 왕복 속도 (#1)"`.
+   - Keep RPM, crank angle, camshaft angle, FPS labels as clean Korean (현재 RPM, 크랭크 각도, 캠축 각도, FPS).
+
+2. Crank angle display must cover the full four-stroke cycle 0–720°, not wrap at 360°. In `update()`, compute `crankDeg` as `((this.sim.crankAngleRad * 180 / Math.PI) % 720 + 720) % 720` and show `${Math.round(crankDeg)}°`. Keep camshaft angle at half the crank angle (mod 360) e.g. `((this.sim.crankAngleRad / 2) * 180 / Math.PI % 360 + 360) % 360`.
+
+3. Firing row: show `#${firing}` when firing > 0, otherwise `—` (with getter now always returning 1..8 this will always be a cylinder). Keep 8 cylinder diagram tiles with `#1`..`#8` names and Korean stroke labels from FourStrokeCycle.strokeLabelsKo() (흡기/압축/연소/동력/배기), updating cell text/background/firing class each frame.
+
+4. Keep the firing-order highlighting and FPS badge behavior unchanged. Do not rename exported class or existing DOM selectors.

@@ -374,6 +374,20 @@ function layoutInPage() {
     if (r.right <= W * 0.5) { leftFound = true; leftRight = Math.max(leftRight, r.right); }
     else if (r.left >= W * 0.5) { rightFound = true; rightLeft = Math.min(rightLeft, r.left); }
   }
+  // Also recognize grid/flex side panels (static positioning), e.g. <aside class="panel-left">.
+  if (!leftFound || !rightFound) {
+    let lBest = 0, rBest = W;
+    for (const el of document.querySelectorAll('aside, .panel, [class*="panel"], [id*="panel"], [id*="hud"], [id*="controls"]')) {
+      const s = getComputedStyle(el);
+      if (s.display === 'none' || s.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 120 || r.width > W * 0.45 || r.height < H * 0.3 || r.height > H + 1) continue;
+      if (r.left <= W * 0.08 && r.right <= W * 0.45) lBest = Math.max(lBest, r.right);
+      if (r.right >= W * 0.92 && r.left >= W * 0.55) rBest = Math.min(rBest, r.left);
+    }
+    if (!leftFound && lBest > 0) { leftFound = true; leftRight = lBest; }
+    if (!rightFound && rBest < W) { rightFound = true; rightLeft = rBest; }
+  }
   if (!leftFound) leftRight = W * 0.28;
   if (!rightFound) rightLeft = W * 0.72;
   if (leftRight > W * 0.45) leftRight = W * 0.28;
@@ -733,7 +747,17 @@ async function main() {
       report.interactions.foundStartStop = { start: startCtrl ? (startCtrl.own || startCtrl.name).slice(0, 80) : null, stop: stopCtrl ? (stopCtrl.own || stopCtrl.name).slice(0, 80) : null };
       addCheck('controls_start_stop_found', 'motion', 'critical', !!(stopCtrl || startCtrl), (stopCtrl || startCtrl) ? `start/stop control found (${stopCtrl ? 'stop=' + (stopCtrl.own || stopCtrl.name).slice(0, 30) : ''}${startCtrl ? ' start=' + (startCtrl.own || startCtrl.name).slice(0, 30) : ''})` : 'no start/stop control found', report.interactions.foundStartStop, 'start or toggle control found');
       if (stopCtrl) {
-        await clickCtrl(stopCtrl); await wait(600);
+        await clickCtrl(stopCtrl); await wait(300);
+        // Let transient UI toast/fade animations settle (timers can lag at SwiftShader FPS); engine motion must then be frozen.
+        for (let i = 0; i < 24; i++) {
+          const toastVisible = await page.evaluate(() => Array.from(document.querySelectorAll('.toast,[class*="toast"],[role="status"]')).some(e => {
+            const s = getComputedStyle(e); const r = e.getBoundingClientRect();
+            return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && parseFloat(s.opacity || '1') > 0.02;
+          })).catch(() => false);
+          if (!toastVisible) break;
+          await wait(250);
+        }
+        await wait(350);
         const a = await shot('06-stopped-a.png'); const ha = await readHud();
         await wait(800); const b = await shot('07-stopped-b.png'); const hb = await readHud();
         const stopDiff = diffPng(a, b, region);
@@ -996,6 +1020,39 @@ async function main() {
       // set crank to a constant 225 deg while stopped for deterministic diffs
       const cc = await findRange(/crank|크랭크|회전\s*각/i); if (cc) { await setCtrlValue(cc, 225); await wait(250); await waitFrames(1); }
 
+      // visibility toggles (per component): definitions come first so the default-view pass
+      // can run before any other interaction changes X-ray/opacity/part visibility.
+      const compMap = [
+        ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
+        ['rods', /커넥팅\s*로드|커넥팅|연결봉|연킹\s*로드|connecting\s*rod|conrod|\brods?\b/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
+        ['camshaft', /캠\s*샤프트|캠샤프트|캠축|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
+      ];
+      const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
+      const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');
+      const findVis = (re) => findCtrl(x => visKinds.includes(x.kind) && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적/i.test(visName(x)))
+        || findCtrl(x => x.kind === 'button' && re.test(x.own || '') && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(x.own || ''));
+      const testVisibilityPass = async () => {
+        const res = {};
+        for (const [key, re] of compMap) {
+          const c = await findVis(re);
+          if (!c) { res[key] = { found: false }; continue; }
+          // ensure on: if checkbox and not checked, click once; if button pressed false, click once
+          const isToggle = visKinds.includes(c.kind);
+          if (isToggle && c.checked === false) { await clickCtrl(c); await wait(250); }
+          const before = await shot();
+          const cOff = await findVis(re);
+          const rOff = await clickCtrl(cOff || c); await wait(380);
+          const after = await shot();
+          const ccOn = await findVis(re);
+          await clickCtrl(ccOn || cOff || c); await wait(300);
+          const d = diffPng(before, after, region);
+          res[key] = { found: true, toggled: rOff.clicked, diff: d, control: (c.own || c.name).slice(0, 70) };
+        }
+        return res;
+      };
+      // Pass 1: exact initial default view — are internals actually visible/exposed by default?
+      const visDefault = await testVisibilityPass();
+
       // exploded toggle
       const isStagedCtrl = c => /단계별|staged/i.test((c.own || '') + ' ' + (c.id || ''));
       const expCtrl = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && (c.id === 'exploded' || (RE.exploded.test(c.own || '') && !/assembled|원상|복구/i.test(c.own || ''))));
@@ -1004,7 +1061,8 @@ async function main() {
         const r1 = await clickCtrl(expCtrl); await wait(1700);
         const e1 = await shot('08-exploded.png');
         // toggle back: prefer the same DOM control; fall back to a restore-labelled control
-        const expBack = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && (c.id === 'exploded' || RE.exploded.test(c.own || '') || /원상|복구|restore|reset|assembled/i.test(c.own || '')));
+        const expBack = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && ((expCtrl.id && c.id === expCtrl.id) || c.idx === expCtrl.idx))
+          || await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && (c.id === 'exploded' || RE.exploded.test(c.own || '') || /원상|복구|restore|reset|assembled/i.test(c.own || '')));
         const r2 = await clickCtrl(expBack || expCtrl);
         const effect = diffPng(e0, e1, region);
         let e2 = null, restore = null;
@@ -1015,6 +1073,7 @@ async function main() {
           restore = diffPng(e0, e2, region);
           if (restore.meanAbs <= Math.max(0.8, effect.meanAbs * 0.14)) break;
         }
+        await shot('08b-exploded-restored.png');
         report.interactions.exploded = { r1, r2, effect, restore };
         const okEffect = r1.clicked && effect.meanAbs >= 0.8 && effect.changedFrac >= 0.015;
         addCheck('exploded_effect_visible', 'visual_toggle', 'major', okEffect, okEffect ? `Exploded View visibly moves parts (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px)` : `Exploded View produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.exploded, 'diff>=0.8 & changedFrac>=0.015');
@@ -1076,48 +1135,21 @@ async function main() {
         }
       } else addCheck('section_effect_visible', 'visual_toggle', 'major', false, 'Section View control not found', null, true);
 
-      // block opacity slider
+      // block opacity slider (handle both 0..1 and 0..100 percent ranges; restore original value)
       const opCtrl = await findRange(/투명도|opacity|불투명도/i);
       if (opCtrl) {
-        const a = await shot(); const r1 = await setCtrlValue(opCtrl, 0.2); await wait(500); const b = await shot();
-        const op2 = await findRange(/투명도|opacity|불투명도/i); await setCtrlValue(op2, 0.9); await wait(500); const c = await shot();
+        const isPct = Number(opCtrl.max || 100) > 2;
+        const saved = opCtrl.value;
+        const vLow = isPct ? 20 : 0.2, vHigh = isPct ? 90 : 0.9;
+        const a = await shot(); const r1 = await setCtrlValue(opCtrl, vLow); await wait(500); const b = await shot();
+        const op2 = await findRange(/투명도|opacity|불투명도/i); await setCtrlValue(op2, vHigh); await wait(500); const c = await shot();
+        const opR = await findRange(/투명도|opacity|불투명도/i); if (opR) { await setCtrlValue(opR, saved); await wait(300); }
         const effect = diffPng(a, b, region), effect2 = diffPng(b, c, region);
-        report.interactions.opacity = { r1, effect, effect2, min: opCtrl.min, max: opCtrl.max, step: opCtrl.step };
+        report.interactions.opacity = { r1, effect, effect2, saved, min: opCtrl.min, max: opCtrl.max, step: opCtrl.step };
         const ok = effect.meanAbs >= 0.15 || effect2.meanAbs >= 0.15;
         addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', ok, ok ? `block opacity slider changes render (diffs ${effect.meanAbs}/${effect2.meanAbs})` : `opacity slider had little visual effect (diffs ${effect.meanAbs}/${effect2.meanAbs}; X-ray may be off/ignored)`, report.interactions.opacity, 'diff>=0.15');
       } else addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', false, 'opacity slider not found', null, true);
 
-      // visibility toggles (per component)
-      const compMap = [
-        ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
-        ['rods', /커넥팅\s*로드|커넥팅|연결봉|연킹\s*로드|connecting\s*rod|conrod|\brods?\b/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
-        ['camshaft', /캠\s*샤프트|캠샤프트|캠축|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
-      ];
-      const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
-      const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');
-      const findVis = (re) => findCtrl(x => visKinds.includes(x.kind) && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적/i.test(visName(x)))
-        || findCtrl(x => x.kind === 'button' && re.test(x.own || '') && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(x.own || ''));
-      const testVisibilityPass = async () => {
-        const res = {};
-        for (const [key, re] of compMap) {
-          const c = await findVis(re);
-          if (!c) { res[key] = { found: false }; continue; }
-          // ensure on: if checkbox and not checked, click once; if button pressed false, click once
-          const isToggle = visKinds.includes(c.kind);
-          if (isToggle && c.checked === false) { await clickCtrl(c); await wait(250); }
-          const before = await shot();
-          const cOff = await findVis(re);
-          const rOff = await clickCtrl(cOff || c); await wait(380);
-          const after = await shot();
-          const ccOn = await findVis(re);
-          await clickCtrl(ccOn || cOff || c); await wait(300);
-          const d = diffPng(before, after, region);
-          res[key] = { found: true, toggled: rOff.clicked, diff: d, control: (c.own || c.name).slice(0, 70) };
-        }
-        return res;
-      };
-      // Pass 1: exact default view — are internals actually visible/exposed by default?
-      const visDefault = await testVisibilityPass();
       // Pass 2: lower opacity so internals are exposed, then test per-part toggle effects.
       let savedOp = null;
       const opForVis = await findRange(/투명도|opacity|불투명도/i);

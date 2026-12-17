@@ -1,0 +1,59 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-refined-20261217\\strict",
+  "summary": {
+    "counts": {
+      "total": 71,
+      "passed": 66,
+      "failed": 5
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 14,
+        "fail": 1
+      },
+      "major": {
+        "pass": 38,
+        "fail": 4
+      },
+      "minor": {
+        "pass": 14,
+        "fail": 0
+      }
+    },
+    "weightedScore": 0.925,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T06:47:53.462Z"
+  },
+  "failures": [
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0701 vs ref 0.1216 (58%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "stop_freezes_engine",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "engine still changes while stopped: diff 0.181, 0.46% px, crank 198->198"
+    },
+    {
+      "id": "exploded_restores_cleanly",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View does not return cleanly: residual diff 2.729 vs effect 6.292"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "5/8 component toggles visibly change the engine even with block opacity lowered; weak/no effect: crankshaft(diff 0), camshaft(diff 0), valves(diff 0)"
+    },
+    {
+      "id": "default_view_exposes_internals",
+      "severity": "major",
+      "category": "visual",
+      "detail": "default view hides internals: only 4/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: camshaft(diff 0.006), valves(diff 0.004)"
+    }
+  ]
+}

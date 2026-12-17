@@ -518,16 +518,16 @@ max_text=8 max_tool=10`); the app was already complete and was graded.
     zero velocity, correlation 0.00.
   - Visuals near black: meanLum 14.3 vs 52.0, silver 0.03% vs 24.9%, bright
     0.1% vs 13.0%, dark 71.2% vs 35.0%, coverage 14.5% vs 52.8%, edge 0.019 vs
-    0.1216; camera full preset framing fails mostly because almost all pixels
-    are below threshold; bright bbox 70.6% × 72.3% (aspect 0.977).
+    0.1216; bright bbox 70.6% × 72.3% (aspect 0.977); full-view preset coverage
+    17.1% (need 42%).
   - Default block is opaque at 100%; only 1/6 internal toggles visible; with
     opacity lowered 5/8 toggles change pixels (crankshaft/camshaft/valves 0 diff
     in the dark render).
   - Section select changes only a toast (renderer.localClippingEnabled never
     set; diff 0.16 / 0.19% px).
-  - Layout: panels 56% width at 1280×720; 9 controls clipped at 1080p, 17 below
-    fold at 720p.
-  - Exploded restore residual diff 1.028 vs effect 1.855.
+  - Layout: panels 51.6% width at 1280×720; 9 controls clipped at 1080p, 17
+    below fold at 720p.
+  - Exploded restore residual diff 0.935 vs effect 1.688.
   - Language/typos in UI: `点火 순서`, `현재 firing 실린더`, `피스톤 위치
     (#1)],`, `연킹 로드`, `섀션 뷰`.
   - Passing: build/typecheck/tests, WebGL, RPM/slow-mo scaling, HUD cam
@@ -544,6 +544,8 @@ max_text=8 max_tool=10`); the app was already complete and was graded.
   failed separately by `hud_manual_angle_applied`), and wait 2.2 s for camera
   transitions. Pre-fix strict output kept in `strict-preparser/`.
 - Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-r2-en/project/`.
+- Re-graded under the final strict grader (after parser/state fixes): same
+  **49/70 pass, 5 critical / 15 major / 1 minor fail, 0.667** summary.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
@@ -554,6 +556,45 @@ mixing seen in fresh output (`캠shaft 각도`, `점화 cylinder`). Fresh A/B ou
 as a second clean sample; possible next levers are a lower MLF LoRA scale or
 combined adapters (launcher now exposes `-ExtraLora` / `-LoraScaled`, config-
 only tested) and a clean complete-imatrix quant rebuild.
+
+### Refinement track - model-authored repair of the Run 7 app (not a fresh score)
+
+Separate from the fresh benchmark, a copy of the Run 7 workspace
+(`C:\v8-eval\run-qwen4-fresh-xhigh-budget-r2-refined-20261217`) was repaired by
+model-authored direct-API turns (no hand edits; 17 file rewrites + 1 JSON
+compile-fix repair, ~97–110 tok/s, raw prompts/responses in
+`results/raw/qwen/v8-eval-20261217/refinement/`). The fresh Run 7 snapshot and
+scores above remain untouched.
+
+- **Result: frozen 55/55, strict v2 71/71 (weighted 1.000, PASS).**
+- Round 1: auto-run defaults (RPM 1200, 0.1×, running), Start idle-RPM fix,
+  always-on firing cylinder/order, 0–720° crank HUD, nominal piston velocity,
+  clean Korean labels (removed `点火`, `현재 firing 실린더`, `연킹 로드`, `피스톤
+  위치 (#1)],`), Section button + `renderer.localClippingEnabled` + clipping
+  on all parts, default 20–35% cutaway, RoomEnvironment studio lighting and
+  slate backdrop, compact 220/240px panels (35.9% width, 0 clipped controls at
+  720p and 1080p), shorter camera transition/tighter full view, toast-timer and
+  X-ray opacity fixes.
+- Round 2–3: higher-contrast studio lighting and two EngineBlock detail passes
+  (bolts/nuts, cooling fins, gaskets/seams, accessory drive/pulleys, intake
+  runners, fuel rail/injectors, ignition harness, mounts/filter, exhaust
+  flanges); with the spatial fixes below edge density rose 0.039 → 0.070 →
+  0.083 → 0.106; fixed exploded-view base positions so offsets no longer
+  accumulate; fixed the real spatial bugs that
+  collapsed internals: positioned camshafts at each bank's valve-cover center
+  and all 16 valves along cylinder axes in the heads, and changed
+  `pinSpacingZ` in `main.ts` from `0.0` to `0.10` so throws/pistons/rods/valves
+  spread across z = −0.15..0.15 instead of all sitting at z = 0.
+- Final refined metrics: meanLum 71.2 vs ref 52.0, silverFrac 0.267 vs 0.249,
+  brightFrac 0.234 vs 0.130, edgeDensity 0.1063 vs 0.1216 (87%), coverage
+  0.543, bright bbox 99.6% × 79.2% (aspect 1.258), WebGL ~187k primitives / 614
+  draw calls per frame, 0 clipped controls at 1280×720 and 1920×1080, exploded
+  restore residual 0.742 vs effect 36.2, zero runtime errors.
+- Refined snapshot: `runs/20261217-qwen4-iq1s-refined-20261217/project/`.
+  Strict grader fixes discovered during this track are documented in
+  `STRICT_RUBRIC.md` (grid panel detection, same-control exploded restore,
+  default visibility before state mutation, opacity ranges/restore, toast
+  settle before stop-freeze diff, 2.2 s camera wait, debug screenshot).
 
 ## Reproduce
 

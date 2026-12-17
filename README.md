@@ -599,10 +599,15 @@ averages or evidence of sustained deep-context quality.
     Chinese-character rewrite loop; real defects were stopped-by-default,
     HUD 360° crank wrap, zero velocity when paused, near-black visuals, opaque
     default block, Section clipping not enabled, and clipped 56%-wide panels.
-    Strict parser false negatives (labels/#1 tiles/연소 stroke/select Section)
-    were fixed without loosening thresholds. Model-authored refinement pass in
-    progress (separate track, not a fresh score). Frozen `55/55` is only a
-    proxy; strict failures describe the real quality gap vs the reference.
+    Strict parser/state false negatives were fixed without loosening
+    thresholds. A model-authored refinement pass (18 direct-API calls, separate
+    track, not a fresh score) on a copy reached **55/55 frozen, 71/71 strict v2
+    (1.000, PASS)**: auto-run defaults, clean Korean UI, Section clipping,
+    studio lighting/contrast, compact 35.9%-width layout with 0 clipped
+    controls, EngineBlock detail passes (edge density 0.106 vs ref 0.122), and
+    real spatial fixes (camshaft/valve placement, `pinSpacingZ` 0.0 -> 0.10,
+    exploded-view base positions). Fresh `55/55` is only a proxy; strict
+    failures on fresh runs describe the real quality gap vs the reference.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

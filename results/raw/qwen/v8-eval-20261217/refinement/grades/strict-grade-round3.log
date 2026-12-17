@@ -1,0 +1,41 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-refined-20261217\\strict",
+  "summary": {
+    "counts": {
+      "total": 71,
+      "passed": 69,
+      "failed": 2
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 15,
+        "fail": 0
+      },
+      "major": {
+        "pass": 40,
+        "fail": 2
+      },
+      "minor": {
+        "pass": 14,
+        "fail": 0
+      }
+    },
+    "weightedScore": 0.977,
+    "verdict": "FAIL (major)",
+    "generatedAt": "2026-12-17T07:03:22.564Z"
+  },
+  "failures": [
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0827 vs ref 0.1216 (68%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "6/8 component toggles visibly change the engine even with block opacity lowered; weak/no effect: camshaft(diff 0.007), valves(diff 0)"
+    }
+  ]
+}

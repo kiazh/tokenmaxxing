@@ -1,0 +1,7 @@
+Fix these TypeScript build errors with minimal exact replacements. Errors:
+- src/components/EngineBlock.ts: lines 569, 574, 601, 754, 755, 767, 768, 791, 792: `Cannot find name 'sinB'` / `Cannot find name 'cosB'`. These references are inside methods that don't define the bank-angle helpers. Add `const bankAngle = 45 * DEG2RAD; const sinB = Math.sin(bankAngle); const cosB = Math.cos(bankAngle);` at the start of each affected method body (or define a private helper getter / class constants used by those methods) so every reference resolves without changing behavior.
+- src/controls/EngineControls.ts line 227: typo `opopacitySlider.value` must be `opacitySlider.value`.
+
+Return ONLY a JSON object of this exact shape (no markdown fence):
+{"files":[{"path":"src/components/EngineBlock.ts","replacements":[{"old":"<exact unique text from file>","new":"<replacement text>"}]},{"path":"src/controls/EngineControls.ts","replacements":[{"old":"opopacitySlider.value","new":"opacitySlider.value"}]}]}
+Include enough surrounding lines in each old string to be unique. Make no other changes.
