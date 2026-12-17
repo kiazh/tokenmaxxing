@@ -615,7 +615,7 @@ parser). Same calibrated top-3 hybrid (`expert_used_count=3` elsewhere, layers
   `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-en/` (server argv
   archived in `server-argv.txt`), same `-ReasoningEffort xhigh
   -ReasoningBudget 2048 -OutputLimit 32768 -TimeoutMinutes 180`, English SPEC.
-  Launched 02:43 local; watchdog + completion monitor active. A recurring
+  Launched 02:41 local; watchdog + completion monitor active. A recurring
   automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues autonomous
   monitoring/next experiments every 30 minutes.
 
