@@ -1,0 +1,1 @@
+Modify `src/scene/SceneManager.ts` lighting only: in `setupLights()` change key directional intensity from 5.0 to 4.72 and fill directional from 0.28 to 0.26. Keep exposure 0.28, ambient 0.04, hemisphere 0.10, rim 1.70, warm accent 0.35, work lamp 10, and everything else identical. Return COMPLETE file only in one ```ts fence.

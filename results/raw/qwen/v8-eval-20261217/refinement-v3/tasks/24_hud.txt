@@ -1,0 +1,26 @@
+Modify `src/ui/EngineHUD.ts` to add an analog tach dial canvas and two live plot canvases, while preserving ALL existing behavior, rows, cylinder diagram, legend, firing order, FPS methods, and DOM outputs exactly. Make these additive changes:
+
+1. Extend the constructor `refs` type with optional fields: `tachDial?: HTMLCanvasElement; plotValve?: HTMLCanvasElement; plotPiston?: HTMLCanvasElement;` (optional so existing callers still compile). Add private fields:
+```ts
+private tachCanvas: HTMLCanvasElement | null;
+private tachCtx: CanvasRenderingContext2D | null;
+private plotValveCanvas: HTMLCanvasElement | null;
+private plotValveCtx: CanvasRenderingContext2D | null;
+private plotPistonCanvas: HTMLCanvasElement | null;
+private plotPistonCtx: CanvasRenderingContext2D | null;
+```
+In the constructor initialize:
+```ts
+this.tachCanvas = refs.tachDial ?? (document.getElementById("tach-dial") as HTMLCanvasElement | null);
+this.plotValveCanvas = refs.plotValve ?? (document.getElementById("plot-valve") as HTMLCanvasElement | null);
+this.plotPistonCanvas = refs.plotPiston ?? (document.getElementById("plot-piston") as HTMLCanvasElement | null);
+try { this.tachCtx = this.tachCanvas ? this.tachCanvas.getContext("2d") : null; } catch { this.tachCtx = null; }
+try { this.plotValveCtx = this.plotValveCanvas ? this.plotValveCanvas.getContext("2d") : null; } catch { this.plotValveCtx = null; }
+try { this.plotPistonCtx = this.plotPistonCanvas ? this.plotPistonCanvas.getContext("2d") : null; } catch { this.plotPistonCtx = null; }
+```
+2. At the END of `update()`, after the firing-order highlight loop, call `this.drawTach(); this.drawValvePlot(); this.drawPistonPlot();`.
+3. Implement these private helpers (canvas 2D, must not throw when ctx/canvas is null; wrap drawing bodies in `if (!ctx || !canvas) return;`):
+- `drawTach()`: canvas attribute 220x220, center 110,110 radius 92. Fill dark disc (#05090f), outer ring stroke rgba(110,160,230,0.5) width 4. Draw 21 tick marks for RPM 0..8000 (every 400 RPM) around an arc from 135° to 405° (i.e. start = Math.PI * 0.75, sweep = Math.PI * 1.5); major ticks every 2000 longer/brighter. Draw an orange progress arc from start to the current RPM angle using `this.sim.rpm / 8000` (stroke #ff7a18, lineWidth 7, lineCap round). Draw an orange needle line from center to radius 72 at the RPM angle + small hub circle (#c8ced6). CRITICAL for liveness: draw a bright cyan rotating marker on the outer ring whose angle = `this.sim.crankAngleRad` (a 5px radius filled circle at radius 80 plus a short 10px radial tick, color #38f0ff) so the dial visibly animates every frame while running. Draw digital text centered below hub: `Math.round(this.sim.rpm)` in 26px bold #ffd479 at y≈146, and small "RPM" 12px #9aa7b4 at y≈166. Use ctx.clearRect first, ctx.save/restore around transforms.
+- `drawValvePlot()`: canvas 384x156; ctx.clearRect; fill background rgba(5,9,14,0.92); draw subtle grid lines (3 horizontal, 4 vertical) rgba(110,150,210,0.18); draw two full-range curves across x=0..384 (for cycle 0..720°): blue intake lift `0.5 + 0.38*Math.sin(angleRad)` style and orange exhaust `0.5 + 0.38*Math.sin(angleRad + Math.PI/2)` mapped to y; lineWidth 2. Then compute cx = ((this.sim.cycleAngleDeg % 720 + 720) % 720) / 720 * 384; draw a bright vertical cursor line x=cx from y=5 to y=151 rgba(255,255,255,0.65) lineWidth 1.5; draw 8 bright dots (colors cycling #38f0ff / #ff9a3c, radius 4) along the curves at x positions `(cx + i * 44) % 384` with y sampled from the sine curves; draw small label text `VALVE LIFT · CYCLE ${Math.round(this.sim.cycleAngleDeg)}°` at (8,14) 11px #cfe6ff.
+- `drawPistonPlot()`: canvas 384x156; same background/grid; draw 8 sinusoidal velocity curves (or 3 curves: cylinder 1 blue, cylinder 3 cyan, cylinder 4 orange) across x 0..384 with different phases; draw vertical cursor at same cx; draw 8 moving dots at x positions `(cx + i * 44) % 384` on the curves (radius 4, colors #ffd479 / #38f0ff); draw label text `PISTON VELOCITY · ${Math.round(this.sim.rpm)} RPM` at (8,14) 11px #cfe6ff. Ensure pixel content changes clearly every frame while running (moving cursor + dots + changing text).
+Keep drawing code self-contained using only the 2D context APIs; no external libs. Preserve all existing methods and imports. Strict TypeScript. Return the COMPLETE file only in one ```ts fence.

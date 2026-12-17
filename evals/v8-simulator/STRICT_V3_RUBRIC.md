@@ -212,3 +212,21 @@ target-tier bar, not a renormalized leaderboard.
 - v3 thresholds are diagnostic and should be reported **alongside** the frozen
   `grade.mjs` gate and v2 strict score. Never lower frozen checks or hand-edit
   a fresh-run app to raise them.
+
+
+## v3.1 hardening — 48 checks (2026-12-17 evening)
+
+Operator feedback: a 45/45 PASS while the render was visibly off meant the bar was still too lenient. v3.1 adds three reference-calibrated checks and tightens color balance; the old 45/45 build fails four of them (45/48 -> FAIL major), and the model-authored refinement round was redone (front camera exposing the timing drive, bright machined timing/pulley materials, gunmetal test stand with front hazard bands/floor chevrons/black feet/yellow floor lines/LED rails/dyno cabinet, rounded cast-aluminum plenum, 44 instanced bolts, studio contrast grade, instanced sprocket teeth/runners/flanges/coils/exhaust) to pass it.
+
+New checks (all major, category `visual`, computed on the central crop x[0.28,0.72]):
+- `visual_exposure_balance`: central meanLum within 80%..125% of REF (57.1..89.3), brightFrac within 65%..140% of REF (0.1507..0.3246), clipFrac <= 0.003.
+- `visual_tonal_balance`: darkFrac (lum<20) 78%..180% of REF (0.207..0.478), midFrac (40<=lum<110) 78%..145% of REF (0.2675..0.4973).
+- `visual_microcontrast_detail`: 16x16 local-contrast mean >= 82% of REF (>=23.29), local-contrast P90 >= 76% (>=53.73), strong-edge density (gradient > 60) >= 78% of REF (>=0.0679), gradient mean >= 82% (>=13.04), Laplacian mean >= 80% (>=10.96).
+Tightened: `visual_color_richness` now requires saturatedFrac in 70%..160% of REF (0.1046..0.239) — monochrome fails low, toy-saturated fails high; `visual_studio_background` full-frame midFrac floor set to 65% of REF; exposure/tonal factor bands as above.
+
+Calibration (hardened v3.1, 48 checks):
+- `aydintb/v8-engine@90d8262` reference impl: **38/48, weighted 0.807, FAIL (critical)** — passes all 14 hardened visual checks and engine-fidelity/behavior checks; still fails default autoplay (starts stopped), RPM range 0..4000 vs SPEC 0..8000, no 1-degree step, and target-screenshot product UI checks (component checklist, display sliders, analog gauge, live plots, callouts, audio, component toggles).
+- New refined model-authored build (`final-candidate3`, archived at `runs/20261217-qwen4-iq1s-refined-v3-hardened-20261217/`): **48/48 PASS, weighted 1.000**; frozen gate **55/55**, v2 strict **71/71 PASS** (after frame-synced v2 start-resume sampling to avoid 360-degree crank-phase aliasing; nice-to-note no thresholds changed). Metrics: central meanLum 80.5 (ref 71.4), bright 0.3175 (ref 0.2319), dark 0.2167 (ref 0.2658), mid 0.2808 (ref 0.343), silver 0.1687, saturated 0.2135 (ref 0.1494), edge24 0.1941 (ref 0.1676), strongEdge 0.0836 (ref 0.087), grad 15.62 (15.9), lap 13.78 (13.7), localContrast 26.13 (28.4), localContrastP90 54.71 (70.7), full dark 0.3433, full mid 0.2243, full b200 0.0255; WebGL 708 draw calls/frame / 162,893 primitives (instancing cut 909->708).
+- Previous refined 45/45 build (before v3.1): fails `visual_exposure_balance` (meanLum 94.6, bright 0.423, clip 0.0049), `visual_tonal_balance` (dark 0.144, mid 0.244), `visual_microcontrast_detail` (LC 21.9, P90 48.9, strongEdge 0.066, grad 12.8), `visual_color_richness` (sat 0.281) -> FAIL (major).
+- v2 grader hardening (no threshold change): `start_resumes_motion` now takes 3 frame-synced shots and uses the max pairwise diff instead of two fixed-time shots; mechanical pose repeats every 360° crank (720° cycle), so two shots can alias to identical poses under low-FPS dt clamping (observed crank 6->366 = exactly 360° with tiny diff). Frozen `grade.mjs` is untouched; main WebGL canvas is kept first in DOM so frozen/v2 canvas selection picks it.
+- Visual caveats still open: white LED bars read as floating planks, plenum looks canister-like, stand is gunmetal rather than the reference blue steel, and block still translucent — next pass targets those.

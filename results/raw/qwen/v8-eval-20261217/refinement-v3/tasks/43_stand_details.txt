@@ -1,0 +1,5 @@
+Modify `src/components/StudioStand.ts` for a closer industrial test-cell look while keeping the stand geometry roughly the same:
+1) Deepen the painted BLUE steel color from 0x1266e8 to a richer industrial blue 0x0d4fa8 with emissive 0x02122e and emissiveIntensity 0.20 (metalness 0.3, roughness 0.42).
+2) Add four black rubber feet at the bottom of the four legs: BoxGeometry(0.16, 0.035, 0.16) (or short Cylinder) color 0x08090b roughness 0.95 metalness 0.0 at (±0.56, -0.885, ±0.44) added to the stand group.
+3) Add yellow safety-zone floor lines (industrial floor marking) added to the floor group: four thin BoxGeometry strips at y = -0.885: two along Z: size (0.035, 0.008, 1.50) at x = ±0.88, z = 0; two along X: size (1.79, 0.008, 0.035) at z = ±0.74, x = 0; material color 0xf2c230, emissive 0xb88a12, emissiveIntensity 0.35, roughness 0.6, metalness 0.1, receiveShadow true.
+4) Keep orange hazard accents, mounts, floor plane, grid, platform, return shape { stand, floor } and all other code/materials otherwise identical. Strict TypeScript, return COMPLETE file only in one ```ts fence.

@@ -1,0 +1,21 @@
+Create the NEW file `src/components/StudioStand.ts` (Three.js, strict TypeScript). Keep it concise: at most 170 lines. No imports besides `import * as THREE from "three"`.
+
+Export exactly:
+```ts
+export interface StandBundle { stand: THREE.Group; floor: THREE.Group; }
+export function createStudioStand(): StandBundle
+```
+Build an industrial V8 dynamometer test stand and dark studio floor:
+
+- `stand` (THREE.Group, name "TestStand"): painted vivid BLUE steel frame (`MeshStandardMaterial`, color 0x1266e8, metalness 0.25, roughness 0.42, emissive 0x031a44, emissiveIntensity 0.25) with ORANGE hazard accents (color 0xff7d1a, emissive 0xff7d1a, emissiveIntensity 0.35) and dark rubber mounts. Use BoxGeometry beams:
+  * two long top rails along Z: size (0.10, 0.08, 1.06) at x=±0.56, y=-0.33, z=0;
+  * two top cross rails along X: size (1.22, 0.08, 0.10) at z=±0.46, y=-0.33;
+  * four legs: size (0.10, 0.56, 0.10) at (±0.56, -0.61, ±0.44);
+  * four lower rails at y=-0.78 (same layout as top, slightly thinner 0.07);
+  * two diagonal braces (BoxGeometry 0.05x0.62x0.05 rotated rotation.x = ±0.62) across the front/back in the X plane between legs, or rotation.z on sides — whichever looks braced;
+  * two engine mount pads (BoxGeometry 0.22x0.05x0.28, dark steel 0x20242c, metalness 0.8 roughness 0.4) at (±0.24, -0.305, ±0.10) plus orange rubber isolator cylinders (CylinderGeometry radius 0.055, height 0.045) on top at (±0.24, -0.27, ±0.10);
+  * thin orange hazard stripes (BoxGeometry 1.24 x 0.028 x 0.012) on the front/back faces of both top cross rails at y=-0.33 (z=±0.515), and two blue diagonal stripe bars on the front cross rail (optional).
+  Every mesh: castShadow = true; receiveShadow = true. Total <= 32 meshes.
+- `floor` (THREE.Group, name "StudioFloor"): a large PlaneGeometry(12,12) rotated -Math.PI/2 at y=-0.905, MeshStandardMaterial color 0x05070b, roughness 0.95, metalness 0.05, receiveShadow=true; a `THREE.GridHelper(12, 48, 0x0e2a52, 0x081a34)` at y=-0.90 with its material transparent, opacity 0.55; and a shallow CylinderGeometry(1.0, 1.0, 0.025, 48) platform at y=-0.895 (color 0x0a0f16, metalness 0.4, roughness 0.55, receiveShadow=true).
+
+TypeScript strict; no unused imports required; return `{ stand, floor }`. Return the COMPLETE file only in one ```ts fence.

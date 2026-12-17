@@ -1,0 +1,6 @@
+Modify `src/scene/SceneManager.ts` to tune lighting/exposure for the wider hero camera framing and dark-studio look. Preserve all existing methods (setExposure, setEnvironment, setBackground, setBloom) and structure. Make these tweaks:
+1. Renderer initial `this.renderer.toneMappingExposure = 0.84;` (instead of 1.02).
+2. In `setupLights()` tune intensities: ambient `0.18`; hemisphere `0.38` (top 0xdce9ff, ground 0x121a28); key directional intensity `3.6` (keep castShadow/mapSize 2048/bounds); fill `0.55`; rim `1.4`; warm accent `0.4`; work lamp PointLight intensity `12` (color 0xff9a4d, distance 7, decay 2).
+3. Keep the reference to `this.hemiLight`, `this.ambientLight`, `this.baseEnvIntensity = 0.95`, and the store of base intensities in `setEnvironment`: update `setEnvironment(level)` so hemi uses base `0.38` and ambient uses base `0.18` (instead of 0.50/0.24).
+4. In `setExposure(value)`, map exposure as `Math.max(0.35, Math.min(1.8, value * 0.84))` (so default slider 100% → 0.84, min 55% → 0.462, max 175% → 1.47).
+Keep everything else identical. Return the COMPLETE file only in one ```ts fence.

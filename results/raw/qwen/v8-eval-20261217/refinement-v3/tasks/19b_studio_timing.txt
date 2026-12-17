@@ -1,0 +1,19 @@
+Create the NEW file `src/components/StudioTiming.ts` (Three.js, strict TypeScript). Concise: at most 150 lines. Only import `import * as THREE from "three"`.
+
+Export exactly:
+```ts
+export interface TimingBundle { group: THREE.Group; update(crankAngleRad: number): void; }
+export function createStudioTiming(): TimingBundle
+```
+Front timing drive at the FRONT of the engine (−Z):
+- Dark timing cover plate: BoxGeometry(0.50, 0.42, 0.025) at (0, 0.02, -0.335), color 0x1f242c metalness 0.7 roughness 0.45.
+- Three sprockets (each a THREE.Group with a CylinderGeometry disc + ~10 small BoxGeometry teeth around the rim; disc CylinderGeometry rotated rotation.x = Math.PI/2 so its axis is Z, color 0x9aa3ae metalness 0.85 roughness 0.35; teeth dark steel 0x3a4048):
+  * crank sprocket at (0, -0.02, -0.385) radius 0.055, thickness 0.03, ~9 teeth;
+  * left cam sprocket at (-0.21, 0.20, -0.385) radius 0.085, thickness 0.03, ~14 teeth;
+  * right cam sprocket at (0.21, 0.20, -0.385) radius 0.085, thickness 0.03, ~14 teeth.
+  Store the three sprocket groups; `update(crankAngleRad)` sets crank.rotation.z = crankAngleRad and each cam.rotation.z = crankAngleRad * 0.5.
+- Timing chain: `THREE.InstancedMesh` of 44 small BoxGeometry(0.020, 0.015, 0.012) links, color 0x1b1e24 metalness 0.8 roughness 0.4, arranged around an approximate loop path around all three sprockets: for i=0..43 let t = i/44 * 2π; x = 0.215 * Math.sin(t); y = 0.085 + 0.235 * Math.cos(t); z = -0.395; place at (x,y,z) with rotation.z = t. Set instance matrices via THREE.Matrix4().compose or makeRotationZ and setMatrixAt; call instanceMatrix.needsUpdate = true.
+- Orange tensioner shoe: BoxGeometry(0.028, 0.075, 0.026) at (-0.17, 0.02, -0.405), material color 0xff7d1a, emissive 0xff7d1a, emissiveIntensity 0.45, metalness 0.3 roughness 0.5.
+- Add a small silver bolt on the cover front (CylinderGeometry radius 0.014 height 0.02 rotated x=Math.PI/2) at (0.18, -0.14, -0.352), color 0xd4dae2 metalness 0.95 roughness 0.25.
+
+Every mesh: castShadow = true; receiveShadow = true. Group name "TimingDrive". Create materials once and reuse. Return `{ group, update }`. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,6 @@
+Modify `src/components/StudioParts.ts` to upgrade the `"fasteners"` InstancedMesh for stronger visible mechanical detail: change bolt geometry to `CylinderGeometry(0.016, 0.016, 0.020, 6)`, material color `0xe6ebf1`, metalness 0.92, roughness 0.20; increase instance count to 44 and include:
+- 8 valve-cover bolts at `(s*0.30, 0.30, z)` for s in [-1,1], z in [-0.15,-0.05,0.05,0.15] (8);
+- 16 stand top-rail bolts at `(±0.56, -0.286, z)` for z in [-0.40,-0.24,-0.08,0.08,0.24,0.40] both sides (12) plus `(x, -0.286, ±0.44)` for x in [-0.30, 0.30] (4);
+- 8 front timing-cover bolts at `(±0.20, y, -0.365)` for y in [-0.14, 0.14] (4) plus `(0.0, y, -0.365)` for y in [-0.14, 0.14] (2) plus `(±0.10, 0.20, -0.365)` (2);
+- 8 head-side bolts at `(s*0.36, 0.14, z)` for s in [-1,1], z in [-0.15,-0.05,0.05,0.15] (8);
+- any remaining count to 44 add along valve covers at `(s*0.235, 0.335, z)` etc. Use a single InstancedMesh with setMatrixAt for all 44, instanceMatrix.needsUpdate = true, castShadow=true, receiveShadow=true. Keep the rest of StudioParts (factories, subParts map, glow tracking, update, setVisible, setGlow, dispose) identical. Return COMPLETE file only in one ```ts fence.

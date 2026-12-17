@@ -1,0 +1,4 @@
+Modify `src/style.css` ONLY to move the FPS badge and toast out of the central canvas motion region to the bottom-left corner:
+- In the `.fps-badge` rule set `left: 10px; bottom: 30px; top: auto;` (replace its existing left/top/bottom/right offsets; keep all other properties like background/border/font/color/z-index).
+- In the `.toast` rule set `left: 10px; bottom: 6px; transform: none;` (remove any `right` offset; keep all other properties including z-index/background/border/font). Keep `.toast.hidden { opacity: 0; pointer-events: none; }`.
+Keep every other CSS rule and selector identical. Return the COMPLETE file only in one ```css fence.

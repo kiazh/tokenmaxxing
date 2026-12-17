@@ -1,0 +1,72 @@
+Modify the CURRENT `index.html` for this V8 simulator. Preserve ALL existing elements, IDs, Korean text, and structure; ONLY add the following new elements (and make no other changes):
+
+1. Inside `<aside id="hud-panel">`, right after its `<header class="panel-header">...</header>` and before the first `<section class="hud-block">`, insert:
+```html
+      <div class="tach-wrap">
+        <canvas id="tach-dial" width="220" height="220" aria-label="RPM 게이지"></canvas>
+      </div>
+```
+
+2. Inside `<aside id="control-panel">`, inside the first `<div class="ctrl-row">` that contains `btn-start-stop` and `btn-reset`, add a third button after `btn-reset`:
+```html
+          <button id="btn-pause" class="btn">일시정지</button>
+```
+
+3. After the `</section>` that contains `<div id="display-options"></div>` (the "모델 표시 옵션" section), insert a new section before the next section:
+```html
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">디스플레이 효과</h3>
+        <div id="fx-sliders">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-exposure">노출 (Exposure)</label>
+              <output id="fx-exposure-value" class="value-badge">100%</output>
+            </div>
+            <input id="fx-exposure" type="range" min="55" max="175" step="1" value="100" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-bloom">블룸 (Bloom)</label>
+              <output id="fx-bloom-value" class="value-badge">55%</output>
+            </div>
+            <input id="fx-bloom" type="range" min="0" max="150" step="1" value="55" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-background">배경 (Background)</label>
+              <output id="fx-background-value" class="value-badge">20%</output>
+            </div>
+            <input id="fx-background" type="range" min="0" max="100" step="1" value="20" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-environment">환경 (Environment)</label>
+              <output id="fx-environment-value" class="value-badge">100%</output>
+            </div>
+            <input id="fx-environment" type="range" min="30" max="170" step="1" value="100" />
+          </div>
+        </div>
+      </section>
+```
+
+4. Inside `<main id="viewport" class="viewport">`, after `<div id="toast" ...></div>`, insert these overlay layers:
+```html
+      <div id="studio-glow" aria-hidden="true"></div>
+      <div id="plot-layer" class="viz-strip" aria-hidden="true">
+        <canvas id="plot-valve" width="384" height="156"></canvas>
+        <canvas id="plot-piston" width="384" height="156"></canvas>
+      </div>
+      <div id="callout-layer">
+        <div class="callout" style="left:43%; top:30%">CYL 1</div>
+        <div class="callout" style="left:58%; top:25%">CYL 8</div>
+        <div class="callout" style="left:47%; top:56%">TIMING CHAIN 2:1</div>
+        <div class="callout" style="left:53%; top:69%">CROSS-PLANE CRANKSHAFT</div>
+        <div class="callout" style="left:46%; top:78%">OIL PAN / SUMP</div>
+      </div>
+      <div id="part-card" class="part-info">
+        <h2 id="part-name"></h2>
+        <p id="part-desc"></p>
+      </div>
+```
+
+Do not change the title, charset, script tag, existing button IDs, existing select options, or any Korean labels. Keep valid HTML. Return the COMPLETE file only in one ```html fence.

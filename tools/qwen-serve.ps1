@@ -56,6 +56,9 @@ param(
     [string]$ReasoningEffort = 'off',
     [switch]$NoSpec = $false,
     [switch]$NoMoeCache,
+    # Force the Frugal/Max moe-cache (--cpu-moe + GPU hot-expert cache) path even when
+    # the model filename does not match IQ1_S (e.g. the Fable-5-Coder Q4_K_M GGUF).
+    [switch]$ForceMoeCache = $false,
     [switch]$Verbose,
     [string]$Bind = '127.0.0.1',
     [string]$ApiKey = '',
@@ -157,6 +160,7 @@ $NcmoeResolved = if ($Ncmoe -gt 0) { $Ncmoe } elseif ($Frugal) { 15 } else { 8 }
 # IQ1_S / pruned / 1-bit builds keep their experts small enough to live on the GPU.
 # The original IQ2_XXS does not (9.09 GiB), so it needs the cache + pinned-layer path.
 $expertsOnCpu = $Model -notmatch 'IQ1_S|IQ1S|iq1sexp|q1-0exp'
+if ($ForceMoeCache) { $expertsOnCpu = $false }
 
 # KV type is a measured trade, not a guess (tools/qwen-kv-ab.ps1):
 #   f16 is ~33% faster per token than q8_0, but costs 5.4 GiB at 262144.

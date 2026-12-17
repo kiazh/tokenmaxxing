@@ -1,0 +1,40 @@
+Create the NEW file `src/components/StudioParts.ts` (Three.js, strict TypeScript). Concise: at most 150 lines. It orchestrates the existing studio modules. Imports:
+```ts
+import * as THREE from "three";
+import type { EngineKinematics } from "../core/EngineKinematics";
+import { createStudioStand } from "./StudioStand";
+import { createStudioTiming } from "./StudioTiming";
+import { createStudioIntake } from "./StudioIntake";
+import { createStudioExhaust } from "./StudioExhaust";
+import { createStudioDrive } from "./StudioDrive";
+```
+Existing modules export:
+- `createStudioStand(): { stand: THREE.Group; floor: THREE.Group }`
+- `createStudioTiming(): { group: THREE.Group; update(crankAngleRad: number): void }`
+- `createStudioIntake(): THREE.Group`
+- `createStudioExhaust(): THREE.Group`
+- `createStudioDrive(): { group: THREE.Group; update(crankAngleRad: number): void }`
+
+Export exactly one class:
+```ts
+export class StudioParts {
+  readonly group: THREE.Group;
+  readonly subParts: Map<string, THREE.Object3D>;
+  constructor(kin: EngineKinematics);
+  update(crankAngleRad: number, cycleAngleDeg: number): void;
+  setVisible(key: string, visible: boolean): void;
+  setGlow(level: number): void;
+  dispose(): void;
+}
+```
+Implementation requirements:
+- constructor: `this.group = new THREE.Group(); this.group.name = "StudioParts"; this.subParts = new Map();`
+  Call the five factories; store `this.group.add(stand, floor, timing.group, intake, exhaust, drive.group)` and `this.subParts.set("stand", stand)`, `"floor"`→floor, `"timing"`→timing.group, `"intake"`→intake, `"exhaust"`→exhaust, `"pulleys"`→drive.group.
+  Store `this.timingUpdate = timing.update; this.driveUpdate = drive.update;`.
+- Build a `"fasteners"` group with a `THREE.InstancedMesh` of 20 hex bolt heads: geometry `CylinderGeometry(0.012, 0.012, 0.014, 6)`, material `MeshStandardMaterial({ color: 0xd4dae2, metalness: 0.95, roughness: 0.25 })`. Place instance matrices at: 8 valve-cover bolts `for s of [-1,1], z of [-0.15,-0.05,0.05,0.15]` at `(s*0.30, 0.30, z)`; 6 stand-rail bolts at `(±0.56, -0.285, z)` for `z of [-0.35, 0, 0.35]`; 4 timing-cover bolts at `(±0.18, ±0.12, -0.355)` (rotation.x = Math.PI/2 for those 4 optional; simpler all upright is fine). Use `new THREE.Matrix4().makeTranslation(x,y,z)` and `setMatrixAt(i, m)`; set `instanceMatrix.needsUpdate = true`; `boltMesh.castShadow = true; boltMesh.receiveShadow = true;`. Add to this.group and `this.subParts.set("fasteners", fastenersGroup)`.
+- Track emissive glow materials: traverse `this.group`; for each mesh with material (handle material arrays) that is a `MeshStandardMaterial` and whose `emissive` hex is non-zero OR `emissiveIntensity > 0`, collect unique materials into `this.glow` as `{ mat, base: mat.emissiveIntensity }` (use a Set to avoid duplicates).
+- `update(crankAngleRad, _cycleAngleDeg)`: call this.timingUpdate(crankAngleRad) and this.driveUpdate(crankAngleRad).
+- `setVisible(key, visible)`: `const o = this.subParts.get(key); if (o) o.visible = visible;`.
+- `setGlow(level)`: clamp level 0..2; for each glow entry set `mat.emissiveIntensity = entry.base * clamped`.
+- `dispose()`: traverse this.group; dispose geometry and materials (handle arrays, skip duplicates with sets).
+Keep types strict. Return the COMPLETE file only in one ```ts fence.

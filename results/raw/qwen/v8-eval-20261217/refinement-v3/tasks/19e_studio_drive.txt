@@ -1,0 +1,17 @@
+Create the NEW file `src/components/StudioDrive.ts` (Three.js, strict TypeScript). Concise: at most 150 lines. Only import `import * as THREE from "three"`.
+
+Export exactly:
+```ts
+export interface DriveBundle { group: THREE.Group; update(crankAngleRad: number): void; }
+export function createStudioDrive(): DriveBundle
+```
+Front accessory drive (−Z) + rear flywheel (+Z) for a V8 engine centered at origin, crank axis along Z:
+- group = new THREE.Group(); group.name = "AccessoryDrive".
+- Crank damper/pulley at front: THREE.Group at (0, -0.02, -0.47); contains CylinderGeometry(0.085, 0.085, 0.045, 28) rotated x=Math.PI/2 (dark steel 0x2a2f38 metalness 0.85 roughness 0.35), hub CylinderGeometry(0.035, 0.035, 0.06, 18) rotated x=PI/2 (silver 0xd4dae2 metalness 0.95 roughness 0.25), and a groove TorusGeometry(0.085, 0.012, 8, 32) (torus faces Z by default).
+- Water pump pulley group at (-0.16, 0.10, -0.47): CylinderGeometry(0.06, 0.06, 0.032, 24) rotated x=PI/2, silver 0xb8c0cb metalness 0.85 roughness 0.3; hub cylinder radius 0.022 height 0.05.
+- Alternator pulley group at (0.18, 0.14, -0.47): CylinderGeometry(0.05, 0.05, 0.035, 22) rotated x=PI/2, dark steel 0x3a4048; plus static alternator body CylinderGeometry(0.07, 0.07, 0.17, 18) rotated x=PI/2 at (0.21, 0.14, -0.385) color 0x20242c metalness 0.75 roughness 0.45 and a small orange terminal cap BoxGeometry(0.03, 0.03, 0.03) at (0.21, 0.22, -0.30).
+- Serpentine belt: dark rubber material 0x0b0c10 roughness 0.9; create a closed loop using 3 TorusGeometry pieces or one scaled TorusGeometry(0.115, 0.014, 8, 36) centered at (0.01, 0.06, -0.475) with scale (1.55, 1.0, 1.0), plus a small tensioner cylinder radius 0.03 height 0.05 rotated x=PI/2 at (0.03, -0.015, -0.48) silver; belt should visually connect the pulleys.
+- Flywheel at rear: flywheelGroup THREE.Group at (0, -0.02, 0.345); contains CylinderGeometry(0.16, 0.16, 0.04, 44) rotated x=PI/2 (color 0x6e747e metalness 0.9 roughness 0.28), ring gear TorusGeometry(0.16, 0.014, 8, 44) dark steel 0x2a2f38, center hub CylinderGeometry(0.045, 0.045, 0.055, 20) rotated x=PI/2 silver 0xc8ced6.
+- Store crankGroup, waterGroup, altGroup, flywheelGroup; update(crankAngleRad) sets each group's rotation.z = crankAngleRad (or * 0.85 for accessories; flywheel = crankAngleRad). Keep mesh count <= 25; every mesh castShadow = true, receiveShadow = true; reuse materials.
+
+Return `{ group, update }`. Return the COMPLETE file only in one ```ts fence.

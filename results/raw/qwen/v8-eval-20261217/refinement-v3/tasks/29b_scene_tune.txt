@@ -1,0 +1,6 @@
+Modify `src/scene/SceneManager.ts` lighting/exposure tuning. Keep all methods and structure; make these exact changes:
+1. Constructor initial `this.renderer.toneMappingExposure = 0.74;`.
+2. In `setupLights()`: ambient intensity `0.12`; hemisphere intensity `0.28`; key directional intensity `3.2`; fill directional intensity `0.45`; rim directional intensity `1.15`; warm accent intensity `0.35`; work lamp PointLight intensity `8` (color 0xff9a4d, distance 7, decay 2, position (0.35, 0.35, -0.55)).
+3. `baseEnvIntensity = 0.95` remains. In `setEnvironment(level)`: set `this.scene.environmentIntensity = this.baseEnvIntensity * k; this.hemiLight.intensity = 0.28 * k; this.ambientLight.intensity = 0.12 * k;`.
+4. In `setExposure(value)`: `this.renderer.toneMappingExposure = Math.max(0.30, Math.min(1.8, value * 0.74));`.
+Keep everything else identical. Return the COMPLETE file only in one ```ts fence.

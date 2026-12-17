@@ -1,0 +1,1 @@
+Modify `src/controls/EngineControls.ts` only for the bloom glow opacity formula (two places): change `String(0.03 + 0.26 * v)` to `String(0.42 * v)` and change the fallback default line `String(0.03 + 0.26 * 0.55)` (default bloom 55%) to `String(0.42 * 0.12)` (new default bloom 12%). Keep everything else in the file identical. Return the COMPLETE file only in one ```ts fence.

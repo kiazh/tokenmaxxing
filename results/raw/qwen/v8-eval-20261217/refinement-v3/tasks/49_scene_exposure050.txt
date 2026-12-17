@@ -1,0 +1,1 @@
+Modify `src/scene/SceneManager.ts` exposure only: constructor `this.renderer.toneMappingExposure = 0.50;` and in `setExposure(value)` use `Math.max(0.22, Math.min(1.8, value * 0.50))`. Keep everything else identical. Return the COMPLETE file only in one ```ts fence.

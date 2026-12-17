@@ -1,0 +1,29 @@
+One newly added test in this file is incorrect and fails: the crank pin `q` is not perpendicular to `axisV` (only its offset from cylinder axis matters). Replace the entire failing test block:
+```ts
+  it("crank pin q perpendicular component along axisV is zero for all cylinders at several angles", () => {
+    const testAngles = [0, Math.PI / 4, Math.PI / 2, Math.PI, (3 * Math.PI) / 4];
+    for (const cyl of KIN.cylinders) {
+      for (const angle of testAngles) {
+        const state = KIN.computePistonState(cyl, angle, 0);
+        const perp = state.q.dot(cyl.axisV);
+        expect(Math.abs(perp)).toBeLessThan(1e-9);
+      }
+    }
+  });
+```
+with a correct passing test (same position in the file):
+```ts
+  it("crank pin q lies on the crank circle (radius 0.045) for all cylinders at several angles", () => {
+    const testAngles = [0, Math.PI / 4, Math.PI / 2, Math.PI, (3 * Math.PI) / 4];
+    for (const cyl of KIN.cylinders) {
+      for (const angle of testAngles) {
+        const state = KIN.computePistonState(cyl, angle, 0);
+        expect(state.q.length()).toBeCloseTo(0.045, 5);
+        expect(Number.isFinite(state.q.x)).toBe(true);
+        expect(Number.isFinite(state.q.y)).toBe(true);
+        expect(Number.isFinite(state.q.z)).toBe(true);
+      }
+    }
+  });
+```
+Keep every other test and line identical. Return the COMPLETE file only in one ```ts fence.

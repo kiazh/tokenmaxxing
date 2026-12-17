@@ -797,9 +797,22 @@ async function main() {
       // Re-discover after Stop: single-button toggles relabel from Stop to Start.
       const startCtrl2 = startCtrl || await findStart();
       if (startCtrl2) {
-        await clickCtrl(startCtrl2); await wait(613);
-        const a = await shot(); const ha = await readHud(); await wait(711); const b = await shot(); const hb = await readHud();
-        const startDiff = diffPng(a, b, region);
+        await clickCtrl(startCtrl2); await wait(350);
+        // Frame-synced multi-shot max diff: avoids both SwiftShader screenshot
+        // starvation and 360°/720° crank-phase aliasing (mechanical pose repeats
+        // every 360° crank, so two fixed-time shots can alias to identical poses).
+        const sShots = []; const sHuds = [];
+        for (let k = 0; k < 3; k++) {
+          if (k > 0) await wait(320);
+          await waitFrames(2);
+          sShots.push(await shot()); sHuds.push(await readHud());
+        }
+        let startDiff = { meanAbs: 0, changedFrac: 0 };
+        for (let i = 0; i < sShots.length; i++) for (let j = i + 1; j < sShots.length; j++) {
+          const d = diffPng(sShots[i], sShots[j], region);
+          if (d.meanAbs > startDiff.meanAbs) startDiff = d;
+        }
+        const ha = sHuds[0]; const hb = sHuds[sHuds.length - 1];
         const moved = ha.crank != null && hb.crank != null && Math.abs(ha.crank - hb.crank) > 0.5;
         const ok = startDiff.meanAbs >= 0.3 && startDiff.changedFrac >= 0.008 && moved;
         report.interactions.start = { startDiff, crankBefore: ha.crank, crankAfter: hb.crank };

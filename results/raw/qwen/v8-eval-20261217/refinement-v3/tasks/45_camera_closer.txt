@@ -1,0 +1,9 @@
+Modify `src/scene/CameraController.ts` full hero view slightly closer/lower target so the engine and front timing drive fill more of the frame with less stand dominance:
+```ts
+      case "full":
+        // Front three-quarter hero view framing the engine and test stand
+        pos.set(0.96, 0.40, -1.30);
+        target.set(-0.02, -0.11, 0.0);
+        break;
+```
+Keep all other views/code unchanged. Return the COMPLETE file only in one ```ts fence.

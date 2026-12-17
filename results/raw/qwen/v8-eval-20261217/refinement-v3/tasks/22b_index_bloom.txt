@@ -1,0 +1,1 @@
+Modify `index.html` only: set the bloom slider default from 55% to 12% — change `<input id="fx-bloom" type="range" min="0" max="150" step="1" value="55" />` to `value="12"` and change `<output id="fx-bloom-value" class="value-badge">55%</output>` to `12%`. Keep everything else identical. Return the COMPLETE file only in one ```html fence.

@@ -1,0 +1,46 @@
+Modify `src/scene/SceneManager.ts` for the dark studio hero look and runtime display controls. Preserve ALL existing behavior, methods, resize handling, PMREM environment, EngineModel, and CameraController; make these additive changes:
+1. In the constructor, set the scene backdrop to near-black studio with fog:
+```ts
+this.scene.background = new THREE.Color(0x05070b);
+this.scene.fog = new THREE.Fog(0x05070b, 5.2, 17);
+```
+and `this.renderer.toneMappingExposure = 1.02;` (replace existing 1.18). Keep PMREM RoomEnvironment; set `this.scene.environmentIntensity = 0.95;`.
+2. Add private fields: `private hemiLight!: THREE.HemisphereLight; private ambientLight!: THREE.AmbientLight; private keyLight!: THREE.DirectionalLight; private baseEnvIntensity = 0.95;`.
+3. In `setupLights()` keep the lights but tune them for dramatic dark-studio contrast and refactor so fields are stored:
+   - ambient: `new THREE.AmbientLight(0xffffff, 0.24)`, assign to `this.ambientLight`.
+   - hemisphere: `new THREE.HemisphereLight(0xdce9ff, 0x121a28, 0.50)`, assign to `this.hemiLight`.
+   - key directional `0xfff4e6` intensity `4.2`, position (1.6, 2.1, 1.2), castShadow = true, shadow mapSize 2048, shadow camera bounds ±2, near .1 far 7, bias -0.0004, assign to `this.keyLight`.
+   - fill directional `0x8fb8ff` intensity `0.7` at (-1.4, 0.6, -0.9).
+   - rim directional `0xc0d8ff` intensity `1.8` at (-0.5, 1.1, -1.6).
+   - warm accent directional `0xffc896` intensity `0.5` at (1.0, -0.4, -0.6).
+   - ADD a warm point light near the exhaust/stand: `const workLamp = new THREE.PointLight(0xff9a4d, 16, 7, 2); workLamp.position.set(0.35, 0.35, -0.55); workLamp.name = "StudioWorkLamp"; this.scene.add(workLamp);`
+   - Keep the existing traverse that sets castShadow/receiveShadow true on all engineModel meshes.
+4. Add these public control methods to the class (insert before `dispose()`):
+```ts
+setExposure(value: number): void {
+  // value ~ 0.5..1.8, maps to renderer tone-mapping exposure
+  this.renderer.toneMappingExposure = Math.max(0.4, Math.min(2.2, value * 1.02));
+}
+
+setEnvironment(level: number): void {
+  // level ~ 0.3..1.8 scales image-based environment and ambient/hemi light intensity
+  const k = Math.max(0.25, Math.min(2.0, level));
+  this.scene.environmentIntensity = this.baseEnvIntensity * k;
+  this.hemiLight.intensity = 0.50 * k;
+  this.ambientLight.intensity = 0.24 * k;
+}
+
+setBackground(brightness: number): void {
+  // 0 = deep black-blue, 1 = lighter studio slate
+  const t = Math.max(0, Math.min(1, brightness));
+  const c = new THREE.Color(0x02040a).lerp(new THREE.Color(0x243040), t);
+  this.scene.background = c;
+  if (this.scene.fog) (this.scene.fog as THREE.Fog).color.copy(c);
+}
+
+setBloom(level: number): void {
+  // scales emissive glow materials on the studio accessories
+  this.engineModel.studio.setGlow(level);
+}
+```
+Keep everything else the same, including dispose. Return the COMPLETE file only in one ```ts fence.

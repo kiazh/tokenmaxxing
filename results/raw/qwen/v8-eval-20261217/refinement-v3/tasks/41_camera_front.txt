@@ -1,0 +1,9 @@
+Modify `src/scene/CameraController.ts` full hero view to look from the FRONT 3/4 side (front of engine is −Z) so the timing chain/sprockets, pulleys/belt and throttle are visible like a hero shot. In `case "full":` change to:
+```ts
+      case "full":
+        // Front three-quarter hero view framing the complete engine and test stand
+        pos.set(1.04, 0.42, -1.42);
+        target.set(-0.02, -0.15, 0.0);
+        break;
+```
+Keep all other views and code unchanged. Return the COMPLETE file only in one ```ts fence.

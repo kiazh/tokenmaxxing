@@ -1,0 +1,5 @@
+Modify `src/scene/SceneManager.ts` in `setupLights()` shadow marking: in addition to marking `this.engineModel.studio.group` noShadow, also mark these internal moving sub-assemblies noShadow before the main traverse:
+- every valve group: `for (const v of this.engineModel.valves.values()) v.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.noShadow = true; });`
+- every camshaft group: `for (const c of this.engineModel.camshafts.values()) c.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.noShadow = true; });`
+- combustion group: `this.engineModel.combustion.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.noShadow = true; });`
+Keep the existing studio noShadow marking, the main traverse that sets castShadow only when !userData.noShadow and always receiveShadow=true, all lights/exposure/methods/everything else identical. Return COMPLETE file only in one ```ts fence.

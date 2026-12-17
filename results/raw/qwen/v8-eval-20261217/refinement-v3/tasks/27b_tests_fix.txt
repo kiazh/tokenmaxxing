@@ -1,0 +1,20 @@
+Fix TypeScript errors in this test file by handling `state.velocity` as a scalar number (not a Vector3):
+1) Replace the three lines:
+```
+        expect(Number.isFinite(state.velocity.x)).toBe(true);
+        expect(Number.isFinite(state.velocity.y)).toBe(true);
+        expect(Number.isFinite(state.velocity.z)).toBe(true);
+```
+with a single line:
+```
+        expect(Number.isFinite(state.velocity)).toBe(true);
+```
+2) Replace:
+```
+        const speed = state.velocity.length();
+```
+with:
+```
+        const speed = Math.abs(state.velocity);
+```
+Keep ALL tests and everything else identical. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,13 @@
+Modify `src/scene/SceneManager.ts` in `setupLights()` shadow traverse only, to reduce shadow-pass draw calls: before setting castShadow on engine meshes, mark all meshes inside the studio accessories group as no-shadow, then respect that flag in the existing traversal:
+```ts
+    this.engineModel.studio.group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) o.userData.noShadow = true;
+    });
+    this.engineModel.group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) {
+        if (!o.userData.noShadow) (o as THREE.Mesh).castShadow = true;
+        (o as THREE.Mesh).receiveShadow = true;
+      }
+    });
+```
+Replace the existing single traverse accordingly. Keep all lights, exposure 0.28, environment, methods, and everything else identical. Return COMPLETE file only in one ```ts fence.

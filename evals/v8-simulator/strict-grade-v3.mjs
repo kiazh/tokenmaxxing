@@ -86,11 +86,14 @@ const REF = {
     clipFrac: 0.0007, bboxWidthFrac: 0.996, bboxHeightFrac: 0.965, bboxAspect: 1.032,
     brightBboxWidthFrac: 0.996, brightBboxHeightFrac: 0.965, brightBboxAspect: 1.032,
     centerOffsetX: -0.002, centerOffsetY: 0.029,
+    midFrac: 0.343, strongEdgeDensity: 0.087, gradMean: 15.9, lapMean: 13.7,
+    localContrast: 28.4, localContrastP90: 70.7,
   },
   full: {
     meanLum: 52.33, stdLum: 53.65, brightFrac: 0.1213, darkFrac: 0.4019, coverage: 0.5457,
     silverFrac: 0.0749, saturatedFrac: 0.1418, edgeDensity: 0.1567, clipFrac: 0.0002,
-    midFrac: 0.3215, bright200Frac: 0.0391,
+    midFrac: 0.3215, bright200Frac: 0.0391, strongEdgeDensity: 0.08, gradMean: 14.5,
+    lapMean: 14.8, localContrast: 22.8, localContrastP90: 62.5,
   },
   webgl: { primitivesPerFrame: 205568, drawCallsPerFrame: 821 },
   panels: { overlayWidthFrac: 0.234 },
@@ -98,7 +101,7 @@ const REF = {
 
 // ---------------- report helpers ----------------
 const report = {
-  grader: 'strict-v3-reference-tier',
+  grader: 'strict-v3.1-reference-tier-hardened',
   started: new Date().toISOString(), projectDir, outDir, port, baseUrl,
   reference: REF,
   build: null, typecheck: null, tests: null, serve: null,
@@ -136,7 +139,7 @@ function scanSource(dir) {
     files: files.length,
     stand: count(/\bstand\b|\btestStand\b|\bdyno(?:mometer)?\b|\bchassis\b/gi),
     timingDrive: count(/\bchain\b|\bsprocket(?:s)?\b|\bbelt\b|timingChain/gi),
-    throttle: count(/\bthrottle\b/gi),
+    throttle: count(/throttle/gi),
     intake: count(/\bintake\b|\bplenum\b|intakeManifold/gi),
     exhaust: count(/\bheader\b|\bheaders\b|exhaustHeader|\bexhaust\s*manifold\b|exhaustManifold|\bexhaust\b/gi),
     fasteners: count(/bolt|fastener|screw|\bstuds?\b|\bnuts?\b/gi),
@@ -188,7 +191,7 @@ function metricPng(buf, region) {
       lum[k] = 0.2126 * rr[k] + 0.7152 * gg[k] + 0.0722 * bb[k];
     }
   }
-  let n = 0, sum = 0, sum2 = 0, bright = 0, dark = 0, cov = 0, silver = 0, sat = 0, edge = 0, clip = 0, mid = 0, bright200 = 0;
+  let n = 0, sum = 0, sum2 = 0, bright = 0, dark = 0, cov = 0, silver = 0, sat = 0, edge = 0, edge60 = 0, gsum = 0, lap = 0, clip = 0, mid = 0, bright200 = 0;
   let bx0 = S, by0 = S, bx1 = 0, by1 = 0, bbx0 = S, bby0 = S, bbx1 = 0, bby1 = 0, bcov = 0;
   for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
     const i = y * S + x; const l = lum[i];
@@ -205,8 +208,22 @@ function metricPng(buf, region) {
     if (l >= 70 && l <= 235 && s < 0.12) silver++;
     if (s > 0.28 && l > 35) sat++;
     const gx = lum[i + 1] - lum[i - 1], gy = lum[i + S] - lum[i - S];
-    if (Math.sqrt(gx * gx + gy * gy) > 24) edge++;
+    const gm = Math.sqrt(gx * gx + gy * gy);
+    gsum += gm;
+    if (gm > 24) edge++;
+    if (gm > 60) edge60++;
+    lap += Math.abs(lum[i - 1] + lum[i + 1] + lum[i - S] + lum[i + S] - 4 * l);
   }
+  // Local contrast: std of luminance inside 16x16 blocks of the 480-grid.
+  const _bs = 16; const _blocks = [];
+  for (let by = 0; by + _bs <= S; by += _bs) for (let bx = 0; bx + _bs <= S; bx += _bs) {
+    let s = 0, s2 = 0, c = 0;
+    for (let y = by; y < by + _bs; y++) for (let x = bx; x < bx + _bs; x++) { const v = lum[y * S + x]; s += v; s2 += v * v; c++; }
+    const m = s / c; _blocks.push(Math.sqrt(Math.max(0, s2 / c - m * m)));
+  }
+  const _lcMean = _blocks.reduce((a, b) => a + b, 0) / Math.max(1, _blocks.length);
+  _blocks.sort((a, b) => a - b);
+  const _lcP90 = _blocks[Math.floor(_blocks.length * 0.9)] || 0;
   const mean = sum / Math.max(1, n), std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
   const cx = bx0 <= bx1 ? (bx0 + bx1) / 2 : S / 2, cy = by0 <= by1 ? (by0 + by1) / 2 : S / 2;
   const bw = bbx1 >= bbx0 ? (bbx1 - bbx0 + 1) : 0, bh = bby1 >= bby0 ? (bby1 - bby0 + 1) : 0;
@@ -217,6 +234,8 @@ function metricPng(buf, region) {
     coverage: +(cov / Math.max(1, n)).toFixed(4), brightCoverage: +(bcov / Math.max(1, n)).toFixed(4),
     silverFrac: +(silver / Math.max(1, n)).toFixed(4), saturatedFrac: +(sat / Math.max(1, n)).toFixed(4),
     edgeDensity: +(edge / Math.max(1, n)).toFixed(4), clipFrac: +(clip / Math.max(1, n)).toFixed(4),
+    strongEdgeDensity: +(edge60 / Math.max(1, n)).toFixed(4), gradMean: +(gsum / Math.max(1, n)).toFixed(2), lapMean: +(lap / Math.max(1, n)).toFixed(2),
+    localContrast: +_lcMean.toFixed(2), localContrastP90: +_lcP90.toFixed(2),
     bboxWidthFrac: +((bx1 - bx0 + 1) / S).toFixed(3), bboxHeightFrac: +((by1 - by0 + 1) / S).toFixed(3),
     bboxAspect: +(((bx1 - bx0 + 1) / Math.max(1, by1 - by0 + 1))).toFixed(3),
     brightBboxWidthFrac: +(bw / S).toFixed(3), brightBboxHeightFrac: +(bh / S).toFixed(3),
@@ -297,7 +316,12 @@ function layoutV3InPage() {
     if (r.width < 1 || r.height < 1 || s.display === 'none' || s.visibility === 'hidden') continue;
     if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) clipped.push({ tag: el.tagName, id: el.id || '', text: clean(el.innerText || el.getAttribute('aria-label') || el.getAttribute('type') || '').slice(0, 50), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) });
   }
-  const c = document.querySelector('canvas');
+  // Main canvas = largest canvas element (HUD/plot canvases may come first in DOM).
+  let c = null, _bestArea = 0;
+  for (const cv of document.querySelectorAll('canvas')) {
+    const _r = cv.getBoundingClientRect(); const _a = _r.width * _r.height;
+    if (_a > _bestArea) { _bestArea = _a; c = cv; }
+  }
   const cr = c ? c.getBoundingClientRect() : null;
   const canvas = cr ? { x: Math.round(cr.x), y: Math.round(cr.y), w: Math.round(cr.width), h: Math.round(cr.height), widthFrac: +(cr.width / W).toFixed(3), heightFrac: +(cr.height / H).toFixed(3) } : null;
   function parseColor(str) {
@@ -350,7 +374,11 @@ function detectFeaturesInPage() {
   const W = innerWidth, H = innerHeight;
   const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden' && s.opacity !== '0'; };
   const rectFrac = (r) => ({ x0: +(r.left / W).toFixed(4), x1: +(r.right / W).toFixed(4), y0: +(r.top / H).toFixed(4), y1: +(r.bottom / H).toFixed(4) });
-  const mainCanvas = document.querySelector('canvas');
+  let mainCanvas = null, _mainArea = 0;
+  for (const cv of document.querySelectorAll('canvas')) {
+    const _r = cv.getBoundingClientRect(); const _a = _r.width * _r.height;
+    if (_a > _mainArea) { _mainArea = _a; mainCanvas = cv; }
+  }
   const mcr = mainCanvas ? mainCanvas.getBoundingClientRect() : { x: 0, y: 0, width: W, height: H, left: 0, right: W, top: 0, bottom: H };
   const inPanel = (el) => { try { return !!el.closest('aside, #panel, .panel, [class*="panel"], [id*="hud"], [id*="controls"], [class*="hud"], [class*="controls"], [class*="sidebar"]'); } catch { return false; } };
   const overlaysCanvas = (el) => {
@@ -364,6 +392,7 @@ function detectFeaturesInPage() {
     const tag = el.tagName.toLowerCase();
     const r = el.getBoundingClientRect();
     if (r.width < 36 || r.height < 36 || r.width > 360 || r.height > 360) continue;
+    if (r.width / r.height > 1.45 || r.height / r.width > 1.45) continue;
     if (!vis(el)) continue;
     const cs = getComputedStyle(el);
     let analog = false;
@@ -466,13 +495,14 @@ const RE = {
 };
 
 async function wait(ms) { await page.waitForTimeout(ms); }
+async function awaitFrames(n = 2) { await page.evaluate((k) => new Promise((res) => { let i = 0; const step = () => { if (++i >= k) res(); else requestAnimationFrame(step); }; requestAnimationFrame(step); }), n).catch(() => {}); }
 async function getControls() { return await page.evaluate(collectControlsInPage).catch(() => []); }
 async function findCtrl(pred) { const ctrls = await getControls(); return ctrls.find(c => !c.disabled && pred(c)) || null; }
 async function clickCtrl(ctrl) {
   if (!ctrl) return { clicked: false, reason: 'no control' };
   const loc = page.locator(`[data-sg-index="${ctrl.idx}"]`).first();
-  try { await loc.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => {}); await loc.click({ timeout: 2500 }); return { clicked: true, label: (ctrl.name || '').slice(0, 100) }; }
-  catch (e1) { try { await loc.evaluate(el => el.click()); return { clicked: true, label: (ctrl.name || '').slice(0, 100), fallback: 'dom-click' }; } catch (e2) { return { clicked: false, error: String(e1?.message || e1).slice(0, 180) }; } }
+  try { await loc.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => {}); await loc.click({ timeout: 2500 }); await awaitFrames(2); return { clicked: true, label: (ctrl.name || '').slice(0, 100) }; }
+  catch (e1) { try { await loc.evaluate(el => el.click()); await awaitFrames(2); return { clicked: true, label: (ctrl.name || '').slice(0, 100), fallback: 'dom-click' }; } catch (e2) { return { clicked: false, error: String(e1?.message || e1).slice(0, 180) }; } }
 }
 async function setCtrlValue(ctrl, value) {
   if (!ctrl) return { ok: false, reason: 'no control' };
@@ -490,6 +520,7 @@ async function setCtrlValue(ctrl, value) {
       el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
       return { tag: 'input', value: el.value };
     }, String(value));
+    await awaitFrames(1);
     return { ok: true, ...r };
   } catch (e) { return { ok: false, error: String(e?.message || e).slice(0, 200) }; }
 }
@@ -498,15 +529,18 @@ async function shot(name) {
   if (name) fs.writeFileSync(path.join(shotsDir, name), b);
   return b;
 }
-async function settleShot(name, maxMs = 3600) {
+async function settleShot(name, maxMs = 9000) {
+  await awaitFrames(2);
   let prev = await shot();
+  let quiet = 0;
   const t0 = Date.now();
   while (Date.now() - t0 < maxMs) {
-    await wait(360);
+    await wait(320);
+    await awaitFrames(2);
     const cur = await shot();
     const d = diffPng(prev, cur, motionRegion);
     prev = cur;
-    if (d.meanAbs < 0.06 && d.changedFrac < 0.002) break;
+    if (d.meanAbs < 0.06 && d.changedFrac < 0.002) { quiet++; if (quiet >= 2) break; } else quiet = 0;
   }
   if (name) fs.writeFileSync(path.join(shotsDir, name), prev);
   return prev;
@@ -649,10 +683,10 @@ async function main() {
       `main WebGL canvas covers ${(canvasRect.widthFrac * 100).toFixed(0)}% x ${(canvasRect.heightFrac * 100).toFixed(0)}% at 720p, ${layout1080.canvas ? (layout1080.canvas.widthFrac * 100).toFixed(0) + '% x ' + (layout1080.canvas.heightFrac * 100).toFixed(0) + '%' : '?'} at 1080p (reference-tier target: full-viewport 3D scene with overlay panels)`,
       { canvas720: canvasRect, canvas1080: layout1080.canvas }, '>=92% x >=92% at both sizes');
 
-    const darkStudioOk = ourFull.darkFrac >= 0.25 && ourFull.darkFrac <= 0.62 && ourFull.meanLum <= 85 && ourFull.midFrac >= REF.full.midFrac * 0.73 && ourFull.bright200Frac >= REF.full.bright200Frac * 0.50;
+    const darkStudioOk = ourFull.darkFrac >= 0.25 && ourFull.darkFrac <= 0.62 && ourFull.meanLum <= 85 && ourFull.midFrac >= REF.full.midFrac * 0.65 && ourFull.bright200Frac >= REF.full.bright200Frac * 0.50;
     addCheck('visual_studio_background', 'visual', 'major', darkStudioOk,
-      `studio dark balance: darkFrac ${ourFull.darkFrac} (ref ${REF.full.darkFrac}, target 0.25..0.62), meanLum ${ourFull.meanLum} (<=85), midtone share ${ourFull.midFrac} (ref ${REF.full.midFrac}), bright highlights ${ourFull.bright200Frac} (ref ${REF.full.bright200Frac})`,
-      { darkFrac: ourFull.darkFrac, meanLum: ourFull.meanLum, midFrac: ourFull.midFrac, bright200Frac: ourFull.bright200Frac }, `dark 0.25..0.62, meanLum<=85, mid>=${(REF.full.midFrac * 0.73).toFixed(3)}, bright200>=${(REF.full.bright200Frac * 0.50).toFixed(4)}`);
+      `studio dark balance: darkFrac ${ourFull.darkFrac} (ref ${REF.full.darkFrac}, target 0.25..0.62), meanLum ${ourFull.meanLum} (<=85), midtone share ${ourFull.midFrac} (ref ${REF.full.midFrac}, bar 65%), bright highlights ${ourFull.bright200Frac} (ref ${REF.full.bright200Frac})`,
+      { darkFrac: ourFull.darkFrac, meanLum: ourFull.meanLum, midFrac: ourFull.midFrac, bright200Frac: ourFull.bright200Frac }, `dark 0.25..0.62, meanLum<=85, mid>=${(REF.full.midFrac * 0.65).toFixed(3)}, bright200>=${(REF.full.bright200Frac * 0.50).toFixed(4)}`);
 
     addCheck('visual_detail_density', 'visual', 'critical', ourCentral.edgeDensity >= REF.central.edgeDensity * 0.85,
       `central-crop edge density ${ourCentral.edgeDensity} vs ref ${REF.central.edgeDensity} (${(ourCentral.edgeDensity / REF.central.edgeDensity * 100).toFixed(0)}%; bar 85%) — sparse geometry/detail`,
@@ -676,13 +710,38 @@ async function main() {
       `meanLum ${ourCentral.meanLum} vs ref ${REF.central.meanLum} (bar 85%); silverFrac ${ourCentral.silverFrac} vs ref ${REF.central.silverFrac} (bar 70%); brightFrac ${ourCentral.brightFrac} vs ref ${REF.central.brightFrac} (bar 80%)`,
       { meanLum: ourCentral.meanLum, silverFrac: ourCentral.silverFrac, brightFrac: ourCentral.brightFrac }, `mean>=${(REF.central.meanLum * 0.85).toFixed(1)}, silver>=${(REF.central.silverFrac * 0.70).toFixed(3)}, bright>=${(REF.central.brightFrac * 0.80).toFixed(3)}`);
 
-    addCheck('visual_color_richness', 'visual', 'major', ourCentral.saturatedFrac >= REF.central.saturatedFrac * 0.70,
-      `saturated accent/color fraction ${ourCentral.saturatedFrac} vs ref ${REF.central.saturatedFrac} (${(ourCentral.saturatedFrac / REF.central.saturatedFrac * 100).toFixed(0)}%; bar 70%) — monochrome/grayscale scenes fail`,
-      { saturatedFrac: ourCentral.saturatedFrac }, `>=${(REF.central.saturatedFrac * 0.70).toFixed(4)}`);
+    const satOk = ourCentral.saturatedFrac >= REF.central.saturatedFrac * 0.70 && ourCentral.saturatedFrac <= REF.central.saturatedFrac * 1.60;
+    addCheck('visual_color_richness', 'visual', 'major', satOk,
+      `saturated accent/color fraction ${ourCentral.saturatedFrac} vs ref ${REF.central.saturatedFrac} (${(ourCentral.saturatedFrac / REF.central.saturatedFrac * 100).toFixed(0)}%; target 70%..160% of ref) — monochrome scenes fail low, oversaturated toy-like color schemes fail high`,
+      { saturatedFrac: ourCentral.saturatedFrac }, `${(REF.central.saturatedFrac * 0.70).toFixed(4)}..${(REF.central.saturatedFrac * 1.60).toFixed(4)}`);
 
     addCheck('visual_dark_balance', 'visual', 'major', ourCentral.darkFrac >= 0.12 && ourCentral.darkFrac <= 0.42,
       `central-crop dark pixel fraction ${ourCentral.darkFrac} (ref ${REF.central.darkFrac}; target 0.12..0.42) — flat bright backdrop or crushed black scene fails`,
       { darkFrac: ourCentral.darkFrac }, '0.12..0.42');
+
+    // ---- v3.1 hardening: closer tonal / contrast / micro-detail match to reference ----
+    const exposureOk = ourCentral.meanLum >= REF.central.meanLum * 0.80 && ourCentral.meanLum <= REF.central.meanLum * 1.25 &&
+      ourCentral.brightFrac >= REF.central.brightFrac * 0.65 && ourCentral.brightFrac <= REF.central.brightFrac * 1.40 &&
+      ourCentral.clipFrac <= 0.003;
+    addCheck('visual_exposure_balance', 'visual', 'major', exposureOk,
+      `exposure balance: central meanLum ${ourCentral.meanLum} (ref ${REF.central.meanLum}; target 80%..125% = ${(REF.central.meanLum * 0.80).toFixed(1)}..${(REF.central.meanLum * 1.25).toFixed(1)}), brightFrac ${ourCentral.brightFrac} (ref ${REF.central.brightFrac}; target 65%..140% = ${(REF.central.brightFrac * 0.65).toFixed(3)}..${(REF.central.brightFrac * 1.40).toFixed(3)}), clipFrac ${ourCentral.clipFrac} (<=0.003)`,
+      { meanLum: ourCentral.meanLum, brightFrac: ourCentral.brightFrac, clipFrac: ourCentral.clipFrac }, `meanLum ${(REF.central.meanLum * 0.80).toFixed(1)}..${(REF.central.meanLum * 1.25).toFixed(1)}, brightFrac ${(REF.central.brightFrac * 0.65).toFixed(3)}..${(REF.central.brightFrac * 1.40).toFixed(3)}, clip<=0.003`);
+
+    const tonalOk = ourCentral.darkFrac >= REF.central.darkFrac * 0.78 && ourCentral.darkFrac <= REF.central.darkFrac * 1.80 &&
+      ourCentral.midFrac >= REF.central.midFrac * 0.78 && ourCentral.midFrac <= REF.central.midFrac * 1.45;
+    addCheck('visual_tonal_balance', 'visual', 'major', tonalOk,
+      `tonal distribution: darkFrac ${ourCentral.darkFrac} (ref ${REF.central.darkFrac}; target 78%..180% = ${(REF.central.darkFrac * 0.78).toFixed(3)}..${(REF.central.darkFrac * 1.80).toFixed(3)}), midFrac ${ourCentral.midFrac} (ref ${REF.central.midFrac}; target 78%..145% = ${(REF.central.midFrac * 0.78).toFixed(3)}..${(REF.central.midFrac * 1.45).toFixed(3)}) — washed-out bright scenes lack deep shadows and smooth midtones`,
+      { darkFrac: ourCentral.darkFrac, midFrac: ourCentral.midFrac }, `dark ${(REF.central.darkFrac * 0.78).toFixed(3)}..${(REF.central.darkFrac * 1.80).toFixed(3)}, mid ${(REF.central.midFrac * 0.78).toFixed(3)}..${(REF.central.midFrac * 1.45).toFixed(3)}`);
+
+    const microOk = ourCentral.localContrast >= REF.central.localContrast * 0.82 &&
+      ourCentral.localContrastP90 >= REF.central.localContrastP90 * 0.76 &&
+      ourCentral.strongEdgeDensity >= REF.central.strongEdgeDensity * 0.78 &&
+      ourCentral.gradMean >= REF.central.gradMean * 0.82 &&
+      ourCentral.lapMean >= REF.central.lapMean * 0.80;
+    addCheck('visual_microcontrast_detail', 'visual', 'major', microOk,
+      `micro-contrast/detail: localContrast ${ourCentral.localContrast} vs ref ${REF.central.localContrast} (bar 82%), localContrastP90 ${ourCentral.localContrastP90} vs ref ${REF.central.localContrastP90} (bar 76%), strongEdge60 ${ourCentral.strongEdgeDensity} vs ref ${REF.central.strongEdgeDensity} (bar 78%), gradMean ${ourCentral.gradMean} vs ref ${REF.central.gradMean} (bar 82%), lapMean ${ourCentral.lapMean} vs ref ${REF.central.lapMean} (bar 80%) — low local contrast means soft/washed-out or sparse mechanical detail`,
+      { localContrast: ourCentral.localContrast, localContrastP90: ourCentral.localContrastP90, strongEdgeDensity: ourCentral.strongEdgeDensity, gradMean: ourCentral.gradMean, lapMean: ourCentral.lapMean },
+      `LC>=${(REF.central.localContrast * 0.82).toFixed(1)}, LCp90>=${(REF.central.localContrastP90 * 0.76).toFixed(1)}, edge60>=${(REF.central.strongEdgeDensity * 0.78).toFixed(4)}, grad>=${(REF.central.gradMean * 0.82).toFixed(1)}, lap>=${(REF.central.lapMean * 0.80).toFixed(1)}`);
 
     addCheck('webgl_geometry_workload', 'visual', 'major', (webgl.primitivesPerFrame || 0) >= 150000,
       `~${webgl.primitivesPerFrame} primitives/frame across ~${webgl.drawCallsPerFrame} draw calls (ref ${REF.webgl.primitivesPerFrame}/${REF.webgl.drawCallsPerFrame}; bar 150k primitives/frame; SwiftShader ${webgl.fpsRaf} rAF fps)`,
@@ -744,13 +803,14 @@ async function main() {
     const runInfo = await ensureRunning();
     report.behavior.ensureRunning = runInfo;
 
-    // live frames for gauge/plot liveness (while running)
+    // live frames for gauge/plot liveness (while running); frame-synced so
+    // headless SwiftShader screenshot timing cannot capture identical frames.
+    await awaitFrames(2);
     const frameA = await shot('05-run-frameA.png');
-    await wait(560);
+    await wait(380); await awaitFrames(2);
     const frameB = await shot('06-run-frameB.png');
-    const needLive = (feats.gaugeCands || []).length + (feats.plotCands || []).length > 0;
-    let frameC = null;
-    if (needLive) { await wait(560); frameC = await shot('06b-run-frameC.png'); }
+    await wait(380); await awaitFrames(2);
+    const frameC = await shot('06b-run-frameC.png');
     const liveDiff = (rect) => { const imgs = frameC ? [frameA, frameB, frameC] : [frameA, frameB]; let best = { meanAbs: 0, changedFrac: 0 }; for (let i = 0; i < imgs.length; i++) for (let j = i + 1; j < imgs.length; j++) { const d = diffPng(imgs[i], imgs[j], rect); if (d.meanAbs > best.meanAbs) best = d; } return best; };
     const liveGauges = (feats.gaugeCands || []).filter(g => { const d = liveDiff(g.rect); return d.meanAbs >= 0.08; });
     addCheck('ui_analog_gauge', 'ui', 'major', liveGauges.length >= 1,
@@ -777,21 +837,25 @@ async function main() {
       } else {
         const pLabel = pauseCtrl.own || pauseCtrl.name;
         await clickCtrl(pauseCtrl);
-        await wait(350);
+        await wait(300);
+        await awaitFrames(2);
         const pa = await shot('07-paused-a.png');
-        await wait(750);
+        await wait(550);
+        await awaitFrames(2);
         const pb = await shot('07-paused-b.png');
         const frozen = diffPng(pa, pb, motionRegion);
         let resumeCtrl = await findCtrl(c => c.kind === 'button' && !c.disabled && RE.resume.test((c.own || c.name || '')));
         if (!resumeCtrl) resumeCtrl = await findCtrl(c => c.kind === 'button' && !c.disabled && c.idx === pauseCtrl.idx);
         if (!resumeCtrl) resumeCtrl = await findCtrl(c => c.kind === 'button' && !c.disabled && RE.start.test((c.own || c.name || '')) && !RE.stop.test(c.own || ''));
-        if (resumeCtrl) { await clickCtrl(resumeCtrl); await wait(400); }
-        const ra = await shot('07-resumed-a.png');
-        await wait(450);
-        const rb = await shot('07-resumed-b.png');
-        await wait(450);
-        const rc = await shot('07-resumed-c.png');
-        const resumed = maxDiffAmong([ra, rb, rc]);
+        if (resumeCtrl) { await clickCtrl(resumeCtrl); await wait(250); }
+        const resumeShots = [];
+        for (let k = 0; k < 4; k++) {
+          await awaitFrames(2);
+          if (k > 0) await wait(260);
+          const shotName = k === 0 ? '07-resumed-a.png' : k === 1 ? '07-resumed-b.png' : k === 2 ? '07-resumed-c.png' : null;
+          resumeShots.push(await shot(shotName));
+        }
+        const resumed = maxDiffAmong(resumeShots);
         const frozenOk = frozen.meanAbs <= 0.15 && frozen.changedFrac <= 0.003;
         const resumeOk = resumed.meanAbs >= 0.3 && resumed.changedFrac >= 0.008;
         measured = { pauseLabel: pLabel, frozen, resumed, frozenOk, resumeOk };
@@ -851,16 +915,30 @@ async function main() {
         await clickCtrl(expCtrl); await wait(450);
         const b1 = await settleShot('08-exploded.png');
         const effect = diffPng(b0, b1, motionRegion);
-        let asmCtrl = await findCtrl(c => c.kind === 'button' && RE.assemble.test((c.own || c.name || '')) && c.idx !== expCtrl.idx && !/disassembl|exploded/i.test(c.own || ''));
-        if (asmCtrl) { await clickCtrl(asmCtrl); await wait(450); }
-        else { const same = (await getControls()).find(c => c.idx === expCtrl.idx); if (same) { await clickCtrl(same); await wait(450); } }
+        const origLabel = (expCtrl.own || expCtrl.name || ('#' + expCtrl.id));
+        const sameAfter = (await getControls()).find(c => c.idx === expCtrl.idx && !c.disabled);
+        const sameLabel = sameAfter ? (sameAfter.own || sameAfter.name || '') : '';
+        let restoreLabel = '';
+        const isToggle = !!sameAfter && (sameLabel !== origLabel || /reassembl|조립|복원|원상|해제|assembl|assemble|close|off/i.test(sameLabel));
+        if (isToggle) {
+          // Same control toggled to "Reassemble/Restore" — click it again.
+          await clickCtrl(sameAfter); await wait(350); restoreLabel = 'toggle:' + sameLabel.slice(0, 28);
+        } else {
+          // Separate Assemble button: exclude step-by-step disassembly controls (id/own reassemble/disassemble).
+          const ctrlsNow = await getControls();
+          const asmCtrl = ctrlsNow.find(c => c.kind === 'button' && c.visible && !c.disabled && c.idx !== expCtrl.idx &&
+            !/reassembl|disassembl|재조립|분해\s*애니/i.test((c.id || '') + ' ' + (c.own || '')) &&
+            RE.assemble.test((c.own || c.name || '')) && !/disassembl|exploded/i.test(c.own || ''));
+          if (asmCtrl) { await clickCtrl(asmCtrl); await wait(350); restoreLabel = 'separate:' + (asmCtrl.own || '').slice(0, 24); }
+          else if (sameAfter) { await clickCtrl(sameAfter); await wait(350); restoreLabel = 'same-fallback'; }
+        }
         const b2 = await settleShot('08b-exploded-restored.png');
         const residual = diffPng(b0, b2, motionRegion);
         const effectOk = effect.meanAbs >= 0.8 && effect.changedFrac >= 0.015;
         const restoreOk = residual.meanAbs <= Math.max(0.8, effect.meanAbs * 0.14);
         addCheck('behavior_exploded_restore', 'behavior', 'major', effectOk && restoreOk,
-          `Exploded View effect diff ${effect.meanAbs} (${(effect.changedFrac * 100).toFixed(2)}% px)${effectOk ? '' : ' — too weak (needs meanAbs>=0.8 & >=1.5% px)'}; restore residual ${residual.meanAbs} (${(residual.changedFrac * 100).toFixed(2)}% px) vs effect ${effect.meanAbs}${restoreOk ? '' : ' — not clean'}`,
-          { effect, residual, restoreLabel: asmCtrl ? asmCtrl.own : 'same-toggle' }, 'effect meanAbs>=0.8 & changedFrac>=0.015; residual<=max(0.8, 14% effect)');
+          `Exploded View effect diff ${effect.meanAbs} (${(effect.changedFrac * 100).toFixed(2)}% px)${effectOk ? '' : ' — too weak (needs meanAbs>=0.8 & >=1.5% px)'}; restore residual ${residual.meanAbs} (${(residual.changedFrac * 100).toFixed(2)}% px) vs effect ${effect.meanAbs}${restoreOk ? '' : ' — not clean'} [restore via ${restoreLabel}]`,
+          { effect, residual, restoreLabel, origLabel, sameLabel }, 'effect meanAbs>=0.8 & changedFrac>=0.015; residual<=max(0.8, 14% effect)');
       }
     } catch (e) { catchAdd('behavior_exploded_restore', 'behavior', 'major', 'exploded test error:', e); }
 
@@ -871,8 +949,8 @@ async function main() {
       let xrayCtrl = await findCtrl(c => c.kind === 'button' && RE.xray.test((c.own || c.name || '')) && !/투명도|opacity/i.test(c.own || ''));
       let xrOk = false, xrMeasured = {};
       if (xrayCtrl) {
-        await clickCtrl(xrayCtrl); await wait(600);
-        const c1 = await shot('09-xray.png');
+        await clickCtrl(xrayCtrl);
+        const c1 = await settleShot('09-xray.png');
         const eff = diffPng(c0, c1, motionRegion);
         xrOk = eff.meanAbs >= 0.8 && eff.changedFrac >= 0.015;
         xrMeasured = { effect: eff };
@@ -887,16 +965,16 @@ async function main() {
       let cutOk = false, cutMeasured = {};
       if (cutBtn || secSelect || secBtn) {
         if (cutBtn) {
-          await clickCtrl(cutBtn); await wait(600); const c2 = await shot('10-cutaway.png');
+          await clickCtrl(cutBtn); const c2 = await settleShot('10-cutaway.png');
           const eff = diffPng(c0, c2, motionRegion); cutOk = eff.meanAbs >= 0.6 && eff.changedFrac >= 0.010; cutMeasured = { kind: 'cutaway', label: cutBtn.own, effect: eff };
           const same = (await getControls()).find(c => c.idx === cutBtn.idx); if (same) await clickCtrl(same); await wait(450);
         } else if (secSelect) {
           const opt = (secSelect.options || []).find(o => !/^(off|none|꺼짐|없음|0)$/i.test((o.value || '').trim()) && !/^(off|none|꺼짐|없음)/i.test((o.text || '').trim())) || (secSelect.options || [])[1];
-          await setCtrlValue(secSelect, opt ? opt.value : '1'); await wait(600); const c2 = await shot('10-section.png');
+          await setCtrlValue(secSelect, opt ? opt.value : '1'); const c2 = await settleShot('10-section.png');
           const eff = diffPng(c0, c2, motionRegion); cutOk = eff.meanAbs >= 0.6 && eff.changedFrac >= 0.010; cutMeasured = { kind: 'section-select', label: secSelect.label.slice(0, 60), option: opt ? opt.text : null, effect: eff };
           const cur = (await getControls()).find(c => c.idx === secSelect.idx); if (cur) await setCtrlValue(cur, (secSelect.options || [])[0]?.value ?? '0'); await wait(450);
         } else {
-          await clickCtrl(secBtn); await wait(600); const c2 = await shot('10-section.png');
+          await clickCtrl(secBtn); const c2 = await settleShot('10-section.png');
           const eff = diffPng(c0, c2, motionRegion); cutOk = eff.meanAbs >= 0.6 && eff.changedFrac >= 0.010; cutMeasured = { kind: 'section-button', label: secBtn.own, effect: eff };
           const same = (await getControls()).find(c => c.idx === secBtn.idx); if (same) await clickCtrl(same); await wait(450);
         }

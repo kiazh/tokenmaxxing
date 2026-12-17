@@ -1,0 +1,522 @@
+:root {
+  --bg: #05070b;
+  --panel-bg: rgba(8, 12, 18, 0.84);
+  --panel-border: rgba(110, 150, 210, 0.24);
+  --accent: #ff7a18;
+  --accent2: #38bdf8;
+  --text: #e6edf3;
+  --text-dim: #9aa7b4;
+  --mono: "Consolas", "Cascadia Code", "JetBrains Mono", monospace;
+  --sans: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ── Full-bleed viewport ───────────────────────────────────── */
+.viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  z-index: 0;
+}
+
+#canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Studio glow overlay ───────────────────────────────────── */
+#studio-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.30;
+  background: radial-gradient(ellipse at 50% 44%, rgba(255,176,96,0.42), rgba(255,120,40,0.08) 40%, rgba(0,0,0,0) 68%);
+  mix-blend-mode: screen;
+}
+
+/* ── Panels (dark-glass floating overlays) ─────────────────── */
+.panel {
+  position: fixed;
+  top: 8px;
+  zoom: 0.78;
+  z-index: 6;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+  overflow: hidden;
+  max-height: 900px;
+}
+
+#hud-panel { left: 8px; width: 215px; }
+#control-panel { right: 8px; width: 245px; }
+
+.panel-left { border-right: 1px solid var(--panel-border); }
+.panel-right { border-left: 1px solid var(--panel-border); }
+
+/* ── Panel header ──────────────────────────────────────────── */
+.panel-header h1, .panel-header h2 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.panel-header h1 { color: var(--accent); }
+
+.panel-sub {
+  margin: 1px 0 0;
+  font-size: 8.5px;
+  color: var(--text-dim);
+}
+
+/* ── HUD blocks ────────────────────────────────────────────── */
+.hud-block, .ctrl-block {
+  border-top: 1px solid rgba(120, 140, 160, 0.2);
+  padding-top: 3px;
+}
+
+.hud-title, .ctrl-title {
+  margin: 0 0 3px;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent2);
+}
+
+.hud-live { display: flex; flex-direction: column; gap: 3px; }
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+}
+.hud-row .k { color: var(--text-dim); }
+.hud-row .v { font-family: var(--mono); font-size: 10px; color: var(--text); }
+.hud-row .v.warn { color: #fbbf24; }
+
+/* ── Cylinder diagram ──────────────────────────────────────── */
+.cyl-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+}
+
+.cyl-cell {
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 3px 5px;
+  font-size: 9.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cyl-cell .cyl-name { font-weight: 600; }
+.cyl-cell .cyl-stroke { font-size: 8.5px; color: var(--text-dim); }
+.cyl-cell.firing { border-color: var(--accent); box-shadow: 0 0 8px rgba(255,122,24,0.35); }
+
+.cyl-legend { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; font-size: 8.5px; }
+.legend-chip { display: inline-flex; align-items: center; gap: 3px; color: var(--text-dim); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── Firing order ──────────────────────────────────────────── */
+.firing-order { display: flex; flex-wrap: wrap; gap: 2px; font-family: var(--mono); font-size: 9.5px; }
+
+.fo-item {
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.fo-item.active { background: var(--accent); color: #fff; }
+
+/* ── Panel footer ──────────────────────────────────────────── */
+.panel-footer {
+  border-top: 1px solid var(--panel-border);
+  padding-top: 3px;
+  font-size: 8.5px;
+  color: var(--text-dim);
+}
+.panel-footer p { margin: 1px 0; }
+
+/* Hide footer in right panel to save vertical space */
+.panel-right .panel-footer { display: none; }
+
+/* ── Tachometer dial ────────────────────────────────────────── */
+.tach-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 1px 0 3px;
+}
+
+#tach-dial {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: rgba(4, 8, 13, 0.85);
+  border: 1px solid rgba(110, 150, 210, 0.28);
+}
+
+/* ── FPS badge ─────────────────────────────────────────────── */
+.fps-badge {
+  position: fixed;
+  left: 10px;
+  bottom: 30px;
+  top: auto;
+  background: rgba(8, 12, 18, 0.78);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #7dd3fc;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Toast notification ────────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 10px;
+  bottom: 6px;
+  transform: none;
+  background: rgba(10, 15, 22, 0.94);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 5px 12px;
+  font-size: 11px;
+  z-index: 12;
+  transition: opacity 0.25s;
+}
+.toast.hidden { opacity: 0; pointer-events: none; }
+
+/* ── Plot layer ────────────────────────────────────────────── */
+#plot-layer {
+  position: fixed;
+  top: 10px;
+  left: 188px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+#plot-layer canvas {
+  display: block;
+  width: 128px;
+  height: 52px;
+  background: rgba(5, 9, 14, 0.76);
+  border: 1px solid rgba(110, 150, 210, 0.24);
+  border-radius: 6px;
+}
+
+/* ── Callout layer ─────────────────────────────────────────── */
+#callout-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(7, 14, 23, 0.74);
+  border: 1px solid rgba(100, 170, 255, 0.42);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: #cfe6ff;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+/* ── Part card ─────────────────────────────────────────────── */
+#part-card {
+  position: fixed;
+  right: 212px;
+  bottom: 14px;
+  width: 258px;
+  z-index: 9;
+  display: none;
+  background: rgba(10, 15, 23, 0.94);
+  border: 1px solid rgba(255, 122, 24, 0.55);
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+#part-card.visible { display: block; }
+
+#part-card h2 {
+  margin: 0 0 3px;
+  font-size: 12px;
+  color: #ffb066;
+}
+
+#part-card p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #cfd8e3;
+}
+
+/* ── Control rows ──────────────────────────────────────────── */
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 1px;
+  flex-wrap: wrap;
+}
+
+.ctrl-label { font-size: 9.5px; color: var(--text-dim); min-width: 40px; }
+.step-row .btn { flex: 1; }
+
+/* ── Multi-column layout for ctrl-block ────────────────────── */
+.ctrl-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 4px;
+}
+
+.ctrl-block > .ctrl-title {
+  grid-column: 1 / -1;
+}
+
+.ctrl-block > .slider-group,
+.ctrl-block > .ctrl-row:not(.step-row),
+.ctrl-block > #display-options,
+.ctrl-block > #camera-views,
+.ctrl-block > #fx-sliders {
+  grid-column: 1 / -1;
+}
+
+.ctrl-block > .step-row {
+  grid-column: span 1;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  background: #1a2029;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover { background: #242c38; }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #ff9130; }
+.btn-primary.stop { background: #dc2626; border-color: #dc2626; }
+
+.btn-small { padding: 2px 5px; font-size: 9.5px; }
+.btn.on { background: var(--accent2); border-color: var(--accent2); color: #04223a; font-weight: 600; }
+
+/* ── Section button ────────────────────────────────────────── */
+#btn-section {
+  background: #1a2029;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#btn-section:hover { background: #242c38; }
+
+#btn-section.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Selects & range inputs ────────────────────────────────── */
+.select, input[type="range"] {
+  width: 100%;
+  background: #10151d;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 9px;
+}
+
+.select { height: 19px; }
+.select:focus { outline: 1px solid var(--accent2); }
+
+.slider-group { margin-bottom: 2px; }
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.value-badge {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.3);
+  border-radius: 4px;
+  padding: 0px 3px;
+  color: #7dd3fc;
+}
+
+input[type="range"] {
+  padding: 0;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+/* ── Direction indicator ───────────────────────────────────── */
+.dir-indicator { font-size: 8.5px; padding: 1px 5px; border-radius: 4px; }
+.dir-indicator.cw { background: rgba(34,197,94,0.15); color: #4ade80; }
+.dir-indicator.ccw { background: rgba(244,63,108,0.15); color: #fb7185; }
+
+/* ── Display options (2-column grid) ───────────────────────── */
+#display-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px 4px;
+  width: 100%;
+}
+
+.display-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  margin-bottom: 0;
+  font-size: 8.5px;
+}
+
+.display-option label {
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+  font-size: 8.5px;
+}
+
+.display-option input[type="checkbox"] {
+  accent-color: var(--accent2);
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Opacity row ───────────────────────────────────────────── */
+.opacity-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 2px;
+  font-size: 8.5px;
+}
+.opacity-row .value-badge { min-width: 30px; text-align: center; }
+
+/* ── Camera views (2-column grid) ──────────────────────────── */
+#camera-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+}
+
+.camera-view-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 0;
+  text-align: left;
+  font-size: 8.5px;
+  padding: 1px 3px;
+}
+
+.camera-view-btn.active { border-color: var(--accent); color: var(--accent); }
+
+/* ── FX sliders ────────────────────────────────────────────── */
+#fx-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+}
+
+#fx-sliders .slider-group { margin-bottom: 1px; }
+
+/* ── Responsive adjustments ────────────────────────────────── */
+@media (max-width: 1100px) {
+  #hud-panel { width: 190px; }
+  #control-panel { width: 210px; }
+}
+
+@media (max-height: 800px) {
+  .panel { padding: 5px 7px; gap: 2px; }
+  .ctrl-block { gap: 1px 3px; }
+  .btn { padding: 2px 4px; font-size: 9px; }
+  .select { height: 18px; font-size: 8px; }
+  input[type="range"] { height: 14px; }
+  .slider-group { margin-bottom: 2px; }
+  .slider-head { margin-bottom: 0px; }
+  .value-badge { font-size: 8px; padding: 0px 3px; }
+  .display-option label { font-size: 8px; }
+  .camera-view-btn { font-size: 8px; padding: 1px 3px; }
+  .ctrl-row { margin-bottom: 1px; gap: 2px; }
+  .ctrl-label { font-size: 9px; min-width: 40px; }
+  .hud-block, .ctrl-block { padding-top: 2px; }
+  .hud-title, .ctrl-title { margin-bottom: 2px; font-size: 9px; }
+  .panel-header h1, .panel-header h2 { font-size: 12px; }
+  .panel-sub { font-size: 8px; }
+}

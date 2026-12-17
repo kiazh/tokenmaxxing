@@ -1,0 +1,5 @@
+Modify `src/components/StudioExhaust.ts` to cut draw calls by converting repeated header meshes to instanced meshes while preserving appearance, material, positions, rotations, and group name:
+1) The 8 upper runner cylinders (hot copper material, geometry CylinderGeometry(0.024,0.024,0.16,10), positions (s*0.385, 0.20, z), rotation.z = s*1.05) -> ONE `THREE.InstancedMesh` with count 8; compose each matrix from Euler(0,0,s*1.05) and setPosition.
+2) The 8 lower elbow cylinders (steel material, geometry CylinderGeometry(0.022,0.022,0.19,10), positions (s*0.455, 0.055, z), rotation.z = s*0.35) -> ONE `THREE.InstancedMesh` with count 8.
+3) Any repeated branch-stub cylinders (same geometry repeated across z/side) -> ONE `THREE.InstancedMesh` if present.
+Set instanceMatrix.needsUpdate = true; castShadow = true; receiveShadow = true on each instanced mesh. Keep collector tubes, tailpipes, emissive glow rings, heat-shield brackets and all other code identical. Remove the old per-item mesh loops so each instanced mesh is added once. Strict TypeScript. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,14 @@
+Modify `src/core/EngineModel.ts` to integrate the new StudioParts module. Preserve ALL existing behavior and methods; only make these additive changes:
+1. Import `{ StudioParts } from "../components/StudioParts";` at the top.
+2. Add a public readonly field `readonly studio: StudioParts;` alongside the other readonly part fields.
+3. In the constructor, after the engine block creation block (after `this.block` is created and added) and before the combustion creation, instantiate:
+```ts
+this.studio = new StudioParts(this.kin);
+this.group.add(this.studio.group);
+```
+4. In `update(dtSeconds)`, after the combustion update and before `this.applyExplode(dtSeconds);`, call:
+```ts
+this.studio.update(crankAngleRad, cycleAngleDeg);
+```
+5. In `dispose()`, after `this.combustion.dispose();`, call `this.studio.dispose();`.
+Do not change any other code, coordinates, explode logic, or comments unnecessarily. Keep strict TypeScript. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,4 @@
+Modify `src/controls/EngineControls.ts` ONLY to raise the default engine-block opacity from 20% to 38% in every place:
+- In `buildDisplayOptions()`: change the generated opacity input `value="20"` to `value="38"`, its output text `20%` to `38%`, the initialization `opacitySlider.value = "20"` to `"38"`, `opacityValue.textContent = "20%"` to `"38%"`, and `setOpacity(0.20)` to `setOpacity(0.38)`; update the nearby comment to say 38%.
+- In the X-ray button handler: change `model.block.setOpacity(this.xray ? 0.06 : 0.20)` to `model.block.setOpacity(this.xray ? 0.06 : 0.38)`, change the synced slider value `this.xray ? "6" : "20"` to `this.xray ? "6" : "38"`, and change the label template `${this.xray ? 6 : 20}%` to `${this.xray ? 6 : 38}%`.
+Keep ALL other code, handlers, labels, and default values identical. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,6 @@
+Modify `src/components/StudioStand.ts` so the studio floor is near-black and does not brighten under the studio lights (it must read as a dark backdrop: pixel luminance < 20). Keep the stand geometry/colors/positions identical. Make these material changes in the `floor` group:
+1. `floorPlane` material: `new THREE.MeshStandardMaterial({ color: 0x02040a, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.05 })` and also set `floorPlane.material.envMapIntensity = 0.05` implicitly via options.
+2. `platform` material: color `0x04070d`, roughness `0.95`, metalness `0.1`, `envMapIntensity: 0.1`.
+3. GridHelper colors: `new THREE.GridHelper(12, 48, 0x06162c, 0x030b18)` and in the material loop set `mat.transparent = true; mat.opacity = 0.45;`.
+4. Optionally add `floorPlane.renderOrder = -1;` and keep castShadow/receiveShadow flags.
+Keep Stand/hud/bolt code identical. Return the COMPLETE file only in one ```ts fence.

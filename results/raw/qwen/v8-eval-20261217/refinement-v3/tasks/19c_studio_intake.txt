@@ -1,0 +1,12 @@
+Create the NEW file `src/components/StudioIntake.ts` (Three.js, strict TypeScript). Concise: at most 140 lines. Only import `import * as THREE from "three"`.
+
+Export exactly `export function createStudioIntake(): THREE.Group`.
+
+Build the intake system sitting on top of a 90° V8 engine (Y up, front is −Z, engine centered at origin, bank tops around x=±0.25, y=+0.30..+0.40):
+- `group = new THREE.Group(); group.name = "IntakeSystem"`.
+- Intake plenum: cast aluminum BoxGeometry(0.22, 0.13, 0.50) at (0, 0.47, 0), material color 0xbcc4cf metalness 0.82 roughness 0.32. Add 3 thin raised ribs BoxGeometry(0.23, 0.018, 0.035) on top at y=0.54, z=-0.15, 0, 0.15 (same aluminum).
+- 8 runners: loop `for (const s of [-1, 1]) for (const z of [-0.15, -0.05, 0.05, 0.15])`: CylinderGeometry(0.022, 0.022, 0.17, 10) silver aluminum at position (s*0.14, 0.385, z) with rotation.z = s * 0.62 (tilting down/outward toward each bank). Also 8 small port flanges BoxGeometry(0.07, 0.025, 0.055) at (s*0.205, 0.325, z) with rotation.z = s*0.62, darker aluminum 0x8a93a0.
+- Throttle body at the front: CylinderGeometry(0.055, 0.055, 0.075, 20) rotated rotation.x = Math.PI/2 at (0, 0.46, -0.30), color 0x3a4048 metalness 0.8 roughness 0.35; silver butterfly disc BoxGeometry(0.078, 0.010, 0.006) at (0, 0.46, -0.325); orange flange ring CylinderGeometry(0.062, 0.062, 0.018, 20) rotated x=PI/2 at (0, 0.46, -0.255), color 0xff7d1a emissive 0xff7d1a emissiveIntensity 0.4.
+- 8 ignition coil packs: loop s in [-1,1], z in [-0.15,-0.05,0.05,0.15]: CylinderGeometry(0.017, 0.017, 0.085, 10) at (s*0.235, 0.31, z), rotation.z = s * 0.5, color 0xff5a1a, emissive 0xff5a1a, emissiveIntensity 0.9, metalness 0.35 roughness 0.45 (hot orange accent clearly visible).
+
+Every mesh: castShadow = true; receiveShadow = true. Reuse geometries/materials where sensible. Keep mesh count <= 40. Return the group. Return the COMPLETE file only in one ```ts fence.

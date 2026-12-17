@@ -1,0 +1,12 @@
+Modify `src/scene/CameraController.ts` full hero view framing for the new full-bleed canvas + studio test stand. Preserve all other views and behavior. Only make these changes:
+1. In the `constructor` keep fov 50 and initial camera.position.set(0.6, 0.4, 0.8).
+2. In `setView(view, instant)` for `case "full":` replace the position/target with a wider hero 3/4 view that frames the complete engine + test stand (stand extends to y≈-0.9, floor y≈-0.9, plenum top y≈+0.55) with dark studio margins around it:
+```ts
+      case "full":
+        // Three-quarter hero view framing the complete engine and test stand
+        pos.set(1.12, 0.52, 1.46);
+        target.set(-0.02, -0.10, 0.0);
+        break;
+```
+3. Keep other cases ("front", "side", "top", "crankshaft", "cylinder") and trackCylinder unchanged.
+Return the COMPLETE file only in one ```ts fence.

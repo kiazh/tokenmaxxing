@@ -1,0 +1,6 @@
+Modify `src/components/StudioTiming.ts` materials ONLY to make the front timing drive read as bright machined steel/silver instead of dark black shapes:
+- timing cover plate material: color 0x4a5566, metalness 0.75, roughness 0.42 (was dark 0x1f242c).
+- sprocket disc/steel material (was 0x9aa3ae): color 0xd6dde6, metalness 0.82, roughness 0.26.
+- sprocket teeth material (was dark 0x3a4048): color 0x98a3b0, metalness 0.8, roughness 0.32.
+- chain link material (was 0x1b1e24): color 0xc2cbd6, metalness 0.85, roughness 0.3.
+- keep orange tensioner (0xff7d1a emissive) and silver bolt; keep all geometry, instancing, update animation and other code identical. Return the COMPLETE file only in one ```ts fence.

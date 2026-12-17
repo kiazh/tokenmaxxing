@@ -1,0 +1,9 @@
+Modify `src/scene/CameraController.ts` full view slightly closer & recentered for the engine+stand silhouette. In `case "full":` change to:
+```ts
+      case "full":
+        // Three-quarter hero view framing the complete engine and test stand
+        pos.set(1.06, 0.44, 1.40);
+        target.set(-0.02, -0.16, 0.0);
+        break;
+```
+Keep every other line and view unchanged. Return the COMPLETE file only in one ```ts fence.

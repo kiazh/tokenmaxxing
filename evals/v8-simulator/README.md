@@ -1021,3 +1021,32 @@ probe JSON + ref-1280.png), `runs/20261217-qwen4-iq1s-refined-20261217/strict-v3
 aspirational target-tier diagnostic reported alongside the frozen gate, never a
 replacement for it; even the reference implementation does not fully pass the
 product-tier tier.
+
+
+### Strict v3.1 hardened + final refined build (2026-12-17 evening)
+
+Operator judged the v3 45/45 refined result still visibly below the target; v3 was hardened to 48 checks
+(`visual_exposure_balance`, `visual_tonal_balance`, `visual_microcontrast_detail` added; color-richness banded
+70-160% of ref; see `STRICT_V3_RUBRIC.md`). A new model-authored refinement round (front camera exposing timing
+drive, machined timing/pulley materials + cam timing arcs, gunmetal stand with hazard bands/chevrons/feet/yellow
+lines/LED rails/dyno cabinet, rounded plenum, 44 instanced bolts, studio contrast grade, instanced teeth/runners/
+coils/exhaust) then reached all gates green on `final-candidate3`:
+
+- frozen `grade.mjs`: **55/55 PASS**; v2 strict: **71/71 PASS (1.000)** (v2 start-resume test frame-synced to avoid
+  360-degree phase aliasing; thresholds unchanged); hardened v3.1: **48/48 PASS (1.000)**.
+- archived at `runs/20261217-qwen4-iq1s-refined-v3-hardened-20261217/` (project snapshot + grade.json + strict/ +
+  strict-v3/); raw prompt/call log + grades in `results/raw/qwen/v8-eval-20261217/refinement-v3/`.
+- reference impl `aydintb/v8-engine@90d8262` under hardened v3.1: **38/48 (0.807) FAIL critical** (passes all 14
+  visual checks; fails spec/product-tier behavior & UI checks). Artifacts: `C:/v8-eval/v3-ref-aydintb-hardened/`.
+- v3.1 central metrics: meanLum 80.5 (ref 71.4), bright 0.3175 (ref 0.232), dark 0.2167 (ref 0.266), mid 0.2808
+  (ref 0.343), LC 26.13 (ref 28.4), LCp90 54.71 (ref 70.7), strongEdge 0.0836 (ref 0.087), grad 15.62 (ref 15.9),
+  sat 0.2135 (ref 0.149), silver 0.1687, edge 0.1941, 708 draw calls (instancing cut 909->708).
+- `tools/qwen-serve.ps1` gained `-ForceMoeCache` for non-IQ1 models (Fable-5-Coder GGUF evaluation) and `-Temp` earlier.
+
+### Model-quality pivot: Fable-5-Coder (2026-12-17 evening)
+
+Operator pointed to `Rumiii/Qwen4-35B-A3B-Fable-5-Coder` (SFT on Claude-Fable-5 coding/debugging agent traces,
+BF16/GGUF, Apache-2.0) as the model-level fix; a Q4_K_M GGUF (36.07 GB) download to `E:\models-ablit\fable\`
+was started in the background (~36 min ETA at 15 MB/s), DFlash2 draft copied next to it, launcher configured
+(`-Frugal -ForceMoeCache`, no stock LoRA). Next: swap server, probe chat/tool calling/speed, then run the same
+frozen fresh one-shot eval and grade frozen + v2 + hardened v3; also test stock UD-IQ1_S baseline comparison.

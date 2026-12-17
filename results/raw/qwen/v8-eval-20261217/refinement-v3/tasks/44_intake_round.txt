@@ -1,0 +1,6 @@
+Modify `src/components/StudioIntake.ts` plenum shape so it is a rounded cast-aluminum intake plenum instead of a plain box: replace the plenum BoxGeometry(0.22, 0.13, 0.50) mesh (and its 3 top ribs if appropriate) with a rounded cylinder-style plenum centered at (0, 0.47, 0):
+- main plenum: CylinderGeometry(0.095, 0.095, 0.50, 24) rotated rotation.x = Math.PI / 2 (axis along Z), same cast aluminum material color 0xb0b8c4 metalness 0.85 roughness 0.38, castShadow/receiveShadow true;
+- two end caps: CylinderGeometry(0.099, 0.099, 0.025, 24) rotated rotation.x = Math.PI / 2 at z = -0.262 and z = +0.262 (same aluminum material);
+- keep 3 thin raised ribs on top (BoxGeometry(0.02, 0.014, 0.42) or similar) at y = 0.565, z = -0.15, 0, 0.15 in aluminum;
+- keep all 8 runner/flange/coil instanced meshes, throttle body, butterfly disc, orange flange ring, geometry positions and other code identical; ensure holes/runners still visually connect (adjust nothing else except the plenum/ribs).
+Strict TypeScript. Return the COMPLETE file only in one ```ts fence.

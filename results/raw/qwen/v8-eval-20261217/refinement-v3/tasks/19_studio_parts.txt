@@ -1,0 +1,45 @@
+Create the NEW file `src/components/StudioParts.ts` for this Three.js V8 engine simulator. It must compile with strict TypeScript (`three` v0.182, Vite) and export exactly one class `StudioParts` plus any small private helpers you need.
+
+PURPOSE: add the missing industrial "studio hero" assembly around the existing engine so the default view looks like a professionally engineered V8 on a dynamometer test stand (reference-tier visual bar: dark studio background, painted-blue stand, vivid orange accents, shiny aluminum, timing chain, intake plenum + throttle, exhaust headers, pulleys/flywheel, floor grid, bolts). Everything is procedural Three.js geometry.
+
+COORDINATE SYSTEM (meters, right-handed, Y up, engine centered at origin):
+- Crank axis runs along Z through origin; FRONT of engine is −Z, REAR is +Z.
+- Cylinders are in two banks at ±45° from vertical: left bank (1,3,5,7) toward −X/+Y, right bank (2,4,6,8) toward +X/+Y; cylinder head/valve-cover regions sit around x≈±0.25, y≈+0.25..+0.40, z from −0.20 to +0.20.
+- Oil pan is around y≈−0.20..−0.32; overall engine envelope roughly x∈[−0.42, 0.42], y∈[−0.34, 0.50], z∈[−0.30, 0.30].
+- You may import `type { EngineKinematics }` from `../core/EngineKinematics` if useful; constructor is `constructor(kin: EngineKinematics)`.
+
+REQUIRED PUBLIC API (exact names):
+```ts
+export class StudioParts {
+  readonly group: THREE.Group;
+  readonly subParts: Map<string, THREE.Object3D>;
+  constructor(kin: EngineKinematics);
+  update(crankAngleRad: number, cycleAngleDeg: number): void;
+  setVisible(key: string, visible: boolean): void;
+  setGlow(level: number): void;
+  dispose(): void;
+}
+```
+`subParts` MUST contain keys: `"stand"`, `"floor"`, `"timing"`, `"intake"`, `"exhaust"`, `"pulleys"`, `"fasteners"` (each value a visible THREE.Group or InstancedMesh added to `this.group`). `setVisible(key, visible)` toggles `subParts.get(key)` visibility. `setGlow(level)` scales emissive glow materials' `emissiveIntensity` by clamp(level, 0, 2) relative to their base values (keep a list of `{mat, base}`).
+
+REQUIRED SUB-ASSEMBLIES (build each as a named THREE.Group, add to this.group and subParts; every mesh gets castShadow=true, receiveShadow=true):
+1. `"stand"` — heavy industrial test stand painted vivid BLUE (`#1266e8`, metalness 0.25, roughness 0.42) with orange hazard accents (`#ff7d1a`). Include: top rectangular frame rails around y≈−0.36 spanning x≈±0.58, z≈±0.48; four sturdy legs from y≈−0.36 down to y≈−0.88 at x≈±0.60, z≈±0.44; lower cross rails at y≈−0.78; diagonal braces; engine mount plates + orange rubber isolators (`#ff7a18`) under the block at x≈±0.25, y≈−0.34; small silver bolt heads. Must occupy the lower area of the view and reach y≈−0.88 (wide and solid, not thin sticks).
+2. `"floor"` — dark studio floor plane (y≈−0.90, size ~10x10, `MeshStandardMaterial` color `#05070b`, roughness 0.92, metalness 0.05) plus a subtle dark-blue `THREE.GridHelper` at y≈−0.895 (size 10, divisions 40; colors `#0e2a52` / `#081a34`) and a shallow round dark platform disc radius ~0.95 under the stand (y≈−0.89, color `#0a0f16`, metalness 0.4, roughness 0.55).
+3. `"timing"` — front timing drive at z≈−0.34..−0.44: a dark timing cover plate partially open behind the chain (BoxGeometry ~0.5 x 0.42 x 0.03 at y≈+0.02), three sprockets (crank sprocket radius 0.055 at (0,−0.02,−0.39), two cam sprockets radius 0.09 at (±0.21,+0.20,−0.39)), each sprocket built from CylinderGeometry + teeth (use small boxes or a torus) and grouped so `update()` rotates them around their Z axis (crank +crankAngleRad, cams +crankAngleRad/2; store references). Add a timing chain loop around the three sprockets: ~48 small dark-steel link boxes arranged on the path (use `THREE.InstancedMesh` to keep draw calls low; approximate a taut triangle/oval path around the sprocket circles) and an orange tensioner shoe.
+4. `"intake"` — intake plenum: cast-aluminum box/rounded cylinder (color `#b9c1cc`, metalness 0.8, roughness 0.32) sitting in the valley at y≈+0.45 across z −0.22..+0.22 (~0.22 wide, 0.12 tall, 0.48 long), 8 curved-ish runners (CylinderGeometry radius 0.022 length ~0.16 angled down toward each bank/cylinder, 4 per side, positions x≈±0.16, y≈+0.36, z≈−0.15,−0.05,0.05,0.15), and a cylindrical throttle body at the front (z≈−0.28, y≈+0.45, radius 0.055, dark metal `#3a4048` + silver butterfly disc + orange flange `#ff7d1a`). Include 8 small orange/red ignition coil packs (small cylinders `#ff5a1a`, emissive `#ff5a1a`, emissiveIntensity 0.9) along the outer valve-cover tops.
+5. `"exhaust"` — 8 exhaust header runners (CylinderGeometry radius 0.024, metalness 0.75, roughness 0.35) coming out of the outer sides of both banks (4 per side at x≈±0.36, y≈+0.10..+0.30, z≈−0.15..+0.15), bending downward/outward in 2 segments toward collectors at (±0.50,−0.12,+0.10), plus two collector tubes running back to z≈+0.34. Use a warm heat-tinted metal (`#b06a3a` on hotter upper segments, `#8a8f98` lower) and add 2 emissive orange glow rings (`#ff6a00`, emissive `#ff6a00`, emissiveIntensity 1.2) near the collectors for bloom.
+6. `"pulleys"` — front accessory drive at z≈−0.45..−0.50: harmonic damper/crank pulley (radius 0.085, dark steel ring + silver hub) at (0,−0.02,−0.47), water-pump pulley (radius 0.06) at (−0.16,0.10,−0.47), alternator pulley (radius 0.05) at (0.18,0.14,−0.47) with small dark alternator cylinder, a dark rubber serpentine belt loop (TorusGeometry or flattened torus, color `#0b0c0f`) around the three pulleys, and a large steel flywheel (radius 0.16, thickness 0.035, color `#6e747e`, metalness 0.9, roughness 0.28) at the rear (0,−0.02,+0.34) with starter ring teeth; store pulley/flywheel groups and rotate around Z by crankAngleRad in `update()`.
+7. `"fasteners"` — bolts/fasteners: use `THREE.InstancedMesh` of small hex/cylinder bolts (radius ~0.012, height ~0.01, silver `#d4dae2`, metalness 0.95, roughness 0.25) placed along both valve-cover edges (4 per bank), on the stand rails (6), and on the timing cover (4); about 18-24 instances total. Position them slightly above the respective surfaces.
+
+COLORS / MATERIALS (critical for visual scoring — saturated painted stand + orange accents must be clearly visible in the central engine region):
+- Vivid blue painted steel stand `#1266e8` (use `MeshStandardMaterial`, emissive `#031a44`, emissiveIntensity 0.25 so it stays saturated even in shadow), orange hazard stripes `#ff7d1a` (emissive `#ff7d1a`, emissiveIntensity 0.35), silver cast aluminum `#c2c8d0` (metalness 0.85, roughness 0.3), dark steel `#252a33` (metalness 0.8, roughness 0.42), rubber `#0b0c10` (roughness 0.9), copper/orange exhaust heat tint `#c06a32`.
+- Use PBR `MeshStandardMaterial` for all meshes, with varied roughness/metalness. All emissive glow materials must use the property name `emissiveIntensity` and be tracked for `setGlow`.
+
+GEOMETRY / PERFORMANCE RULES:
+- Total added draw calls should stay modest (~130-200 meshes max): use `InstancedMesh` for chain links and bolts; reuse geometries/materials where sensible (do not create hundreds of unique materials).
+- Do not use external assets, textures, loaders, or imports other than `three` and the optional kinematics type.
+- Dispose geometries/materials in `dispose()` (traverse group).
+- `update(crankAngleRad, cycleAngleDeg)` should rotate the timing sprockets and front pulleys/flywheel smoothly (store refs; use `rotation.z = crankAngleRad` / `crankAngleRad * 0.5`; timing chain may stay static or move markers; must not throw).
+- TypeScript strict mode: explicit types where needed, no implicit any, no syntax errors, no unused imports that break build (unused locals/params are allowed by tsconfig).
+
+Return the COMPLETE file only in a single ```ts code block.

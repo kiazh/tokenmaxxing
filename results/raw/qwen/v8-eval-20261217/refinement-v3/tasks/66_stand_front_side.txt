@@ -1,0 +1,6 @@
+Modify `src/components/StudioStand.ts` to move the striped/chevron/LED details from the far (+Z) side to the camera-facing FRONT side (−Z). The hero camera sits at −Z, so the front face of the stand is at negative Z. Make these exact coordinate changes (keep geometry, counts, materials, and logic identical):
+1) The LOWER FRONT RAIL hazard band (alternating yellow/black boxes at y=-0.78, currently at z=+0.512): change its z position to z = -0.512 so it faces the camera.
+2) The FLOOR FRONT HAZARD CHEVRON STRIP (alternating yellow/black floor segments at y=-0.885, currently at z=+0.82): change z to -0.82.
+3) The two VERTICAL WHITE LED STRIPS on the front legs (currently at (±0.56, -0.56, +0.505)): change their z to -0.505.
+4) The two extra warm-white LED bars under the front top cross rail (currently at (±0.34, -0.255, +0.515)): change their z to -0.515.
+Keep the top-rail hazard bands (already on both ±0.512), side floor runners, cabinet, feet, floor/grid, platform, and all other positions/materials identical. Return COMPLETE file only in one ```ts fence.

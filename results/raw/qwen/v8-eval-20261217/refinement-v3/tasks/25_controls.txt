@@ -1,0 +1,92 @@
+Modify `src/controls/EngineControls.ts` to add five additive feature groups while preserving ALL existing functionality and behavior (start/stop, reset, RPM, slow motion, crank, step, explode, xray, section, focus, camera views, sound, record, edu, disassemble/reassemble, screenshot, auto-rotate, toasts).
+
+1. EXTRA COMPONENT TOGGLES: In `buildDisplayOptions()`, extend the `options` array with five more entries AFTER the 8 existing ones:
+```ts
+["timing", "타이밍 체인"],
+["intake", "흡기 매니폴드"],
+["exhaust", "배기 헤더"],
+["pulleys", "풀리 (Pulley)"],
+["stand", "테스트 스탠드"],
+```
+In `applyDisplayOption(key, visible)` add a default/new cases:
+```ts
+case "timing":
+case "intake":
+case "exhaust":
+case "pulleys":
+case "stand":
+  model.studio.setVisible(key, visible);
+  break;
+```
+(Existing switch keeps its cases; these keys match StudioParts.subParts keys.)
+
+2. PAUSE/HOLD control: At the end of the constructor (after `this.syncInitialUI();`), call `this.wirePauseControl(); this.wireFxSliders(); this.wirePartInspector();`. Implement:
+```ts
+private wirePauseControl(): void {
+  const { sim } = this.deps;
+  const btnPause = document.getElementById("btn-pause") as HTMLButtonElement | null;
+  if (!btnPause) return;
+  btnPause.addEventListener("click", () => {
+    const paused = sim.togglePaused();
+    btnPause.textContent = paused ? "재개" : "일시정지";
+    btnPause.classList.toggle("on", paused);
+    this.showToast(paused ? "일시정지" : "재개");
+  });
+}
+```
+Also inside the existing start/stop click handler, AFTER toggling running, reset pause UI: `sim.setPaused(false); const bp = document.getElementById("btn-pause") as HTMLButtonElement | null; if (bp) { bp.textContent = "일시정지"; bp.classList.remove("on"); }`. Do the same pause-UI reset inside the existing reset handler (sim.reset() already clears paused). Keep the existing button text/class logic intact.
+
+3. DISPLAY FX SLIDERS: Implement `wireFxSliders()` binding four existing range inputs to sceneManager methods:
+- `#fx-exposure` (default value 100 → call `sceneManager.setExposure(v/100)`) update `#fx-exposure-value` text `${v}%`.
+- `#fx-bloom` (default 55 → call `sceneManager.setBloom(v/100)` AND set `(document.getElementById("studio-glow") as HTMLElement | null)?.style.setProperty("opacity", String(0.05 + 0.55 * (v/100)))` — also initialize it on startup even if slider absent) update `#fx-bloom-value`.
+- `#fx-background` (default 20 → call `sceneManager.setBackground(v/100)`) update `#fx-background-value`.
+- `#fx-environment` (default 100 → call `sceneManager.setEnvironment(v/100)`) update `#fx-environment-value`.
+Use a small helper inside the method that reads the input's current value, updates the output text, adds an `input` listener, and invokes the callback once at initialization. Make sure initial calls apply the default look on page load.
+
+4. PART INSPECTOR: Implement `wirePartInspector()` using THREE.Raycaster on the renderer canvas:
+```ts
+private wirePartInspector(): void {
+  const sm = this.deps.sceneManager;
+  const dom = sm.renderer.domElement;
+  let downX = 0, downY = 0, downT = 0;
+  dom.addEventListener("pointerdown", (e) => { downX = e.clientX; downY = e.clientY; downT = performance.now(); });
+  dom.addEventListener("pointerup", (e) => {
+    const dx = e.clientX - downX, dy = e.clientY - downY;
+    if (Math.hypot(dx, dy) > 6 || performance.now() - downT > 650) return;
+    const card = document.getElementById("part-card");
+    const nameEl = document.getElementById("part-name");
+    const descEl = document.getElementById("part-desc");
+    if (!card || !nameEl || !descEl) return;
+    const rect = dom.getBoundingClientRect();
+    const ndc = new THREE.Vector2(
+      ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+      -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1),
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(ndc, sm.cameraController.camera);
+    const hits = raycaster.intersectObjects(sm.engineModel.group.children, true);
+    let label = "";
+    for (const hit of hits) {
+      let o: THREE.Object3D | null = hit.object;
+      while (o) {
+        if (o.name && o.name.length > 1 && !/^(Mesh|Object|Group|Scene)/.test(o.name)) { label = o.name; break; }
+        o = o.parent;
+      }
+      if (label) break;
+    }
+    if (!label && hits.length > 0) label = "V8 Engine Component";
+    if (label) {
+      const pretty = label.replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+      const display = /[가-힣]/.test(pretty) ? pretty : pretty.replace(/\b\w/g, (c) => c.toUpperCase());
+      nameEl.textContent = display;
+      descEl.textContent = `${display} — procedurally generated V8 engine part rendered in real time with Three.js. Click empty space to close.`;
+      card.classList.add("visible");
+    } else {
+      card.classList.remove("visible");
+      nameEl.textContent = "";
+      descEl.textContent = "";
+    }
+  });
+}
+```
+Keep strict TypeScript, no unused-breaking errors (unused private methods called in constructor are used). Return the COMPLETE file only in one ```ts fence.

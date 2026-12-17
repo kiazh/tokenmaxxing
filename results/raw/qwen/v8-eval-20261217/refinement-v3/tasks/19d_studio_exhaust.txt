@@ -1,0 +1,14 @@
+Create the NEW file `src/components/StudioExhaust.ts` (Three.js, strict TypeScript). Concise: at most 130 lines. Only import `import * as THREE from "three"`.
+
+Export exactly `export function createStudioExhaust(): THREE.Group`.
+
+Build 4-into-1 exhaust headers on both outer sides of a 90° V8 engine (Y up, front is −Z; bank outer sides around x=±0.35, y=+0.10..+0.30):
+- `group = new THREE.Group(); group.name = "ExhaustSystem"`.
+- For each side `s` in `[-1, 1]` and each z in `[-0.15, -0.05, 0.05, 0.15]`:
+  * upper runner: CylinderGeometry(0.024, 0.024, 0.16, 10), hot copper-tint material color 0xc06a32 (metalness 0.75, roughness 0.35), positioned at (s*0.385, 0.20, z), rotation.z = s * 1.05 (pointing down/outward);
+  * lower elbow: CylinderGeometry(0.022, 0.022, 0.19, 10), steel material color 0x8a8f98 (metalness 0.8, roughness 0.38), positioned at (s*0.455, 0.055, z), rotation.z = s * 0.35;
+- Two collector tubes (one per side): CylinderGeometry(0.052, 0.052, 0.50, 14) rotated rotation.x = Math.PI/2 at (s*0.485, -0.12, 0.06), steel 0x8a8f98; add 3 short branch stubs CylinderGeometry(0.03,0.03,0.08,10) between elbows and collector at z=-0.12,0,0.12 y=-0.07 (rotation.z = s*0.25) same steel; add a tailpipe CylinderGeometry(0.048, 0.048, 0.28, 14) rotated x=PI/2 at (s*0.485, -0.12, 0.40) dark steel 0x3a4048.
+- Emissive heat-glow rings for bloom: TorusGeometry(0.056, 0.012, 8, 20) at (s*0.485, -0.12, 0.24) (default torus lies in XY plane, facing Z — keep it), material color 0xff6a00, emissive 0xff6a00, emissiveIntensity 1.2, roughness 0.4 metalness 0.2. These rings must be clearly visible from the front/side hero view.
+- Optionally 2 small orange heat-shield brackets BoxGeometry(0.03, 0.1, 0.22) near collectors.
+
+Every mesh: castShadow = true; receiveShadow = true. Reuse geometries/materials. Keep mesh count <= 36. Return the group. Return the COMPLETE file only in one ```ts fence.

@@ -1,0 +1,12 @@
+Fix one TypeScript build error in this file and return the complete file unchanged otherwise. Error:
+`src/components/StudioStand.ts(90,21): error TS2488: Type 'LineBasicMaterial' must have a '[Symbol.iterator]()' method that returns an iterator.`
+The `grid.material` of `THREE.GridHelper` is typed as a single `LineBasicMaterial` (not an array). Replace the `for (const mat of grid.material) { ... }` loop with code that handles both single and array material safely, e.g.:
+```ts
+const gm = grid.material as THREE.LineBasicMaterial | THREE.LineBasicMaterial[];
+const mats = Array.isArray(gm) ? gm : [gm];
+for (const mat of mats) {
+  mat.transparent = true;
+  mat.opacity = 0.55;
+}
+```
+Keep everything else identical. Return the COMPLETE file only in one ```ts fence.

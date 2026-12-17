@@ -1,0 +1,23 @@
+Modify `src/core/EngineSimulation.ts` to add a pause/hold state. Preserve ALL existing behavior and methods; make only these additive changes:
+1. Add a public field `paused = false;` near `running`.
+2. In `update(dtSeconds)`, immediately after clamping `dt` and BEFORE the `if (!this.running)` check, add:
+```ts
+    if (this.paused) {
+      return;
+    }
+```
+3. In `toggleRunning()`, `start()`, and `reset()` set `this.paused = false;` where appropriate so starting/resetting always resumes from a paused state (in `stop()` you may leave paused as-is or set false; either is fine). In `reset()` explicitly set `this.paused = false;`.
+4. Add two public methods before `setCrankAngleDeg`:
+```ts
+  /** Toggle pause/hold state. Returns the new paused flag. */
+  togglePaused(): boolean {
+    this.paused = !this.paused;
+    return this.paused;
+  }
+
+  /** Set pause/hold state directly. */
+  setPaused(paused: boolean): void {
+    this.paused = paused;
+  }
+```
+Do not change physics, kinematics, RPM, time scaling, or any other logic. Strict TypeScript. Return the COMPLETE file only in one ```ts fence.

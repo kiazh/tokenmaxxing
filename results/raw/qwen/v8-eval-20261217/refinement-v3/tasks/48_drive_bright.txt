@@ -1,0 +1,4 @@
+Modify `src/components/StudioDrive.ts` materials ONLY so the front pulleys/damper read as brighter machined aluminum (less black):
+- change the dark steel material (currently color 0x2a2f38 metalness 0.85 roughness 0.35) used for crank damper/pulley to color 0x9aa4b0, metalness 0.82, roughness 0.32 (brighter steel).
+- change the dark steel 0x3a4048 material used for alternator pulley/groove to 0xb0bac6 metalness 0.82 roughness 0.3.
+- keep silver materials (0xd4dae2 etc.), belt rubber dark 0x0b0c10, alternator body 0x20242c, orange terminal cap, flywheel rear parts, all geometry/positions/update animation and other code identical. Return the COMPLETE file only in one ```ts fence.
