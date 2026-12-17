@@ -621,10 +621,10 @@ averages or evidence of sustained deep-context quality.
     the firing label (`피어싱`), showed zero paused velocity, and returned CJK
     comments. Run 10 (budget 4096) was aborted at 25 steps (8.9 min) after a
     degenerate repeated tool-call loop before writing source; 4096 budget
-    rejected, reverted to 2048. Run 11 (running): canonical frozen Korean
-    `SPEC.md` prompt + SC117/MLF 0.5/top-3 + 2048 budget to test whether the
-    original Korean spec reduces Konglish/mistranslations. A 30-minute
-    automation continues autonomous work.
+    rejected, reverted to 2048. Run 11 (Korean `SPEC.md` prompt) was aborted
+    at 35 steps by a 10× identical `main.ts` write loop with build errors;
+    Run 12 (running) retries the Korean prompt with the same best config.
+    A 30-minute automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

@@ -713,7 +713,7 @@ evaluator killed it early (watchdog would have stopped it at 10 repeats).
 Verdict: 4096 budget is harmful with xhigh on this stack; reverted to 2,048.
 Not graded; raw log archived.
 
-### Run 11 - fresh xhigh + budget 2048, canonical Korean SPEC.md prompt (running)
+### Run 11 result - canonical Korean SPEC.md prompt (aborted, main.ts write loop, build fails)
 
 Tests the prompt-language lever: uses the original frozen Korean `SPEC.md`
 verbatim (SHA-256 archived in the result dir) instead of the English
@@ -723,9 +723,22 @@ reasoning budget + 32,768 output limit. Clean workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-ko-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05ko20261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-ko-en/`. Launched
-05:31 local; watchdog + completion monitor (`watch-run11.py`) active. Goal:
-test whether the canonical Korean prompt reduces Konglish/mistranslations and
-improves UI/spec alignment vs the English translation runs.
+05:31 local; aborted 05:54 local by watchdog (`LOOP DETECTED max_tool=10`) at
+35 steps / 132k output tokens / 23.8 min: after writing all source files with
+syntax errors (`EngineHUD.ts`, `EngineControls.ts`, bad tsconfig option
+`resolveModuleResolution`), the model rewrote `src/main.ts` **10 times in a
+row** with identical 11,163-char content and 5,425 output tokens per step.
+`npm run build` fails (TS1010/TS1005/TS5025); no tests/screenshots/verification;
+not graded. This degenerate sample does not establish that the Korean prompt is
+worse — retried once as Run 12.
+
+### Run 12 - canonical Korean SPEC.md prompt, second sample (launched)
+
+Second clean attempt at the Korean-SPEC prompt lever with the same best config
+(SC117 full + MLF v3.2 0.5, top-3 hybrid, xhigh + 2,048 budget + 32,768 output
+limit). Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-ko-r2-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05kor220261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-ko-r2-en/`.
 
 ## Reproduce
 
