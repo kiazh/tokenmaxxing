@@ -1,0 +1,367 @@
+/* ------------------------------------------------------------------
+   V8 Engine Simulator — stylesheet (Korean-language UI)
+   High-end automotive engine simulator look: dark theme, metallic
+   accents, clean typography.
+------------------------------------------------------------------ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a12;
+  font-family: 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+  color: #e0e0e0;
+}
+
+#app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ---- Canvas (3D viewport) ---- */
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+#gl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#gl-canvas:active {
+  cursor: grabbing;
+}
+
+/* ---- Side panels ---- */
+.left-panel,
+.right-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 1;
+  background: rgba(12, 12, 20, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(120, 120, 160, 0.25);
+}
+
+.left-panel {
+  left: 0;
+}
+
+.right-panel {
+  right: 0;
+}
+
+/* ---- Control panel ---- */
+.control-panel {
+  background: rgba(18, 18, 30, 0.9);
+  border: 1px solid rgba(120, 120, 160, 0.25);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #a0c0ff;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(120, 120, 160, 0.3);
+  padding-bottom: 8px;
+}
+
+.sub-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c0d0ff;
+  margin: 12px 0 8px;
+}
+
+.control-group {
+  margin-bottom: 14px;
+}
+
+.control-label {
+  display: block;
+  font-size: 12px;
+  color: #b0b0c0;
+  margin-bottom: 6px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #2060ff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #3070ff;
+}
+
+.btn-danger {
+  background: #d03030;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #e04040;
+}
+
+.btn-secondary {
+  background: #303040;
+  color: #c0c0d0;
+  border: 1px solid rgba(120, 120, 160, 0.3);
+}
+
+.btn-secondary:hover {
+  background: #404050;
+}
+
+.btn-small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn.active {
+  background: #2060ff;
+  color: #fff;
+}
+
+.btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-row.wrap {
+  flex-wrap: wrap;
+}
+
+/* ---- Sliders ---- */
+.slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #303040;
+  border-radius: 3px;
+  outline: none;
+  margin: 8px 0;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2060ff;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2060ff;
+  cursor: pointer;
+}
+
+.slider-small {
+  width: 60px;
+  height: 4px;
+  margin-left: 8px;
+}
+
+.value-display {
+  display: block;
+  font-size: 12px;
+  color: #a0c0ff;
+  margin-top: 4px;
+}
+
+/* ---- Checkbox rows ---- */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+
+.checkbox-row label {
+  font-size: 12px;
+  color: #b0b0c0;
+  cursor: pointer;
+}
+
+/* ---- Info rows ---- */
+.info-row {
+  display: flex;
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-size: 11px;
+  color: #9090a0;
+}
+
+.info-value {
+  font-size: 13px;
+  color: #a0c0ff;
+  font-weight: 600;
+}
+
+/* ---- Select ---- */
+.select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  background: #202030;
+  color: #e0e0e0;
+  border: 1px solid rgba(120, 120, 160, 0.3);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---- HUD ---- */
+.hud-panel {
+  background: rgba(18, 18, 30, 0.9);
+  border: 1px solid rgba(120, 120, 160, 0.25);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-label {
+  font-size: 11px;
+  color: #9090a0;
+}
+
+.hud-value {
+  font-size: 14px;
+  color: #a0c0ff;
+  font-weight: 600;
+}
+
+/* ---- Cylinder list ---- */
+.cylinder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cylinder-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 70px 70px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: rgba(30, 30, 50, 0.6);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.cyl-id {
+  color: #c0d0ff;
+  font-weight: 600;
+}
+
+.cyl-stroke {
+  font-weight: 600;
+}
+
+.cyl-pos,
+.cyl-vel {
+  color: #90a0b0;
+  text-align: right;
+}
+
+/* ---- Cylinder diagram (V layout) ---- */
+.cylinder-diagram {
+  position: relative;
+  height: 120px;
+  background: rgba(30, 30, 50, 0.6);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.cyl-cell {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background 0.3s;
+}
+
+/* ---- Notes ---- */
+.note {
+  font-size: 11px;
+  color: #8080a0;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 20, 30, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 160, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 160, 0.6);
+}

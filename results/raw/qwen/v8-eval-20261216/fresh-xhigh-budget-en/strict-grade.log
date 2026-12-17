@@ -1,0 +1,161 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261216-qwen4-iq1s-fresh-xhigh-budget-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 61,
+      "passed": 39,
+      "failed": 22
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 9,
+        "fail": 4
+      },
+      "major": {
+        "pass": 17,
+        "fail": 16
+      },
+      "minor": {
+        "pass": 13,
+        "fail": 2
+      }
+    },
+    "weightedScore": 0.63,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T03:54:40.367Z"
+  },
+  "failures": [
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 29.7 vs ref 52.03 (57%); silverFrac 0.0051 vs ref 0.2487 (2%)"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0568 vs ref 0.1216 (47%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "visual_engine_framing",
+      "severity": "major",
+      "category": "visual",
+      "detail": "engine coverage 29.8% of central view vs ref 52.8%; centerOffsetX -0.015"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "severity": "minor",
+      "category": "visual",
+      "detail": "dark pixel fraction 57.7% vs ref 35.0% ΓÇö scene is darker/emptier than reference"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 50.0% of width at 1280x720 (reference ~37%); free centre 320..960px"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "4 interactive controls are clipped/outside the 1920x1080 viewport (e.g. Ω│áφò┤∞âüδÅä PNG ∞èñφü¼δª░∞â╖, 360┬░ ∞₧ÉδÅÖ φÜî∞áä δ¬¿δô£, Ω╡É∞£í δ¬¿δô£ (φè╣∞áò ∞ïñδª░δìöδºî), δï¿Ω│äδ│ä δ╢äφò┤/∞í░δª╜ ∞òáδïêδ⌐ö∞¥┤∞àÿ)"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "17 interactive controls are below the fold at 1280x720 (∞áä∞▓┤, ∞áäδ⌐┤, ∞╕íδ⌐┤, ∞âüδï¿, φü¼δ₧¡Φ╜┤ ΓåÆ φü¼δ₧¡φü¼ shaft); scrollable panel may hide them"
+    },
+    {
+      "id": "controls_start_stop_found",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "missing: start=true, stop=false"
+    },
+    {
+      "id": "slowmo_speed_ratio",
+      "severity": "major",
+      "category": "motion",
+      "detail": "slow-motion ratio not working as expected at 100 RPM: 1x=22 deg/s, 0.1x=22.1 deg/s (ratio 1x); select 1x=true, 0.1x=true"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider failed: HUD 198/558 after setting 90/450, engine diff 0.072"
+    },
+    {
+      "id": "step_one_degree_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "1-degree Step failed: 678 -> 209 (delta 251), button=ΓùÇ 1δÅä | stepBack"
+    },
+    {
+      "id": "hud_manual_angle_applied",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "crank slider did not apply requested angles while stopped: 45->153, 135->243, 225->333, 315->423, 405->513, 495->603, 585->693, 675->63"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "observed firing sequence incomplete/duplicated: ?-?-?-?-?-?-?-? ΓÇö current firing cylinder indicator does not follow the V8 firing order"
+    },
+    {
+      "id": "hud_cam_half_speed",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "insufficient crank/cam samples"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )"
+    },
+    {
+      "id": "hud_cylinder_diagram_8",
+      "severity": "major",
+      "category": "hud",
+      "detail": "expected 8 cylinder state tiles labelled 1-8; found 0 tiles, numbers []"
+    },
+    {
+      "id": "hud_diagram_updates",
+      "severity": "major",
+      "category": "hud",
+      "detail": "cylinder diagram did not update between crank 45┬░ and 315┬░"
+    },
+    {
+      "id": "hud_stroke_states_distinct",
+      "severity": "major",
+      "category": "hud",
+      "detail": "stroke words in DOM: intake=false, compression=true, power=true, exhaust=true"
+    },
+    {
+      "id": "exploded_restores_cleanly",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View does not return cleanly: residual diff 8.537 vs effect 24.469"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "missing visibility toggles: crankshaft (found 7/8)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: cam, firingCyl, pistonPos, pistonVel, tiles8, allStrokes"
+    }
+  ]
+}

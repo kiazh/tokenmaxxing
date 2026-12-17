@@ -231,7 +231,7 @@ function hudInPage() {
   function num(v) { if (!v) return null; const n = Number(String(v).replace(/[^0-9.\-]/g, '')); return Number.isFinite(n) ? n : null; }
   const rpm = pick(/^(?:현재\s*)?(?:RPM|회전\s*수|회전\s*속도)$/i, /(-?[\d,]+(?:\.\d+)?)/, false);
   const crank = pick(/^(?:크랭크\s*(?:회전\s*)?각(?:도)?|crank\s*angle)$/i, /(-?\d+(?:\.\d+)?)/, true);
-  const cam = pick(/^(?:(?:캠\s*샤프트|캠축)\s*(?:회전\s*)?각(?:도)?|camshaft\s*angle)$/i, /(-?\d+(?:\.\d+)?)/, true);
+  const cam = pick(/^(?:캠\s*샤프트|캠축|camshaft|camshat|cam\s*shaft)\s*(?:회전\s*)?(?:각(?:도)?|angle)?$/i, /(-?\d+(?:\.\d+)?)/, true);
   const fire = pick(/^(?:현재\s*)?점화\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?firing\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
   const ppos = pick(/^피스톤\s*(?:위치|변위|높이)$|^piston\s*position$/i, /(-?\d+(?:\.\d+)?)/, false);
   const pvel = pick(/^피스톤\s*(?:왕복\s*)?속도$|^piston\s*(?:velocity|speed)$/i, /(-?\d+(?:\.\d+)?)/, false);
@@ -239,10 +239,10 @@ function hudInPage() {
   const norm = clean(body);
   const order = norm.match(/1\D{0,4}8\D{0,4}4\D{0,4}3\D{0,4}6\D{0,4}5\D{0,4}7\D{0,4}2/);
   const tiles = [];
-  const strokeRe = /(?:^|\s)([1-8])\s*(흡기|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)/i;
+  const strokeRe = /(?:^|\s)([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)/i;
   for (const el of all) {
     const own = clean(el.innerText || el.textContent || '');
-    if (own.length > 30) continue;
+    if (own.length > 64) continue;
     if (!strokeRe.test(own)) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8) continue;
@@ -250,17 +250,35 @@ function hudInPage() {
     // skip parents whose descendants also look like state tiles
     const childMatch = Array.from(el.children).some(ch => strokeRe.test(clean(ch.innerText || ch.textContent || '')));
     if (childMatch) continue;
-    tiles.push({ text: own.slice(0, 40), bg: cs.backgroundColor, color: cs.color });
+    tiles.push({ text: own.slice(0, 60), bg: cs.backgroundColor, color: cs.color });
   }
+  // Per-cylinder telemetry rows: "1번 압축 0.140 m -5.168 m/s" (units normalized to mm / mm/s).
+  const pistonRows = [];
+  const rowRe = /^([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
+  for (const el of all) {
+    const own = clean(el.innerText || el.textContent || '');
+    if (own.length > 90) continue;
+    const m = own.match(rowRe);
+    if (!m) continue;
+    if (Array.from(el.children).some(ch => rowRe.test(clean(ch.innerText || ch.textContent || '')))) continue;
+    const posMm = Number(m[3]) * (m[4].toLowerCase() === 'm' ? 1000 : 1);
+    const velMmS = Number(m[5]) * (m[6].toLowerCase() === 'm/s' ? 1000 : 1);
+    if (!pistonRows.some(r => r.cyl === Number(m[1]))) pistonRows.push({ cyl: Number(m[1]), stroke: m[2], posMm: +posMm.toFixed(2), velMmS: +velMmS.toFixed(2), text: own.slice(0, 80) });
+  }
+  pistonRows.sort((a, b) => a.cyl - b.cyl);
   const tileNums = new Set(tiles.map(t => (t.text.match(/^([1-8])/) || [])[1]).filter(Boolean));
+  // If the app shows per-cylinder telemetry rows instead of one labelled piston field, use cylinder 1's row.
+  const rowForPiston = pistonRows.find(r => r.cyl === 1) || pistonRows[0] || null;
   const koreanChars = (body.match(/[가-힣]/g) || []).length;
   return {
-    rpm: num(rpm?.value), crank: num(crank?.value), cam: num(cam?.value), firingCyl: fire ? num(fire.value) : null,
-    pistonPos: num(ppos?.value), pistonVel: num(pvel?.value),
+    rpm: num(rpm?.value), crank: num(crank?.value), cam: num(cam?.value), firingCyl: fire && fire.value ? num(fire.value) : null,
+    pistonPos: num(ppos?.value) ?? (rowForPiston ? rowForPiston.posMm : null),
+    pistonVel: num(pvel?.value) ?? (rowForPiston ? rowForPiston.velMmS : null),
+    pistonRows,
     raw: { rpm, crank, cam, fire, ppos, pvel },
     firingOrderMatch: order ? order[0].slice(0, 80) : null,
     tiles: tiles.slice(0, 12), tileNumbers: Array.from(tileNums).sort(), koreanChars,
-    strokeWords: { intake: /흡기|intake/i.test(body), compression: /압축|compression/i.test(body), power: /폭발|동력|power|combustion/i.test(body), exhaust: /배기|exhaust/i.test(body) },
+    strokeWords: { intake: /흡기|흡입|intake/i.test(body), compression: /압축|compression/i.test(body), power: /폭발|동력|power|combustion/i.test(body), exhaust: /배기|exhaust/i.test(body) },
     textSample: norm.slice(0, 1500),
   };
 }
@@ -307,7 +325,7 @@ function collectControlsInPage() {
     if (tag === 'select') options = Array.from(el.options || []).map(o => ({ value: o.value, text: clean(o.text || o.textContent || '') })).slice(0, 60);
     const name = clean(Array.from(new Set(parts.filter(Boolean))).join(' | '));
     out.push({
-      idx, kind, tag, type, id: el.id || '', visible, name, label: clean(name + ' ' + row),
+      idx, kind, tag, type, id: el.id || '', visible, own: own.slice(0, 120), name, label: clean(name + ' ' + row),
       row: row.slice(0, 220), value: ['input', 'select', 'textarea'].includes(tag) ? String(el.value ?? '') : '',
       min: el.getAttribute('min'), max: el.getAttribute('max'), step: el.getAttribute('step'),
       checked: (type === 'checkbox' || type === 'radio') ? !!el.checked : el.getAttribute('aria-checked') === 'true' ? true : el.getAttribute('aria-checked') === 'false' ? false : (el.hasAttribute('aria-pressed') ? el.getAttribute('aria-pressed') === 'true' : undefined),
@@ -544,10 +562,12 @@ async function main() {
     // ---- default-load animation (no interaction) ----
     const hud0 = await readHud();
     const s0 = await shot('01-initial.png');
-    await wait(700);
-    const s1 = await shot('02-default-0.7s.png');
-    await wait(700);
-    const s2 = await shot('03-default-1.4s.png');
+    // Use intervals that are not multiples of a revolution period (at 1200 RPM, 1x = 50 ms/rev),
+    // otherwise HUD/text and pixels can alias back to the exact same crank phase.
+    await wait(617);
+    const s1 = await shot('02-default-0.6s.png');
+    await wait(711);
+    const s2 = await shot('03-default-1.3s.png');
     const hud1 = await readHud();
     const autoDiff = diffPng(s0, s2, region);
     report.interactions.defaultLoad = { hud0, hud1, autoDiff };
@@ -635,18 +655,28 @@ async function main() {
     } catch (e) { addCheck('layout_checks', 'layout', 'major', false, `layout check failed: ${String(e).slice(0, 200)}`, null, null); }
 
     // ---- control discovery ----
-    const findStart = () => findCtrl(c => c.kind === 'button' && RE.start.test(c.name) && !RE.stop.test(c.name));
-    const findStop = () => findCtrl(c => c.kind === 'button' && RE.stop.test(c.name) && !RE.start.test(c.name));
+    const RECORD_RE = /녹음|녹화|record|recording|webm|저장/i;
+    const findStart = async () => {
+      const ctrls = await getControls();
+      const ok = c => c.kind === 'button' && !c.disabled && !RECORD_RE.test((c.own || '') + ' ' + (c.id || '')) && RE.start.test(c.own || '') && !RE.stop.test(c.own || '');
+      return ctrls.find(c => ok(c) && /^(?:▶\s*)?(?:시작|start|play|resume)$/i.test((c.own || '').trim())) || ctrls.find(ok) || null;
+    };
+    const findStop = async () => {
+      const ctrls = await getControls();
+      const ok = c => c.kind === 'button' && !c.disabled && !RECORD_RE.test((c.own || '') + ' ' + (c.id || '')) && RE.stop.test(c.own || '') && !RE.start.test(c.own || '');
+      return ctrls.find(c => ok(c) && /^(?:■\s*)?(?:정지|중지|stop|pause)$/i.test((c.own || '').trim())) || ctrls.find(ok) || null;
+    };
     const findRange = (re) => findCtrl(c => c.kind === 'range' && re.test(c.label));
     async function setSlowMotion(factor) {
-      const sel = await findCtrl(c => c.kind === 'select' && (c.options || []).some(o => new RegExp('(?:^|[^\\d.])' + factor.replace('.', '\\.') + '\\s*[x×]?$', 'i').test(o.text) || new RegExp('^' + factor.replace('.', '\\.') + '$').test(o.value)));
+      const sel = await findCtrl(c => c.kind === 'select' && (/slow|슬로|배속|배율/i.test((c.label || '') + ' ' + (c.id || '')) || ((c.options || []).some(o => /0\.1/.test(o.text || '')) && (c.options || []).some(o => /0?\.25/.test(o.text || '')))));
       if (sel) {
-        const opt = (sel.options || []).find(o => String(o.value) === String(factor)) || (sel.options || []).find(o => (o.text || '').toLowerCase().includes(factor + 'x') || (o.text || '').trim() === factor) || (sel.options || []).find(o => String(o.value) === String(Number(factor)));
+        const fEsc = factor.replace('.', '\\.');
+        const opt = (sel.options || []).find(o => new RegExp('^\\s*' + fEsc + '\\s*[x×]?\\s*$', 'i').test(o.text || '')) || (sel.options || []).find(o => String(o.value) === String(factor)) || (sel.options || []).find(o => (o.text || '').toLowerCase().includes(factor + 'x'));
         const r = await setCtrlValue(sel, opt ? opt.value : factor);
         await wait(250); return { ok: !!(r && r.ok), via: 'select', value: r?.value, optionText: opt?.text };
       }
-      const btn = await findCtrl(c => ['button', 'radio', 'pressed', 'role-check'].includes(c.kind) && new RegExp('(?:^|[^\\d.])' + factor.replace('.', '\\.') + '\\s*[x×]', 'i').test(c.name));
-      if (btn) { const r = await clickCtrl(btn); await wait(250); return { ok: r.clicked, via: 'button', label: btn.name.slice(0, 80) }; }
+      const btn = await findCtrl(c => ['button', 'radio', 'pressed', 'role-check'].includes(c.kind) && new RegExp('(?:^|[^\\d.])' + factor.replace('.', '\\.') + '\\s*[x×](?:\\s|$)', 'i').test((c.own || c.name || '').trim()));
+      if (btn) { const r = await clickCtrl(btn); await wait(250); return { ok: r.clicked, via: 'button', label: (btn.own || btn.name).slice(0, 80) }; }
       return { ok: false, reason: `no slow-motion control for ${factor}x found` };
     }
     async function sampleCrankSpeed(ms = 1600, period = 720) {
@@ -671,8 +701,8 @@ async function main() {
     try {
       const stopCtrl = await findStop();
       const startCtrl = await findStart();
-      report.interactions.foundStartStop = { start: startCtrl ? startCtrl.name.slice(0, 80) : null, stop: stopCtrl ? stopCtrl.name.slice(0, 80) : null };
-      addCheck('controls_start_stop_found', 'motion', 'critical', !!startCtrl && !!stopCtrl, startCtrl && stopCtrl ? 'start and stop controls found' : `missing: start=${!!startCtrl}, stop=${!!stopCtrl}`, report.interactions.foundStartStop, 'both found');
+      report.interactions.foundStartStop = { start: startCtrl ? (startCtrl.own || startCtrl.name).slice(0, 80) : null, stop: stopCtrl ? (stopCtrl.own || stopCtrl.name).slice(0, 80) : null };
+      addCheck('controls_start_stop_found', 'motion', 'critical', !!(stopCtrl || startCtrl), (stopCtrl || startCtrl) ? `start/stop control found (${stopCtrl ? 'stop=' + (stopCtrl.own || stopCtrl.name).slice(0, 30) : ''}${startCtrl ? ' start=' + (startCtrl.own || startCtrl.name).slice(0, 30) : ''})` : 'no start/stop control found', report.interactions.foundStartStop, 'start or toggle control found');
       if (stopCtrl) {
         await clickCtrl(stopCtrl); await wait(600);
         const a = await shot('06-stopped-a.png'); const ha = await readHud();
@@ -686,9 +716,11 @@ async function main() {
             `engine still changes while stopped: diff ${stopDiff.meanAbs}, ${(stopDiff.changedFrac * 100).toFixed(2)}% px, crank ${ha.crank}->${hb.crank}`,
           report.interactions.stop, 'diff<=0.15, changedFrac<=0.003, crank stable');
       }
-      if (startCtrl) {
-        await clickCtrl(startCtrl); await wait(600);
-        const a = await shot(); const ha = await readHud(); await wait(800); const b = await shot(); const hb = await readHud();
+      // Re-discover after Stop: single-button toggles relabel from Stop to Start.
+      const startCtrl2 = startCtrl || await findStart();
+      if (startCtrl2) {
+        await clickCtrl(startCtrl2); await wait(613);
+        const a = await shot(); const ha = await readHud(); await wait(711); const b = await shot(); const hb = await readHud();
         const startDiff = diffPng(a, b, region);
         const moved = ha.crank != null && hb.crank != null && Math.abs(ha.crank - hb.crank) > 0.5;
         const ok = startDiff.meanAbs >= 0.3 && startDiff.changedFrac >= 0.008 && moved;
@@ -697,7 +729,7 @@ async function main() {
           ok ? `Start resumes visible motion (diff ${startDiff.meanAbs}, ${(startDiff.changedFrac * 100).toFixed(1)}% px, crank ${ha.crank}->${hb.crank})` :
             `Start did not resume visible motion: diff ${startDiff.meanAbs}, ${(startDiff.changedFrac * 100).toFixed(2)}% px, crank ${ha.crank}->${hb.crank}`,
           report.interactions.start, 'diff>=0.3, changedFrac>=0.008, crank moves');
-      }
+      } else addCheck('start_resumes_motion', 'motion', 'critical', false, 'no Start control found after Stop', null, 'start control');
     } catch (e) { addCheck('stop_start_test', 'motion', 'critical', false, `stop/start test error: ${String(e).slice(0, 200)}`, null, null); }
 
     // ---- RPM scaling + slow motion ----
@@ -755,17 +787,18 @@ async function main() {
         await setCtrlValue(crankCtrl, 90); await wait(300); await waitFrames(1);
         const h90 = await readHud(); const p90 = await shot();
         const c2 = await findRange(/crank|크랭크|회전\s*각/i) || crankCtrl;
-        await setCtrlValue(c2, 450); await wait(300); await waitFrames(1);
-        const h450 = await readHud(); const p450 = await shot();
-        const diff = diffPng(p90, p450, region);
-        const ok = h90.crank != null && h450.crank != null && Math.abs(h90.crank - 90) <= 2 && Math.abs(h450.crank - 450) <= 2 && diff.meanAbs >= 0.3;
-        report.interactions.manualCrank = { h90: h90.crank, h450: h450.crank, diff };
+        // Use 90° and 270° (not 360° apart): piston positions differ, so the 3D change is observable.
+        await setCtrlValue(c2, 270); await wait(300); await waitFrames(1);
+        const h270 = await readHud(); const p270 = await shot();
+        const diff = diffPng(p90, p270, region);
+        const ok = h90.crank != null && h270.crank != null && Math.abs(h90.crank - 90) <= 2 && Math.abs(h270.crank - 270) <= 2 && diff.meanAbs >= 0.3;
+        report.interactions.manualCrank = { h90: h90.crank, h270: h270.crank, diff };
         addCheck('manual_crank_slider_works', 'motion', 'major', ok,
-          ok ? `crank slider sets HUD ${h90.crank} / ${h450.crank} deg and changes engine render (diff ${diff.meanAbs})`
-            : `crank slider failed: HUD ${h90.crank}/${h450.crank} after setting 90/450, engine diff ${diff.meanAbs}`,
-          report.interactions.manualCrank, 'HUD 90±2/450±2 and diff>=0.3');
+          ok ? `crank slider sets HUD ${h90.crank} / ${h270.crank} deg and changes engine render (diff ${diff.meanAbs})`
+            : `crank slider failed: HUD ${h90.crank}/${h270.crank} after setting 90/270, engine diff ${diff.meanAbs}`,
+          report.interactions.manualCrank, 'HUD 90±2/270±2 and diff>=0.3');
         // 1-degree step
-        const stepBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && (/(?:^|[^0-9.])1\s*(?:°|도|deg)|1\s*degree|step\s*1/i.test(c.name) || /1도\s*step|1°\s*step/i.test(c.name)) && !/frame|프레임/i.test(c.name));
+        const stepBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && /(?:^|[^0-9.])1\s*(?:°|도|deg)|1\s*degree/i.test(c.own || c.name) && !/frame|프레임/i.test(c.own || c.name) && !/[◀◁←]|back|prev|뒤로|이전|감소/i.test(c.own || c.name));
         if (stepBtn) {
           const hb = await readHud(); const r = await clickCtrl(stepBtn); await wait(300); await waitFrames(1); const ha = await readHud();
           const delta = hb.crank != null && ha.crank != null ? ((ha.crank - hb.crank) % 720 + 720) % 720 : null;
@@ -861,16 +894,24 @@ async function main() {
       const cc = await findRange(/crank|크랭크|회전\s*각/i); if (cc) { await setCtrlValue(cc, 225); await wait(250); await waitFrames(1); }
 
       // exploded toggle
-      const expCtrl = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && RE.exploded.test(c.name) && !/원상|복구/i.test(c.name));
+      const isStagedCtrl = c => /단계별|staged/i.test((c.own || '') + ' ' + (c.id || ''));
+      const expCtrl = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && (c.id === 'exploded' || (RE.exploded.test(c.own || '') && !/assembled|원상|복구/i.test(c.own || ''))));
       if (expCtrl) {
         const e0 = await shot();
         const r1 = await clickCtrl(expCtrl); await wait(1700);
         const e1 = await shot('08-exploded.png');
-        // toggle back: find again (label may change to restore/원상복구)
-        const expBack = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && (RE.exploded.test(c.name) || /원상|복구|restore|reset/i.test(c.name)) && c.idx !== undefined);
-        const r2 = await clickCtrl(expBack || expCtrl); await wait(2000);
-        const e2 = await shot();
-        const effect = diffPng(e0, e1, region), restore = diffPng(e0, e2, region);
+        // toggle back: prefer the same DOM control; fall back to a restore-labelled control
+        const expBack = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && !isStagedCtrl(c) && (c.id === 'exploded' || RE.exploded.test(c.own || '') || /원상|복구|restore|reset|assembled/i.test(c.own || '')));
+        const r2 = await clickCtrl(expBack || expCtrl);
+        const effect = diffPng(e0, e1, region);
+        let e2 = null, restore = null;
+        // Allow eased restore to finish at low SwiftShader FPS (the app caps dt at 50ms/frame).
+        for (let i = 0; i < 8; i++) {
+          await wait(900);
+          e2 = await shot();
+          restore = diffPng(e0, e2, region);
+          if (restore.meanAbs <= Math.max(0.8, effect.meanAbs * 0.14)) break;
+        }
         report.interactions.exploded = { r1, r2, effect, restore };
         const okEffect = r1.clicked && effect.meanAbs >= 0.8 && effect.changedFrac >= 0.015;
         addCheck('exploded_effect_visible', 'visual_toggle', 'major', okEffect, okEffect ? `Exploded View visibly moves parts (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px)` : `Exploded View produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.exploded, 'diff>=0.8 & changedFrac>=0.015');
@@ -913,27 +954,44 @@ async function main() {
         addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', ok, ok ? `block opacity slider changes render (diffs ${effect.meanAbs}/${effect2.meanAbs})` : `opacity slider had little visual effect (diffs ${effect.meanAbs}/${effect2.meanAbs}; X-ray may be off/ignored)`, report.interactions.opacity, 'diff>=0.15');
       } else addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', false, 'opacity slider not found', null, true);
 
+      // Make internals visible for the per-part visibility tests (restore the opacity slider afterwards).
+      let savedOp = null;
+      const opForVis = await findRange(/투명도|opacity|불투명도/i);
+      if (opForVis) {
+        savedOp = { ctrl: opForVis, value: opForVis.value };
+        const maxN = Number(opForVis.max || 100);
+        const lowVal = maxN <= 1 ? 0.25 : 25;
+        await setCtrlValue(opForVis, lowVal); await wait(500);
+      }
       // visibility toggles (per component)
       const compMap = [
         ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
-        ['rods', /커넥팅\s*로드|커넥팅|connecting\s*rod|conrod/i], ['crankshaft', /크랭크\s*샤프트|crankshaft/i],
-        ['camshaft', /캠\s*샤프트|캠샤프트|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
+        ['rods', /커넥팅\s*로드|커넥팅|connecting\s*rod|conrod/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
+        ['camshaft', /캠\s*샤프트|캠샤프트|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
       ];
       const visResults = {};
+      const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
+      const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');
+      const findVis = (re) => findCtrl(x => visKinds.includes(x.kind) && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적/i.test(visName(x)))
+        || findCtrl(x => x.kind === 'button' && re.test(x.own || '') && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(x.own || ''));
       for (const [key, re] of compMap) {
-        const c = await findCtrl(x => ['checkbox', 'switch', 'role-check', 'pressed', 'button'].includes(x.kind) && re.test(x.label) && !/투명도|opacity|focus|포커스|추적|헤드\s*표시.*?$/i.test(x.name));
+        const c = await findVis(re);
         if (!c) { visResults[key] = { found: false }; continue; }
         // ensure on: if checkbox and not checked, click once; if button pressed false, click once
-        const isToggle = ['checkbox', 'switch', 'role-check'].includes(c.kind);
+        const isToggle = visKinds.includes(c.kind);
         if (isToggle && c.checked === false) { await clickCtrl(c); await wait(250); }
         const before = await shot();
-        const cOff = await (async () => { const cc = await findCtrl(x => ['checkbox', 'switch', 'role-check', 'pressed', 'button'].includes(x.kind) && re.test(x.label) && !/투명도|opacity|focus|포커스|추적/i.test(x.name)); return cc; })();
+        const cOff = await findVis(re);
         const rOff = await clickCtrl(cOff || c); await wait(400);
         const after = await shot();
-        const ccOn = await findCtrl(x => ['checkbox', 'switch', 'role-check', 'pressed', 'button'].includes(x.kind) && re.test(x.label) && !/투명도|opacity|focus|포커스|추적/i.test(x.name));
+        const ccOn = await findVis(re);
         await clickCtrl(ccOn || cOff || c); await wait(350);
         const d = diffPng(before, after, region);
-        visResults[key] = { found: true, toggled: rOff.clicked, diff: d, control: c.name.slice(0, 60) };
+        visResults[key] = { found: true, toggled: rOff.clicked, diff: d, control: (c.own || c.name).slice(0, 70) };
+      }
+      if (savedOp) {
+        const opRestore = await findRange(/투명도|opacity|불투명도/i);
+        if (opRestore) { await setCtrlValue(opRestore, savedOp.value); await wait(300); }
       }
       report.interactions.visibility = visResults;
       const foundCount = Object.values(visResults).filter(v => v.found).length;

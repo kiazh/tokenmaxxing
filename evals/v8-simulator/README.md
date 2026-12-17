@@ -366,8 +366,60 @@ whole completion budget inside hidden reasoning. This llama.cpp build supports
 - Clean workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-20261216`, session
   `sesv8evalqwen4freshxhighbudget20261216`, `-ReasoningEffort xhigh
   -ReasoningBudget 2048 -OutputLimit 32768`, English SPEC, raw log
-  `results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-en/`. Launched
-  2026-12-16 ~22:07 local; outcome pending.
+  `results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-en/`.
+
+### Run 4 result (xhigh + 2,048-token reasoning budget, top-3 routing, SC117 LoRA)
+
+- Session ran 22:07-22:46 local (97 steps, 198k output tokens, no reasoning
+  runaway). At 22:44 it read its own PNG screenshot; OpenCode tried to send the
+  image to the text-only local server (`image input is not supported`), retried
+  11 times and then sat in `background_wait` on its vite dev server; the
+  evaluator killed it. Harness config now declares
+  `capabilities.input = ["text"]` (and `-ReasoningBudget` injects
+  `reasoning_budget_tokens`) so future sessions cannot hit that trap.
+- **Frozen gate: 51/55** (`runs/20261216-qwen4-iq1s-fresh-xhigh-budget-en/grade.json`),
+  build/typecheck/serve/tests(21/21)/all controls pass. Failures:
+  `hud_firing_cylinder` (app's `getFiringCylinder()` only returns an ID inside a
+  ±5° ignition window, so HUD shows `-` almost always — real bug),
+  `hud_stroke_states` (app uses `흡입` for intake; frozen regex only accepts
+  `흡기`/`intake`), and `hud_piston_position` / `hud_piston_velocity` (app
+  shows per-cylinder telemetry in m and m/s instead of one labelled mm field).
+- **Strict: 49/61 pass, 1 critical / 9 major / 2 minor fail, weighted 0.829,
+  FAIL (critical)**. After fixing strict-grader issues (single-button
+  start/stop toggle, record/staged-disassembly button confusion, slow-motion
+  select confusion, mixed Korean/English HUD labels, revolution-period aliasing
+  in motion tests, non-cumulative timing waits), remaining failures are real:
+  - visual: meanLum 29.4 vs ref 52.0 (57%), silver/metal fraction 0.0036 vs
+    0.2487 (1%), edge density 45% of ref, engine coverage 29.7% vs 52.8%,
+    dark pixels 57.9% vs 35.0% — the engine is a huge dark box with very little
+    bright metal;
+  - **Section View does nothing**: `renderer.localClippingEnabled` is never set,
+    so `clippingPlanes` are ignored (strict diff 0; frozen passed only because
+    the engine was moving during its diff);
+  - **cylinder-head visibility toggle hides the whole block** (`case 'heads'`
+    sets `block.group.visible`);
+  - camshaft/combustion visibility toggles have near-zero visual effect in the
+    default view; layout: panels 50% width, 4 controls clipped at 1080p, 17
+    controls below fold at 720p;
+  - firing-cylinder HUD indicator is `-` (critical), no firing-order sequence.
+- Passing strict checks: default autoplay, stop freeze, start resume, RPM
+  scaling 3.02×, slow-motion ratio 9.81×, manual crank 90→270 (diff 2.20) and
+  1° step, 8-angle HUD sampling, cam = crank/2 residual 0.00°, 8 per-cylinder
+  telemetry rows updating, exploded view + restore, opacity, focus, camera
+  presets, optional sound/record/screenshot/auto-rotate, zero runtime errors.
+- Snapshot: `runs/20261216-qwen4-iq1s-fresh-xhigh-budget-en/project/`.
+- Observation: reddit config also says "after some refinement"; this run is a
+  pure one-shot fresh generation (plus self-verification), not refinement.
+
+## Run 5 - fresh xhigh + budget, full top-8 routing (running)
+
+Server restarted with `-Frugal -TopR 0` (trained full-8 experts; no
+`expert_used_count=3` override, no norm-cal) + SC117 LoRA. Clean workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-top8-20261216`, session
+`sesv8evalqwen4freshxhighbudgettop820261216`, `-ReasoningEffort xhigh
+-ReasoningBudget 2048 -OutputLimit 32768`, English SPEC, raw log
+`results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-top8-en/`. Launched
+~23:02 local; outcome pending.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English

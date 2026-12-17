@@ -44,7 +44,7 @@ if (-not (Test-Path $configPath)) {
         "qwen4-35b-a3b": {
           "name": "Qwen4 35B A3B IQ1_S (local)",
           "modelID": "Qwen4-35B-A3B",
-          "capabilities": { "tools": true },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
           "limit": { "context": 250112, "output": $OutputLimit },
           "body": {
             "chat_template_kwargs": {
