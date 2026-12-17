@@ -630,9 +630,11 @@ averages or evidence of sustained deep-context quality.
     fields/stroke words, 56% panels, low-detail visuals. Run 14 (budget 1024)
     was aborted at 25 steps by a 10× `FourStrokeCycle.ts` write loop, so 1024
     and 4096 budgets are rejected (2048 is the working sweet spot). Run 15
-    (running): fourth English-SPEC sample with the best config (SC117 + MLF
-    0.5, top-3, xhigh + 2,048 budget). A 30-minute automation continues
-    autonomous work.
+    (fourth English-SPEC sample) completed cleanly with zero CJK but scored
+    **43/55 frozen, 36/69 strict (0.544)** — default stopped, firing sequence
+    stuck at 4, crank slider 0..100, missing stroke/piston HUD, no-op Section,
+    plain bright low-edge geometry. Run 16 (running): fifth English-SPEC sample
+    with the best config. A 30-minute automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

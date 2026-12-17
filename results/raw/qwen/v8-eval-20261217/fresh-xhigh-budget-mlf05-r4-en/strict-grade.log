@@ -1,0 +1,227 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r4-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 69,
+      "passed": 36,
+      "failed": 33
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 9,
+        "fail": 6
+      },
+      "major": {
+        "pass": 21,
+        "fail": 21
+      },
+      "minor": {
+        "pass": 6,
+        "fail": 6
+      }
+    },
+    "weightedScore": 0.544,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T13:51:38.523Z"
+  },
+  "failures": [
+    {
+      "id": "source_teaching_mode",
+      "severity": "minor",
+      "category": "source",
+      "detail": "teaching mode / single-cylinder mode not found"
+    },
+    {
+      "id": "default_autoplay_visible",
+      "severity": "critical",
+      "category": "default_behavior",
+      "detail": "page does not visibly animate on load: engine diff 0 (0.0%), crank null->null, RPM 800"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0441 vs ref 0.1216 (36%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: xray"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 51.6% of width at 1280x720 (reference ~37%); free centre 320..940px"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "19 interactive controls are below the fold at 1280x720 (1, 2, 3, 4, 5); scrollable panel may hide them"
+    },
+    {
+      "id": "start_resumes_motion",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "Start did not resume visible motion: diff 0.595, 0.90% px, crank null->null"
+    },
+    {
+      "id": "rpm_speed_scaling",
+      "severity": "major",
+      "category": "motion",
+      "detail": "RPM change did not scale crank speed as expected: 500->null deg/s, 1500->null deg/s (ratio nullx), HUD RPM 500/1500"
+    },
+    {
+      "id": "slowmo_speed_ratio",
+      "severity": "major",
+      "category": "motion",
+      "detail": "slow-motion ratio not working as expected at 100 RPM: 1x=null deg/s, 0.1x=null deg/s (ratio nullx); select 1x=true, 0.1x=true"
+    },
+    {
+      "id": "control_crank_range_0_720",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider range 0..100 (spec requires 0..720)"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider failed: HUD null/null after setting 90/270, engine diff 0"
+    },
+    {
+      "id": "step_one_degree_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "1-degree Step failed: null -> null (delta null), button=1δÅä ∞èñφà¥"
+    },
+    {
+      "id": "hud_manual_angle_applied",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "crank slider did not apply requested angles while stopped: 45->null, 135->null, 225->null, 315->null, 405->null, 495->null, 585->null, 675->null"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "observed firing sequence incomplete/duplicated: 4-4-4-4-4-4-4-4 ΓÇö current firing cylinder indicator does not follow the V8 firing order"
+    },
+    {
+      "id": "hud_cam_half_speed",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "insufficient crank/cam samples"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )"
+    },
+    {
+      "id": "hud_cylinder_diagram_8",
+      "severity": "major",
+      "category": "hud",
+      "detail": "expected 8 cylinder state tiles labelled 1-8; found 0 tiles, numbers []"
+    },
+    {
+      "id": "hud_diagram_updates",
+      "severity": "major",
+      "category": "hud",
+      "detail": "cylinder diagram did not update between crank 45┬░ and 315┬░"
+    },
+    {
+      "id": "hud_stroke_states_distinct",
+      "severity": "major",
+      "category": "hud",
+      "detail": "stroke words in DOM: intake=false, compression=false, power=true, exhaust=false"
+    },
+    {
+      "id": "hud_left_panel_updates",
+      "severity": "minor",
+      "category": "hud",
+      "detail": "left panel pixel diff between crank 45┬░ and 315┬░: 0.049 (0.05% px)"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "piston curve inconsistency: per-cylinder piston rows incomplete and no single piston field series available"
+    },
+    {
+      "id": "hud_cycle_all_strokes",
+      "severity": "major",
+      "category": "mechanics",
+      "detail": "stroke-cycle gaps: only stroke categories [] observed"
+    },
+    {
+      "id": "exploded_restores_cleanly",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View does not return cleanly: residual diff 44.006 vs effect 41.534"
+    },
+    {
+      "id": "xray_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "X-ray toggle not found"
+    },
+    {
+      "id": "section_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Section View produced little/no visible change (diff 0, 0.00% px)"
+    },
+    {
+      "id": "opacity_slider_changes_visual",
+      "severity": "minor",
+      "category": "visual_toggle",
+      "detail": "opacity slider had little visual effect (diffs 0/0; X-ray may be off/ignored)"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "missing visibility toggles: block, head, pistons, rods, crankshaft, camshaft, valves, combustion (found 0/8)"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "0/8 component toggles visibly change the engine even with block opacity lowered; weak/no effect: none"
+    },
+    {
+      "id": "default_view_exposes_internals",
+      "severity": "major",
+      "category": "visual",
+      "detail": "default view hides internals: only 0/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: "
+    },
+    {
+      "id": "cylinder_focus_works",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Cylinder Focus 3 produced little/no visible change (diff 0.009)"
+    },
+    {
+      "id": "optional_controls_present",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "screenshot=true, record=false, sound=false, autoRotate=true, teaching=false"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: crank, pistonPos, pistonVel, tiles8, allStrokes"
+    }
+  ]
+}

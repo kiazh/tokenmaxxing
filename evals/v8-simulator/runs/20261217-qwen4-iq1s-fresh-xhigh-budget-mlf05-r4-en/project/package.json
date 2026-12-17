@@ -1,0 +1,27 @@
+{
+  "name": "threejs-v8-engine-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three.js + TypeScript real-time 3D simulator of a 90-degree V8 four-stroke gasoline engine",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "screenshots": "node scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

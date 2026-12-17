@@ -799,16 +799,46 @@ per step; only 2 source files written, no app. Ungraded; 1024 budget rejected
 (2048 is the working sweet spot; both 1024 and 4096 degenerated into write
 loops).
 
-### Run 15 - English SPEC, SC117 + MLF v3.2 0.5, budget 2048, fourth sample (launched)
+### Run 15 result - English SPEC, SC117 + MLF v3.2 0.5, budget 2048, fourth sample
 
 Reverted to the working best config: English `SPEC.en.md`, SC117 full +
 MLF v3.2 0.5, top-3 hybrid, 250,112 ctx, xhigh + 2,048 budget + 32,768 output
 limit. Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r4-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05r420261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r4-en/`. Launched
-~07:50 local; watchdog + completion monitor (`watch-run15.py`) active. Goal:
-another variance sample / chance to beat Run 8's 52/55 frozen, 58/71 strict
-(0.867).
+07:48 local, completed cleanly (exit 0) at 08:48 local in 157 steps / 275.8k
+output tokens / 60.2 min; 18/18 own tests, build/typecheck pass, zero CJK
+characters in source/index/REPORT, no loop.
+- **Frozen gate: 43/55**. Failures: `visibility_toggle_state_changes`,
+  `xray_control/changes`, `hud_crank_angle`, `hud_firing_cylinder`,
+  `hud_stroke_states`, `hud_piston_position`, `hud_piston_velocity`,
+  `optional_sound_control`, `optional_recording_control`,
+  `optional_screenshot_control`, `source_kinematics_variables`.
+- **Strict v2: 36/69 pass, 6 critical / 21 major / 6 minor fail, weighted
+  0.544, FAIL (critical)** — below Run 8. Real defects: default stopped (load
+  diff 0, RPM 800, Start visible); firing sequence sampled
+  `4-4-4-4-4-4-4-4`; `crank slider range 0..100` vs 0..720 and no manual crank
+  render change; HUD stroke words missing (`흡입/압축/배기` false) and
+  piston fields not parsed (per-cylinder rows `#1 147.3 mm 3.30 m/s` without
+  labels/stroke); visibility toggles/X-ray not resolved; Section no visual
+  change; exploded restore residual 44.0 vs effect 41.5; cylinder focus weak;
+  panels 51.6% width and 19 controls below fold at 720p; edge density 0.0441
+  (plain bright block geometry) despite meanLum 93.1, silver 43.9%, coverage
+  71.2%, bright bbox 99.6% × 84.4%, WebGL 93k primitives / 467 draw calls.
+- **Fresh best stays Run 8: 52/55 frozen, 58/71 strict (0.867).** Four
+  English-SPEC MLF-0.5/budget-2048 samples: 0.867, 0.791, 0.701, 0.544
+  (median ~0.75), showing high variance and a ~0.87 best-one-shot ceiling so
+  far; refined model-authored build is 55/55, 71/71 (1.000).
+- Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r4-en/project/`.
+
+### Run 16 - fifth English-SPEC sample, best config (launched)
+
+Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
+top-3 hybrid, 250,112 ctx, xhigh + 2,048 budget + 32,768 output limit, English
+`SPEC.en.md`). Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r5-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05r520261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r5-en/`. Launched
+~08:54 local; watchdog + completion monitor (`watch-run16.py`) active.
 
 ## Reproduce
 

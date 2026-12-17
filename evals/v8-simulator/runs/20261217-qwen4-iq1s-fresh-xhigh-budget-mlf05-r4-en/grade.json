@@ -1,0 +1,2544 @@
+{
+  "started": "2026-12-17T13:48:44.358Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-r4-20261217",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r4-en",
+  "port": 4218,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "signal": null,
+    "ms": 869,
+    "stdout": "vite v8.4.4 building client environment for production...\ntransforming...\n✓ 26 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:   0.31 kB\ndist/assets/index-BJ-cX__4.css    3.87 kB │ gzip:   1.19 kB\ndist/assets/index-DRjwJ_ov.js   639.71 kB │ gzip: 160.45 kB\n\n✓ built in 136ms\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 build\nnpm notice run tsc --noEmit && vite build\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-r4-20261217\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "signal": null,
+    "ms": 204,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 0,
+    "signal": null,
+    "ms": 928,
+    "stdout": "\n RUN  v5.1.2 C:/v8-eval/run-qwen4-fresh-xhigh-budget-mlf05-r4-20261217\n\n\n Test Files  1 passed (1)\n      Tests  18 passed (18)\n   Start at  08:48:46\n   Duration  300ms (tests 71%, import 20%, transform 6%, worker 2%)\n\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
+    "error": null
+  },
+  "serve": {
+    "cmd": "npm run preview -- --host 127.0.0.1 --port 4218 --strictPort",
+    "up": true,
+    "log": "npm notice run threejs-v8-engine-simulator@1.0.0 preview\nnpm notice run vite preview --host 127.0.0.1 --port 4218 --strictPort\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4218\u001b[22m/\u001b[39m\n"
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "[.WebGL-0x23f4003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x23f4003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x23f4003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x23f4003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "screenshots": {
+    "01-initial": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 63.827,
+      "std": 60.358,
+      "darkFrac": 0,
+      "brightFrac": 0.5352,
+      "colors": 220,
+      "textLength": 639,
+      "textSample": "90° V8 4기통 가솔린 엔진 시뮬레이터\n\n크랭프 각도 기반 실시간 kinematics 시뮬레이션\n\nRPM\n800\n크랭프 각도\n0°\n캠샤프트 각도\n0°\n현재 firing 실린더\n#1\nFiring order\n1→8→4→3→6→5→7→2\n#1\n202.0 mm\n0.00 m/s\n#2\n154.4 mm\n-3.52 m/s\n#3\n154.4 mm\n-3.52 m/s\n#4\n118.0 mm\n-0.00 m/s\n#5\n154.4 mm\n3.52 m/s\n#6\n202.0 mm\n0.00 m/s\n#7\n118.0 mm\n-0.00 m/s\n#8\n154.4 mm\n3.52 m/s\nFPS\n11\n실린더 상태\n1\n2\n3\n4\n5\n6\n7\n8\n엔진 작동\n시작\n정지\nRPM (0–8,000)));\n800\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n0°\n1도 스텝\n회전 방향\n정방향 (CW)\n모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%\n고급 기능\n분해 보기 (Exploded View)실린더 포커스\n1\n2\n3\n4\n5\n6\n7\n8\nX-선 모드단면 보기 (Section View)\n카메라 뷰\n전체 엔진정면측면상단크랭크샤프트실린더 추적\n확장 기능\n고해상도 PNG엔진 상태 녹음360° 자동 회전"
+    },
+    "02-paused": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 63.881,
+      "std": 60.356,
+      "darkFrac": 0,
+      "brightFrac": 0.5357,
+      "colors": 222
+    },
+    "04-rpm-max": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 63.813,
+      "std": 60.228,
+      "darkFrac": 0,
+      "brightFrac": 0.536,
+      "colors": 217
+    },
+    "04-crank-angle": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 63.721,
+      "std": 60.137,
+      "darkFrac": 0,
+      "brightFrac": 0.5354,
+      "colors": 216
+    },
+    "05-exploded": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 47.33,
+      "std": 40.661,
+      "darkFrac": 0,
+      "brightFrac": 0.4966,
+      "colors": 291
+    },
+    "05-section": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 45.278,
+      "std": 37.876,
+      "darkFrac": 0,
+      "brightFrac": 0.4821,
+      "colors": 245
+    },
+    "05-cylinder-focus": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 78.013,
+      "std": 59.53,
+      "darkFrac": 0,
+      "brightFrac": 0.8159,
+      "colors": 356
+    },
+    "06-final": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 58.465,
+      "std": 35.411,
+      "darkFrac": 0,
+      "brightFrac": 0.792,
+      "colors": 278
+    }
+  },
+  "interactions": {
+    "animation": {
+      "canvasDiff": {
+        "meanAbs": 0.007,
+        "changedFrac": 0
+      },
+      "textChanged": true,
+      "hasCanvas": true
+    },
+    "clickStart": {
+      "found": true,
+      "clicked": true,
+      "label": "시작",
+      "idx": 0,
+      "canvasDiff": {
+        "meanAbs": 1.563,
+        "changedFrac": 0.0206
+      }
+    },
+    "pause": {
+      "found": true,
+      "clicked": true,
+      "label": "정지",
+      "idx": 1,
+      "pausedStableDiffMeanAbs": 0.139,
+      "pausedTextChanged": true
+    },
+    "rpm": {
+      "ok": true,
+      "index": 2,
+      "kind": "range",
+      "label": "RPM (0–8,000))); 800",
+      "min": "0",
+      "max": "8000",
+      "before": "800",
+      "target": 8000,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "8000",
+        "idx": 2,
+        "label": "RPM (0–8,000))); 800"
+      },
+      "valueApplied": true,
+      "canvasDiff": {
+        "meanAbs": 0.172,
+        "changedFrac": 0.0016
+      },
+      "after": {
+        "hasTarget": true,
+        "has8000": true,
+        "has800": false,
+        "valueAfter": "8000",
+        "textSample": "90° V8 4기통 가솔린 엔진 시뮬레이터\n\n크랭프 각도 기반 실시간 kinematics 시뮬레이션\n\nRPM\n8000\n크랭프 각도\n260°\n캠샤프트 각도\n130°\n현재 firing 실린더\n#4\nFiring order\n1→8→4→3→6→5→7→2\n#1\n147.3 mm\n33.02 m/s\n#2\n201.2 mm\n7.69 m/s\n#3\n201.2 mm\n7.69 m/s\n#4\n161.9 mm\n-36.29 m/s\n#5\n118.5 mm\n-4.53 m/s\n#6\n147.3 mm\n33.02 m/s\n#7\n161.9 mm\n-36.29 m/s\n#8\n118.5 mm\n-4.53 m/s\nFPS\n22\n실린더 상태\n1\n2\n3\n4\n5\n6\n7\n8\n엔진 작동\n시작\n정지\nRPM (0–8,000)));\n8000\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n0°\n1도 스텝\n회전 방향\n정방향 (CW)\n모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%\n고급 기능\n분해 보기 (Exploded View)실린더 포커스\n1\n2\n3\n4\n5\n6\n7\n8\nX-선 모드단면 보기 (Section View)\n카메라 뷰\n전체 엔진정면측면상단크랭크샤프트실린더 추적\n확장 기능\n고해상도 PNG엔진 상태 녹음360° 자동 회전"
+      }
+    },
+    "crankAngle": {
+      "ok": true,
+      "index": 7,
+      "kind": "range",
+      "label": "크랭프 각도 (0–720°) 0°",
+      "min": "0",
+      "max": "720",
+      "before": "0",
+      "target": 360,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "360",
+        "idx": 7,
+        "label": "크랭프 각도 (0–720°) 0°"
+      },
+      "valueApplied": true,
+      "textHas360": true,
+      "canvasDiff": {
+        "meanAbs": 1.518,
+        "changedFrac": 0.0207
+      },
+      "textSample": "90° V8 4기통 가솔린 엔진 시뮬레이터\n\n크랭프 각도 기반 실시간 kinematics 시뮬레이션\n\nRPM\n8000\n크랭프 각도\n0°\n캠샤프트 각도\n0°\n현재 firing 실린더\n#1\nFiring order\n1→8→4→3→6→5→7→2\n#1\n202.0 mm\n0.00 m/s\n#2\n154.4 mm\n-35.19 m/s\n#3\n154.4 mm\n-35.19 m/s\n#4\n118.0 mm\n-0.00 m/s\n#5\n154.4 mm\n35.19 m/s\n#6\n202.0 mm\n0.00 m/s\n#7\n118.0 mm\n-0.00 m/s\n#8\n154.4 mm\n35.19 m/s\nFPS\n28\n실린더 상태\n1\n2\n3\n4\n5\n6\n7\n8\n엔진 작동\n시작\n정지\nRPM (0–8,000)));\n8000\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n360°\n1도 스텝\n회전 방향\n정방향 (CW)\n모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%\n고급 기능\n분해 보기 (Exploded View)실린더 포커스\n1\n2\n3\n4\n5\n6\n7\n8\nX-선 모드단면 보기 (Section View)\n카메라 뷰\n전체 엔진정면측면상단크랭크샤프트실린더 추적\n확장 기능\n고해상도 PNG엔진 상태 녹음360° 자동 회전"
+    },
+    "resume": {
+      "found": true,
+      "clicked": true,
+      "label": "시작",
+      "idx": 0,
+      "canvasDiff": {
+        "meanAbs": 0.631,
+        "changedFrac": 0.0091
+      }
+    },
+    "resumedAnimation": {
+      "canvasDiff": {
+        "meanAbs": 0.883,
+        "changedFrac": 0.0118
+      }
+    },
+    "slowMotion": {
+      "has01": true,
+      "has025": true,
+      "has05": true,
+      "has1x": true,
+      "all": true,
+      "test": {
+        "tested": true,
+        "kind": "button",
+        "label": "0.25x",
+        "click": {
+          "clicked": true,
+          "label": "0.25x",
+          "idx": 4
+        }
+      },
+      "textSample": "90° V8 4기통 가솔린 엔진 시뮬레이터\n\n크랭프 각도 기반 실시간 kinematics 시뮬레이션\n\nRPM\n8000\n크랭프 각도\n160°\n캠샤프트 각도\n80°\n현재 firing 실린더\n#8\nFiring order\n1→8→4→3→6→5→7→2\n#1\n119.9 mm\n-9.05 m/s\n#2\n140.7 mm\n30.00 m/s\n#3\n140.7 mm\n30.00 m/s\n#4\n198.8 mm\n15.01 m/s\n#5\n169.4 mm\n-36.13 m/s\n#6\n119.9 mm\n-9.05 m/s\n#7\n198.8 mm\n15.01 m/s\n#8\n169.4 mm\n-36.13 m/s\nFPS\n24\n실린더 상태\n1\n2\n3\n4\n5\n6\n7\n8\n엔진 작동\n시작\n정지\nRPM (0–8,000)));\n8000\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n360°\n1도 스텝\n회전 방향\n정방향 (CW)\n모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%\n고급 기능\n분해 보기 (Exploded View)실린더 포커스\n1\n2\n3\n4\n5\n6\n7\n8\nX-선 모드단면 보기 (Section View)\n카메라 뷰\n전체 엔"
+    },
+    "pauseBeforeVisuals": {
+      "clicked": true,
+      "label": "정지",
+      "idx": 1
+    },
+    "exploded": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "분해 보기 (Exploded View) | 고급 기능",
+        "idx": 18
+      },
+      "kind": "button",
+      "label": "분해 보기 (Exploded View) | 고급 기능",
+      "canvasDiff": {
+        "meanAbs": 18.305,
+        "changedFrac": 0.1771
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "조립 보기 | 고급 기능",
+        "idx": 18
+      }
+    },
+    "xray": {
+      "found": false
+    },
+    "section": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "단면 보기 (Section View)",
+        "idx": 28
+      },
+      "kind": "button",
+      "label": "단면 보기 (Section View)",
+      "canvasDiff": {
+        "meanAbs": 0.634,
+        "changedFrac": 0.0125
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "단면 해제",
+        "idx": 28
+      }
+    },
+    "checkboxes": {
+      "count": 1,
+      "candidates": [
+        {
+          "idx": 33,
+          "kind": "button",
+          "label": "크랭크샤프트"
+        }
+      ],
+      "clicks": [
+        {
+          "i": 33,
+          "kind": "button",
+          "label": "크랭크샤프트",
+          "click": {
+            "clicked": true,
+            "label": "크랭크샤프트",
+            "idx": 33
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 13.709,
+            "changedFrac": 0.3517
+          }
+        }
+      ]
+    },
+    "cylinderFocus": {
+      "found": true,
+      "available": {
+        "modeButton": "실린더 추적",
+        "select": null,
+        "cylinderButtons": []
+      },
+      "actions": [
+        {
+          "kind": "button",
+          "label": "실린더 추적",
+          "click": {
+            "clicked": true,
+            "label": "실린더 추적",
+            "idx": 34
+          }
+        }
+      ],
+      "canvasDiff": {
+        "meanAbs": 44.602,
+        "changedFrac": 0.7882
+      },
+      "textChanged": true
+    },
+    "cameraPresets": {
+      "foundCount": 5,
+      "presets": [
+        "전체 엔진 | 카메라 뷰",
+        "정면",
+        "측면",
+        "상단",
+        "실린더 추적"
+      ],
+      "tested": [
+        {
+          "label": "전체 엔진 | 카메라 뷰",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "전체 엔진 | 카메라 뷰",
+            "idx": 29
+          },
+          "canvasDiff": {
+            "meanAbs": 42.496,
+            "changedFrac": 0.7218
+          }
+        },
+        {
+          "label": "정면",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "정면",
+            "idx": 30
+          },
+          "canvasDiff": {
+            "meanAbs": 10.589,
+            "changedFrac": 0.421
+          }
+        },
+        {
+          "label": "측면",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "측면",
+            "idx": 31
+          },
+          "canvasDiff": {
+            "meanAbs": 5.929,
+            "changedFrac": 0.3036
+          }
+        },
+        {
+          "label": "상단",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "상단",
+            "idx": 32
+          },
+          "canvasDiff": {
+            "meanAbs": 30.138,
+            "changedFrac": 0.7419
+          }
+        }
+      ]
+    },
+    "optionalFeatures": {
+      "sound": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "recording": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "screenshot": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "autoRotate": {
+        "controls": [
+          {
+            "idx": 37,
+            "kind": "button",
+            "visible": true,
+            "label": "360° 자동 회전"
+          }
+        ],
+        "bodyMention": true,
+        "found": true,
+        "test": {
+          "tested": true,
+          "click": {
+            "clicked": true,
+            "label": "360° 자동 회전",
+            "idx": 37
+          },
+          "canvasDiff": {
+            "meanAbs": 0.386,
+            "changedFrac": 0.0111
+          },
+          "restored": {
+            "clicked": true,
+            "label": "자동 회전 정지",
+            "idx": 37
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "build_ok": true,
+    "typecheck_ok": true,
+    "project_tests_pass": true,
+    "serve_ok": true,
+    "no_runtime_errors": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "canvas_present": true,
+    "canvas_nonblank": true,
+    "canvas_webgl": true,
+    "canvas_size_ok": true,
+    "screenshots_valid": true,
+    "korean_ui": true,
+    "animation_changes": true,
+    "rpm_control": true,
+    "crank_control": true,
+    "slow_motion_controls": true,
+    "slow_motion_complete": true,
+    "visibility_toggles_found": true,
+    "visibility_toggle_changes": true,
+    "visibility_toggle_state_changes": false,
+    "exploded_control": true,
+    "exploded_changes": true,
+    "xray_control": false,
+    "xray_changes": false,
+    "section_control": true,
+    "section_changes": true,
+    "cylinder_focus_control": true,
+    "cylinder_focus_changes": true,
+    "camera_presets_discovered": true,
+    "camera_presets_work": true,
+    "hud_rpm": true,
+    "hud_crank_angle": false,
+    "hud_camshaft_angle": true,
+    "hud_firing_cylinder": false,
+    "hud_firing_order": true,
+    "hud_stroke_states": false,
+    "hud_piston_position": false,
+    "hud_piston_velocity": false,
+    "hud_fps": true,
+    "cylinder_diagram_8": true,
+    "hud_live_update": true,
+    "optional_sound_control": false,
+    "optional_recording_control": false,
+    "optional_screenshot_control": false,
+    "optional_auto_rotate_control": true,
+    "optional_auto_rotate_changes": true,
+    "source_architecture": true,
+    "source_kinematics": true,
+    "source_cam_half_speed": true,
+    "source_stroke_cycle": true,
+    "source_valve_system": true,
+    "source_section_clipping": true,
+    "source_kinematics_variables": false,
+    "firing_order_evidence": true,
+    "source_optional_features": {
+      "audio": true,
+      "screenshot": true,
+      "recorder": true,
+      "auto_rotate": true
+    }
+  },
+  "source": {
+    "src_file_count": 20,
+    "total_source_files": 27,
+    "ts_lines": 3635,
+    "has_src": true,
+    "files_sample": [
+      "src/components/Camshaft.ts",
+      "src/components/ConnectingRod.ts",
+      "src/components/Crankshaft.ts",
+      "src/components/EngineBlock.ts",
+      "src/components/Piston.ts",
+      "src/components/ValveAssembly.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/EngineSound.ts",
+      "src/core/EngineSpec.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/core/Materials.ts",
+      "src/core/Messages.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/style.css",
+      "src/ui/EngineHUD.ts"
+    ],
+    "engine_kinematics_file": true,
+    "four_stroke_file": true,
+    "firing_order_pattern": "1-8-4-3-6-5-7-2",
+    "sqrt_slider_crank": true,
+    "slider_crank_sqrt_rod": true,
+    "slider_crank_sqrt_any": true,
+    "cycle_720": true,
+    "spec_variables_found": [
+      "crankAngle",
+      "cycleAngle"
+    ],
+    "orbit_controls": true,
+    "pbr_material": true,
+    "particles": true,
+    "raf": true,
+    "resize_observer": true,
+    "exploded": true,
+    "xray": true,
+    "section_view": true,
+    "section_clipping": true,
+    "cylinder_focus": true,
+    "valve_evidence": true,
+    "strokes_evidence": true,
+    "strokes_korean": false,
+    "stroke_word_count": 9,
+    "audio": true,
+    "screenshot": true,
+    "recorder": true,
+    "auto_rotate": true,
+    "korean_ui": true,
+    "cam_half_speed": true,
+    "cam_half_speed_pattern": "Camshafts rotate at exactly 1/2",
+    "webgl_custom_shader": false,
+    "shadows_ao": true,
+    "test_files": [
+      "tests/EngineKinematics.test.ts"
+    ],
+    "hud_terms": {
+      "rpm": true,
+      "crank": true,
+      "camshaft": true,
+      "firingOrder": true,
+      "strokes": true,
+      "piston": true,
+      "fps": true
+    }
+  },
+  "hud": {
+    "initial": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 800 크랭프 각도 0° 캠샤프트 각도 0° 현재 firing 실린더 #1 Firing order 1→8→4→3→6→5→7→2 #1 202.0 mm 0.00 m/s #2 154.4 mm -3.52 m/s #3 154.4 mm -3.52 m/s #4 118.0 mm -0.00 m/s #5 154.4 mm 3.52 m/s #6 202.0 mm 0.00 m/s #7 118.0 mm -0.00 m/s #8 154.4 mm 3.52 m/s FPS 15 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View) 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "800"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "0",
+          "720",
+          "1",
+          "360"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "0",
+          "720",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "15"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "running": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 800 크랭프 각도 0° 캠샤프트 각도 0° 현재 firing 실린더 #1 Firing order 1→8→4→3→6→5→7→2 #1 202.0 mm 0.00 m/s #2 154.4 mm -3.52 m/s #3 154.4 mm -3.52 m/s #4 118.0 mm -0.00 m/s #5 154.4 mm 3.52 m/s #6 202.0 mm 0.00 m/s #7 118.0 mm -0.00 m/s #8 154.4 mm 3.52 m/s FPS 28 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View) 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "800"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "0",
+          "720",
+          "1",
+          "360"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "0",
+          "720",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "28"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "paused": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 800 크랭프 각도 260° 캠샤프트 각도 130° 현재 firing 실린더 #4 Firing order 1→8→4→3→6→5→7→2 #1 147.3 mm 3.30 m/s #2 201.2 mm 0.77 m/s #3 201.2 mm 0.77 m/s #4 161.9 mm -3.63 m/s #5 118.5 mm -0.45 m/s #6 147.3 mm 3.30 m/s #7 161.9 mm -3.63 m/s #8 118.5 mm -0.45 m/s FPS 22 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View) 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "800"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "260",
+          "130",
+          "720",
+          "0",
+          "1",
+          "360"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "260",
+          "130",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "130"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "afterRpm": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 800 크랭프 각도 260° 캠샤프트 각도 130° 현재 firing 실린더 #4 Firing order 1→8→4→3→6→5→7→2 #1 147.3 mm 3.30 m/s #2 201.2 mm 0.77 m/s #3 201.2 mm 0.77 m/s #4 161.9 mm -3.63 m/s #5 118.5 mm -0.45 m/s #6 147.3 mm 3.30 m/s #7 161.9 mm -3.63 m/s #8 118.5 mm -0.45 m/s FPS 22 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View) 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "800"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "260",
+          "130",
+          "720",
+          "0",
+          "1",
+          "360"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "260",
+          "130",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "130"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "afterCrank": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 8000 크랭프 각도 0° 캠샤프트 각도 0° 현재 firing 실린더 #1 Firing order 1→8→4→3→6→5→7→2 #1 202.0 mm 0.00 m/s #2 154.4 mm -35.19 m/s #3 154.4 mm -35.19 m/s #4 118.0 mm -0.00 m/s #5 154.4 mm 35.19 m/s #6 202.0 mm 0.00 m/s #7 118.0 mm -0.00 m/s #8 154.4 mm 35.19 m/s FPS 31 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 8000 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 360° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View) 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8000"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "0",
+          "720",
+          "360",
+          "1"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "0",
+          "720",
+          "360",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "31"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "final": {
+      "sample": "90° V8 4기통 가솔린 엔진 시뮬레이터 크랭프 각도 기반 실시간 kinematics 시뮬레이션 RPM 8000 크랭프 각도 320° 캠샤프트 각도 160° 현재 firing 실린더 #3 Firing order 1→8→4→3→6→5→7→2 #1 189.9 mm 27.23 m/s #2 183.7 mm -31.60 m/s #3 183.7 mm -31.60 m/s #4 125.5 mm -18.00 m/s #5 129.7 mm 22.31 m/s #6 189.9 mm 27.23 m/s #7 125.5 mm -18.00 m/s #8 129.7 mm 22.31 m/s FPS 17 실린더 상태 1 2 3 4 5 6 7 8 엔진 작동 시작 정지 RPM (0–8,000))); 8000 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 360° 1도 스텝 회전 방향 정방향 (CW) 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100% 고급 기능 분해 보기실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8000"
+        ]
+      },
+      "crankAngle": {
+        "label": false,
+        "values": [
+          "90",
+          "320",
+          "160",
+          "720",
+          "360",
+          "1"
+        ],
+        "directValues": [],
+        "degreeValues": [
+          "90",
+          "320",
+          "160",
+          "720",
+          "360",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": [
+          "160"
+        ]
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "17"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 17,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": true,
+            "parentText": "실린더 상태 1 2 3 4 5 6 7 8"
+          },
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    }
+  },
+  "ui": {
+    "canvasCount": 1,
+    "canvasBox": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "glInfo": {
+      "width": 1920,
+      "height": 1080,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "hasContext": true,
+      "contextType": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "canvasInfo": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 63.826,
+      "std": 60.358,
+      "darkFrac": 0,
+      "brightFrac": 0.5352,
+      "colors": 221
+    }
+  },
+  "package": {
+    "name": "threejs-v8-engine-simulator",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc --noEmit && vite build",
+      "preview": "vite preview",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "typecheck": "tsc --noEmit",
+      "screenshots": "node scripts/capture.mjs"
+    },
+    "dependencies": {
+      "three": "^0.187.0"
+    },
+    "devDependencies": {
+      "@types/node": "^24.19.5",
+      "@types/three": "^0.187.0",
+      "playwright": "^1.66.0",
+      "typescript": "^7.0.2",
+      "vite": "^8.4.4",
+      "vitest": "^5.1.2"
+    }
+  },
+  "install": {
+    "skipped": true,
+    "reason": "node_modules exists"
+  },
+  "goto": {
+    "url": "http://127.0.0.1:4218/"
+  },
+  "dom": {
+    "title": "Three.js V8 엔진 3D 시뮬레이터",
+    "bodyTextLength": 639,
+    "bodyTextSample": "90° V8 4기통 가솔린 엔진 시뮬레이터\n\n크랭프 각도 기반 실시간 kinematics 시뮬레이션\n\nRPM\n800\n크랭프 각도\n0°\n캠샤프트 각도\n0°\n현재 firing 실린더\n#1\nFiring order\n1→8→4→3→6→5→7→2\n#1\n202.0 mm\n0.00 m/s\n#2\n154.4 mm\n-3.52 m/s\n#3\n154.4 mm\n-3.52 m/s\n#4\n118.0 mm\n-0.00 m/s\n#5\n154.4 mm\n3.52 m/s\n#6\n202.0 mm\n0.00 m/s\n#7\n118.0 mm\n-0.00 m/s\n#8\n154.4 mm\n3.52 m/s\nFPS\n15\n실린더 상태\n1\n2\n3\n4\n5\n6\n7\n8\n엔진 작동\n시작\n정지\nRPM (0–8,000)));\n800\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n0°\n1도 스텝\n회전 방향\n정방향 (CW)\n모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%\n고급 기능\n분해 보기 (Exploded View)실린더 포커스\n1\n2\n3\n4\n5\n6\n7\n8\nX-선 모드단면 보기 (Section View)\n카메라 뷰\n전체 엔진정면측면상단크랭크샤프트실린더 추적\n확장 기능\n고해상도 PNG엔진 상태 녹음360° 자동 회전",
+    "koreanChars": 184,
+    "canvases": 1,
+    "elementCount": 168,
+    "buttons": [
+      {
+        "kind": "button",
+        "text": "시작",
+        "visible": true,
+        "idx": 0
+      },
+      {
+        "kind": "button",
+        "text": "정지",
+        "visible": true,
+        "idx": 1
+      },
+      {
+        "kind": "button",
+        "text": "0.1x",
+        "visible": true,
+        "idx": 3
+      },
+      {
+        "kind": "button",
+        "text": "0.25x",
+        "visible": true,
+        "idx": 4
+      },
+      {
+        "kind": "button",
+        "text": "0.5x",
+        "visible": true,
+        "idx": 5
+      },
+      {
+        "kind": "button",
+        "text": "1x",
+        "visible": true,
+        "idx": 6
+      },
+      {
+        "kind": "button",
+        "text": "1도 스텝",
+        "visible": true,
+        "idx": 8
+      },
+      {
+        "kind": "button",
+        "text": "분해 보기 (Exploded View) | 고급 기능",
+        "visible": true,
+        "idx": 18
+      },
+      {
+        "kind": "button",
+        "text": "1",
+        "visible": true,
+        "idx": 19
+      },
+      {
+        "kind": "button",
+        "text": "2",
+        "visible": true,
+        "idx": 20
+      },
+      {
+        "kind": "button",
+        "text": "3",
+        "visible": true,
+        "idx": 21
+      },
+      {
+        "kind": "button",
+        "text": "4",
+        "visible": true,
+        "idx": 22
+      },
+      {
+        "kind": "button",
+        "text": "5",
+        "visible": true,
+        "idx": 23
+      },
+      {
+        "kind": "button",
+        "text": "6",
+        "visible": true,
+        "idx": 24
+      },
+      {
+        "kind": "button",
+        "text": "7",
+        "visible": true,
+        "idx": 25
+      },
+      {
+        "kind": "button",
+        "text": "8",
+        "visible": true,
+        "idx": 26
+      },
+      {
+        "kind": "button",
+        "text": "X-선 모드 | 1 2 3 4 5 6 7 8",
+        "visible": true,
+        "idx": 27
+      },
+      {
+        "kind": "button",
+        "text": "단면 보기 (Section View)",
+        "visible": true,
+        "idx": 28
+      },
+      {
+        "kind": "button",
+        "text": "전체 엔진 | 카메라 뷰",
+        "visible": true,
+        "idx": 29
+      },
+      {
+        "kind": "button",
+        "text": "정면",
+        "visible": true,
+        "idx": 30
+      },
+      {
+        "kind": "button",
+        "text": "측면",
+        "visible": true,
+        "idx": 31
+      },
+      {
+        "kind": "button",
+        "text": "상단",
+        "visible": true,
+        "idx": 32
+      },
+      {
+        "kind": "button",
+        "text": "크랭크샤프트",
+        "visible": true,
+        "idx": 33
+      },
+      {
+        "kind": "button",
+        "text": "실린더 추적",
+        "visible": true,
+        "idx": 34
+      },
+      {
+        "kind": "button",
+        "text": "고해상도 PNG | 확장 기능",
+        "visible": true,
+        "idx": 35
+      },
+      {
+        "kind": "button",
+        "text": "엔진 상태 녹음",
+        "visible": true,
+        "idx": 36
+      },
+      {
+        "kind": "button",
+        "text": "360° 자동 회전",
+        "visible": true,
+        "idx": 37
+      }
+    ],
+    "ranges": [
+      {
+        "kind": "range",
+        "text": "RPM (0–8,000))); 800",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "value": "800",
+        "visible": true,
+        "idx": 2
+      },
+      {
+        "kind": "range",
+        "text": "크랭프 각도 (0–720°) 0°",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "value": "0",
+        "visible": true,
+        "idx": 7
+      },
+      {
+        "kind": "range",
+        "text": "블록 투명도 100%",
+        "min": "0",
+        "max": "100",
+        "step": null,
+        "value": "100",
+        "visible": true,
+        "idx": 17
+      }
+    ],
+    "checkboxes": [
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 9
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 10
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 11
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 12
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 13
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 14
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 15
+      },
+      {
+        "kind": "checkbox",
+        "text": "",
+        "checked": true,
+        "visible": true,
+        "idx": 16
+      }
+    ],
+    "selects": [],
+    "numbers": [],
+    "allControls": [
+      {
+        "idx": 0,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "시작",
+        "text": "시작",
+        "label": "시작 || 시작 정지",
+        "row": "시작 정지",
+        "context": "시작 정지",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 69,
+        "w": 56,
+        "h": 35,
+        "cls": "btn btn-start"
+      },
+      {
+        "idx": 1,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "정지",
+        "text": "정지",
+        "label": "정지 || 시작 정지",
+        "row": "시작 정지",
+        "context": "시작 정지",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1831,
+        "y": 69,
+        "w": 56,
+        "h": 35,
+        "cls": "btn btn-stop active"
+      },
+      {
+        "idx": 2,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "RPM (0–8,000))); 800",
+        "text": "RPM (0–8,000))); 800",
+        "label": "RPM (0–8,000))); 800 || 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "row": "엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "context": "엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "value": "800",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 138,
+        "w": 266,
+        "h": 16,
+        "cls": "slider"
+      },
+      {
+        "idx": 3,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.1x",
+        "text": "0.1x",
+        "label": "0.1x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 179,
+        "w": 45,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 4,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.25x",
+        "text": "0.25x",
+        "label": "0.25x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1696,
+        "y": 179,
+        "w": 51,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 5,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.5x",
+        "text": "0.5x",
+        "label": "0.5x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1777,
+        "y": 179,
+        "w": 45,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 6,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1x",
+        "text": "1x",
+        "label": "1x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1852,
+        "y": 179,
+        "w": 35,
+        "h": 28,
+        "cls": "btn btn-small active"
+      },
+      {
+        "idx": 7,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "크랭프 각도 (0–720°) 0°",
+        "text": "크랭프 각도 (0–720°) 0°",
+        "label": "크랭프 각도 (0–720°) 0° || 엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "row": "엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "context": "엔진 작동 시작 정지 RPM (0–8,000))); 800 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭프 각도 (0–720°) 0° 1도 스텝 회전 방향 정방향 (CW)",
+        "value": "0",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 241,
+        "w": 266,
+        "h": 16,
+        "cls": "slider"
+      },
+      {
+        "idx": 8,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1도 스텝",
+        "text": "1도 스텝",
+        "label": "1도 스텝 || 1도 스텝",
+        "row": "1도 스텝",
+        "context": "1도 스텝",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 261,
+        "w": 68,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 9,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "엔진 블록",
+        "row": "엔진 블록",
+        "context": "엔진 블록",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 370,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 10,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "실린더 헤드",
+        "row": "실린더 헤드",
+        "context": "실린더 헤드",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 395,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 11,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "피스톤",
+        "row": "피스톤",
+        "context": "피스톤",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 420,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 12,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "연결 로드",
+        "row": "연결 로드",
+        "context": "연결 로드",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 445,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 13,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "크랭크샤프트",
+        "row": "크랭크샤프트",
+        "context": "크랭크샤프트",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 470,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 14,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "캠샤프트",
+        "row": "캠샤프트",
+        "context": "캠샤프트",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 495,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 15,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "밸브",
+        "row": "밸브",
+        "context": "밸브",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 520,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 16,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "연소 이펙트",
+        "row": "연소 이펙트",
+        "context": "연소 이펙트",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 545,
+        "w": 13,
+        "h": 13,
+        "cls": "checkbox"
+      },
+      {
+        "idx": 17,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "블록 투명도 100%",
+        "text": "블록 투명도 100%",
+        "label": "블록 투명도 100% || 모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100%",
+        "row": "모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100%",
+        "context": "모델 표시 옵션 엔진 블록 실린더 헤드 피스톤 연결 로드 크랭크샤프트 캠샤프트 밸브 연소 이펙트 블록 투명도 100%",
+        "value": "100",
+        "min": "0",
+        "max": "100",
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 594,
+        "w": 266,
+        "h": 16,
+        "cls": "slider"
+      },
+      {
+        "idx": 18,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "분해 보기 (Exploded View) | 고급 기능",
+        "text": "분해 보기 (Exploded View) | 고급 기능",
+        "label": "분해 보기 (Exploded View) | 고급 기능 || 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "row": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "context": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 666,
+        "w": 184,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 19,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1",
+        "text": "1",
+        "label": "1 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 20,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "2",
+        "text": "2",
+        "label": "2 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1661,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 21,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "3",
+        "text": "3",
+        "label": "3 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1700,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 22,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "4",
+        "text": "4",
+        "label": "4 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1740,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 23,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "5",
+        "text": "5",
+        "label": "5 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1779,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 24,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "6",
+        "text": "6",
+        "label": "6 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1819,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 25,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "7",
+        "text": "7",
+        "label": "7 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1858,
+        "y": 701,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 26,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "8",
+        "text": "8",
+        "label": "8 || 1 2 3 4 5 6 7 8",
+        "row": "1 2 3 4 5 6 7 8",
+        "context": "1 2 3 4 5 6 7 8",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 735,
+        "w": 29,
+        "h": 28,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 27,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "X-선 모드 | 1 2 3 4 5 6 7 8",
+        "text": "X-선 모드 | 1 2 3 4 5 6 7 8",
+        "label": "X-선 모드 | 1 2 3 4 5 6 7 8 || 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "row": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "context": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 771,
+        "w": 86,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 28,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "단면 보기 (Section View)",
+        "text": "단면 보기 (Section View)",
+        "label": "단면 보기 (Section View) || 고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "row": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "context": "고급 기능 분해 보기 (Exploded View)실린더 포커스 1 2 3 4 5 6 7 8 X-선 모드단면 보기 (Section View)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1707,
+        "y": 771,
+        "w": 173,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 29,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "전체 엔진 | 카메라 뷰",
+        "text": "전체 엔진 | 카메라 뷰",
+        "label": "전체 엔진 | 카메라 뷰 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 858,
+        "w": 73,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 30,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "정면",
+        "text": "정면",
+        "label": "정면 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1694,
+        "y": 858,
+        "w": 46,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 31,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "측면",
+        "text": "측면",
+        "label": "측면 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1740,
+        "y": 858,
+        "w": 46,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 32,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "상단",
+        "text": "상단",
+        "label": "상단 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1786,
+        "y": 858,
+        "w": 46,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 33,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "크랭크샤프트",
+        "text": "크랭크샤프트",
+        "label": "크랭크샤프트 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 888,
+        "w": 94,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 34,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "실린더 추적",
+        "text": "실린더 추적",
+        "label": "실린더 추적 || 카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "row": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "context": "카메라 뷰 전체 엔진정면측면상단크랭크샤프트실린더 추적",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1715,
+        "y": 888,
+        "w": 85,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 35,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "고해상도 PNG | 확장 기능",
+        "text": "고해상도 PNG | 확장 기능",
+        "label": "고해상도 PNG | 확장 기능 || 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "row": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "context": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 970,
+        "w": 99,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 36,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "엔진 상태 녹음",
+        "text": "엔진 상태 녹음",
+        "label": "엔진 상태 녹음 || 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "row": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "context": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1720,
+        "y": 970,
+        "w": 101,
+        "h": 30,
+        "cls": "btn btn-small"
+      },
+      {
+        "idx": 37,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "360° 자동 회전",
+        "text": "360° 자동 회전",
+        "label": "360° 자동 회전 || 확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "row": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "context": "확장 기능 고해상도 PNG엔진 상태 녹음360° 자동 회전",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1621,
+        "y": 1000,
+        "w": 102,
+        "h": 30,
+        "cls": "btn btn-small"
+      }
+    ]
+  },
+  "rangeInputs": [
+    {
+      "i": 0,
+      "min": "0",
+      "max": "8000",
+      "value": "8000",
+      "label": "엔진 작동\n시작\n정지\nRPM (0–8,000)));\n8000\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n360°\n1도 스텝\n회전 방향\n정방향 (CW)"
+    },
+    {
+      "i": 1,
+      "min": "0",
+      "max": "720",
+      "value": "360",
+      "label": "엔진 작동\n시작\n정지\nRPM (0–8,000)));\n8000\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭프 각도 (0–720°)\n360°\n1도 스텝\n회전 방향\n정방향 (CW)"
+    },
+    {
+      "i": 2,
+      "min": "0",
+      "max": "100",
+      "value": "100",
+      "label": "모델 표시 옵션\n엔진 블록\n실린더 헤드\n피스톤\n연결 로드\n크랭크샤프트\n캠샤프트\n밸브\n연소 이펙트\n블록 투명도\n100%"
+    }
+  ],
+  "finalCanvasDiffFromInitial": {
+    "meanAbs": 32.408,
+    "changedFrac": 0.6452
+  },
+  "hudSummary": {
+    "rpm": true,
+    "crank_angle": false,
+    "camshaft_angle": true,
+    "firing_cylinder": false,
+    "firing_order": true,
+    "stroke_states": false,
+    "piston_position": false,
+    "piston_velocity": false,
+    "fps": true,
+    "diagram_8": true,
+    "live_update": true,
+    "sampleCount": 6,
+    "distinctSignatures": 5
+  },
+  "finished": "2026-12-17T13:50:10.461Z"
+}
