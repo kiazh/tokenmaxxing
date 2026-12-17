@@ -484,8 +484,9 @@ elsewhere, layers 10-19 full-8, `--moe-norm-cal`). Clean workspace
 - No build, no app, not graded; workspace has 4 core files + corrupt
   `src/utils/M`. Verdict: full-strength output-layer LoRA breaks tool-call
   formatting on this stack; not usable for fresh runs as-is. Follow-ups:
-  partial LoRA scale (launcher only passes full-strength `--lora` today), or
-  combining with SC117 if llama.cpp loads both adapters.
+  partial LoRA scale or combined adapters (`qwen-serve.ps1` now exposes
+  `-ExtraLora` and `-LoraScaled` for this, config-only tested; `-LoraScaled`
+  needs a relative path without `:`).
 
 ### Run 7 - fresh xhigh + budget, SC117 P3 + top-3 hybrid (running)
 
@@ -496,7 +497,11 @@ against the 70-check strict v2 grader. Clean workspace
 `sesv8evalqwen4freshxhighbudgetr220261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-r2-en/`, same xhigh +
 2,048 reasoning budget + 32,768 output limit + English SPEC. Launched 00:17
-local; outcome pending.
+local. At 00:54 local it was at **108 steps / 158.9k output tokens** with no
+errors or loops: all 25 source/test files written, kinematics self-tests
+debugged, RPM-synced synthesized engine sound added, and build/browser
+verification running. Screenshots and official grades not produced yet;
+watchdog + completion monitor active.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
@@ -504,9 +509,9 @@ mixing seen in fresh output (`캠shaft 각도`, `점화 cylinder`). Fresh A/B ou
 (49/55 frozen, 52/70 strict v2); full-strength Multilingual Fix v3.2 LoRA
 (Run 6) broke tool-call formatting and sent the run into a repeat loop
 (aborted, ungraded). Run 7 repeats the best-known SC117 + top-3 hybrid config
-as a second clean sample; possible next levers are a lower MLF LoRA scale
-(needs `--lora-scaled` support in the launcher) and a clean complete-imatrix
-quant rebuild.
+as a second clean sample; possible next levers are a lower MLF LoRA scale or
+combined adapters (launcher now exposes `-ExtraLora` / `-LoraScaled`, config-
+only tested) and a clean complete-imatrix quant rebuild.
 
 ## Reproduce
 

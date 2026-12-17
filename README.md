@@ -594,8 +594,10 @@ averages or evidence of sustained deep-context quality.
     frozen, 49/61 strict, 0.829**; Run 5 full top-8 routing **49/55 frozen,
     52/70 strict v2, 0.750** (rejected: slower and worse); Run 6 Multilingual
     Fix v3.2 LoRA aborted at step 51 (corrupted tool-call path, repeat loop;
-    ungraded); Run 7 repeats Run 4's best config (in progress). Frozen `55/55`
-    is only a proxy; strict failures describe the real quality gap vs reference.
+    ungraded); Run 7 repeats Run 4's best config (in progress at 00:54:
+    108 steps, 158.9k output tokens, build/browser verification underway).
+    Frozen `55/55` is only a proxy; strict failures describe the real quality
+    gap vs the reference.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost
