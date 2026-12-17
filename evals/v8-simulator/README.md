@@ -748,7 +748,7 @@ aborted sample. Both Korean-SPEC trials degenerated into tool loops/build errors
 while English-SPEC runs 8–9 completed — a correlation, not proof of cause;
 Korean-prompt lever shelved for now.
 
-### Run 13 - English SPEC, SC117 + MLF v3.2 0.5, third sample (running)
+### Run 13 result - English SPEC, SC117 + MLF v3.2 0.5, third sample
 
 Reverted server to SC117 full + MLF v3.2 0.5 (after probing 0.75: valid
 tool-call JSON, 0 Hanja, but still malformed Korean tokens like `실린버트 화동`)
@@ -757,7 +757,41 @@ and launched a third clean English-SPEC sample of the best config (xhigh +
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r3-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05r320261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r3-en/`. Launched
-~06:26 local; watchdog + completion monitor (`watch-run13.py`) active.
+06:24 local, ran 188 steps / 278.9k output tokens / 66.1 min; app built, tests
+and own screenshots produced, then killed during a late `REPORT.md` rewrite
+loop (8 writes, final text repeated 4×; CJK chars `动运` in report and `机构的`
+in a test comment remained).
+- **Frozen gate: 47/55** (below Run 8's 52/55). Failures: `hud_camshaft_angle`
+  (`캠 shaft`), `hud_firing_cylinder`, `hud_stroke_states`,
+  `hud_piston_position`, `hud_piston_velocity`, `cylinder_diagram_8`,
+  `optional_recording_control`, `source_kinematics_variables`.
+- **Strict v2 final: 46/69 pass, 3 critical / 15 major / 5 minor fail,
+  weighted 0.701, FAIL (critical)** — below Run 8's 58/71 (0.867). Raw first
+  strict run (38/70, 0.544) kept in `strict-preparser/`. Real defects:
+  default stopped (HUD RPM 0, Start button); firing cylinder sequence sampled
+  `1-1-1-1-1-1-1-1` (critical); piston position/velocity fields absent from
+  HUD and no stroke words/tiles (SVG dots only, `실린더 스톤` typo); layout
+  panels 56% width, 11 clipped controls at 1080p, 18 below fold at 720p;
+  opacity control/visibility toggles not found (custom ON/OFF buttons;
+  strict button-name matching improved but labels didn't resolve), focus weak;
+  edge density 0.0366 vs 0.1216 (very plain low-detail geometry) though
+  brightness/silver/coverage pass (meanLum 78, silver 27.1%, coverage 71.4%,
+  bright bbox 99.6% × 80.8% aspect 1.232, WebGL 55.5k primitives / 352 draw
+  calls). Strict parser tweak before final score: trailing colon stripped from
+  HUD labels (e.g. `RPM:`); visibility button matching uses control name; no
+  thresholds changed.
+- **Fresh best remains Run 8: 52/55 frozen, 58/71 strict (0.867).**
+
+### Run 14 - lower reasoning budget 1024 lever (launched)
+
+Tests whether a smaller reasoning budget reduces degeneration/late report
+loops and improves consistency vs 2,048 (which gave Run 8 0.867, Run 9 0.791,
+Run 13 0.701) and 4,096 (Run 10 looped). Same server config (SC117 full +
+MLF v3.2 0.5, top-3 hybrid, 250,112 ctx), English SPEC, xhigh + 32,768 output
+limit, `-ReasoningBudget 1024`. Workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-b1024-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05b102420261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-b1024-en/`.
 
 ## Reproduce
 

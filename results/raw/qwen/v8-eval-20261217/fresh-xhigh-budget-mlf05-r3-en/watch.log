@@ -1,0 +1,14 @@
+06:24:25 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[20868] last_finish=None
+06:29:34 progress size=99604 events=49 steps=15 max_text=0 max_tool=2 pids=[20868] last_finish=tool-calls
+06:34:43 progress size=189959 events=72 steps=23 max_text=0 max_tool=2 pids=[20868] last_finish=tool-calls
+06:39:53 progress size=272254 events=97 steps=31 max_text=0 max_tool=2 pids=[20868] last_finish=tool-calls
+06:45:03 progress size=439867 events=163 steps=51 max_text=1 max_tool=3 pids=[20868] last_finish=tool-calls
+06:50:13 progress size=518837 events=196 steps=62 max_text=1 max_tool=3 pids=[20868] last_finish=tool-calls
+06:55:24 progress size=602715 events=250 steps=80 max_text=1 max_tool=8 pids=[20868] last_finish=tool-calls
+07:00:34 progress size=706004 events=306 steps=98 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:05:44 progress size=835486 events=377 steps=119 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:10:45 progress size=1117654 events=445 steps=138 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:15:47 progress size=1191105 events=511 steps=157 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:20:47 progress size=1297801 events=587 steps=178 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:25:57 progress size=1372817 events=609 steps=184 max_text=1 max_tool=9 pids=[20868] last_finish=tool-calls
+07:30:26 session process gone; watch exiting

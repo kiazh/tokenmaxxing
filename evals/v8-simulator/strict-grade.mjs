@@ -213,8 +213,9 @@ function hudInPage() {
   function candidates(labelRe) {
     const out = [];
     for (const el of all) {
-      const own = clean(el.innerText || el.textContent || '');
-      if (!own || own.length > 48) continue;
+      const rawOwn = clean(el.innerText || el.textContent || '');
+      const own = rawOwn.replace(/[:：]\s*$/, '');
+      if (!own || rawOwn.length > 48) continue;
       labelRe.lastIndex = 0;
       if (!labelRe.test(own)) continue;
       const r = el.getBoundingClientRect();
@@ -1066,7 +1067,7 @@ async function main() {
       const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
       const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');
       const findVis = (re) => findCtrl(x => visKinds.includes(x.kind) && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적/i.test(visName(x)))
-        || findCtrl(x => x.kind === 'button' && re.test(x.own || '') && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(x.own || ''));
+        || findCtrl(x => x.kind === 'button' && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(visName(x)));
       const testVisibilityPass = async () => {
         const res = {};
         for (const [key, re] of compMap) {
