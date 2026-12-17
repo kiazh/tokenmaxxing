@@ -1,0 +1,167 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 70,
+      "passed": 47,
+      "failed": 23
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 8,
+        "fail": 6
+      },
+      "major": {
+        "pass": 28,
+        "fail": 14
+      },
+      "minor": {
+        "pass": 11,
+        "fail": 3
+      }
+    },
+    "weightedScore": 0.637,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T08:32:11.746Z"
+  },
+  "failures": [
+    {
+      "id": "source_teaching_mode",
+      "severity": "minor",
+      "category": "source",
+      "detail": "teaching mode / single-cylinder mode not found"
+    },
+    {
+      "id": "hud_firing_cylinder_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "firing-cylinder HUD is empty ('-') in 4/4 running samples (-,-,-,-) ΓÇö indicator only lights inside a narrow window or is broken"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 30.65 vs ref 52.03 (59%); silverFrac 0.0054 vs ref 0.2487 (2%); brightFrac 0.0388 vs ref 0.1304 (30%)"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0607 vs ref 0.1216 (50%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "visual_engine_framing",
+      "severity": "major",
+      "category": "visual",
+      "detail": "engine coverage 39.7% of central view vs ref 52.8%; centerOffset -0.002/0.09"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "severity": "major",
+      "category": "visual",
+      "detail": "dark pixel fraction 58.4% vs ref 35.0% ΓÇö scene is darker/emptier than reference"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 50.3% of width at 1280x720 (reference ~37%); free centre 312..948px"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "9 interactive controls are clipped/outside the 1920x1080 viewport (e.g. ∞áä∞▓┤, ∞áòδ⌐┤, ∞╕íδ⌐┤, ∞âüδï¿)"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "18 interactive controls are below the fold at 1280x720 (checkbox, checkbox, checkbox, checkbox, checkbox); scrollable panel may hide them"
+    },
+    {
+      "id": "controls_start_stop_found",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "no start/stop control found"
+    },
+    {
+      "id": "start_resumes_motion",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "no Start control found after Stop"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider failed: HUD 198/342 after setting 90/270, engine diff 3.331"
+    },
+    {
+      "id": "step_one_degree_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "1-degree Step failed: 434 -> 651 (delta 217), button=Γû╢ 1δÅä | btn-step-fwd"
+    },
+    {
+      "id": "hud_manual_angle_applied",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "crank slider did not apply requested angles while stopped: 45->117, 135->207, 225->297, 315->387, 405->477, 495->567, 585->657, 675->27"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "observed firing sequence incomplete/duplicated: ?-?-?-?-?-?-?-? ΓÇö current firing cylinder indicator does not follow the V8 firing order"
+    },
+    {
+      "id": "hud_cam_half_speed",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "insufficient crank/cam samples"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "piston curve inconsistency: per-cylinder piston rows incomplete and no single piston field series available"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "missing visibility toggles: camshaft (found 7/8)"
+    },
+    {
+      "id": "camera_full_view_frames_engine",
+      "severity": "major",
+      "category": "visual",
+      "detail": "full-view preset leaves engine poorly framed: coverage 39.9% (need 42%), bright bbox 99.6% x 87.9% (need 60% x 50%), centerX -0.002"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: cam, firingCyl, pistonPos, pistonVel"
+    }
+  ]
+}

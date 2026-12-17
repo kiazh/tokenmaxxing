@@ -198,7 +198,13 @@ instead of picking a different "분해 애니메이션" button; default-view vis
 runs before X-ray/opacity tests mutate state; opacity slider handles both
 0..1 and 0..100 ranges and restores its original value; `stop_freezes_engine`
 waits until transient toast overlays are hidden before diffing; restores save
-`08b-exploded-restored.png` for diagnostics.
+`08b-exploded-restored.png` for diagnostics. Run 8 follow-ups (no threshold
+changes): combined Start/Stop toggle buttons such as `시작 / 정지` are
+recognized (same button used to stop then start; pure Start button only used
+for ensure-running); mixed labels `캠 shaft 각도` / `현재 firing cylinder`;
+compact per-cylinder piston rows `#1: pos 117.2 mm / vel -4984.3 mm/s`; `캠
+shaft` visibility toggle matching. Pre-fix strict output is archived under
+`strict-preparser/`.
 
 ## Findings on the current repaired artifact (55/55 frozen grade)
 

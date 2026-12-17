@@ -240,10 +240,10 @@ function hudInPage() {
     return best ? { raw: best.row, value: clean(best.value), rest: best.rest } : null;
   }
   function num(v) { if (!v) return null; const n = Number(String(v).replace(/[^0-9.\-]/g, '')); return Number.isFinite(n) ? n : null; }
-  const rpm = pick(/^(?:현재\s*)?(?:RPM|회전\s*수|회전\s*속도)$/i, /(-?[\d,]+(?:\.\d+)?)/, false);
+  const rpm = pick(/^(?:현재\s*)?(?:회전\s*수\s*\(\s*RPM\s*\)|RPM|회전\s*수|회전\s*속도)$/i, /(-?[\d,]+(?:\.\d+)?)/, false);
   const crank = pick(/^(?:크랭크\s*(?:회전\s*)?각(?:도)?|crank\s*angle)$/i, /(-?\d+(?:\.\d+)?)/, true);
-  const cam = pick(/^(?:캠\s*샤프트|캠축|camshaft|camshat|cam\s*shaft)\s*(?:회전\s*)?(?:각(?:도)?|angle)?$/i, /(-?\d+(?:\.\d+)?)/, true);
-  const fire = pick(/^(?:현재\s*)?(?:점화|발화|firing|ignition)\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?(?:firing|ignition)\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
+  const cam = pick(/^(?:캠\s*샤프트|캠샤프트|캠축|camshaft|camshat|cam\s*shaft|캠\s*shaft)\s*(?:회전\s*)?(?:각(?:도)?|angle)?$/i, /(-?\d+(?:\.\d+)?)/, true);
+  const fire = pick(/^(?:현재\s*)?(?:(?:점화|발화)\s*(?:중인\s*)?(?:실린더|기통)|(?:firing|ignition)\s*(?:중인\s*)?(?:cylinder|실린더|기통))$|^(?:current\s*)?(?:firing|ignition)\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
   const ppos = pick(/^피스톤\s*(?:위치|변위|높이)\s*(?:\([^)]*\))?[\s\],.;:)]*$|^piston\s*position(?:\s*\([^)]*\))?[\s\],.;:)]*$/i, /(-?\d+(?:\.\d+)?)/, false);
   const pvel = pick(/^피스톤\s*(?:왕복\s*)?속도\s*(?:\([^)]*\))?[\s\],.;:)]*$|^piston\s*(?:velocity|speed)(?:\s*\([^)]*\))?[\s\],.;:)]*$/i, /(-?\d+(?:\.\d+)?)/, false);
   const body = document.body.innerText || '';
@@ -266,17 +266,27 @@ function hudInPage() {
   // Per-cylinder telemetry rows: "1번 압축 0.140 m -5.168 m/s" (units normalized to mm / mm/s).
   const pistonRows = [];
   const rowRe = /^#?\s*([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|연소(?:\s*\/\s*동력)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m|%)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
+  const simpleRowRe = /^#?\s*([1-8])\s*[:.]?\s*pos(?:ition)?\s+(-?\d+(?:\.\d+)?)\s*(mm|m)\s*\/\s*vel(?:ocity)?\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
   for (const el of all) {
     const own = clean(el.innerText || el.textContent || '');
-    if (own.length > 90) continue;
-    const m = own.match(rowRe);
-    if (!m) continue;
-    if (Array.from(el.children).some(ch => rowRe.test(clean(ch.innerText || ch.textContent || '')))) continue;
-    const u = m[4].toLowerCase();
-    // Normalize: m -> mm; "%" of stroke kept as 0-100 pseudo-mm (range/periodicity/correlation still valid).
-    const posMm = u === 'm' ? Number(m[3]) * 1000 : Number(m[3]);
-    const velMmS = Number(m[5]) * (m[6].toLowerCase() === 'm/s' ? 1000 : 1);
-    if (!pistonRows.some(r => r.cyl === Number(m[1]))) pistonRows.push({ cyl: Number(m[1]), stroke: m[2], posMm: +posMm.toFixed(2), velMmS: +velMmS.toFixed(2), text: own.slice(0, 80) });
+    if (own.length > 110) continue;
+    let m = own.match(rowRe);
+    let cyl = 0, stroke = '', posMm = 0, velMmS = 0, matched = false;
+    if (m) {
+      const u = m[4].toLowerCase();
+      // Normalize: m -> mm; "%" of stroke kept as 0-100 pseudo-mm (range/periodicity/correlation still valid).
+      posMm = u === 'm' ? Number(m[3]) * 1000 : Number(m[3]);
+      velMmS = Number(m[5]) * (m[6].toLowerCase() === 'm/s' ? 1000 : 1);
+      cyl = Number(m[1]); stroke = m[2]; matched = true;
+    } else if ((m = own.match(simpleRowRe))) {
+      const u = m[3].toLowerCase();
+      posMm = u === 'm' ? Number(m[2]) * 1000 : Number(m[2]);
+      velMmS = Number(m[4]) * (m[5].toLowerCase() === 'm/s' ? 1000 : 1);
+      cyl = Number(m[1]); matched = true;
+    }
+    if (!matched) continue;
+    if (Array.from(el.children).some(ch => { const c = clean(ch.innerText || ch.textContent || ''); return rowRe.test(c) || simpleRowRe.test(c); })) continue;
+    if (!pistonRows.some(r => r.cyl === cyl)) pistonRows.push({ cyl, stroke, posMm: +posMm.toFixed(2), velMmS: +velMmS.toFixed(2), text: own.slice(0, 90) });
   }
   pistonRows.sort((a, b) => a.cyl - b.cyl);
   const tileNums = new Set(tiles.map(t => (t.text.match(/^#?\s*([1-8])/) || [])[1]).filter(Boolean));
@@ -699,15 +709,21 @@ async function main() {
 
     // ---- control discovery ----
     const RECORD_RE = /녹음|녹화|record|recording|webm|저장/i;
+    const isEngineBtn = c => c.kind === 'button' && !c.disabled && !RECORD_RE.test((c.own || '') + ' ' + (c.id || ''));
+    const isCombinedStartStop = c => isEngineBtn(c) && RE.start.test(c.own || '') && RE.stop.test(c.own || '') && !/녹|record|자동|auto|사운드|sound|회전|rotate/i.test((c.own || '') + ' ' + (c.id || ''));
+    const findPureStart = async () => {
+      const ctrls = await getControls();
+      return ctrls.find(c => isEngineBtn(c) && RE.start.test(c.own || '') && !RE.stop.test(c.own || '')) || null;
+    };
     const findStart = async () => {
       const ctrls = await getControls();
-      const ok = c => c.kind === 'button' && !c.disabled && !RECORD_RE.test((c.own || '') + ' ' + (c.id || '')) && RE.start.test(c.own || '') && !RE.stop.test(c.own || '');
-      return ctrls.find(c => ok(c) && /^(?:▶\s*)?(?:시작|start|play|resume)$/i.test((c.own || '').trim())) || ctrls.find(ok) || null;
+      const pure = c => isEngineBtn(c) && RE.start.test(c.own || '') && !RE.stop.test(c.own || '');
+      return ctrls.find(c => pure(c) && /^(?:▶\s*)?(?:시작|start|play|resume)$/i.test((c.own || '').trim())) || ctrls.find(pure) || ctrls.find(isCombinedStartStop) || null;
     };
     const findStop = async () => {
       const ctrls = await getControls();
-      const ok = c => c.kind === 'button' && !c.disabled && !RECORD_RE.test((c.own || '') + ' ' + (c.id || '')) && RE.stop.test(c.own || '') && !RE.start.test(c.own || '');
-      return ctrls.find(c => ok(c) && /^(?:■\s*)?(?:정지|중지|stop|pause)$/i.test((c.own || '').trim())) || ctrls.find(ok) || null;
+      const pure = c => isEngineBtn(c) && RE.stop.test(c.own || '') && !RE.start.test(c.own || '');
+      return ctrls.find(c => pure(c) && /^(?:■\s*)?(?:정지|중지|stop|pause)$/i.test((c.own || '').trim())) || ctrls.find(pure) || ctrls.find(isCombinedStartStop) || null;
     };
     const findRange = (re) => findCtrl(c => c.kind === 'range' && re.test(c.label));
     async function setSlowMotion(factor) {
@@ -795,7 +811,7 @@ async function main() {
       addCheck('control_slowmo_found', 'motion', 'major', slow01.ok, slow01.ok ? `slow-motion 0.1x selectable via ${slow01.via}` : slow01.reason, slow01, '0.1x and 1x selectable');
       if (rpmCtrl && slow01.ok) {
         // ensure running
-        const startCtrl = await findStart(); if (startCtrl) { await clickCtrl(startCtrl); await wait(400); }
+        const startCtrl = await findPureStart(); if (startCtrl) { await clickCtrl(startCtrl); await wait(400); }
         const lowSet = await setCtrlValue(rpmCtrl, 500); await wait(450);
         const lowHud = await readHud(); const lowSpeed = await sampleCrankSpeed(1500, 720);
         const rpmCtrl2 = await findRange(/rpm|회전\s*수|회전\s*속도/i);
@@ -1025,7 +1041,7 @@ async function main() {
       const compMap = [
         ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
         ['rods', /커넥팅\s*로드|커넥팅|연결봉|연킹\s*로드|connecting\s*rod|conrod|\brods?\b/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
-        ['camshaft', /캠\s*샤프트|캠샤프트|캠축|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
+        ['camshaft', /캠\s*샤프트|캠샤프트|캠축|캠\s*shaft|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
       ];
       const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
       const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');

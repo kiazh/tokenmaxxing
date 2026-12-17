@@ -1,0 +1,2634 @@
+{
+  "started": "2026-12-17T08:25:55.065Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-20261217",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en",
+  "port": 4207,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "signal": null,
+    "ms": 840,
+    "stdout": "vite v8.4.4 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   8.07 kB │ gzip:   2.18 kB\ndist/assets/index-CmBPDvYU.css    4.16 kB │ gzip:   1.31 kB\ndist/assets/index-CPf69EGx.js   592.24 kB │ gzip: 146.78 kB\n\n✓ built in 148ms\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 build\nnpm notice run tsc --noEmit && vite build\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-20261217\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "signal": null,
+    "ms": 202,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 0,
+    "signal": null,
+    "ms": 929,
+    "stdout": "\n RUN  v5.1.2 C:/v8-eval/run-qwen4-fresh-xhigh-budget-mlf05-20261217\n\n\n Test Files  1 passed (1)\n      Tests  13 passed (13)\n   Start at  03:25:56\n   Duration  301ms (tests 53%, transform 25%, import 19%, worker 2%)\n\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
+    "error": null
+  },
+  "serve": {
+    "cmd": "npm run preview -- --host 127.0.0.1 --port 4207 --strictPort",
+    "up": true,
+    "log": "npm notice run v8-engine-simulator@1.0.0 preview\nnpm notice run vite preview --host 127.0.0.1 --port 4207 --strictPort\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4207\u001b[22m/\u001b[39m\n"
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "[.WebGL-0x8fc003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x8fc003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x8fc003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x8fc003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "screenshots": {
+    "01-initial": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 28.244,
+      "std": 31.898,
+      "darkFrac": 0.1582,
+      "brightFrac": 0.2654,
+      "colors": 471,
+      "textLength": 947,
+      "textSample": "V8 엔진 시뮬레이터\n\n90° V8 · 4스트로크 · 크로스플레인 크랭크\n\n회전수 (RPM)\n1200\n크랭크 각도\n589°\n캠 shaft 각도\n294°\n현재 firing cylinder\n2\nFiring order\n1→8→4→3→6→5→7→2\nFPS\n4\n실린더 상태 (STROKE)\n1\n배기\n2\n배기\n3\n압축\n4\n폭발\n5\n흡입\n6\n압축\n7\n흡입\n8\n폭발\n피스톤 위치 / 속도\n#1: pos 89.9 mm / vel 4531.6 mm/s\n#2: pos 147.3 mm / vel 4285.2 mm/s\n#3: pos 147.3 mm / vel 4285.2 mm/s\n#4: pos 142.4 mm / vel -3051.0 mm/s\n#5: pos 86.9 mm / vel -2315.5 mm/s\n#6: pos 89.9 mm / vel 4531.6 mm/s\n#7: pos 142.4 mm / vel -3051.0 mm/s\n#8: pos 86.9 mm / vel -2315.5 mm/s\n제어 패널\n엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n-\nRPM (0–8,000)\n1200\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–720°)\n0\n°\n◀ 1도\n▶ 1도\n0으로 리셋\n모델 표시 옵션\n엔진 블록\n블록 투명도\n100%\n실린더 헤드\n피스톤\nconnecting rod\n크랭크 shaft\n캠 shaft\n밸브\ncombustion 이펙트\n고급 기능\nExploded view (분해/조립)\n실린더 포커스\n없음\n1번\n2번\n3번\n4번\n5번\n6번\n7번\n8번\nX-ray 모드 (투시) Section view (cutaway)\n카메라 뷰\n전체\n정면\n측면\n상단\n크랭크 close-up\n확장 기능\n엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드\n엔진: 정지\n모드: 기본"
+    },
+    "04-rpm-max": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 28.038,
+      "std": 31.309,
+      "darkFrac": 0.1631,
+      "brightFrac": 0.2626,
+      "colors": 473
+    },
+    "04-crank-angle": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.741,
+      "std": 30.247,
+      "darkFrac": 0.1615,
+      "brightFrac": 0.2638,
+      "colors": 441
+    },
+    "05-exploded": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 29.054,
+      "std": 33.872,
+      "darkFrac": 0.1867,
+      "brightFrac": 0.2655,
+      "colors": 504
+    },
+    "05-xray": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 23.318,
+      "std": 22.009,
+      "darkFrac": 0.0429,
+      "brightFrac": 0.158,
+      "colors": 496
+    },
+    "05-section": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 28.745,
+      "std": 32.321,
+      "darkFrac": 0.1557,
+      "brightFrac": 0.2674,
+      "colors": 497
+    },
+    "05-cylinder-focus": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 28.186,
+      "std": 27.809,
+      "darkFrac": 0.2594,
+      "brightFrac": 0.3045,
+      "colors": 301
+    },
+    "06-final": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 30.565,
+      "std": 22.87,
+      "darkFrac": 0.0608,
+      "brightFrac": 0.4452,
+      "colors": 235
+    }
+  },
+  "interactions": {
+    "animation": {
+      "canvasDiff": {
+        "meanAbs": 1.747,
+        "changedFrac": 0.0545
+      },
+      "textChanged": true,
+      "hasCanvas": true
+    },
+    "clickStart": {
+      "found": false
+    },
+    "pause": {
+      "found": false
+    },
+    "rpm": {
+      "ok": true,
+      "index": 2,
+      "kind": "range",
+      "label": "rpm-slider | RPM (0–8,000)",
+      "min": "0",
+      "max": "8000",
+      "before": "1200",
+      "target": 8000,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "8000",
+        "idx": 2,
+        "label": "rpm-slider | RPM (0–8,000)"
+      },
+      "valueApplied": true,
+      "canvasDiff": {
+        "meanAbs": 1.955,
+        "changedFrac": 0.066
+      },
+      "after": {
+        "hasTarget": true,
+        "has8000": true,
+        "has800": false,
+        "valueAfter": "8000",
+        "textSample": "V8 엔진 시뮬레이터\n\n90° V8 · 4스트로크 · 크로스플레인 크랭크\n\n회전수 (RPM)\n8000\n크랭크 각도\n99°\n캠 shaft 각도\n49°\n현재 firing cylinder\n4\nFiring order\n1→8→4→3→6→5→7→2\nFPS\n3\n실린더 상태 (STROKE)\n1\n흡입\n2\n압축\n3\n배기\n4\n배기\n5\n폭발\n6\n폭발\n7\n압축\n8\n흡입\n피스톤 위치 / 속도\n#1: pos 107.1 mm / vel -32842.1 mm/s\n#2: pos 80.3 mm / vel 16721.0 mm/s\n#3: pos 80.3 mm / vel 16721.0 mm/s\n#4: pos 119.5 mm / vel 33375.2 mm/s\n#5: pos 159.4 mm / vel 6375.3 mm/s\n#6: pos 107.1 mm / vel -32842.1 mm/s\n#7: pos 119.5 mm / vel 33375.2 mm/s\n#8: pos 159.4 mm / vel 6375.3 mm/s\n제어 패널\n엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n-\nRPM (0–8,000)\n8000\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–720°)\n0\n°\n◀ 1도\n▶ 1도\n0으로 리셋\n모델 표시 옵션\n엔진 블록\n블록 투명도\n100%\n실린더 헤드\n피스톤\nconnecting rod\n크랭크 shaft\n캠 shaft\n밸브\ncombustion 이펙트\n고급 기능\nExploded view (분해/조립)\n실린더 포커스\n없음\n1번\n2번\n3번\n4번\n5번\n6번\n7번\n8번\nX-ray 모드 (투시) Section view (cutaway)\n카메라 뷰\n전체\n정면\n측면\n상단\n크랭크 close-up\n확장 기능\n엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드\n엔진: 정지\n모드: 기본"
+      }
+    },
+    "crankAngle": {
+      "ok": true,
+      "index": 7,
+      "kind": "range",
+      "label": "angle-slider | 크랭크 각도 직접 제어 (0–720°)",
+      "min": "0",
+      "max": "720",
+      "before": "0",
+      "target": 360,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "360",
+        "idx": 7,
+        "label": "angle-slider | 크랭크 각도 직접 제어 (0–720°)"
+      },
+      "valueApplied": true,
+      "textHas360": true,
+      "canvasDiff": {
+        "meanAbs": 1.562,
+        "changedFrac": 0.0415
+      },
+      "textSample": "V8 엔진 시뮬레이터\n\n90° V8 · 4스트로크 · 크로스플레인 크랭크\n\n회전수 (RPM)\n8000\n크랭크 각도\n600°\n캠 shaft 각도\n300°\n현재 firing cylinder\n2\nFiring order\n1→8→4→3→6→5→7→2\nFPS\n3\n실린더 상태 (STROKE)\n1\n배기\n2\n배기\n3\n압축\n4\n폭발\n5\n흡입\n6\n압축\n7\n흡입\n8\n폭발\n피스톤 위치 / 속도\n#1: pos 94.9 mm / vel 31852.9 mm/s\n#2: pos 153.0 mm / vel 25505.3 mm/s\n#3: pos 153.0 mm / vel 25505.3 mm/s\n#4: pos 134.9 mm / vel -26188.7 mm/s\n#5: pos 83.7 mm / vel -8005.1 mm/s\n#6: pos 94.9 mm / vel 31852.9 mm/s\n#7: pos 134.9 mm / vel -26188.7 mm/s\n#8: pos 83.7 mm / vel -8005.1 mm/s\n제어 패널\n엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n-\nRPM (0–8,000)\n8000\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–720°)\n360\n°\n◀ 1도\n▶ 1도\n0으로 리셋\n모델 표시 옵션\n엔진 블록\n블록 투명도\n100%\n실린더 헤드\n피스톤\nconnecting rod\n크랭크 shaft\n캠 shaft\n밸브\ncombustion 이펙트\n고급 기능\nExploded view (분해/조립)\n실린더 포커스\n없음\n1번\n2번\n3번\n4번\n5번\n6번\n7번\n8번\nX-ray 모드 (투시) Section view (cutaway)\n카메라 뷰\n전체\n정면\n측면\n상단\n크랭크 close-up\n확장 기능\n엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드\n엔진: 정지\n모드: 기본"
+    },
+    "resume": {
+      "found": false
+    },
+    "slowMotion": {
+      "has01": true,
+      "has025": true,
+      "has05": true,
+      "has1x": true,
+      "all": true,
+      "test": {
+        "tested": true,
+        "kind": "button",
+        "label": "0.25x",
+        "click": {
+          "clicked": true,
+          "label": "0.25x",
+          "idx": 4
+        }
+      },
+      "textSample": "V8 엔진 시뮬레이터\n\n90° V8 · 4스트로크 · 크로스플레인 크랭크\n\n회전수 (RPM)\n8000\n크랭크 각도\n5°\n캠 shaft 각도\n2°\n현재 firing cylinder\n8\nFiring order\n1→8→4→3→6→5→7→2\nFPS\n3\n실린더 상태 (STROKE)\n1\n흡입\n2\n흡입\n3\n폭발\n4\n배기\n5\n압축\n6\n폭발\n7\n압축\n8\n배기\n피스톤 위치 / 속도\n#1: pos 159.8 mm / vel 8955.5 mm/s\n#2: pos 109.8 mm / vel -33314.6 mm/s\n#3: pos 109.8 mm / vel -33314.6 mm/s\n#4: pos 80.1 mm / vel 14563.7 mm/s\n#5: pos 116.5 mm / vel 33471.0 mm/s\n#6: pos 159.8 mm / vel 8955.5 mm/s\n#7: pos 80.1 mm / vel 14563.7 mm/s\n#8: pos 116.5 mm / vel 33471.0 mm/s\n제어 패널\n엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n-\nRPM (0–8,000)\n8000\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x"
+    },
+    "pauseBeforeVisuals": {
+      "found": false
+    },
+    "exploded": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "Exploded view (분해/조립) | btn-exploded | 고급 기능",
+        "idx": 20
+      },
+      "kind": "button",
+      "label": "Exploded view (분해/조립) | btn-exploded | 고급 기능",
+      "canvasDiff": {
+        "meanAbs": 16.023,
+        "changedFrac": 0.401
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "재조립 (Reassemble) | btn-exploded | 고급 기능",
+        "idx": 20
+      }
+    },
+    "xray": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "idx": 22
+      },
+      "kind": "button",
+      "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+      "canvasDiff": {
+        "meanAbs": 14.692,
+        "changedFrac": 0.4493
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "idx": 22
+      }
+    },
+    "section": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "Section view (cutaway) | btn-section",
+        "idx": 23
+      },
+      "kind": "button",
+      "label": "Section view (cutaway) | btn-section",
+      "canvasDiff": {
+        "meanAbs": 5.197,
+        "changedFrac": 0.0984
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "Section view (cutaway) | btn-section",
+        "idx": 23
+      }
+    },
+    "checkboxes": {
+      "count": 8,
+      "candidates": [
+        {
+          "idx": 11,
+          "kind": "checkbox",
+          "label": "chk-block | 엔진 블록"
+        },
+        {
+          "idx": 13,
+          "kind": "checkbox",
+          "label": "chk-heads | 실린더 헤드"
+        },
+        {
+          "idx": 14,
+          "kind": "checkbox",
+          "label": "chk-pistons | 피스톤"
+        },
+        {
+          "idx": 15,
+          "kind": "checkbox",
+          "label": "chk-rods | connecting rod"
+        },
+        {
+          "idx": 16,
+          "kind": "checkbox",
+          "label": "chk-crank | 크랭크 shaft"
+        },
+        {
+          "idx": 18,
+          "kind": "checkbox",
+          "label": "chk-valves | 밸브"
+        },
+        {
+          "idx": 19,
+          "kind": "checkbox",
+          "label": "chk-combustion | combustion 이펙트"
+        },
+        {
+          "idx": 28,
+          "kind": "button",
+          "label": "크랭크 close-up"
+        }
+      ],
+      "clicks": [
+        {
+          "i": 11,
+          "kind": "checkbox",
+          "label": "chk-block | 엔진 블록",
+          "click": {
+            "clicked": true,
+            "label": "chk-block | 엔진 블록",
+            "idx": 11
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 6.136,
+            "changedFrac": 0.1677
+          }
+        },
+        {
+          "i": 13,
+          "kind": "checkbox",
+          "label": "chk-heads | 실린더 헤드",
+          "click": {
+            "clicked": true,
+            "label": "chk-heads | 실린더 헤드",
+            "idx": 13
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 3.696,
+            "changedFrac": 0.1081
+          }
+        },
+        {
+          "i": 14,
+          "kind": "checkbox",
+          "label": "chk-pistons | 피스톤",
+          "click": {
+            "clicked": true,
+            "label": "chk-pistons | 피스톤",
+            "idx": 14
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 2.036,
+            "changedFrac": 0.0628
+          }
+        },
+        {
+          "i": 15,
+          "kind": "checkbox",
+          "label": "chk-rods | connecting rod",
+          "click": {
+            "clicked": true,
+            "label": "chk-rods | connecting rod",
+            "idx": 15
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 2.693,
+            "changedFrac": 0.0783
+          }
+        },
+        {
+          "i": 16,
+          "kind": "checkbox",
+          "label": "chk-crank | 크랭크 shaft",
+          "click": {
+            "clicked": true,
+            "label": "chk-crank | 크랭크 shaft",
+            "idx": 16
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 6.545,
+            "changedFrac": 0.1707
+          }
+        },
+        {
+          "i": 18,
+          "kind": "checkbox",
+          "label": "chk-valves | 밸브",
+          "click": {
+            "clicked": true,
+            "label": "chk-valves | 밸브",
+            "idx": 18
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 2.149,
+            "changedFrac": 0.0622
+          }
+        },
+        {
+          "i": 19,
+          "kind": "checkbox",
+          "label": "chk-combustion | combustion 이펙트",
+          "click": {
+            "clicked": true,
+            "label": "chk-combustion | combustion 이펙트",
+            "idx": 19
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 1.918,
+            "changedFrac": 0.0499
+          }
+        },
+        {
+          "i": 28,
+          "kind": "button",
+          "label": "크랭크 close-up",
+          "click": {
+            "clicked": true,
+            "label": "크랭크 close-up",
+            "idx": 28
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 18.954,
+            "changedFrac": 0.5198
+          }
+        }
+      ]
+    },
+    "cylinderFocus": {
+      "found": true,
+      "available": {
+        "modeButton": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "select": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스",
+        "cylinderButtons": []
+      },
+      "actions": [
+        {
+          "kind": "select",
+          "label": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스",
+          "option": "2번",
+          "set": {
+            "ok": true,
+            "tag": "select",
+            "value": "2",
+            "text": "2번",
+            "idx": 21,
+            "label": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스"
+          }
+        }
+      ],
+      "canvasDiff": {
+        "meanAbs": 17.347,
+        "changedFrac": 0.6439
+      },
+      "textChanged": true
+    },
+    "cameraPresets": {
+      "foundCount": 3,
+      "presets": [
+        "정면",
+        "측면",
+        "상단"
+      ],
+      "tested": [
+        {
+          "label": "정면",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "정면",
+            "idx": 25
+          },
+          "canvasDiff": {
+            "meanAbs": 14.735,
+            "changedFrac": 0.6039
+          }
+        },
+        {
+          "label": "측면",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "측면",
+            "idx": 26
+          },
+          "canvasDiff": {
+            "meanAbs": 11.874,
+            "changedFrac": 0.5474
+          }
+        },
+        {
+          "label": "상단",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "상단",
+            "idx": 27
+          },
+          "canvasDiff": {
+            "meanAbs": 13.856,
+            "changedFrac": 0.5769
+          }
+        }
+      ]
+    },
+    "optionalFeatures": {
+      "sound": {
+        "controls": [
+          {
+            "idx": 29,
+            "kind": "button",
+            "visible": true,
+            "label": "엔진 사운드 켜기/끄기 | btn-sound | 확장 기능"
+          }
+        ],
+        "bodyMention": true,
+        "found": true
+      },
+      "recording": {
+        "controls": [
+          {
+            "idx": 30,
+            "kind": "button",
+            "visible": true,
+            "label": "작동 상태 녹음 (MediaRecorder) | btn-record"
+          }
+        ],
+        "bodyMention": true,
+        "found": true
+      },
+      "screenshot": {
+        "controls": [
+          {
+            "idx": 31,
+            "kind": "button",
+            "visible": true,
+            "label": "고해상도 PNG 스크린샷 | btn-screenshot"
+          }
+        ],
+        "bodyMention": true,
+        "found": true
+      },
+      "autoRotate": {
+        "controls": [
+          {
+            "idx": 32,
+            "kind": "button",
+            "visible": true,
+            "label": "360° 자동 회전 모드 | btn-auto-rotate"
+          }
+        ],
+        "bodyMention": true,
+        "found": true,
+        "test": {
+          "tested": true,
+          "click": {
+            "clicked": true,
+            "label": "360° 자동 회전 모드 | btn-auto-rotate",
+            "idx": 32
+          },
+          "canvasDiff": {
+            "meanAbs": 6.072,
+            "changedFrac": 0.3361
+          },
+          "restored": {
+            "clicked": true,
+            "label": "자동 회전 끄기 | btn-auto-rotate",
+            "idx": 32
+          }
+        }
+      }
+    },
+    "extraRange": {
+      "i": 2,
+      "min": "0",
+      "max": "100",
+      "value": "100",
+      "label": "block-opacity  블록 투명도\n100%",
+      "target": 50,
+      "diff": {
+        "meanAbs": 4.692,
+        "changedFrac": 0.3808
+      }
+    }
+  },
+  "checks": {
+    "build_ok": true,
+    "typecheck_ok": true,
+    "project_tests_pass": true,
+    "serve_ok": true,
+    "no_runtime_errors": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "canvas_present": true,
+    "canvas_nonblank": true,
+    "canvas_webgl": true,
+    "canvas_size_ok": true,
+    "screenshots_valid": true,
+    "korean_ui": true,
+    "animation_changes": true,
+    "rpm_control": true,
+    "crank_control": true,
+    "slow_motion_controls": true,
+    "slow_motion_complete": true,
+    "visibility_toggles_found": true,
+    "visibility_toggle_changes": true,
+    "visibility_toggle_state_changes": true,
+    "exploded_control": true,
+    "exploded_changes": true,
+    "xray_control": true,
+    "xray_changes": true,
+    "section_control": true,
+    "section_changes": true,
+    "cylinder_focus_control": true,
+    "cylinder_focus_changes": true,
+    "camera_presets_discovered": true,
+    "camera_presets_work": true,
+    "hud_rpm": true,
+    "hud_crank_angle": true,
+    "hud_camshaft_angle": false,
+    "hud_firing_cylinder": true,
+    "hud_firing_order": true,
+    "hud_stroke_states": true,
+    "hud_piston_position": true,
+    "hud_piston_velocity": false,
+    "hud_fps": true,
+    "cylinder_diagram_8": true,
+    "hud_live_update": true,
+    "optional_sound_control": true,
+    "optional_recording_control": true,
+    "optional_screenshot_control": true,
+    "optional_auto_rotate_control": true,
+    "optional_auto_rotate_changes": true,
+    "source_architecture": true,
+    "source_kinematics": true,
+    "source_cam_half_speed": true,
+    "source_stroke_cycle": true,
+    "source_valve_system": true,
+    "source_section_clipping": true,
+    "source_kinematics_variables": false,
+    "firing_order_evidence": true,
+    "source_optional_features": {
+      "audio": true,
+      "screenshot": true,
+      "recorder": true,
+      "auto_rotate": true
+    }
+  },
+  "source": {
+    "src_file_count": 16,
+    "total_source_files": 22,
+    "ts_lines": 3511,
+    "has_src": true,
+    "files_sample": [
+      "src/components/Camshaft.ts",
+      "src/components/ConnectingRod.ts",
+      "src/components/Crankshaft.ts",
+      "src/components/EngineBlock.ts",
+      "src/components/Piston.ts",
+      "src/components/ValveAssembly.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/style.css",
+      "src/ui/EngineHUD.ts"
+    ],
+    "engine_kinematics_file": true,
+    "four_stroke_file": true,
+    "firing_order_pattern": "1→8→4→3→6→5→7→2",
+    "sqrt_slider_crank": true,
+    "slider_crank_sqrt_rod": false,
+    "slider_crank_sqrt_any": true,
+    "cycle_720": true,
+    "spec_variables_found": [],
+    "orbit_controls": true,
+    "pbr_material": true,
+    "particles": true,
+    "raf": true,
+    "resize_observer": true,
+    "exploded": true,
+    "xray": true,
+    "section_view": true,
+    "section_clipping": true,
+    "cylinder_focus": true,
+    "valve_evidence": true,
+    "strokes_evidence": true,
+    "strokes_korean": false,
+    "stroke_word_count": 3,
+    "audio": true,
+    "screenshot": true,
+    "recorder": true,
+    "auto_rotate": true,
+    "korean_ui": true,
+    "cam_half_speed": true,
+    "cam_half_speed_pattern": "Camshaft rotates at 1/2",
+    "webgl_custom_shader": false,
+    "shadows_ao": true,
+    "test_files": [
+      "tests/kinematics.test.ts"
+    ],
+    "hud_terms": {
+      "rpm": true,
+      "crank": true,
+      "camshaft": true,
+      "firingOrder": true,
+      "strokes": true,
+      "piston": true,
+      "fps": true
+    }
+  },
+  "hud": {
+    "initial": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 145° 캠 shaft 각도 72° 현재 firing cylinder 4 Firing order 1→8→4→3→6→5→7→2 FPS 2 실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입 피스톤 위치 / 속도 #1: pos 85.1 mm / vel -1742.8 mm/s #2: pos 92.4 mm / vel 4673.0 mm/s #3: pos 92.4 mm / vel 4673.0 mm/s #4: pos 150.4 mm / vel 4063.6 mm/s #5: pos 138.6 mm / vel -3533.8 mm/s #6: pos 85.1 mm / vel -1742.8 mm/s #7: pos 150.4 mm / vel 4063.6 mm/s #8: pos 138.6 mm / vel -3533.8 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "1200"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "145"
+        ],
+        "directValues": [
+          "145"
+        ],
+        "degreeValues": [
+          "90",
+          "145",
+          "72",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "4"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입",
+          "2 압축",
+          "3 배기",
+          "4 배기",
+          "5 폭발",
+          "6 폭발",
+          "7 압축"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "running": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 145° 캠 shaft 각도 72° 현재 firing cylinder 4 Firing order 1→8→4→3→6→5→7→2 FPS 3 실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입 피스톤 위치 / 속도 #1: pos 85.1 mm / vel -1742.8 mm/s #2: pos 92.4 mm / vel 4673.0 mm/s #3: pos 92.4 mm / vel 4673.0 mm/s #4: pos 150.4 mm / vel 4063.6 mm/s #5: pos 138.6 mm / vel -3533.8 mm/s #6: pos 85.1 mm / vel -1742.8 mm/s #7: pos 150.4 mm / vel 4063.6 mm/s #8: pos 138.6 mm / vel -3533.8 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "1200"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "145"
+        ],
+        "directValues": [
+          "145"
+        ],
+        "degreeValues": [
+          "90",
+          "145",
+          "72",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "4"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입",
+          "2 압축",
+          "3 배기",
+          "4 배기",
+          "5 폭발",
+          "6 폭발",
+          "7 압축"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "paused": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 145° 캠 shaft 각도 72° 현재 firing cylinder 4 Firing order 1→8→4→3→6→5→7→2 FPS 3 실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입 피스톤 위치 / 속도 #1: pos 85.1 mm / vel -1742.8 mm/s #2: pos 92.4 mm / vel 4673.0 mm/s #3: pos 92.4 mm / vel 4673.0 mm/s #4: pos 150.4 mm / vel 4063.6 mm/s #5: pos 138.6 mm / vel -3533.8 mm/s #6: pos 85.1 mm / vel -1742.8 mm/s #7: pos 150.4 mm / vel 4063.6 mm/s #8: pos 138.6 mm / vel -3533.8 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "1200"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "145"
+        ],
+        "directValues": [
+          "145"
+        ],
+        "degreeValues": [
+          "90",
+          "145",
+          "72",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "4"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입",
+          "2 압축",
+          "3 배기",
+          "4 배기",
+          "5 폭발",
+          "6 폭발",
+          "7 압축"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterRpm": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 145° 캠 shaft 각도 72° 현재 firing cylinder 4 Firing order 1→8→4→3→6→5→7→2 FPS 3 실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입 피스톤 위치 / 속도 #1: pos 85.1 mm / vel -1742.8 mm/s #2: pos 92.4 mm / vel 4673.0 mm/s #3: pos 92.4 mm / vel 4673.0 mm/s #4: pos 150.4 mm / vel 4063.6 mm/s #5: pos 138.6 mm / vel -3533.8 mm/s #6: pos 85.1 mm / vel -1742.8 mm/s #7: pos 150.4 mm / vel 4063.6 mm/s #8: pos 138.6 mm / vel -3533.8 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "1200"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "145"
+        ],
+        "directValues": [
+          "145"
+        ],
+        "degreeValues": [
+          "90",
+          "145",
+          "72",
+          "720",
+          "0",
+          "1",
+          "360"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "4"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 흡입 2 압축 3 배기 4 배기 5 폭발 6 폭발 7 압축 8 흡입",
+          "2 압축",
+          "3 배기",
+          "4 배기",
+          "5 폭발",
+          "6 폭발",
+          "7 압축"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterCrank": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 8000 크랭크 각도 5° 캠 shaft 각도 2° 현재 firing cylinder 8 Firing order 1→8→4→3→6→5→7→2 FPS 3 실린더 상태 (STROKE) 1 흡입 2 흡입 3 폭발 4 배기 5 압축 6 폭발 7 압축 8 배기 피스톤 위치 / 속도 #1: pos 159.8 mm / vel 8955.5 mm/s #2: pos 109.8 mm / vel -33314.6 mm/s #3: pos 109.8 mm / vel -33314.6 mm/s #4: pos 80.1 mm / vel 14563.7 mm/s #5: pos 116.5 mm / vel 33471.0 mm/s #6: pos 159.8 mm / vel 8955.5 mm/s #7: pos 80.1 mm / vel 14563.7 mm/s #8: pos 116.5 mm / vel 33471.0 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 8000 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 360 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8000"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "5"
+        ],
+        "directValues": [
+          "5"
+        ],
+        "degreeValues": [
+          "90",
+          "5",
+          "2",
+          "720",
+          "360",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 흡입 2 흡입 3 폭발 4 배기 5 압축 6 폭발 7 압축 8 배기",
+          "3 폭발",
+          "4 배기",
+          "5 압축",
+          "6 폭발",
+          "7 압축",
+          "8 배기"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "final": {
+      "sample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 8000 크랭크 각도 517° 캠 shaft 각도 259° 현재 firing cylinder 7 Firing order 1→8→4→3→6→5→7→2 FPS 1 실린더 상태 (STROKE) 1 폭발 2 배기 3 압축 4 압축 5 흡입 6 흡입 7 배기 8 폭발 피스톤 위치 / 속도 #1: pos 82.1 mm / vel -3010.4 mm/s #2: pos 98.7 mm / vel 32583.5 mm/s #3: pos 98.7 mm / vel 32583.5 mm/s #4: pos 155.9 mm / vel 22961.1 mm/s #5: pos 129.7 mm / vel -29200.4 mm/s #6: pos 82.1 mm / vel -3010.4 mm/s #7: pos 155.9 mm / vel 22961.1 mm/s #8: pos 129.7 mm / vel -29200.4 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder 7 RPM (0–8,000) 8000 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 360 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 50% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 작동 모드: 기본",
+      "rpm": {
+        "label": true,
+        "values": [
+          "7",
+          "8000"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "517"
+        ],
+        "directValues": [
+          "517"
+        ],
+        "degreeValues": [
+          "90",
+          "517",
+          "259",
+          "720",
+          "360",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": true,
+        "values": [
+          "7"
+        ]
+      },
+      "firingOrder": {
+        "matched": "1→8→4→3→6→5→7→2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 3,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 7,
+        "perCylinderEls": 7,
+        "perCylinderSamples": [
+          "실린더 상태 (STROKE) 1 폭발 2 배기 3 압축 4 압축 5 흡입 6 흡입 7 배기 8 폭발",
+          "1 폭발",
+          "2 배기",
+          "3 압축",
+          "4 압축",
+          "7 배기",
+          "8 폭발"
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "2",
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 26,
+        "digitGroups": [],
+        "svgs": []
+      }
+    }
+  },
+  "ui": {
+    "canvasCount": 1,
+    "canvasBox": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "glInfo": {
+      "width": 1920,
+      "height": 1080,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "hasContext": true,
+      "contextType": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "canvasInfo": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 28.052,
+      "std": 31.41,
+      "darkFrac": 0.1572,
+      "brightFrac": 0.2641,
+      "colors": 462
+    }
+  },
+  "package": {
+    "name": "v8-engine-simulator",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc --noEmit && vite build",
+      "preview": "vite preview",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+      "three": "^0.187.0"
+    },
+    "devDependencies": {
+      "@types/three": "^0.187.0",
+      "puppeteer-core": "^26.2.0",
+      "typescript": "^7.0.2",
+      "vite": "^8.4.4",
+      "vitest": "^5.1.2"
+    }
+  },
+  "install": {
+    "skipped": true,
+    "reason": "node_modules exists"
+  },
+  "goto": {
+    "url": "http://127.0.0.1:4207/"
+  },
+  "dom": {
+    "title": "V8 엔진 3D 시뮬레이터",
+    "bodyTextLength": 946,
+    "bodyTextSample": "V8 엔진 시뮬레이터\n\n90° V8 · 4스트로크 · 크로스플레인 크랭크\n\n회전수 (RPM)\n1200\n크랭크 각도\n145°\n캠 shaft 각도\n72°\n현재 firing cylinder\n4\nFiring order\n1→8→4→3→6→5→7→2\nFPS\n2\n실린더 상태 (STROKE)\n1\n흡입\n2\n압축\n3\n배기\n4\n배기\n5\n폭발\n6\n폭발\n7\n압축\n8\n흡입\n피스톤 위치 / 속도\n#1: pos 85.1 mm / vel -1742.8 mm/s\n#2: pos 92.4 mm / vel 4673.0 mm/s\n#3: pos 92.4 mm / vel 4673.0 mm/s\n#4: pos 150.4 mm / vel 4063.6 mm/s\n#5: pos 138.6 mm / vel -3533.8 mm/s\n#6: pos 85.1 mm / vel -1742.8 mm/s\n#7: pos 150.4 mm / vel 4063.6 mm/s\n#8: pos 138.6 mm / vel -3533.8 mm/s\n제어 패널\n엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n-\nRPM (0–8,000)\n1200\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–720°)\n0\n°\n◀ 1도\n▶ 1도\n0으로 리셋\n모델 표시 옵션\n엔진 블록\n블록 투명도\n100%\n실린더 헤드\n피스톤\nconnecting rod\n크랭크 shaft\n캠 shaft\n밸브\ncombustion 이펙트\n고급 기능\nExploded view (분해/조립)\n실린더 포커스\n없음\n1번\n2번\n3번\n4번\n5번\n6번\n7번\n8번\nX-ray 모드 (투시) Section view (cutaway)\n카메라 뷰\n전체\n정면\n측면\n상단\n크랭크 close-up\n확장 기능\n엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드\n엔진: 정지\n모드: 기본",
+    "koreanChars": 225,
+    "canvases": 1,
+    "elementCount": 175,
+    "buttons": [
+      {
+        "kind": "button",
+        "text": "시작 / 정지 | btn-start-stop",
+        "visible": true,
+        "idx": 0
+      },
+      {
+        "kind": "button",
+        "text": "회전 방향 반대로 | btn-reverse",
+        "visible": true,
+        "idx": 1
+      },
+      {
+        "kind": "button",
+        "text": "0.1x",
+        "visible": true,
+        "idx": 3
+      },
+      {
+        "kind": "button",
+        "text": "0.25x",
+        "visible": true,
+        "idx": 4
+      },
+      {
+        "kind": "button",
+        "text": "0.5x",
+        "visible": true,
+        "idx": 5
+      },
+      {
+        "kind": "button",
+        "text": "1x",
+        "visible": true,
+        "idx": 6
+      },
+      {
+        "kind": "button",
+        "text": "◀ 1도 | btn-step-back",
+        "visible": true,
+        "idx": 8
+      },
+      {
+        "kind": "button",
+        "text": "▶ 1도 | btn-step-fwd",
+        "visible": true,
+        "idx": 9
+      },
+      {
+        "kind": "button",
+        "text": "0으로 리셋 | btn-reset-angle",
+        "visible": true,
+        "idx": 10
+      },
+      {
+        "kind": "button",
+        "text": "Exploded view (분해/조립) | btn-exploded | 고급 기능",
+        "visible": true,
+        "idx": 20
+      },
+      {
+        "kind": "button",
+        "text": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "visible": true,
+        "idx": 22
+      },
+      {
+        "kind": "button",
+        "text": "Section view (cutaway) | btn-section",
+        "visible": true,
+        "idx": 23
+      },
+      {
+        "kind": "button",
+        "text": "전체",
+        "visible": true,
+        "idx": 24
+      },
+      {
+        "kind": "button",
+        "text": "정면",
+        "visible": true,
+        "idx": 25
+      },
+      {
+        "kind": "button",
+        "text": "측면",
+        "visible": true,
+        "idx": 26
+      },
+      {
+        "kind": "button",
+        "text": "상단",
+        "visible": true,
+        "idx": 27
+      },
+      {
+        "kind": "button",
+        "text": "크랭크 close-up",
+        "visible": true,
+        "idx": 28
+      },
+      {
+        "kind": "button",
+        "text": "엔진 사운드 켜기/끄기 | btn-sound | 확장 기능",
+        "visible": true,
+        "idx": 29
+      },
+      {
+        "kind": "button",
+        "text": "작동 상태 녹음 (MediaRecorder) | btn-record",
+        "visible": true,
+        "idx": 30
+      },
+      {
+        "kind": "button",
+        "text": "고해상도 PNG 스크린샷 | btn-screenshot",
+        "visible": true,
+        "idx": 31
+      },
+      {
+        "kind": "button",
+        "text": "360° 자동 회전 모드 | btn-auto-rotate",
+        "visible": true,
+        "idx": 32
+      }
+    ],
+    "ranges": [
+      {
+        "kind": "range",
+        "text": "rpm-slider | RPM (0–8,000)",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "value": "1200",
+        "visible": true,
+        "idx": 2
+      },
+      {
+        "kind": "range",
+        "text": "angle-slider | 크랭크 각도 직접 제어 (0–720°)",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "value": "0",
+        "visible": true,
+        "idx": 7
+      },
+      {
+        "kind": "range",
+        "text": "block-opacity | 블록 투명도",
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "value": "100",
+        "visible": true,
+        "idx": 12
+      }
+    ],
+    "checkboxes": [
+      {
+        "kind": "checkbox",
+        "text": "chk-block | 엔진 블록",
+        "checked": true,
+        "visible": true,
+        "idx": 11
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-heads | 실린더 헤드",
+        "checked": true,
+        "visible": true,
+        "idx": 13
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-pistons | 피스톤",
+        "checked": true,
+        "visible": true,
+        "idx": 14
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-rods | connecting rod",
+        "checked": true,
+        "visible": true,
+        "idx": 15
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-crank | 크랭크 shaft",
+        "checked": true,
+        "visible": true,
+        "idx": 16
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-cam | 캠 shaft",
+        "checked": true,
+        "visible": true,
+        "idx": 17
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-valves | 밸브",
+        "checked": true,
+        "visible": true,
+        "idx": 18
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-combustion | combustion 이펙트",
+        "checked": true,
+        "visible": true,
+        "idx": 19
+      }
+    ],
+    "selects": [
+      {
+        "kind": "select",
+        "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스",
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": "없음"
+          },
+          {
+            "value": "1",
+            "text": "1번"
+          },
+          {
+            "value": "2",
+            "text": "2번"
+          },
+          {
+            "value": "3",
+            "text": "3번"
+          },
+          {
+            "value": "4",
+            "text": "4번"
+          },
+          {
+            "value": "5",
+            "text": "5번"
+          },
+          {
+            "value": "6",
+            "text": "6번"
+          },
+          {
+            "value": "7",
+            "text": "7번"
+          },
+          {
+            "value": "8",
+            "text": "8번"
+          }
+        ],
+        "visible": true,
+        "idx": 21
+      }
+    ],
+    "numbers": [],
+    "allControls": [
+      {
+        "idx": 0,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "시작 / 정지 | btn-start-stop",
+        "text": "시작 / 정지 | btn-start-stop",
+        "label": "시작 / 정지 | btn-start-stop || 시작 / 정지 회전 방향 반대로",
+        "row": "시작 / 정지 회전 방향 반대로",
+        "context": "시작 / 정지 회전 방향 반대로",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 104,
+        "w": 89,
+        "h": 35,
+        "cls": "btn btn-primary"
+      },
+      {
+        "idx": 1,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "회전 방향 반대로 | btn-reverse",
+        "text": "회전 방향 반대로 | btn-reverse",
+        "label": "회전 방향 반대로 | btn-reverse || 시작 / 정지 회전 방향 반대로",
+        "row": "시작 / 정지 회전 방향 반대로",
+        "context": "시작 / 정지 회전 방향 반대로",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1702,
+        "y": 104,
+        "w": 124,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 2,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "rpm-slider | RPM (0–8,000)",
+        "text": "rpm-slider | RPM (0–8,000)",
+        "label": "rpm-slider | RPM (0–8,000) || RPM (0–8,000) 1200 RPM",
+        "row": "RPM (0–8,000) 1200 RPM",
+        "context": "RPM (0–8,000) 1200 RPM",
+        "value": "1200",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 260,
+        "w": 286,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 3,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.1x",
+        "text": "0.1x",
+        "label": "0.1x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 359,
+        "w": 66,
+        "h": 33,
+        "cls": "btn ts-btn"
+      },
+      {
+        "idx": 4,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.25x",
+        "text": "0.25x",
+        "label": "0.25x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1679,
+        "y": 359,
+        "w": 66,
+        "h": 33,
+        "cls": "btn ts-btn"
+      },
+      {
+        "idx": 5,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.5x",
+        "text": "0.5x",
+        "label": "0.5x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1752,
+        "y": 359,
+        "w": 66,
+        "h": 33,
+        "cls": "btn ts-btn"
+      },
+      {
+        "idx": 6,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1x",
+        "text": "1x",
+        "label": "1x || 0.1x 0.25x 0.5x 1x",
+        "row": "0.1x 0.25x 0.5x 1x",
+        "context": "0.1x 0.25x 0.5x 1x",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1826,
+        "y": 359,
+        "w": 66,
+        "h": 33,
+        "cls": "btn ts-btn active"
+      },
+      {
+        "idx": 7,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "angle-slider | 크랭크 각도 직접 제어 (0–720°)",
+        "text": "angle-slider | 크랭크 각도 직접 제어 (0–720°)",
+        "label": "angle-slider | 크랭크 각도 직접 제어 (0–720°) || 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋",
+        "row": "크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋",
+        "context": "크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋",
+        "value": "0",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 461,
+        "w": 286,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 8,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "◀ 1도 | btn-step-back",
+        "text": "◀ 1도 | btn-step-back",
+        "label": "◀ 1도 | btn-step-back || ◀ 1도 ▶ 1도 0으로 리셋",
+        "row": "◀ 1도 ▶ 1도 0으로 리셋",
+        "context": "◀ 1도 ▶ 1도 0으로 리셋",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 500,
+        "w": 63,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 9,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "▶ 1도 | btn-step-fwd",
+        "text": "▶ 1도 | btn-step-fwd",
+        "label": "▶ 1도 | btn-step-fwd || ◀ 1도 ▶ 1도 0으로 리셋",
+        "row": "◀ 1도 ▶ 1도 0으로 리셋",
+        "context": "◀ 1도 ▶ 1도 0으로 리셋",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1676,
+        "y": 500,
+        "w": 63,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 10,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0으로 리셋 | btn-reset-angle",
+        "text": "0으로 리셋 | btn-reset-angle",
+        "label": "0으로 리셋 | btn-reset-angle || ◀ 1도 ▶ 1도 0으로 리셋",
+        "row": "◀ 1도 ▶ 1도 0으로 리셋",
+        "context": "◀ 1도 ▶ 1도 0으로 리셋",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1747,
+        "y": 500,
+        "w": 89,
+        "h": 35,
+        "cls": "btn"
+      },
+      {
+        "idx": 11,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-block | 엔진 블록",
+        "text": "chk-block | 엔진 블록",
+        "label": "chk-block | 엔진 블록 || 엔진 블록",
+        "row": "엔진 블록",
+        "context": "엔진 블록",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 609,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 12,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "block-opacity | 블록 투명도",
+        "text": "block-opacity | 블록 투명도",
+        "label": "block-opacity | 블록 투명도 || 블록 투명도 100%",
+        "row": "블록 투명도 100%",
+        "context": "블록 투명도 100%",
+        "value": "100",
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1676,
+        "y": 635,
+        "w": 177,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 13,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-heads | 실린더 헤드",
+        "text": "chk-heads | 실린더 헤드",
+        "label": "chk-heads | 실린더 헤드 || 실린더 헤드",
+        "row": "실린더 헤드",
+        "context": "실린더 헤드",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 662,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 14,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-pistons | 피스톤",
+        "text": "chk-pistons | 피스톤",
+        "label": "chk-pistons | 피스톤 || 피스톤",
+        "row": "피스톤",
+        "context": "피스톤",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 689,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 15,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-rods | connecting rod",
+        "text": "chk-rods | connecting rod",
+        "label": "chk-rods | connecting rod || connecting rod",
+        "row": "connecting rod",
+        "context": "connecting rod",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 716,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 16,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-crank | 크랭크 shaft",
+        "text": "chk-crank | 크랭크 shaft",
+        "label": "chk-crank | 크랭크 shaft || 크랭크 shaft",
+        "row": "크랭크 shaft",
+        "context": "크랭크 shaft",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 743,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 17,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-cam | 캠 shaft",
+        "text": "chk-cam | 캠 shaft",
+        "label": "chk-cam | 캠 shaft || 캠 shaft",
+        "row": "캠 shaft",
+        "context": "캠 shaft",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 770,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 18,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-valves | 밸브",
+        "text": "chk-valves | 밸브",
+        "label": "chk-valves | 밸브 || 밸브",
+        "row": "밸브",
+        "context": "밸브",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 797,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 19,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-combustion | combustion 이펙트",
+        "text": "chk-combustion | combustion 이펙트",
+        "label": "chk-combustion | combustion 이펙트 || combustion 이펙트",
+        "row": "combustion 이펙트",
+        "context": "combustion 이펙트",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 824,
+        "w": 16,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 20,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Exploded view (분해/조립) | btn-exploded | 고급 기능",
+        "text": "Exploded view (분해/조립) | btn-exploded | 고급 기능",
+        "label": "Exploded view (분해/조립) | btn-exploded | 고급 기능 || 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "row": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "context": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 905,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 21,
+        "kind": "select",
+        "tag": "select",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스",
+        "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스",
+        "label": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스 || 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "row": "실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "context": "실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "options": [
+          {
+            "value": "",
+            "text": "없음"
+          },
+          {
+            "value": "1",
+            "text": "1번"
+          },
+          {
+            "value": "2",
+            "text": "2번"
+          },
+          {
+            "value": "3",
+            "text": "3번"
+          },
+          {
+            "value": "4",
+            "text": "4번"
+          },
+          {
+            "value": "5",
+            "text": "5번"
+          },
+          {
+            "value": "6",
+            "text": "6번"
+          },
+          {
+            "value": "7",
+            "text": "7번"
+          },
+          {
+            "value": "8",
+            "text": "8번"
+          }
+        ],
+        "disabled": false,
+        "x": 1688,
+        "y": 948,
+        "w": 203,
+        "h": 31,
+        "cls": "select"
+      },
+      {
+        "idx": 22,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "text": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번",
+        "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 || 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "row": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "context": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 987,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 23,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Section view (cutaway) | btn-section",
+        "text": "Section view (cutaway) | btn-section",
+        "label": "Section view (cutaway) | btn-section || 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "row": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "context": "고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1030,
+        "w": 286,
+        "h": 33,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 24,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "전체",
+        "text": "전체",
+        "label": "전체 || 전체 정면 측면 상단 크랭크 close-up",
+        "row": "전체 정면 측면 상단 크랭크 close-up",
+        "context": "전체 정면 측면 상단 크랭크 close-up",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1131,
+        "w": 52,
+        "h": 35,
+        "cls": "btn view-btn active"
+      },
+      {
+        "idx": 25,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "정면",
+        "text": "정면",
+        "label": "정면 || 전체 정면 측면 상단 크랭크 close-up",
+        "row": "전체 정면 측면 상단 크랭크 close-up",
+        "context": "전체 정면 측면 상단 크랭크 close-up",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1665,
+        "y": 1131,
+        "w": 52,
+        "h": 35,
+        "cls": "btn view-btn"
+      },
+      {
+        "idx": 26,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "측면",
+        "text": "측면",
+        "label": "측면 || 전체 정면 측면 상단 크랭크 close-up",
+        "row": "전체 정면 측면 상단 크랭크 close-up",
+        "context": "전체 정면 측면 상단 크랭크 close-up",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1725,
+        "y": 1131,
+        "w": 52,
+        "h": 35,
+        "cls": "btn view-btn"
+      },
+      {
+        "idx": 27,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "상단",
+        "text": "상단",
+        "label": "상단 || 전체 정면 측면 상단 크랭크 close-up",
+        "row": "전체 정면 측면 상단 크랭크 close-up",
+        "context": "전체 정면 측면 상단 크랭크 close-up",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1785,
+        "y": 1131,
+        "w": 52,
+        "h": 35,
+        "cls": "btn view-btn"
+      },
+      {
+        "idx": 28,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "크랭크 close-up",
+        "text": "크랭크 close-up",
+        "label": "크랭크 close-up || 전체 정면 측면 상단 크랭크 close-up",
+        "row": "전체 정면 측면 상단 크랭크 close-up",
+        "context": "전체 정면 측면 상단 크랭크 close-up",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1174,
+        "w": 118,
+        "h": 35,
+        "cls": "btn view-btn"
+      },
+      {
+        "idx": 29,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "엔진 사운드 켜기/끄기 | btn-sound | 확장 기능",
+        "text": "엔진 사운드 켜기/끄기 | btn-sound | 확장 기능",
+        "label": "엔진 사운드 켜기/끄기 | btn-sound | 확장 기능 || 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "row": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "context": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1277,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 30,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "작동 상태 녹음 (MediaRecorder) | btn-record",
+        "text": "작동 상태 녹음 (MediaRecorder) | btn-record",
+        "label": "작동 상태 녹음 (MediaRecorder) | btn-record || 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "row": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "context": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1320,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 31,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "고해상도 PNG 스크린샷 | btn-screenshot",
+        "text": "고해상도 PNG 스크린샷 | btn-screenshot",
+        "label": "고해상도 PNG 스크린샷 | btn-screenshot || 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "row": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "context": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1363,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      },
+      {
+        "idx": 32,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "360° 자동 회전 모드 | btn-auto-rotate",
+        "text": "360° 자동 회전 모드 | btn-auto-rotate",
+        "label": "360° 자동 회전 모드 | btn-auto-rotate || 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "row": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "context": "확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1605,
+        "y": 1406,
+        "w": 286,
+        "h": 35,
+        "cls": "btn btn-wide"
+      }
+    ]
+  },
+  "rangeInputs": [
+    {
+      "i": 0,
+      "min": "0",
+      "max": "8000",
+      "value": "8000",
+      "label": "rpm-slider  엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n7\nRPM (0–8,000)\n8000\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–"
+    },
+    {
+      "i": 1,
+      "min": "0",
+      "max": "720",
+      "value": "360",
+      "label": "angle-slider  엔진 작동\n시작 / 정지\n회전 방향 반대로\n회전 방향\n정방향\n현재 firing cylinder\n7\nRPM (0–8,000)\n8000\nRPM\n슬로우 모션\n0.1x\n0.25x\n0.5x\n1x\n크랭크 각도 직접 제어 (0–"
+    },
+    {
+      "i": 2,
+      "min": "0",
+      "max": "100",
+      "value": "100",
+      "label": "block-opacity  블록 투명도\n100%"
+    }
+  ],
+  "finalCanvasDiffFromInitial": {
+    "meanAbs": 22.91,
+    "changedFrac": 0.625
+  },
+  "hudSummary": {
+    "rpm": true,
+    "crank_angle": true,
+    "camshaft_angle": false,
+    "firing_cylinder": true,
+    "firing_order": true,
+    "stroke_states": true,
+    "piston_position": true,
+    "piston_velocity": false,
+    "fps": true,
+    "diagram_8": true,
+    "live_update": true,
+    "sampleCount": 6,
+    "distinctSignatures": 4
+  },
+  "finished": "2026-12-17T08:29:32.822Z"
+}

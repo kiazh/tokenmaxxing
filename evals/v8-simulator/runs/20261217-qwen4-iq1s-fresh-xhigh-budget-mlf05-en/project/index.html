@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V8 엔진 3D 시뮬레이터</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 3D viewport -->
+    <div id="viewport"></div>
+
+    <!-- Left: engine information HUD -->
+    <aside id="hud-panel" class="panel panel-left">
+      <header class="panel-header">
+        <h1>V8 엔진 시뮬레이터</h1>
+        <p class="subtitle">90° V8 · 4스트로크 · 크로스플레인 크랭크</p>
+      </header>
+
+      <section class="hud-block">
+        <div class="hud-row"><span class="hud-label">회전수 (RPM)</span><span id="hud-rpm" class="hud-value">0</span></div>
+        <div class="hud-row"><span class="hud-label">크랭크 각도</span><span id="hud-crank-angle" class="hud-value">0°</span></div>
+        <div class="hud-row"><span class="hud-label">캠 shaft 각도</span><span id="hud-cam-angle" class="hud-value">0°</span></div>
+        <div class="hud-row"><span class="hud-label">현재 firing cylinder</span><span id="hud-firing-cyl" class="hud-value">-</span></div>
+        <div class="hud-row"><span class="hud-label">Firing order</span><span id="hud-firing-order" class="hud-value">1→8→4→3→6→5→7→2</span></div>
+        <div class="hud-row"><span class="hud-label">FPS</span><span id="hud-fps" class="hud-value">0</span></div>
+      </section>
+
+      <section class="hud-block">
+        <h3 class="hud-section-title">실린더 상태 (Stroke)</h3>
+        <div id="cylinder-diagram" class="cyl-diagram"></div>
+      </section>
+
+      <section class="hud-block">
+        <h3 class="hud-section-title">피스톤 위치 / 속도</h3>
+        <div id="piston-info" class="piston-info"></div>
+      </section>
+    </aside>
+
+    <!-- Right: control panel -->
+    <aside id="control-panel" class="panel panel-right">
+      <header class="panel-header">
+        <h2>제어 패널</h2>
+      </header>
+
+      <div class="control-scroll">
+        <!-- Engine start/stop & rotation -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">엔진 작동</h3>
+          <div class="btn-row">
+            <button id="btn-start-stop" class="btn btn-primary">시작 / 정지</button>
+            <button id="btn-reverse" class="btn">회전 방향 반대로</button>
+          </div>
+          <div class="indicator-row">
+            <span class="ctrl-label">회전 방향</span>
+            <span id="ind-direction" class="indicator">정방향</span>
+          </div>
+          <div class="indicator-row">
+            <span class="ctrl-label">현재 firing cylinder</span>
+            <span id="ind-firing-cyl" class="indicator">-</span>
+          </div>
+        </section>
+
+        <!-- RPM -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">RPM (0–8,000)</h3>
+          <input id="rpm-slider" type="range" min="0" max="8000" step="100" value="1200" />
+          <div class="value-row"><span id="rpm-value">1200</span><span>RPM</span></div>
+        </section>
+
+        <!-- Slow motion -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">슬로우 모션</h3>
+          <div class="btn-row btn-row-4">
+            <button data-timescale="0.1" class="btn ts-btn">0.1x</button>
+            <button data-timescale="0.25" class="btn ts-btn">0.25x</button>
+            <button data-timescale="0.5" class="btn ts-btn">0.5x</button>
+            <button data-timescale="1" class="btn ts-btn active">1x</button>
+          </div>
+        </section>
+
+        <!-- Crank angle control -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">크랭크 각도 직접 제어 (0–720°)</h3>
+          <input id="angle-slider" type="range" min="0" max="720" step="1" value="0" />
+          <div class="value-row"><span id="angle-value">0</span><span>°</span></div>
+          <div class="btn-row">
+            <button id="btn-step-back" class="btn">◀ 1도</button>
+            <button id="btn-step-fwd" class="btn">▶ 1도</button>
+            <button id="btn-reset-angle" class="btn">0으로 리셋</button>
+          </div>
+        </section>
+
+        <!-- Model display options -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">모델 표시 옵션</h3>
+          <label class="toggle-row"><input id="chk-block" type="checkbox" checked /><span>엔진 블록</span></label>
+          <div class="opacity-row">
+            <span class="ctrl-label">블록 투명도</span>
+            <input id="block-opacity" type="range" min="0" max="100" step="1" value="100" />
+            <span id="block-opacity-value">100%</span>
+          </div>
+          <label class="toggle-row"><input id="chk-heads" type="checkbox" checked /><span>실린더 헤드</span></label>
+          <label class="toggle-row"><input id="chk-pistons" type="checkbox" checked /><span>피스톤</span></label>
+          <label class="toggle-row"><input id="chk-rods" type="checkbox" checked /><span>connecting rod</span></label>
+          <label class="toggle-row"><input id="chk-crank" type="checkbox" checked /><span>크랭크 shaft</span></label>
+          <label class="toggle-row"><input id="chk-cam" type="checkbox" checked /><span>캠 shaft</span></label>
+          <label class="toggle-row"><input id="chk-valves" type="checkbox" checked /><span>밸브</span></label>
+          <label class="toggle-row"><input id="chk-combustion" type="checkbox" checked /><span>combustion 이펙트</span></label>
+        </section>
+
+        <!-- Advanced features -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">고급 기능</h3>
+          <button id="btn-exploded" class="btn btn-wide">Exploded view (분해/조립)</button>
+          <div class="cyl-focus-row">
+            <span class="ctrl-label">실린더 포커스</span>
+            <select id="cyl-focus-select" class="select">
+              <option value="">없음</option>
+              <option value="1">1번</option><option value="2">2번</option>
+              <option value="3">3번</option><option value="4">4번</option>
+              <option value="5">5번</option><option value="6">6번</option>
+              <option value="7">7번</option><option value="8">8번</option>
+            </select>
+          </div>
+          <button id="btn-xray" class="btn btn-wide">X-ray 모드 (투시)</button>
+          <button id="btn-section" class="btn btn-wide">Section view (cutaway)</button>
+        </section>
+
+        <!-- Camera views -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">카메라 뷰</h3>
+          <div class="btn-row btn-wrap">
+            <button data-view="full" class="btn view-btn active">전체</button>
+            <button data-view="front" class="btn view-btn">정면</button>
+            <button data-view="side" class="btn view-btn">측면</button>
+            <button data-view="top" class="btn view-btn">상단</button>
+            <button data-view="crankshaft" class="btn view-btn">크랭크 close-up</button>
+          </div>
+        </section>
+
+        <!-- Extensions -->
+        <section class="ctrl-group">
+          <h3 class="ctrl-title">확장 기능</h3>
+          <button id="btn-sound" class="btn btn-wide">엔진 사운드 켜기/끄기</button>
+          <button id="btn-record" class="btn btn-wide">작동 상태 녹음 (MediaRecorder)</button>
+          <button id="btn-screenshot" class="btn btn-wide">고해상도 PNG 스크린샷</button>
+          <button id="btn-auto-rotate" class="btn btn-wide">360° 자동 회전 모드</button>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Status bar -->
+    <footer id="status-bar">
+      <span id="status-engine">엔진: 정지</span>
+      <span id="status-mode">모드: 기본</span>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

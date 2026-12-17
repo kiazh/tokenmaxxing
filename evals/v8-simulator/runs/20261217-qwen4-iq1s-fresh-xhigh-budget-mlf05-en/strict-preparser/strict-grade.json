@@ -1,0 +1,4534 @@
+{
+  "started": "2026-12-17T08:29:33.120Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-20261217",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en\\strict",
+  "port": 4208,
+  "baseUrl": null,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "ms": 830,
+    "stdout": "vite v8.4.4 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   8.07 kB │ gzip:   2.18 kB\ndist/assets/index-CmBPDvYU.css    4.16 kB │ gzip:   1.31 kB\ndist/assets/index-CPf69EGx.js   592.24 kB │ gzip: 146.78 kB\n\n✓ built in 145ms\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 build\nnpm notice run tsc --noEmit && vite build\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-20261217\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "ms": 202,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 0,
+    "ms": 872,
+    "stdout": "\n RUN  v5.1.2 C:/v8-eval/run-qwen4-fresh-xhigh-budget-mlf05-20261217\n\n\n Test Files  1 passed (1)\n      Tests  13 passed (13)\n   Start at  03:29:34\n   Duration  265ms (tests 66%, import 24%, transform 7%, worker 3%)\n\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
+    "error": null
+  },
+  "serve": {
+    "up": true,
+    "url": "http://127.0.0.1:4208/"
+  },
+  "browser": {
+    "name": "chrome-headless-swiftshader",
+    "loadMs": 4232
+  },
+  "runtime": {
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "source": {
+    "fileCount": 25,
+    "srcFileCount": 16,
+    "codeLines": 3112,
+    "srcFiles": [
+      "src/components/Camshaft.ts",
+      "src/components/ConnectingRod.ts",
+      "src/components/Crankshaft.ts",
+      "src/components/EngineBlock.ts",
+      "src/components/Piston.ts",
+      "src/components/ValveAssembly.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/style.css",
+      "src/ui/EngineHUD.ts"
+    ],
+    "modulesFound": [
+      "enginesimulation",
+      "enginekinematics",
+      "fourstrokecycle",
+      "engineblock",
+      "piston",
+      "connectingrod",
+      "crankshaft",
+      "camshaft",
+      "valveassembly",
+      "combustioneffect",
+      "enginecontrols",
+      "enginehud",
+      "scenemanager",
+      "cameracontroller"
+    ],
+    "missingModules": [],
+    "firingOrder": true,
+    "sliderCrank": true,
+    "cycle720": true,
+    "camHalf": true,
+    "clipping": true,
+    "orbitControls": true,
+    "pbr": true,
+    "shadows": true,
+    "particles": true,
+    "raf": true,
+    "resizeObserver": true,
+    "valve": true,
+    "section": true,
+    "audio": true,
+    "screenshot": true,
+    "recorder": true,
+    "autoRotate": true,
+    "teaching": false,
+    "testFiles": [
+      "tests/kinematics.test.ts"
+    ]
+  },
+  "reference": {
+    "source": "reference-21.1s.png",
+    "visual": {
+      "meanLum": 52.03,
+      "stdLum": 46.06,
+      "brightFrac": 0.1304,
+      "darkFrac": 0.3497,
+      "coverage": 0.528,
+      "brightCoverage": 0.4043,
+      "silverFrac": 0.2487,
+      "saturatedFrac": 0.0075,
+      "edgeDensity": 0.1216,
+      "clipFrac": 0,
+      "bboxAreaFrac": 0.863,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.867,
+      "bboxAspect": 1.149,
+      "brightBboxWidthFrac": 0.99,
+      "brightBboxHeightFrac": 0.79,
+      "brightBboxAspect": 1.253,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.127
+    }
+  },
+  "checks": [
+    {
+      "id": "source_modules",
+      "category": "source",
+      "severity": "major",
+      "pass": true,
+      "detail": "all 14 required component modules present",
+      "measured": {
+        "found": 14,
+        "required": 14,
+        "missing": []
+      },
+      "threshold": "all 14 modules present"
+    },
+    {
+      "id": "source_kinematics_formula",
+      "category": "source",
+      "severity": "major",
+      "pass": true,
+      "detail": "slider-crank sqrt formula and 720-degree cycle evidence found",
+      "measured": {
+        "sliderCrank": true,
+        "cycle720": true
+      },
+      "threshold": "both true"
+    },
+    {
+      "id": "source_firing_order",
+      "category": "source",
+      "severity": "critical",
+      "pass": true,
+      "detail": "firing order 1-8-4-3-6-5-7-2 evidence found",
+      "measured": true,
+      "threshold": true
+    },
+    {
+      "id": "source_cam_half_speed",
+      "category": "source",
+      "severity": "major",
+      "pass": true,
+      "detail": "cam = crank/2 evidence found",
+      "measured": true,
+      "threshold": true
+    },
+    {
+      "id": "source_section_clipping",
+      "category": "source",
+      "severity": "major",
+      "pass": true,
+      "detail": "geometric clipping evidence found",
+      "measured": true,
+      "threshold": true
+    },
+    {
+      "id": "source_pbr_shadows",
+      "category": "source",
+      "severity": "minor",
+      "pass": true,
+      "detail": "PBR=true, shadows/AO=true",
+      "measured": {
+        "pbr": true,
+        "shadows": true
+      },
+      "threshold": "both true"
+    },
+    {
+      "id": "source_optional_features",
+      "category": "source",
+      "severity": "minor",
+      "pass": true,
+      "detail": "audio=true, screenshot=true, recorder=true, autoRotate=true",
+      "measured": {
+        "audio": true,
+        "screenshot": true,
+        "recorder": true,
+        "autoRotate": true
+      },
+      "threshold": "all true"
+    },
+    {
+      "id": "source_teaching_mode",
+      "category": "source",
+      "severity": "minor",
+      "pass": false,
+      "detail": "teaching mode / single-cylinder mode not found",
+      "measured": false,
+      "threshold": true
+    },
+    {
+      "id": "project_test_files",
+      "category": "source",
+      "severity": "major",
+      "pass": true,
+      "detail": "test files: tests/kinematics.test.ts",
+      "measured": [
+        "tests/kinematics.test.ts"
+      ],
+      "threshold": ">=1"
+    },
+    {
+      "id": "build_ok",
+      "category": "functional",
+      "severity": "critical",
+      "pass": true,
+      "detail": "build passed",
+      "measured": 0,
+      "threshold": 0
+    },
+    {
+      "id": "typecheck_ok",
+      "category": "functional",
+      "severity": "critical",
+      "pass": true,
+      "detail": "typecheck passed",
+      "measured": 0,
+      "threshold": 0
+    },
+    {
+      "id": "project_tests_pass",
+      "category": "functional",
+      "severity": "major",
+      "pass": true,
+      "detail": "model-authored tests passed (not independent verification)",
+      "measured": 0,
+      "threshold": 0
+    },
+    {
+      "id": "serve_ok",
+      "category": "functional",
+      "severity": "critical",
+      "pass": true,
+      "detail": "served at http://127.0.0.1:4208/",
+      "measured": "http://127.0.0.1:4208/",
+      "threshold": true
+    },
+    {
+      "id": "canvas_webgl",
+      "category": "functional",
+      "severity": "critical",
+      "pass": true,
+      "detail": "WebGL canvas present and sized",
+      "measured": {
+        "w": 1280,
+        "h": 720,
+        "bufferW": 1280,
+        "bufferH": 720,
+        "hasWebGL": true
+      },
+      "threshold": "webgl + size > 200"
+    },
+    {
+      "id": "default_autoplay_visible",
+      "category": "default_behavior",
+      "severity": "critical",
+      "pass": true,
+      "detail": "page animates on load: engine diff 1.678 (3.9% px), crank 457->361",
+      "measured": {
+        "autoDiff": {
+          "meanAbs": 1.678,
+          "changedFrac": 0.039
+        },
+        "crankBefore": 457,
+        "crankAfter": 361,
+        "rpm": 1200
+      },
+      "threshold": "meanAbs>=0.3 & changedFrac>=0.008 & crank changes"
+    },
+    {
+      "id": "hud_firing_cylinder_live",
+      "category": "hud",
+      "severity": "major",
+      "pass": false,
+      "detail": "firing-cylinder HUD is empty ('-') in 4/4 running samples (-,-,-,-) — indicator only lights inside a narrow window or is broken",
+      "measured": {
+        "samples": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "numeric": 0
+      },
+      "threshold": ">=3/4 numeric samples while running"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "category": "visual",
+      "severity": "major",
+      "pass": false,
+      "detail": "meanLum 30.65 vs ref 52.03 (59%); silverFrac 0.0054 vs ref 0.2487 (2%); brightFrac 0.0388 vs ref 0.1304 (30%)",
+      "measured": {
+        "meanLum": 30.65,
+        "silverFrac": 0.0054,
+        "brightFrac": 0.0388
+      },
+      "threshold": "meanLum>=41.6, silverFrac>=0.149, brightFrac>=0.072"
+    },
+    {
+      "id": "visual_detail_density",
+      "category": "visual",
+      "severity": "major",
+      "pass": false,
+      "detail": "edge density 0.0607 vs ref 0.1216 (50%) — model detail/edges are sparser than reference",
+      "measured": {
+        "edgeDensity": 0.0607,
+        "stdLum": 31.6
+      },
+      "threshold": ">=0.0948"
+    },
+    {
+      "id": "visual_engine_framing",
+      "category": "visual",
+      "severity": "major",
+      "pass": false,
+      "detail": "engine coverage 39.7% of central view vs ref 52.8%; centerOffset -0.002/0.09",
+      "measured": {
+        "coverage": 0.397,
+        "centerOffsetX": -0.002,
+        "centerOffsetY": 0.09,
+        "bboxAreaFrac": 0.876
+      },
+      "threshold": "coverage>=0.45, |centerX|<=0.12, |centerY|<=0.30"
+    },
+    {
+      "id": "visual_engine_extent",
+      "category": "visual",
+      "severity": "major",
+      "pass": true,
+      "detail": "bright engine bbox width 99.6% / height 87.9% of central crop, aspect 1.133 (ref 99.0% / 79.0%, aspect 1.253; floor-grid lines ignored via lum>50 mask) — a narrow/short tower silhouette fails the V8 framing bar",
+      "measured": {
+        "brightBboxWidthFrac": 0.996,
+        "brightBboxHeightFrac": 0.879,
+        "brightBboxAspect": 1.133
+      },
+      "threshold": "bright bboxW>=0.62, bright bboxH>=0.52, aspect>=0.60"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "category": "visual",
+      "severity": "major",
+      "pass": false,
+      "detail": "dark pixel fraction 58.4% vs ref 35.0% — scene is darker/emptier than reference",
+      "measured": {
+        "darkFrac": 0.5844,
+        "clipFrac": 0
+      },
+      "threshold": "<=0.470"
+    },
+    {
+      "id": "webgl_geometry_detail",
+      "category": "visual",
+      "severity": "major",
+      "pass": true,
+      "detail": "~97074 primitives/frame across ~583 draw calls (scene detail proxy; SwiftShader 4.6 rAF fps)",
+      "measured": {
+        "dt": 1.51,
+        "rafFrames": 7,
+        "fpsRaf": 4.6,
+        "drawCalls": 4081,
+        "primitives": 679518,
+        "drawCallsPerFrame": 583,
+        "primitivesPerFrame": 97074,
+        "audioContexts": 0
+      },
+      "threshold": "primitives/frame >= 50000"
+    },
+    {
+      "id": "webgl_draw_call_budget",
+      "category": "performance",
+      "severity": "minor",
+      "pass": true,
+      "detail": "~583 draw calls/frame (high draw-call counts hurt real-GPU FPS)",
+      "measured": {
+        "drawCallsPerFrame": 583
+      },
+      "threshold": "<=800"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "category": "layout",
+      "severity": "major",
+      "pass": false,
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section",
+      "measured": {
+        "missing": [
+          "slowmo",
+          "exploded",
+          "xray",
+          "section"
+        ]
+      },
+      "threshold": "none missing"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "category": "layout",
+      "severity": "major",
+      "pass": false,
+      "detail": "side panels occupy 50.3% of width at 1280x720 (reference ~37%); free centre 312..948px",
+      "measured": {
+        "panelWidthFrac720": 0.503,
+        "panelWidthFrac1080": 0.335,
+        "clipped720": 18,
+        "clipped1080": 9
+      },
+      "threshold": "<=45%"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "category": "layout",
+      "severity": "major",
+      "pass": false,
+      "detail": "9 interactive controls are clipped/outside the 1920x1080 viewport (e.g. 전체, 정면, 측면, 상단)",
+      "measured": {
+        "clipped": [
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "전체",
+            "x": 1605,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "정면",
+            "x": 1665,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "측면",
+            "x": 1725,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "상단",
+            "x": 1785,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "크랭크 close-up",
+            "x": 1605,
+            "y": 1174,
+            "w": 118,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-sound",
+            "text": "엔진 사운드 켜기/끄기",
+            "x": 1605,
+            "y": 1277,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-record",
+            "text": "작동 상태 녹음 (MediaRecorder)",
+            "x": 1605,
+            "y": 1320,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-screenshot",
+            "text": "고해상도 PNG 스크린샷",
+            "x": 1605,
+            "y": 1363,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-auto-rotate",
+            "text": "360° 자동 회전 모드",
+            "x": 1605,
+            "y": 1406,
+            "w": 286,
+            "h": 35
+          }
+        ]
+      },
+      "threshold": "0 clipped"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "category": "layout",
+      "severity": "minor",
+      "pass": false,
+      "detail": "18 interactive controls are below the fold at 1280x720 (checkbox, checkbox, checkbox, checkbox, checkbox); scrollable panel may hide them",
+      "measured": {
+        "clipped": [
+          {
+            "tag": "INPUT",
+            "id": "chk-rods",
+            "text": "checkbox",
+            "x": 965,
+            "y": 716,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-crank",
+            "text": "checkbox",
+            "x": 965,
+            "y": 743,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-cam",
+            "text": "checkbox",
+            "x": 965,
+            "y": 770,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-valves",
+            "text": "checkbox",
+            "x": 965,
+            "y": 797,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-combustion",
+            "text": "checkbox",
+            "x": 965,
+            "y": 824,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-exploded",
+            "text": "Exploded view (분해/조립)",
+            "x": 965,
+            "y": 905,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "SELECT",
+            "id": "cyl-focus-select",
+            "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번",
+            "x": 1048,
+            "y": 948,
+            "w": 203,
+            "h": 31
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-xray",
+            "text": "X-ray 모드 (투시)",
+            "x": 965,
+            "y": 987,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-section",
+            "text": "Section view (cutaway)",
+            "x": 965,
+            "y": 1030,
+            "w": 286,
+            "h": 33
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "전체",
+            "x": 965,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          }
+        ]
+      },
+      "threshold": "0 clipped"
+    },
+    {
+      "id": "controls_start_stop_found",
+      "category": "motion",
+      "severity": "critical",
+      "pass": false,
+      "detail": "no start/stop control found",
+      "measured": {
+        "start": null,
+        "stop": null
+      },
+      "threshold": "start or toggle control found"
+    },
+    {
+      "id": "start_resumes_motion",
+      "category": "motion",
+      "severity": "critical",
+      "pass": false,
+      "detail": "no Start control found after Stop",
+      "measured": null,
+      "threshold": "start control"
+    },
+    {
+      "id": "control_rpm_slider_found",
+      "category": "motion",
+      "severity": "critical",
+      "pass": true,
+      "detail": "RPM range control found: rpm-slider | RPM (0–8,000) RPM (0–8,000) 1200 RPM",
+      "measured": {
+        "id": "rpm-slider",
+        "min": "0",
+        "max": "8000"
+      },
+      "threshold": "range with RPM label"
+    },
+    {
+      "id": "control_rpm_range_0_8000",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "RPM slider range 0..8000 (spec requires 0..8,000)",
+      "measured": {
+        "min": "0",
+        "max": "8000"
+      },
+      "threshold": "min<=0 and max>=8000"
+    },
+    {
+      "id": "control_slowmo_found",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "slow-motion 0.1x selectable via button",
+      "measured": {
+        "ok": true,
+        "via": "button",
+        "label": "0.1x"
+      },
+      "threshold": "0.1x and 1x selectable"
+    },
+    {
+      "id": "rpm_speed_scaling",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "RPM 500 -> 1500 raised measured crank speed 63.6 -> 210.8 deg/s (ratio 3.31x, expected ~3x)",
+      "measured": {
+        "ratio": 3.31,
+        "low": {
+          "speed": 63.6,
+          "samples": [
+            {
+              "t": 5,
+              "v": 77
+            },
+            {
+              "t": 91,
+              "v": 77
+            },
+            {
+              "t": 185,
+              "v": 92
+            },
+            {
+              "t": 276,
+              "v": 92
+            },
+            {
+              "t": 379,
+              "v": 107
+            },
+            {
+              "t": 480,
+              "v": 107
+            },
+            {
+              "t": 574,
+              "v": 122
+            },
+            {
+              "t": 668,
+              "v": 122
+            },
+            {
+              "t": 760,
+              "v": 122
+            },
+            {
+              "t": 857,
+              "v": 137
+            },
+            {
+              "t": 950,
+              "v": 137
+            },
+            {
+              "t": 1046,
+              "v": 152
+            },
+            {
+              "t": 1139,
+              "v": 152
+            },
+            {
+              "t": 1233,
+              "v": 167
+            },
+            {
+              "t": 1324,
+              "v": 167
+            },
+            {
+              "t": 1420,
+              "v": 167
+            }
+          ],
+          "steps": [
+            0,
+            15,
+            0,
+            15,
+            0,
+            15,
+            0,
+            0,
+            15,
+            0,
+            15,
+            0,
+            15,
+            0,
+            0
+          ],
+          "first": 77,
+          "last": 167
+        },
+        "high": {
+          "speed": 210.8,
+          "samples": [
+            {
+              "t": 4,
+              "v": 272
+            },
+            {
+              "t": 92,
+              "v": 272
+            },
+            {
+              "t": 187,
+              "v": 317
+            },
+            {
+              "t": 278,
+              "v": 317
+            },
+            {
+              "t": 373,
+              "v": 362
+            },
+            {
+              "t": 466,
+              "v": 362
+            },
+            {
+              "t": 564,
+              "v": 407
+            },
+            {
+              "t": 655,
+              "v": 407
+            },
+            {
+              "t": 747,
+              "v": 407
+            },
+            {
+              "t": 842,
+              "v": 452
+            },
+            {
+              "t": 935,
+              "v": 452
+            },
+            {
+              "t": 1035,
+              "v": 497
+            },
+            {
+              "t": 1126,
+              "v": 497
+            },
+            {
+              "t": 1215,
+              "v": 497
+            },
+            {
+              "t": 1308,
+              "v": 542
+            },
+            {
+              "t": 1404,
+              "v": 542
+            },
+            {
+              "t": 1498,
+              "v": 587
+            }
+          ],
+          "steps": [
+            0,
+            45,
+            0,
+            45,
+            0,
+            45,
+            0,
+            0,
+            45,
+            0,
+            45,
+            0,
+            0,
+            45,
+            0,
+            45
+          ],
+          "first": 272,
+          "last": 587
+        },
+        "lowHudRpm": 500,
+        "highHudRpm": 1500
+      },
+      "threshold": "ratio>1.6 and high>80 deg/s"
+    },
+    {
+      "id": "rpm_hud_reflects_slider",
+      "category": "hud",
+      "severity": "major",
+      "pass": true,
+      "detail": "HUD RPM after setting 500/1500: 500/1500",
+      "measured": {
+        "hud500": 500,
+        "hud1500": 1500
+      },
+      "threshold": "500±120 and 1500±200"
+    },
+    {
+      "id": "slowmo_speed_ratio",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "1x vs 0.1x at 100 RPM: measured 140.8 vs 12 deg/s (ratio 11.73x, expected ~10x)",
+      "measured": {
+        "slow1": {
+          "ok": true,
+          "via": "button",
+          "label": "1x"
+        },
+        "speed1x": {
+          "speed": 140.8,
+          "samples": [
+            {
+              "t": 10,
+              "v": 635
+            },
+            {
+              "t": 100,
+              "v": 635
+            },
+            {
+              "t": 194,
+              "v": 665
+            },
+            {
+              "t": 285,
+              "v": 665
+            },
+            {
+              "t": 382,
+              "v": 695
+            },
+            {
+              "t": 475,
+              "v": 695
+            },
+            {
+              "t": 561,
+              "v": 695
+            },
+            {
+              "t": 656,
+              "v": 5
+            },
+            {
+              "t": 750,
+              "v": 5
+            },
+            {
+              "t": 845,
+              "v": 35
+            },
+            {
+              "t": 936,
+              "v": 35
+            },
+            {
+              "t": 1030,
+              "v": 35
+            },
+            {
+              "t": 1125,
+              "v": 65
+            },
+            {
+              "t": 1220,
+              "v": 65
+            },
+            {
+              "t": 1313,
+              "v": 95
+            },
+            {
+              "t": 1407,
+              "v": 95
+            },
+            {
+              "t": 1502,
+              "v": 125
+            }
+          ],
+          "steps": [
+            0,
+            30,
+            0,
+            30,
+            0,
+            0,
+            30,
+            0,
+            30,
+            0,
+            0,
+            30,
+            0,
+            30,
+            0,
+            30
+          ],
+          "first": 635,
+          "last": 125
+        },
+        "slow01b": {
+          "ok": true,
+          "via": "button",
+          "label": "0.1x"
+        },
+        "speed01x": {
+          "speed": 12,
+          "samples": [
+            {
+              "t": 5,
+              "v": 248
+            },
+            {
+              "t": 98,
+              "v": 248
+            },
+            {
+              "t": 191,
+              "v": 251
+            },
+            {
+              "t": 283,
+              "v": 251
+            },
+            {
+              "t": 377,
+              "v": 251
+            },
+            {
+              "t": 471,
+              "v": 254
+            },
+            {
+              "t": 567,
+              "v": 254
+            },
+            {
+              "t": 657,
+              "v": 257
+            },
+            {
+              "t": 751,
+              "v": 257
+            },
+            {
+              "t": 842,
+              "v": 257
+            },
+            {
+              "t": 939,
+              "v": 260
+            },
+            {
+              "t": 1033,
+              "v": 260
+            },
+            {
+              "t": 1126,
+              "v": 263
+            },
+            {
+              "t": 1219,
+              "v": 263
+            },
+            {
+              "t": 1317,
+              "v": 266
+            },
+            {
+              "t": 1408,
+              "v": 266
+            },
+            {
+              "t": 1500,
+              "v": 266
+            }
+          ],
+          "steps": [
+            0,
+            3,
+            0,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0,
+            3,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0
+          ],
+          "first": 248,
+          "last": 266
+        },
+        "ratio": 11.73
+      },
+      "threshold": "1x speed > 3x 0.1x speed"
+    },
+    {
+      "id": "control_crank_slider_found",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "crank range found: angle-slider | 크랭크 각도 직접 제어 (0–720°) 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋",
+      "measured": {
+        "id": "angle-slider",
+        "min": "0",
+        "max": "720",
+        "step": "1"
+      },
+      "threshold": "range 0..720"
+    },
+    {
+      "id": "control_crank_range_0_720",
+      "category": "motion",
+      "severity": "major",
+      "pass": true,
+      "detail": "crank slider range 0..720 (spec requires 0..720)",
+      "measured": {
+        "min": "0",
+        "max": "720",
+        "step": "1"
+      },
+      "threshold": "min=0 and max=720"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "category": "motion",
+      "severity": "major",
+      "pass": false,
+      "detail": "crank slider failed: HUD 198/342 after setting 90/270, engine diff 3.331",
+      "measured": {
+        "h90": 198,
+        "h270": 342,
+        "diff": {
+          "meanAbs": 3.331,
+          "changedFrac": 0.062
+        }
+      },
+      "threshold": "HUD 90±2/270±2 and diff>=0.3"
+    },
+    {
+      "id": "step_one_degree_works",
+      "category": "motion",
+      "severity": "major",
+      "pass": false,
+      "detail": "1-degree Step failed: 434 -> 651 (delta 217), button=▶ 1도 | btn-step-fwd",
+      "measured": {
+        "before": 434,
+        "after": 651,
+        "delta": 217,
+        "button": "▶ 1도 | btn-step-fwd"
+      },
+      "threshold": "delta ≈ +1 deg"
+    },
+    {
+      "id": "hud_manual_angle_applied",
+      "category": "mechanics",
+      "severity": "critical",
+      "pass": false,
+      "detail": "crank slider did not apply requested angles while stopped: 45->117, 135->207, 225->297, 315->387, 405->477, 495->567, 585->657, 675->27",
+      "measured": {
+        "angleErrors": [
+          "45->117",
+          "135->207",
+          "225->297",
+          "315->387",
+          "405->477",
+          "495->567",
+          "585->657",
+          "675->27"
+        ],
+        "samples": [
+          [
+            45,
+            117
+          ],
+          [
+            135,
+            207
+          ],
+          [
+            225,
+            297
+          ],
+          [
+            315,
+            387
+          ],
+          [
+            405,
+            477
+          ],
+          [
+            495,
+            567
+          ],
+          [
+            585,
+            657
+          ],
+          [
+            675,
+            27
+          ]
+        ]
+      },
+      "threshold": "all samples match requested ±2°"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "category": "mechanics",
+      "severity": "critical",
+      "pass": false,
+      "detail": "observed firing sequence incomplete/duplicated: ?-?-?-?-?-?-?-? — current firing cylinder indicator does not follow the V8 firing order",
+      "measured": {
+        "seq": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "threshold": "cyclic rotation of 1-8-4-3-6-5-7-2"
+    },
+    {
+      "id": "hud_cam_half_speed",
+      "category": "mechanics",
+      "severity": "critical",
+      "pass": false,
+      "detail": "insufficient crank/cam samples",
+      "measured": {
+        "camSign": null,
+        "camMaxResidual": null,
+        "pairs": []
+      },
+      "threshold": "cam = ±crank/2 + const mod 360, residual <= 3°"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "category": "hud",
+      "severity": "major",
+      "pass": false,
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )",
+      "measured": {
+        "positions": [
+          [
+            45,
+            null
+          ],
+          [
+            135,
+            null
+          ],
+          [
+            225,
+            null
+          ],
+          [
+            315,
+            null
+          ],
+          [
+            405,
+            null
+          ],
+          [
+            495,
+            null
+          ],
+          [
+            585,
+            null
+          ],
+          [
+            675,
+            null
+          ]
+        ],
+        "velocities": [
+          [
+            45,
+            null
+          ],
+          [
+            135,
+            null
+          ],
+          [
+            225,
+            null
+          ],
+          [
+            315,
+            null
+          ],
+          [
+            405,
+            null
+          ],
+          [
+            495,
+            null
+          ],
+          [
+            585,
+            null
+          ],
+          [
+            675,
+            null
+          ]
+        ],
+        "range": 0
+      },
+      "threshold": "pos varies >5 & 8 numeric velocity samples"
+    },
+    {
+      "id": "hud_cylinder_diagram_8",
+      "category": "hud",
+      "severity": "major",
+      "pass": true,
+      "detail": "8 cylinder state tiles detected (1 흡입 | 2 압축 | 3 배기 | 4 배기 | 5 폭발 | 6 폭발 | 7 압축 | 8 흡입)",
+      "measured": {
+        "tileCount": 8,
+        "nums": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "sample": "1 흡입 | 2 압축 | 3 배기 | 4 배기 | 5 폭발 | 6 폭발 | 7 압축 | 8 흡입"
+      },
+      "threshold": "8 tiles numbered 1-8"
+    },
+    {
+      "id": "hud_diagram_updates",
+      "category": "hud",
+      "severity": "major",
+      "pass": true,
+      "detail": "cylinder state text changed between crank 45° and 315°",
+      "measured": {
+        "at45": "1 흡입 | 2 압축 | 3 배기 | 4 배기 | 5 폭발 | 6 폭발 | 7 압축 | 8 흡입",
+        "at315": "1 폭발 | 2 폭발 | 3 흡입 | 4 압축 | 5 배기 | 6 흡입 | 7 배기 | 8 압축"
+      },
+      "threshold": "state updates with crank"
+    },
+    {
+      "id": "hud_stroke_states_distinct",
+      "category": "hud",
+      "severity": "major",
+      "pass": true,
+      "detail": "stroke words in DOM: intake=true, compression=true, power=true, exhaust=true",
+      "measured": {
+        "intake": true,
+        "compression": true,
+        "power": true,
+        "exhaust": true
+      },
+      "threshold": "all four present"
+    },
+    {
+      "id": "hud_left_panel_updates",
+      "category": "hud",
+      "severity": "minor",
+      "pass": true,
+      "detail": "left panel pixel diff between crank 45° and 315°: 8.962 (27.36% px)",
+      "measured": {
+        "meanAbs": 8.962,
+        "changedFrac": 0.2736
+      },
+      "threshold": "panel visually updates"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "category": "mechanics",
+      "severity": "critical",
+      "pass": false,
+      "detail": "piston curve inconsistency: per-cylinder piston rows incomplete and no single piston field series available",
+      "measured": [
+        "per-cylinder piston rows incomplete and no single piston field series available"
+      ],
+      "threshold": "range 10-200mm, 360° repeat error <=12%, |corr(ds, velocity)|>=0.80"
+    },
+    {
+      "id": "hud_cycle_all_strokes",
+      "category": "mechanics",
+      "severity": "major",
+      "pass": true,
+      "detail": "every cylinder visits all four strokes across 720°",
+      "measured": {
+        "strokeFails": [],
+        "allRows": false
+      },
+      "threshold": "each cylinder shows intake/compression/power/exhaust across 720°"
+    },
+    {
+      "id": "exploded_effect_visible",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "Exploded View visibly moves parts (diff 24.103, 49.3% px)",
+      "measured": {
+        "r1": {
+          "clicked": true,
+          "label": "Exploded view (분해/조립) | btn-exploded | 고급 기능"
+        },
+        "r2": {
+          "clicked": true,
+          "label": "재조립 (Reassemble) | btn-exploded | 고급 기능"
+        },
+        "effect": {
+          "meanAbs": 24.103,
+          "changedFrac": 0.493
+        },
+        "restore": {
+          "meanAbs": 2.281,
+          "changedFrac": 0.047
+        }
+      },
+      "threshold": "diff>=0.8 & changedFrac>=0.015"
+    },
+    {
+      "id": "exploded_restores_cleanly",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "Exploded View restores near original (residual diff 2.281 vs effect 24.103)",
+      "measured": {
+        "meanAbs": 2.281,
+        "changedFrac": 0.047
+      },
+      "threshold": "residual <= max(0.8, 14% of effect)"
+    },
+    {
+      "id": "xray_effect_visible",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "X-ray toggle changes render (diff 17.422, 54.3% px, restore 1.588)",
+      "measured": {
+        "r1": {
+          "clicked": true,
+          "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번"
+        },
+        "r2": {
+          "clicked": true,
+          "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번"
+        },
+        "effect": {
+          "meanAbs": 17.422,
+          "changedFrac": 0.5431
+        },
+        "restore": {
+          "meanAbs": 1.588,
+          "changedFrac": 0.0365
+        }
+      },
+      "threshold": "diff>=0.6 & changedFrac>=0.012"
+    },
+    {
+      "id": "section_effect_visible",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "Section View changes render (diff 0.848, 1.8% px, restore 1.877)",
+      "measured": {
+        "kind": "button",
+        "r1": {
+          "clicked": true,
+          "label": "Section view (cutaway) | btn-section"
+        },
+        "r2": {
+          "clicked": true,
+          "label": "Section view (cutaway) | btn-section"
+        },
+        "effect": {
+          "meanAbs": 0.848,
+          "changedFrac": 0.0177
+        },
+        "restore": {
+          "meanAbs": 1.877,
+          "changedFrac": 0.0471
+        }
+      },
+      "threshold": "diff>=0.4 & changedFrac>=0.008"
+    },
+    {
+      "id": "opacity_slider_changes_visual",
+      "category": "visual_toggle",
+      "severity": "minor",
+      "pass": true,
+      "detail": "block opacity slider changes render (diffs 18.28/16.312)",
+      "measured": {
+        "r1": {
+          "ok": true,
+          "tag": "input",
+          "value": "20"
+        },
+        "effect": {
+          "meanAbs": 18.28,
+          "changedFrac": 0.5051
+        },
+        "effect2": {
+          "meanAbs": 16.312,
+          "changedFrac": 0.4809
+        },
+        "saved": "100",
+        "min": "0",
+        "max": "100",
+        "step": "1"
+      },
+      "threshold": "diff>=0.15"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": false,
+      "detail": "missing visibility toggles: camshaft (found 7/8)",
+      "measured": {
+        "block": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 7.369,
+            "changedFrac": 0.2872
+          },
+          "control": "chk-block | 엔진 블록"
+        },
+        "head": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.725,
+            "changedFrac": 0.2261
+          },
+          "control": "chk-heads | 실린더 헤드"
+        },
+        "pistons": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.127,
+            "changedFrac": 0.1638
+          },
+          "control": "chk-pistons | 피스톤"
+        },
+        "rods": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.61,
+            "changedFrac": 0.1509
+          },
+          "control": "chk-rods | connecting rod"
+        },
+        "crankshaft": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 8.857,
+            "changedFrac": 0.2614
+          },
+          "control": "chk-crank | 크랭크 shaft"
+        },
+        "camshaft": {
+          "found": false
+        },
+        "valves": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 3.84,
+            "changedFrac": 0.1215
+          },
+          "control": "chk-valves | 밸브"
+        },
+        "combustion": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.531,
+            "changedFrac": 0.142
+          },
+          "control": "chk-combustion | combustion 이펙트"
+        }
+      },
+      "threshold": "8/8 found"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "7/8 component toggles produce visible canvas change (with block opacity lowered)",
+      "measured": {
+        "foundCount": 7,
+        "effCount": 7,
+        "visResults": {
+          "block": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 7.369,
+              "changedFrac": 0.2872
+            },
+            "control": "chk-block | 엔진 블록"
+          },
+          "head": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 5.725,
+              "changedFrac": 0.2261
+            },
+            "control": "chk-heads | 실린더 헤드"
+          },
+          "pistons": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 5.127,
+              "changedFrac": 0.1638
+            },
+            "control": "chk-pistons | 피스톤"
+          },
+          "rods": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 4.61,
+              "changedFrac": 0.1509
+            },
+            "control": "chk-rods | connecting rod"
+          },
+          "crankshaft": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 8.857,
+              "changedFrac": 0.2614
+            },
+            "control": "chk-crank | 크랭크 shaft"
+          },
+          "camshaft": {
+            "found": false
+          },
+          "valves": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 3.84,
+              "changedFrac": 0.1215
+            },
+            "control": "chk-valves | 밸브"
+          },
+          "combustion": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 4.531,
+              "changedFrac": 0.142
+            },
+            "control": "chk-combustion | combustion 이펙트"
+          }
+        }
+      },
+      "threshold": ">=7/8 with visible change"
+    },
+    {
+      "id": "default_view_exposes_internals",
+      "category": "visual",
+      "severity": "major",
+      "pass": true,
+      "detail": "default view exposes 5/6 internal component toggles",
+      "measured": {
+        "internalVisibleDefault": 5,
+        "weakDefault": [],
+        "visDefault": {
+          "block": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 8.965,
+              "changedFrac": 0.2172
+            },
+            "control": "chk-block | 엔진 블록"
+          },
+          "head": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 5.939,
+              "changedFrac": 0.1319
+            },
+            "control": "chk-heads | 실린더 헤드"
+          },
+          "pistons": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 2.411,
+              "changedFrac": 0.0578
+            },
+            "control": "chk-pistons | 피스톤"
+          },
+          "rods": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 2.86,
+              "changedFrac": 0.0697
+            },
+            "control": "chk-rods | connecting rod"
+          },
+          "crankshaft": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 10.703,
+              "changedFrac": 0.2054
+            },
+            "control": "chk-crank | 크랭크 shaft"
+          },
+          "camshaft": {
+            "found": false
+          },
+          "valves": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 1.824,
+              "changedFrac": 0.0342
+            },
+            "control": "chk-valves | 밸브"
+          },
+          "combustion": {
+            "found": true,
+            "toggled": true,
+            "diff": {
+              "meanAbs": 2.825,
+              "changedFrac": 0.0616
+            },
+            "control": "chk-combustion | combustion 이펙트"
+          }
+        }
+      },
+      "threshold": ">=5/6 internal toggles visible in default view"
+    },
+    {
+      "id": "cylinder_head_toggle_independent",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "block toggle diff 7.369, cylinder-head toggle diff 5.725 (distinct effects)",
+      "measured": {
+        "blockDiff": 7.369,
+        "headDiff": 5.725
+      },
+      "threshold": "head toggle effect differs from full block hide"
+    },
+    {
+      "id": "cylinder_focus_works",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "Cylinder Focus 3 highlights/filters parts (diff 31.15)",
+      "measured": {
+        "found": true,
+        "set": {
+          "ok": true,
+          "tag": "select",
+          "value": "3",
+          "text": "3번"
+        },
+        "diff": {
+          "meanAbs": 31.15,
+          "changedFrac": 0.7941
+        },
+        "selected": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스"
+      },
+      "threshold": "diff>=0.25"
+    },
+    {
+      "id": "camera_presets_work",
+      "category": "visual_toggle",
+      "severity": "major",
+      "pass": true,
+      "detail": "3/3 camera presets visibly move the view",
+      "measured": [
+        {
+          "label": "정면",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 39.27,
+            "changedFrac": 0.8392
+          }
+        },
+        {
+          "label": "측면",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 24.718,
+            "changedFrac": 0.7812
+          }
+        },
+        {
+          "label": "상단",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 33.762,
+            "changedFrac": 0.8967
+          }
+        }
+      ],
+      "threshold": ">=3 presets with diff>=0.15"
+    },
+    {
+      "id": "camera_full_view_frames_engine",
+      "category": "visual",
+      "severity": "major",
+      "pass": false,
+      "detail": "full-view preset leaves engine poorly framed: coverage 39.9% (need 42%), bright bbox 99.6% x 87.9% (need 60% x 50%), centerX -0.002",
+      "measured": {
+        "coverage": 0.3988,
+        "brightBboxWidthFrac": 0.996,
+        "brightBboxHeightFrac": 0.879,
+        "brightBboxAspect": 1.133,
+        "centerOffsetX": -0.002
+      },
+      "threshold": "coverage>=0.42, bright bboxW>=0.60/H>=0.50, |centerX|<=0.12"
+    },
+    {
+      "id": "optional_controls_present",
+      "category": "optional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "screenshot=true, record=true, sound=true, autoRotate=true, teaching=false",
+      "measured": {
+        "screenshot": true,
+        "record": true,
+        "sound": true,
+        "autoRotate": true,
+        "teaching": false
+      },
+      "threshold": "screenshot/record/sound/autoRotate all present"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "category": "optional",
+      "severity": "minor",
+      "pass": false,
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)",
+      "measured": false,
+      "threshold": true
+    },
+    {
+      "id": "optional_auto_rotate_changes",
+      "category": "optional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "auto-rotate moves camera while stopped (diff 1.724)",
+      "measured": {
+        "meanAbs": 1.724,
+        "changedFrac": 0.0448
+      },
+      "threshold": "diff>=0.15"
+    },
+    {
+      "id": "optional_sound_responds",
+      "category": "optional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "sound toggle responded (audio events: ctx 0->1, resume 0->0, suspend 0->0, osc 0->1; UI changed=true)",
+      "measured": {
+        "clicked": true,
+        "before": {
+          "ctx": 0,
+          "resume": 0,
+          "suspend": 0,
+          "osc": 0
+        },
+        "after": {
+          "ctx": 1,
+          "resume": 0,
+          "suspend": 0,
+          "osc": 1
+        },
+        "uiChanged": true
+      },
+      "threshold": "audio event or UI state changes"
+    },
+    {
+      "id": "optional_recording_responds",
+      "category": "optional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "record control click changed UI state",
+      "measured": {
+        "r1": {
+          "clicked": true,
+          "label": "작동 상태 녹음 (MediaRecorder) | btn-record"
+        },
+        "btnNow": "시작 / 정지 | btn-start-stop",
+        "statusSnippet": "펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 녹음 정지 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 작동 모드: 기본"
+      },
+      "threshold": "state/button changes"
+    },
+    {
+      "id": "optional_screenshot_responds",
+      "category": "optional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "screenshot button exported canvas (download=true, toDataURL 0->1, toBlob 0->0)",
+      "measured": {
+        "clicked": true,
+        "downloadEvent": true,
+        "before": {
+          "dataUrls": 0,
+          "blobs": 0
+        },
+        "after": {
+          "dataUrls": 1,
+          "blobs": 0
+        },
+        "exportInvoked": true
+      },
+      "threshold": "toDataURL/toBlob increases or download fires"
+    },
+    {
+      "id": "no_runtime_errors",
+      "category": "functional",
+      "severity": "critical",
+      "pass": true,
+      "detail": "no page or console errors",
+      "measured": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "threshold": "0 errors"
+    },
+    {
+      "id": "korean_ui",
+      "category": "functional",
+      "severity": "minor",
+      "pass": true,
+      "detail": "Korean characters in DOM: 223",
+      "measured": 223,
+      "threshold": ">=20"
+    },
+    {
+      "id": "hud_required_fields",
+      "category": "hud",
+      "severity": "major",
+      "pass": false,
+      "detail": "missing/malformed HUD fields: cam, firingCyl, pistonPos, pistonVel",
+      "measured": {
+        "rpm": true,
+        "crank": true,
+        "cam": false,
+        "firingCyl": false,
+        "firingOrder": true,
+        "pistonPos": false,
+        "pistonVel": false,
+        "tiles8": true,
+        "allStrokes": true
+      },
+      "threshold": "all true"
+    }
+  ],
+  "failures": [
+    {
+      "id": "source_teaching_mode",
+      "category": "source",
+      "severity": "minor",
+      "detail": "teaching mode / single-cylinder mode not found",
+      "measured": false,
+      "threshold": true
+    },
+    {
+      "id": "hud_firing_cylinder_live",
+      "category": "hud",
+      "severity": "major",
+      "detail": "firing-cylinder HUD is empty ('-') in 4/4 running samples (-,-,-,-) — indicator only lights inside a narrow window or is broken",
+      "measured": {
+        "samples": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "numeric": 0
+      },
+      "threshold": ">=3/4 numeric samples while running"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "category": "visual",
+      "severity": "major",
+      "detail": "meanLum 30.65 vs ref 52.03 (59%); silverFrac 0.0054 vs ref 0.2487 (2%); brightFrac 0.0388 vs ref 0.1304 (30%)",
+      "measured": {
+        "meanLum": 30.65,
+        "silverFrac": 0.0054,
+        "brightFrac": 0.0388
+      },
+      "threshold": "meanLum>=41.6, silverFrac>=0.149, brightFrac>=0.072"
+    },
+    {
+      "id": "visual_detail_density",
+      "category": "visual",
+      "severity": "major",
+      "detail": "edge density 0.0607 vs ref 0.1216 (50%) — model detail/edges are sparser than reference",
+      "measured": {
+        "edgeDensity": 0.0607,
+        "stdLum": 31.6
+      },
+      "threshold": ">=0.0948"
+    },
+    {
+      "id": "visual_engine_framing",
+      "category": "visual",
+      "severity": "major",
+      "detail": "engine coverage 39.7% of central view vs ref 52.8%; centerOffset -0.002/0.09",
+      "measured": {
+        "coverage": 0.397,
+        "centerOffsetX": -0.002,
+        "centerOffsetY": 0.09,
+        "bboxAreaFrac": 0.876
+      },
+      "threshold": "coverage>=0.45, |centerX|<=0.12, |centerY|<=0.30"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "category": "visual",
+      "severity": "major",
+      "detail": "dark pixel fraction 58.4% vs ref 35.0% — scene is darker/emptier than reference",
+      "measured": {
+        "darkFrac": 0.5844,
+        "clipFrac": 0
+      },
+      "threshold": "<=0.470"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "category": "layout",
+      "severity": "major",
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section",
+      "measured": {
+        "missing": [
+          "slowmo",
+          "exploded",
+          "xray",
+          "section"
+        ]
+      },
+      "threshold": "none missing"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "category": "layout",
+      "severity": "major",
+      "detail": "side panels occupy 50.3% of width at 1280x720 (reference ~37%); free centre 312..948px",
+      "measured": {
+        "panelWidthFrac720": 0.503,
+        "panelWidthFrac1080": 0.335,
+        "clipped720": 18,
+        "clipped1080": 9
+      },
+      "threshold": "<=45%"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "category": "layout",
+      "severity": "major",
+      "detail": "9 interactive controls are clipped/outside the 1920x1080 viewport (e.g. 전체, 정면, 측면, 상단)",
+      "measured": {
+        "clipped": [
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "전체",
+            "x": 1605,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "정면",
+            "x": 1665,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "측면",
+            "x": 1725,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "상단",
+            "x": 1785,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "크랭크 close-up",
+            "x": 1605,
+            "y": 1174,
+            "w": 118,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-sound",
+            "text": "엔진 사운드 켜기/끄기",
+            "x": 1605,
+            "y": 1277,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-record",
+            "text": "작동 상태 녹음 (MediaRecorder)",
+            "x": 1605,
+            "y": 1320,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-screenshot",
+            "text": "고해상도 PNG 스크린샷",
+            "x": 1605,
+            "y": 1363,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-auto-rotate",
+            "text": "360° 자동 회전 모드",
+            "x": 1605,
+            "y": 1406,
+            "w": 286,
+            "h": 35
+          }
+        ]
+      },
+      "threshold": "0 clipped"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "category": "layout",
+      "severity": "minor",
+      "detail": "18 interactive controls are below the fold at 1280x720 (checkbox, checkbox, checkbox, checkbox, checkbox); scrollable panel may hide them",
+      "measured": {
+        "clipped": [
+          {
+            "tag": "INPUT",
+            "id": "chk-rods",
+            "text": "checkbox",
+            "x": 965,
+            "y": 716,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-crank",
+            "text": "checkbox",
+            "x": 965,
+            "y": 743,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-cam",
+            "text": "checkbox",
+            "x": 965,
+            "y": 770,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-valves",
+            "text": "checkbox",
+            "x": 965,
+            "y": 797,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-combustion",
+            "text": "checkbox",
+            "x": 965,
+            "y": 824,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-exploded",
+            "text": "Exploded view (분해/조립)",
+            "x": 965,
+            "y": 905,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "SELECT",
+            "id": "cyl-focus-select",
+            "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번",
+            "x": 1048,
+            "y": 948,
+            "w": 203,
+            "h": 31
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-xray",
+            "text": "X-ray 모드 (투시)",
+            "x": 965,
+            "y": 987,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-section",
+            "text": "Section view (cutaway)",
+            "x": 965,
+            "y": 1030,
+            "w": 286,
+            "h": 33
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "전체",
+            "x": 965,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          }
+        ]
+      },
+      "threshold": "0 clipped"
+    },
+    {
+      "id": "controls_start_stop_found",
+      "category": "motion",
+      "severity": "critical",
+      "detail": "no start/stop control found",
+      "measured": {
+        "start": null,
+        "stop": null
+      },
+      "threshold": "start or toggle control found"
+    },
+    {
+      "id": "start_resumes_motion",
+      "category": "motion",
+      "severity": "critical",
+      "detail": "no Start control found after Stop",
+      "measured": null,
+      "threshold": "start control"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "category": "motion",
+      "severity": "major",
+      "detail": "crank slider failed: HUD 198/342 after setting 90/270, engine diff 3.331",
+      "measured": {
+        "h90": 198,
+        "h270": 342,
+        "diff": {
+          "meanAbs": 3.331,
+          "changedFrac": 0.062
+        }
+      },
+      "threshold": "HUD 90±2/270±2 and diff>=0.3"
+    },
+    {
+      "id": "step_one_degree_works",
+      "category": "motion",
+      "severity": "major",
+      "detail": "1-degree Step failed: 434 -> 651 (delta 217), button=▶ 1도 | btn-step-fwd",
+      "measured": {
+        "before": 434,
+        "after": 651,
+        "delta": 217,
+        "button": "▶ 1도 | btn-step-fwd"
+      },
+      "threshold": "delta ≈ +1 deg"
+    },
+    {
+      "id": "hud_manual_angle_applied",
+      "category": "mechanics",
+      "severity": "critical",
+      "detail": "crank slider did not apply requested angles while stopped: 45->117, 135->207, 225->297, 315->387, 405->477, 495->567, 585->657, 675->27",
+      "measured": {
+        "angleErrors": [
+          "45->117",
+          "135->207",
+          "225->297",
+          "315->387",
+          "405->477",
+          "495->567",
+          "585->657",
+          "675->27"
+        ],
+        "samples": [
+          [
+            45,
+            117
+          ],
+          [
+            135,
+            207
+          ],
+          [
+            225,
+            297
+          ],
+          [
+            315,
+            387
+          ],
+          [
+            405,
+            477
+          ],
+          [
+            495,
+            567
+          ],
+          [
+            585,
+            657
+          ],
+          [
+            675,
+            27
+          ]
+        ]
+      },
+      "threshold": "all samples match requested ±2°"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "category": "mechanics",
+      "severity": "critical",
+      "detail": "observed firing sequence incomplete/duplicated: ?-?-?-?-?-?-?-? — current firing cylinder indicator does not follow the V8 firing order",
+      "measured": {
+        "seq": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "threshold": "cyclic rotation of 1-8-4-3-6-5-7-2"
+    },
+    {
+      "id": "hud_cam_half_speed",
+      "category": "mechanics",
+      "severity": "critical",
+      "detail": "insufficient crank/cam samples",
+      "measured": {
+        "camSign": null,
+        "camMaxResidual": null,
+        "pairs": []
+      },
+      "threshold": "cam = ±crank/2 + const mod 360, residual <= 3°"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "category": "hud",
+      "severity": "major",
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )",
+      "measured": {
+        "positions": [
+          [
+            45,
+            null
+          ],
+          [
+            135,
+            null
+          ],
+          [
+            225,
+            null
+          ],
+          [
+            315,
+            null
+          ],
+          [
+            405,
+            null
+          ],
+          [
+            495,
+            null
+          ],
+          [
+            585,
+            null
+          ],
+          [
+            675,
+            null
+          ]
+        ],
+        "velocities": [
+          [
+            45,
+            null
+          ],
+          [
+            135,
+            null
+          ],
+          [
+            225,
+            null
+          ],
+          [
+            315,
+            null
+          ],
+          [
+            405,
+            null
+          ],
+          [
+            495,
+            null
+          ],
+          [
+            585,
+            null
+          ],
+          [
+            675,
+            null
+          ]
+        ],
+        "range": 0
+      },
+      "threshold": "pos varies >5 & 8 numeric velocity samples"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "category": "mechanics",
+      "severity": "critical",
+      "detail": "piston curve inconsistency: per-cylinder piston rows incomplete and no single piston field series available",
+      "measured": [
+        "per-cylinder piston rows incomplete and no single piston field series available"
+      ],
+      "threshold": "range 10-200mm, 360° repeat error <=12%, |corr(ds, velocity)|>=0.80"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "category": "visual_toggle",
+      "severity": "major",
+      "detail": "missing visibility toggles: camshaft (found 7/8)",
+      "measured": {
+        "block": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 7.369,
+            "changedFrac": 0.2872
+          },
+          "control": "chk-block | 엔진 블록"
+        },
+        "head": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.725,
+            "changedFrac": 0.2261
+          },
+          "control": "chk-heads | 실린더 헤드"
+        },
+        "pistons": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.127,
+            "changedFrac": 0.1638
+          },
+          "control": "chk-pistons | 피스톤"
+        },
+        "rods": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.61,
+            "changedFrac": 0.1509
+          },
+          "control": "chk-rods | connecting rod"
+        },
+        "crankshaft": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 8.857,
+            "changedFrac": 0.2614
+          },
+          "control": "chk-crank | 크랭크 shaft"
+        },
+        "camshaft": {
+          "found": false
+        },
+        "valves": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 3.84,
+            "changedFrac": 0.1215
+          },
+          "control": "chk-valves | 밸브"
+        },
+        "combustion": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.531,
+            "changedFrac": 0.142
+          },
+          "control": "chk-combustion | combustion 이펙트"
+        }
+      },
+      "threshold": "8/8 found"
+    },
+    {
+      "id": "camera_full_view_frames_engine",
+      "category": "visual",
+      "severity": "major",
+      "detail": "full-view preset leaves engine poorly framed: coverage 39.9% (need 42%), bright bbox 99.6% x 87.9% (need 60% x 50%), centerX -0.002",
+      "measured": {
+        "coverage": 0.3988,
+        "brightBboxWidthFrac": 0.996,
+        "brightBboxHeightFrac": 0.879,
+        "brightBboxAspect": 1.133,
+        "centerOffsetX": -0.002
+      },
+      "threshold": "coverage>=0.42, bright bboxW>=0.60/H>=0.50, |centerX|<=0.12"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "category": "optional",
+      "severity": "minor",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)",
+      "measured": false,
+      "threshold": true
+    },
+    {
+      "id": "hud_required_fields",
+      "category": "hud",
+      "severity": "major",
+      "detail": "missing/malformed HUD fields: cam, firingCyl, pistonPos, pistonVel",
+      "measured": {
+        "rpm": true,
+        "crank": true,
+        "cam": false,
+        "firingCyl": false,
+        "firingOrder": true,
+        "pistonPos": false,
+        "pistonVel": false,
+        "tiles8": true,
+        "allStrokes": true
+      },
+      "threshold": "all true"
+    }
+  ],
+  "metrics": {
+    "region": {
+      "x0": 0.244,
+      "x1": 0.741,
+      "y0": 0.08,
+      "y1": 0.98,
+      "layout": {
+        "width": 1280,
+        "height": 720,
+        "clippedCount": 18,
+        "clipped": [
+          {
+            "tag": "INPUT",
+            "id": "chk-rods",
+            "text": "checkbox",
+            "x": 965,
+            "y": 716,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-crank",
+            "text": "checkbox",
+            "x": 965,
+            "y": 743,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-cam",
+            "text": "checkbox",
+            "x": 965,
+            "y": 770,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-valves",
+            "text": "checkbox",
+            "x": 965,
+            "y": 797,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "INPUT",
+            "id": "chk-combustion",
+            "text": "checkbox",
+            "x": 965,
+            "y": 824,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-exploded",
+            "text": "Exploded view (분해/조립)",
+            "x": 965,
+            "y": 905,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "SELECT",
+            "id": "cyl-focus-select",
+            "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번",
+            "x": 1048,
+            "y": 948,
+            "w": 203,
+            "h": 31
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-xray",
+            "text": "X-ray 모드 (투시)",
+            "x": 965,
+            "y": 987,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-section",
+            "text": "Section view (cutaway)",
+            "x": 965,
+            "y": 1030,
+            "w": 286,
+            "h": 33
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "전체",
+            "x": 965,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "정면",
+            "x": 1025,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "측면",
+            "x": 1085,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "상단",
+            "x": 1145,
+            "y": 1131,
+            "w": 52,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "크랭크 close-up",
+            "x": 965,
+            "y": 1174,
+            "w": 118,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-sound",
+            "text": "엔진 사운드 켜기/끄기",
+            "x": 965,
+            "y": 1277,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-record",
+            "text": "작동 상태 녹음 (MediaRecorder)",
+            "x": 965,
+            "y": 1320,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-screenshot",
+            "text": "고해상도 PNG 스크린샷",
+            "x": 965,
+            "y": 1363,
+            "w": 286,
+            "h": 35
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-auto-rotate",
+            "text": "360° 자동 회전 모드",
+            "x": 965,
+            "y": 1406,
+            "w": 286,
+            "h": 35
+          }
+        ],
+        "leftPanelRight": 312,
+        "rightPanelLeft": 948,
+        "freeWidthFrac": 0.497,
+        "panelWidthFrac": 0.503,
+        "scrollHeights": [
+          {
+            "id": "hud-panel",
+            "ch": 658,
+            "sh": 771
+          },
+          {
+            "id": "",
+            "ch": 73,
+            "sh": 73
+          },
+          {
+            "id": "control-panel",
+            "ch": 658,
+            "sh": 658
+          },
+          {
+            "id": "",
+            "ch": 49,
+            "sh": 49
+          }
+        ]
+      }
+    },
+    "webgl": {
+      "dt": 1.51,
+      "rafFrames": 7,
+      "fpsRaf": 4.6,
+      "drawCalls": 4081,
+      "primitives": 679518,
+      "drawCallsPerFrame": 583,
+      "primitivesPerFrame": 97074,
+      "audioContexts": 0
+    }
+  },
+  "interactions": {
+    "defaultLoad": {
+      "hud0": {
+        "rpm": 1200,
+        "crank": 457,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "pistonRows": [],
+        "raw": {
+          "rpm": {
+            "raw": "1200 RPM",
+            "value": "1200",
+            "rest": "1200"
+          },
+          "crank": {
+            "raw": "크랭크 각도 457°",
+            "value": "457",
+            "rest": "457°"
+          },
+          "cam": null,
+          "fire": null,
+          "ppos": null,
+          "pvel": null
+        },
+        "firingOrderMatch": "1→8→4→3→6→5→7→2",
+        "tiles": [
+          {
+            "text": "1 폭발",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 배기",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 압축",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 압축",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 흡입",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 흡입",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 배기",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 폭발",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ],
+        "tileNumbers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "koreanChars": 225,
+        "strokeWords": {
+          "intake": true,
+          "compression": true,
+          "power": true,
+          "exhaust": true
+        },
+        "textSample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 457° 캠 shaft 각도 229° 현재 firing cylinder 7 Firing order 1→8→4→3→6→5→7→2 FPS 4 실린더 상태 (STROKE) 1 폭발 2 배기 3 압축 4 압축 5 흡입 6 흡입 7 배기 8 폭발 피스톤 위치 / 속도 #1: pos 108.2 mm / vel -4960.6 mm/s #2: pos 80.2 mm / vel 2377.5 mm/s #3: pos 80.2 mm / vel 2377.5 mm/s #4: pos 118.3 mm / vel 5013.3 mm/s #5: pos 159.6 mm / vel 1117.5 mm/s #6: pos 108.2 mm / vel -4960.6 mm/s #7: pos 118.3 mm / vel 5013.3 mm/s #8: pos 159.6 mm / vel 1117.5 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본"
+      },
+      "hud1": {
+        "rpm": 1200,
+        "crank": 361,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "pistonRows": [],
+        "raw": {
+          "rpm": {
+            "raw": "1200 RPM",
+            "value": "1200",
+            "rest": "1200"
+          },
+          "crank": {
+            "raw": "크랭크 각도 361°",
+            "value": "361",
+            "rest": "361°"
+          },
+          "cam": null,
+          "fire": null,
+          "ppos": null,
+          "pvel": null
+        },
+        "firingOrderMatch": "1→8→4→3→6→5→7→2",
+        "tiles": [
+          {
+            "text": "1 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ],
+        "tileNumbers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "koreanChars": 225,
+        "strokeWords": {
+          "intake": true,
+          "compression": true,
+          "power": true,
+          "exhaust": true
+        },
+        "textSample": "V8 엔진 시뮬레이터 90° V8 · 4스트로크 · 크로스플레인 크랭크 회전수 (RPM) 1200 크랭크 각도 361° 캠 shaft 각도 181° 현재 firing cylinder 5 Firing order 1→8→4→3→6→5→7→2 FPS 4 실린더 상태 (STROKE) 1 폭발 2 폭발 3 흡입 4 압축 5 배기 6 흡입 7 배기 8 압축 피스톤 위치 / 속도 #1: pos 160.0 mm / vel 1649.6 mm/s #2: pos 112.1 mm / vel -5023.9 mm/s #3: pos 112.1 mm / vel -5023.9 mm/s #4: pos 80.0 mm / vel 1902.3 mm/s #5: pos 114.1 mm / vel 5026.0 mm/s #6: pos 160.0 mm / vel 1649.6 mm/s #7: pos 80.0 mm / vel 1902.3 mm/s #8: pos 114.1 mm / vel 5026.0 mm/s 제어 패널 엔진 작동 시작 / 정지 회전 방향 반대로 회전 방향 정방향 현재 firing cylinder - RPM (0–8,000) 1200 RPM 슬로우 모션 0.1x 0.25x 0.5x 1x 크랭크 각도 직접 제어 (0–720°) 0 ° ◀ 1도 ▶ 1도 0으로 리셋 모델 표시 옵션 엔진 블록 블록 투명도 100% 실린더 헤드 피스톤 connecting rod 크랭크 shaft 캠 shaft 밸브 combustion 이펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 작동 상태 녹음 (MediaRecorder) 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 정지 모드: 기본"
+      },
+      "autoDiff": {
+        "meanAbs": 1.678,
+        "changedFrac": 0.039
+      }
+    },
+    "foundStartStop": {
+      "start": null,
+      "stop": null
+    },
+    "rpmScaling": {
+      "lowSet": {
+        "ok": true,
+        "tag": "input",
+        "value": "500"
+      },
+      "lowHudRpm": 500,
+      "lowSpeed": {
+        "speed": 63.6,
+        "samples": [
+          {
+            "t": 5,
+            "v": 77
+          },
+          {
+            "t": 91,
+            "v": 77
+          },
+          {
+            "t": 185,
+            "v": 92
+          },
+          {
+            "t": 276,
+            "v": 92
+          },
+          {
+            "t": 379,
+            "v": 107
+          },
+          {
+            "t": 480,
+            "v": 107
+          },
+          {
+            "t": 574,
+            "v": 122
+          },
+          {
+            "t": 668,
+            "v": 122
+          },
+          {
+            "t": 760,
+            "v": 122
+          },
+          {
+            "t": 857,
+            "v": 137
+          },
+          {
+            "t": 950,
+            "v": 137
+          },
+          {
+            "t": 1046,
+            "v": 152
+          },
+          {
+            "t": 1139,
+            "v": 152
+          },
+          {
+            "t": 1233,
+            "v": 167
+          },
+          {
+            "t": 1324,
+            "v": 167
+          },
+          {
+            "t": 1420,
+            "v": 167
+          }
+        ],
+        "steps": [
+          0,
+          15,
+          0,
+          15,
+          0,
+          15,
+          0,
+          0,
+          15,
+          0,
+          15,
+          0,
+          15,
+          0,
+          0
+        ],
+        "first": 77,
+        "last": 167
+      },
+      "highSet": {
+        "ok": true,
+        "tag": "input",
+        "value": "1500"
+      },
+      "highHudRpm": 1500,
+      "highSpeed": {
+        "speed": 210.8,
+        "samples": [
+          {
+            "t": 4,
+            "v": 272
+          },
+          {
+            "t": 92,
+            "v": 272
+          },
+          {
+            "t": 187,
+            "v": 317
+          },
+          {
+            "t": 278,
+            "v": 317
+          },
+          {
+            "t": 373,
+            "v": 362
+          },
+          {
+            "t": 466,
+            "v": 362
+          },
+          {
+            "t": 564,
+            "v": 407
+          },
+          {
+            "t": 655,
+            "v": 407
+          },
+          {
+            "t": 747,
+            "v": 407
+          },
+          {
+            "t": 842,
+            "v": 452
+          },
+          {
+            "t": 935,
+            "v": 452
+          },
+          {
+            "t": 1035,
+            "v": 497
+          },
+          {
+            "t": 1126,
+            "v": 497
+          },
+          {
+            "t": 1215,
+            "v": 497
+          },
+          {
+            "t": 1308,
+            "v": 542
+          },
+          {
+            "t": 1404,
+            "v": 542
+          },
+          {
+            "t": 1498,
+            "v": 587
+          }
+        ],
+        "steps": [
+          0,
+          45,
+          0,
+          45,
+          0,
+          45,
+          0,
+          0,
+          45,
+          0,
+          45,
+          0,
+          0,
+          45,
+          0,
+          45
+        ],
+        "first": 272,
+        "last": 587
+      }
+    },
+    "slowMotion": {
+      "slow1": {
+        "ok": true,
+        "via": "button",
+        "label": "1x"
+      },
+      "speed1x": {
+        "speed": 140.8,
+        "samples": [
+          {
+            "t": 10,
+            "v": 635
+          },
+          {
+            "t": 100,
+            "v": 635
+          },
+          {
+            "t": 194,
+            "v": 665
+          },
+          {
+            "t": 285,
+            "v": 665
+          },
+          {
+            "t": 382,
+            "v": 695
+          },
+          {
+            "t": 475,
+            "v": 695
+          },
+          {
+            "t": 561,
+            "v": 695
+          },
+          {
+            "t": 656,
+            "v": 5
+          },
+          {
+            "t": 750,
+            "v": 5
+          },
+          {
+            "t": 845,
+            "v": 35
+          },
+          {
+            "t": 936,
+            "v": 35
+          },
+          {
+            "t": 1030,
+            "v": 35
+          },
+          {
+            "t": 1125,
+            "v": 65
+          },
+          {
+            "t": 1220,
+            "v": 65
+          },
+          {
+            "t": 1313,
+            "v": 95
+          },
+          {
+            "t": 1407,
+            "v": 95
+          },
+          {
+            "t": 1502,
+            "v": 125
+          }
+        ],
+        "steps": [
+          0,
+          30,
+          0,
+          30,
+          0,
+          0,
+          30,
+          0,
+          30,
+          0,
+          0,
+          30,
+          0,
+          30,
+          0,
+          30
+        ],
+        "first": 635,
+        "last": 125
+      },
+      "slow01b": {
+        "ok": true,
+        "via": "button",
+        "label": "0.1x"
+      },
+      "speed01x": {
+        "speed": 12,
+        "samples": [
+          {
+            "t": 5,
+            "v": 248
+          },
+          {
+            "t": 98,
+            "v": 248
+          },
+          {
+            "t": 191,
+            "v": 251
+          },
+          {
+            "t": 283,
+            "v": 251
+          },
+          {
+            "t": 377,
+            "v": 251
+          },
+          {
+            "t": 471,
+            "v": 254
+          },
+          {
+            "t": 567,
+            "v": 254
+          },
+          {
+            "t": 657,
+            "v": 257
+          },
+          {
+            "t": 751,
+            "v": 257
+          },
+          {
+            "t": 842,
+            "v": 257
+          },
+          {
+            "t": 939,
+            "v": 260
+          },
+          {
+            "t": 1033,
+            "v": 260
+          },
+          {
+            "t": 1126,
+            "v": 263
+          },
+          {
+            "t": 1219,
+            "v": 263
+          },
+          {
+            "t": 1317,
+            "v": 266
+          },
+          {
+            "t": 1408,
+            "v": 266
+          },
+          {
+            "t": 1500,
+            "v": 266
+          }
+        ],
+        "steps": [
+          0,
+          3,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0
+        ],
+        "first": 248,
+        "last": 266
+      },
+      "ratio": 11.73
+    },
+    "manualCrank": {
+      "h90": 198,
+      "h270": 342,
+      "diff": {
+        "meanAbs": 3.331,
+        "changedFrac": 0.062
+      }
+    },
+    "step1": {
+      "before": 434,
+      "after": 651,
+      "delta": 217,
+      "button": "▶ 1도 | btn-step-fwd"
+    },
+    "exploded": {
+      "r1": {
+        "clicked": true,
+        "label": "Exploded view (분해/조립) | btn-exploded | 고급 기능"
+      },
+      "r2": {
+        "clicked": true,
+        "label": "재조립 (Reassemble) | btn-exploded | 고급 기능"
+      },
+      "effect": {
+        "meanAbs": 24.103,
+        "changedFrac": 0.493
+      },
+      "restore": {
+        "meanAbs": 2.281,
+        "changedFrac": 0.047
+      }
+    },
+    "xray": {
+      "r1": {
+        "clicked": true,
+        "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번"
+      },
+      "r2": {
+        "clicked": true,
+        "label": "X-ray 모드 (투시) | btn-xray | 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번"
+      },
+      "effect": {
+        "meanAbs": 17.422,
+        "changedFrac": 0.5431
+      },
+      "restore": {
+        "meanAbs": 1.588,
+        "changedFrac": 0.0365
+      }
+    },
+    "section": {
+      "kind": "button",
+      "r1": {
+        "clicked": true,
+        "label": "Section view (cutaway) | btn-section"
+      },
+      "r2": {
+        "clicked": true,
+        "label": "Section view (cutaway) | btn-section"
+      },
+      "effect": {
+        "meanAbs": 0.848,
+        "changedFrac": 0.0177
+      },
+      "restore": {
+        "meanAbs": 1.877,
+        "changedFrac": 0.0471
+      }
+    },
+    "opacity": {
+      "r1": {
+        "ok": true,
+        "tag": "input",
+        "value": "20"
+      },
+      "effect": {
+        "meanAbs": 18.28,
+        "changedFrac": 0.5051
+      },
+      "effect2": {
+        "meanAbs": 16.312,
+        "changedFrac": 0.4809
+      },
+      "saved": "100",
+      "min": "0",
+      "max": "100",
+      "step": "1"
+    },
+    "visibility": {
+      "default": {
+        "block": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 8.965,
+            "changedFrac": 0.2172
+          },
+          "control": "chk-block | 엔진 블록"
+        },
+        "head": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.939,
+            "changedFrac": 0.1319
+          },
+          "control": "chk-heads | 실린더 헤드"
+        },
+        "pistons": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 2.411,
+            "changedFrac": 0.0578
+          },
+          "control": "chk-pistons | 피스톤"
+        },
+        "rods": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 2.86,
+            "changedFrac": 0.0697
+          },
+          "control": "chk-rods | connecting rod"
+        },
+        "crankshaft": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 10.703,
+            "changedFrac": 0.2054
+          },
+          "control": "chk-crank | 크랭크 shaft"
+        },
+        "camshaft": {
+          "found": false
+        },
+        "valves": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 1.824,
+            "changedFrac": 0.0342
+          },
+          "control": "chk-valves | 밸브"
+        },
+        "combustion": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 2.825,
+            "changedFrac": 0.0616
+          },
+          "control": "chk-combustion | combustion 이펙트"
+        }
+      },
+      "exposed": {
+        "block": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 7.369,
+            "changedFrac": 0.2872
+          },
+          "control": "chk-block | 엔진 블록"
+        },
+        "head": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.725,
+            "changedFrac": 0.2261
+          },
+          "control": "chk-heads | 실린더 헤드"
+        },
+        "pistons": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 5.127,
+            "changedFrac": 0.1638
+          },
+          "control": "chk-pistons | 피스톤"
+        },
+        "rods": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.61,
+            "changedFrac": 0.1509
+          },
+          "control": "chk-rods | connecting rod"
+        },
+        "crankshaft": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 8.857,
+            "changedFrac": 0.2614
+          },
+          "control": "chk-crank | 크랭크 shaft"
+        },
+        "camshaft": {
+          "found": false
+        },
+        "valves": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 3.84,
+            "changedFrac": 0.1215
+          },
+          "control": "chk-valves | 밸브"
+        },
+        "combustion": {
+          "found": true,
+          "toggled": true,
+          "diff": {
+            "meanAbs": 4.531,
+            "changedFrac": 0.142
+          },
+          "control": "chk-combustion | combustion 이펙트"
+        }
+      }
+    },
+    "cylinderFocus": {
+      "found": true,
+      "set": {
+        "ok": true,
+        "tag": "select",
+        "value": "3",
+        "text": "3번"
+      },
+      "diff": {
+        "meanAbs": 31.15,
+        "changedFrac": 0.7941
+      },
+      "selected": "없음 1번 2번 3번 4번 5번 6번 7번 8번 | cyl-focus-select | 실린더 포커스"
+    },
+    "cameraPresets": {
+      "found": [
+        "정면",
+        "측면",
+        "상단"
+      ],
+      "tested": [
+        {
+          "label": "정면",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 39.27,
+            "changedFrac": 0.8392
+          }
+        },
+        {
+          "label": "측면",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 24.718,
+            "changedFrac": 0.7812
+          }
+        },
+        {
+          "label": "상단",
+          "clicked": true,
+          "diff": {
+            "meanAbs": 33.762,
+            "changedFrac": 0.8967
+          }
+        }
+      ]
+    },
+    "optionalFound": {
+      "screenshot": true,
+      "record": true,
+      "sound": true,
+      "autoRotate": true,
+      "teaching": false
+    },
+    "autoRotate": {
+      "r": {
+        "clicked": true,
+        "label": "360° 자동 회전 모드 | btn-auto-rotate"
+      },
+      "diff": {
+        "meanAbs": 1.724,
+        "changedFrac": 0.0448
+      }
+    },
+    "sound": {
+      "clicked": true,
+      "before": {
+        "ctx": 0,
+        "resume": 0,
+        "suspend": 0,
+        "osc": 0
+      },
+      "after": {
+        "ctx": 1,
+        "resume": 0,
+        "suspend": 0,
+        "osc": 1
+      },
+      "uiChanged": true
+    },
+    "record": {
+      "r1": {
+        "clicked": true,
+        "label": "작동 상태 녹음 (MediaRecorder) | btn-record"
+      },
+      "btnNow": "시작 / 정지 | btn-start-stop",
+      "statusSnippet": "펙트 고급 기능 Exploded view (분해/조립) 실린더 포커스 없음 1번 2번 3번 4번 5번 6번 7번 8번 X-ray 모드 (투시) Section view (cutaway) 카메라 뷰 전체 정면 측면 상단 크랭크 close-up 확장 기능 엔진 사운드 켜기/끄기 녹음 정지 고해상도 PNG 스크린샷 360° 자동 회전 모드 엔진: 작동 모드: 기본"
+    },
+    "screenshot": {
+      "clicked": true,
+      "downloadEvent": true,
+      "before": {
+        "dataUrls": 0,
+        "blobs": 0
+      },
+      "after": {
+        "dataUrls": 1,
+        "blobs": 0
+      },
+      "exportInvoked": true
+    }
+  },
+  "layout": {
+    "1280x720": {
+      "width": 1280,
+      "height": 720,
+      "clippedCount": 18,
+      "clipped": [
+        {
+          "tag": "INPUT",
+          "id": "chk-rods",
+          "text": "checkbox",
+          "x": 965,
+          "y": 716,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "INPUT",
+          "id": "chk-crank",
+          "text": "checkbox",
+          "x": 965,
+          "y": 743,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "INPUT",
+          "id": "chk-cam",
+          "text": "checkbox",
+          "x": 965,
+          "y": 770,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "INPUT",
+          "id": "chk-valves",
+          "text": "checkbox",
+          "x": 965,
+          "y": 797,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "INPUT",
+          "id": "chk-combustion",
+          "text": "checkbox",
+          "x": 965,
+          "y": 824,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exploded",
+          "text": "Exploded view (분해/조립)",
+          "x": 965,
+          "y": 905,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "SELECT",
+          "id": "cyl-focus-select",
+          "text": "없음 1번 2번 3번 4번 5번 6번 7번 8번",
+          "x": 1048,
+          "y": 948,
+          "w": 203,
+          "h": 31
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-xray",
+          "text": "X-ray 모드 (투시)",
+          "x": 965,
+          "y": 987,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-section",
+          "text": "Section view (cutaway)",
+          "x": 965,
+          "y": 1030,
+          "w": 286,
+          "h": 33
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "전체",
+          "x": 965,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "정면",
+          "x": 1025,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "측면",
+          "x": 1085,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "상단",
+          "x": 1145,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "크랭크 close-up",
+          "x": 965,
+          "y": 1174,
+          "w": 118,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "엔진 사운드 켜기/끄기",
+          "x": 965,
+          "y": 1277,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-record",
+          "text": "작동 상태 녹음 (MediaRecorder)",
+          "x": 965,
+          "y": 1320,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-screenshot",
+          "text": "고해상도 PNG 스크린샷",
+          "x": 965,
+          "y": 1363,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-auto-rotate",
+          "text": "360° 자동 회전 모드",
+          "x": 965,
+          "y": 1406,
+          "w": 286,
+          "h": 35
+        }
+      ],
+      "leftPanelRight": 312,
+      "rightPanelLeft": 948,
+      "freeWidthFrac": 0.497,
+      "panelWidthFrac": 0.503,
+      "scrollHeights": [
+        {
+          "id": "hud-panel",
+          "ch": 658,
+          "sh": 771
+        },
+        {
+          "id": "",
+          "ch": 73,
+          "sh": 73
+        },
+        {
+          "id": "control-panel",
+          "ch": 658,
+          "sh": 658
+        },
+        {
+          "id": "",
+          "ch": 49,
+          "sh": 49
+        }
+      ]
+    },
+    "1920x1080": {
+      "width": 1920,
+      "height": 1080,
+      "clippedCount": 9,
+      "clipped": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "전체",
+          "x": 1605,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "정면",
+          "x": 1665,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "측면",
+          "x": 1725,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "상단",
+          "x": 1785,
+          "y": 1131,
+          "w": 52,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "크랭크 close-up",
+          "x": 1605,
+          "y": 1174,
+          "w": 118,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "엔진 사운드 켜기/끄기",
+          "x": 1605,
+          "y": 1277,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-record",
+          "text": "작동 상태 녹음 (MediaRecorder)",
+          "x": 1605,
+          "y": 1320,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-screenshot",
+          "text": "고해상도 PNG 스크린샷",
+          "x": 1605,
+          "y": 1363,
+          "w": 286,
+          "h": 35
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-auto-rotate",
+          "text": "360° 자동 회전 모드",
+          "x": 1605,
+          "y": 1406,
+          "w": 286,
+          "h": 35
+        }
+      ],
+      "leftPanelRight": 312,
+      "rightPanelLeft": 1588,
+      "freeWidthFrac": 0.665,
+      "panelWidthFrac": 0.335,
+      "scrollHeights": [
+        {
+          "id": "hud-panel",
+          "ch": 1018,
+          "sh": 1018
+        },
+        {
+          "id": "",
+          "ch": 73,
+          "sh": 73
+        },
+        {
+          "id": "control-panel",
+          "ch": 1018,
+          "sh": 1018
+        },
+        {
+          "id": "",
+          "ch": 49,
+          "sh": 49
+        }
+      ]
+    }
+  },
+  "visual": {
+    "ours": {
+      "meanLum": 30.65,
+      "stdLum": 31.6,
+      "brightFrac": 0.0388,
+      "darkFrac": 0.5844,
+      "coverage": 0.397,
+      "brightCoverage": 0.2054,
+      "silverFrac": 0.0054,
+      "saturatedFrac": 0.0234,
+      "edgeDensity": 0.0607,
+      "clipFrac": 0,
+      "bboxAreaFrac": 0.876,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.879,
+      "bboxAspect": 1.133,
+      "brightBboxWidthFrac": 0.996,
+      "brightBboxHeightFrac": 0.879,
+      "brightBboxAspect": 1.133,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.09
+    },
+    "reference": {
+      "meanLum": 52.03,
+      "stdLum": 46.06,
+      "brightFrac": 0.1304,
+      "darkFrac": 0.3497,
+      "coverage": 0.528,
+      "brightCoverage": 0.4043,
+      "silverFrac": 0.2487,
+      "saturatedFrac": 0.0075,
+      "edgeDensity": 0.1216,
+      "clipFrac": 0,
+      "bboxAreaFrac": 0.863,
+      "bboxWidthFrac": 0.996,
+      "bboxHeightFrac": 0.867,
+      "bboxAspect": 1.149,
+      "brightBboxWidthFrac": 0.99,
+      "brightBboxHeightFrac": 0.79,
+      "brightBboxAspect": 1.253,
+      "centerOffsetX": -0.002,
+      "centerOffsetY": 0.127
+    },
+    "ratios": {
+      "meanLum": 0.589,
+      "brightFrac": 0.298,
+      "silverFrac": 0.022,
+      "coverage": 0.752,
+      "edgeDensity": 0.499,
+      "darkFrac": 1.671
+    }
+  },
+  "hud": {
+    "samples": [
+      {
+        "ang": 45,
+        "crank": 117,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 135,
+        "crank": 207,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 225,
+        "crank": 297,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 315,
+        "crank": 387,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 405,
+        "crank": 477,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 495,
+        "crank": 567,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 585,
+        "crank": 657,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      },
+      {
+        "ang": 675,
+        "crank": 27,
+        "cam": null,
+        "firingCyl": null,
+        "pistonPos": null,
+        "pistonVel": null,
+        "tiles": [
+          {
+            "text": "1 흡입",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "2 흡입",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "3 폭발",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "4 배기",
+            "bg": "rgba(68, 239, 68, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "5 압축",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "6 폭발",
+            "bg": "rgba(185, 16, 129, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "7 압축",
+            "bg": "rgba(130, 59, 246, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          },
+          {
+            "text": "8 배기",
+            "bg": "rgba(163, 156, 175, 0.25)",
+            "color": "rgb(229, 233, 240)"
+          }
+        ]
+      }
+    ],
+    "requiredFields": {
+      "rpm": true,
+      "crank": true,
+      "cam": false,
+      "firingCyl": false,
+      "firingOrder": true,
+      "pistonPos": false,
+      "pistonVel": false,
+      "tiles8": true,
+      "allStrokes": true
+    }
+  },
+  "screenshots": {
+    "initial": "01-initial.png"
+  },
+  "summary": {
+    "counts": {
+      "total": 70,
+      "passed": 47,
+      "failed": 23
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 8,
+        "fail": 6
+      },
+      "major": {
+        "pass": 28,
+        "fail": 14
+      },
+      "minor": {
+        "pass": 11,
+        "fail": 3
+      }
+    },
+    "weightedScore": 0.637,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T08:32:11.746Z"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 71,
+      "passed": 58,
+      "failed": 13
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 15,
+        "fail": 0
+      },
+      "major": {
+        "pass": 32,
+        "fail": 10
+      },
+      "minor": {
+        "pass": 11,
+        "fail": 3
+      }
+    },
+    "weightedScore": 0.867,
+    "verdict": "FAIL (major)",
+    "generatedAt": "2026-12-17T08:38:44.097Z"
+  },
+  "failures": [
+    {
+      "id": "source_teaching_mode",
+      "severity": "minor",
+      "category": "source",
+      "detail": "teaching mode / single-cylinder mode not found"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 30.25 vs ref 52.03 (58%); silverFrac 0.0025 vs ref 0.2487 (1%); brightFrac 0.0357 vs ref 0.1304 (27%)"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0585 vs ref 0.1216 (48%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "visual_engine_framing",
+      "severity": "major",
+      "category": "visual",
+      "detail": "engine coverage 39.7% of central view vs ref 52.8%; centerOffset -0.002/0.09"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "severity": "major",
+      "category": "visual",
+      "detail": "dark pixel fraction 58.3% vs ref 35.0% ΓÇö scene is darker/emptier than reference"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 50.3% of width at 1280x720 (reference ~37%); free centre 312..948px"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "9 interactive controls are clipped/outside the 1920x1080 viewport (e.g. ∞áä∞▓┤, ∞áòδ⌐┤, ∞╕íδ⌐┤, ∞âüδï¿)"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "18 interactive controls are below the fold at 1280x720 (checkbox, checkbox, checkbox, checkbox, checkbox); scrollable panel may hide them"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0.284"
+    },
+    {
+      "id": "section_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Section View produced little/no visible change (diff 0.02, 0.03% px)"
+    },
+    {
+      "id": "camera_full_view_frames_engine",
+      "severity": "major",
+      "category": "visual",
+      "detail": "full-view preset leaves engine poorly framed: coverage 39.9% (need 42%), bright bbox 99.6% x 87.9% (need 60% x 50%), centerX -0.002"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    }
+  ]
+}

@@ -608,10 +608,13 @@ averages or evidence of sustained deep-context quality.
     real spatial fixes (camshaft/valve placement, `pinSpacingZ` 0.0 -> 0.10,
     exploded-view base positions). Fresh `55/55` is only a proxy; strict
     failures on fresh runs describe the real quality gap vs the reference.
-    Run 8 (running): fresh SC117 + Multilingual Fix v3.2 LoRA at scale 0.5
-    (xhigh + 2,048 budget, top-3 hybrid); probes showed valid tool-call JSON
-    and zero Hanja in Korean labels; a 30-minute automation continues
-    autonomous monitoring and experiments.
+    Run 8 (SC117 + Multilingual Fix v3.2 LoRA at scale 0.5, xhigh + 2,048
+    budget, top-3): **52/55 frozen, 58/71 strict v2 (0.867, FAIL major)** —
+    new best fresh scores (Run 7: 51/55, 49/70, 0.667). Zero Hanja/Japanese/
+    Chinese in source/UI/report; remaining fresh gaps are dark/zoomed visuals,
+    wide/clipped panels, Section no-op, missing teaching mode, and residual
+    Konglish labels. App reached its final report in 44.7 min; monitor killed
+    stuck `background_wait`. A 30-minute automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

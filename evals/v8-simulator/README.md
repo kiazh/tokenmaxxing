@@ -596,7 +596,7 @@ scores above remain untouched.
   default visibility before state mutation, opacity ranges/restore, toast
   settle before stop-freeze diff, 2.2 s camera wait, debug screenshot).
 
-### Run 8 - fresh xhigh + budget, SC117 + Multilingual Fix v3.2 at scale 0.5 (running)
+### Run 8 result - fresh xhigh + budget, SC117 + Multilingual Fix v3.2 at scale 0.5
 
 Server restarted with SC117 P3 at full strength (`--lora`) **plus**
 Multilingual Fix v3.2 LoRA at 0.5 scale via the new `-LoraScaled` option
@@ -615,9 +615,43 @@ parser). Same calibrated top-3 hybrid (`expert_used_count=3` elsewhere, layers
   `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-en/` (server argv
   archived in `server-argv.txt`), same `-ReasoningEffort xhigh
   -ReasoningBudget 2048 -OutputLimit 32768 -TimeoutMinutes 180`, English SPEC.
-  Launched 02:41 local; watchdog + completion monitor active. A recurring
-  automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues autonomous
-  monitoring/next experiments every 30 minutes.
+  Launched 02:41 local, ran 90 steps / 196.2k output tokens / 44.7 min, reached
+  its final report, and the completion monitor killed stuck `background_wait`.
+  App built, tests/browser verification passed, 9 screenshots and REPORT.md
+  produced. **Zero Hanja/Japanese/Chinese characters** in `src/`, `index.html`
+  and `REPORT.md` (MLF 0.5 fixed the CJK contamination seen in Run 7), though
+  Korean/English mixed labels remain (`캠 shaft 각도`, `현재 firing cylinder`,
+  `connecting rod`, `combustion 이펙트`).
+- **Frozen gate: 52/55** (new best fresh frozen score, vs 51/55 in Runs 4/7).
+  Failures: `hud_camshaft_angle` and `hud_piston_velocity` (label/format words
+  not in frozen regexes), `source_kinematics_variables`.
+- **Strict v2 (71 checks, full build): 58/71 pass, 0 critical / 10 major /
+  3 minor fail, weighted 0.867, FAIL (major)** — new best fresh strict score
+  (Run 7: 49/70, 0.667). Pre-parser-fix output (47/70, 0.637) is kept in
+  `strict-preparser/`. Real remaining failures:
+  - Visuals dark/underlit and zoomed too tight: meanLum 30.3 vs 52.0, silver
+    0.25% vs 24.9%, bright 3.6% vs 13.0%, edge 0.0585 vs 0.1216 (48%), coverage
+    39.7% vs 52.8%, dark 58.3% vs 35.0%; full-view preset coverage 39.9% (need
+    42%) with engine clipped in the hero view.
+  - Layout: panels 50.3% width at 1280×720; 9 controls clipped at 1080p; 18
+    below fold at 720p.
+  - Section View button exists but produces no visible cut (diff 0.02 / 0.03%
+    px); manual crank render diff 0.284 vs 0.3 threshold; teaching/single-
+    cylinder mode absent (source + optional minor).
+  - Passing: default autoplay, Stop freezes (diff 0), combined Start/Stop
+    toggle semantics, RPM/slow-motion scaling, HUD crank/cam/firing/order/
+    diagram/strokes, all-8 per-cylinder piston curves, exploded/X-ray/focus/
+    camera presets, optional sound/record/screenshot/auto-rotate, zero runtime
+    errors.
+- **Strict grader parser fixes after Run 8** (no thresholds changed): combined
+  Start/Stop toggle button (`시작 / 정지`) recognized for stop/start tests and
+  pause-before-HUD-sampling (pure Start button still used for ensure-running);
+  mixed labels `캠 shaft 각도`, `현재 firing cylinder`; compact per-cylinder
+  piston rows `#1: pos 117.2 mm / vel -4984.3 mm/s`; `캠 shaft` visibility
+  toggle. Pre-fix strict output is in `strict-preparser/`.
+- Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en/project/`.
+  A recurring automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues
+  autonomous monitoring/next experiments every 30 minutes.
 
 ## Reproduce
 

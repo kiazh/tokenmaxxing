@@ -1,0 +1,320 @@
+:root {
+  --bg: #0a0d12;
+  --panel-bg: rgba(16, 20, 28, 0.88);
+  --panel-border: rgba(120, 140, 170, 0.25);
+  --accent: #3b82f6;
+  --accent-warm: #ef4444;
+  --text: #e5e9f0;
+  --text-dim: #9aa4b2;
+  --mono: "Consolas", "Courier New", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- 3D viewport --- */
+#viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Panels --- */
+.panel {
+  position: absolute;
+  top: 12px;
+  bottom: 48px;
+  width: 300px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+.panel-left {
+  left: 12px;
+}
+.panel-right {
+  right: 12px;
+  width: 320px;
+}
+
+.panel-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, rgba(40, 50, 70, 0.4), transparent);
+}
+.panel-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.panel-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* --- HUD --- */
+.hud-block {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(120, 140, 170, 0.12);
+}
+.hud-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.hud-label {
+  color: var(--text-dim);
+}
+.hud-value {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* --- Cylinder diagram --- */
+.cyl-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.cyl-cell {
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.cyl-cell .cyl-num {
+  font-weight: 700;
+  font-size: 14px;
+  display: block;
+}
+.cyl-cell .cyl-stroke {
+  font-size: 11px;
+  opacity: 0.9;
+  display: block;
+  margin-top: 2px;
+}
+
+/* --- Piston info --- */
+.piston-info {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* --- Control panel --- */
+.control-scroll {
+  overflow-y: auto;
+  padding: 14px 16px;
+  flex: 1;
+}
+.ctrl-group {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(120, 140, 170, 0.12);
+}
+.ctrl-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ctrl-label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: rgba(40, 50, 70, 0.5);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  background: rgba(60, 75, 100, 0.6);
+  border-color: var(--accent);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn-wide {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.btn-row-4 .btn {
+  flex: 1;
+  text-align: center;
+}
+.btn-wrap {
+  flex-wrap: wrap;
+}
+.btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* --- Indicators --- */
+.indicator-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.indicator {
+  font-family: var(--mono);
+  color: var(--accent-warm);
+  font-weight: 600;
+}
+
+/* --- Sliders --- */
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.value-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* --- Toggles --- */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.toggle-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.opacity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.opacity-row input[type="range"] {
+  flex: 1;
+}
+
+/* --- Select --- */
+.select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: rgba(40, 50, 70, 0.5);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.cyl-focus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cyl-focus-row .select {
+  flex: 1;
+}
+
+/* --- Status bar --- */
+#status-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--panel-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--text-dim);
+  z-index: 3;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 140, 170, 0.3);
+  border-radius: 4px;
+}
