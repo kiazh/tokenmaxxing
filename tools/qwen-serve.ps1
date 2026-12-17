@@ -59,6 +59,7 @@ param(
     [switch]$Verbose,
     [string]$Bind = '127.0.0.1',
     [string]$ApiKey = '',
+    [double]$Temp = 0.2,
     [switch]$NoAdaptCtx = $false,
     [switch]$LowVram = $false,
     # Frugal: keep a few layers of experts in host RAM so a 250K window fits a card whose desktop
@@ -278,11 +279,11 @@ $a += @('-n', "$MaxPredict")
 # Let us know 👋👋👋"), and min_p alone let long code answers collapse into repetition
 # ("AnyDict, AnyDict, AnyDict..."). repeat_penalty is the knob that prevents the collapse
 # without the weirdness, and it is what keeps extensive code generation coherent.
-$a += @('--temp', '0.2', '--top-k', '40', '--top-p', '0.95', '--min-p', '0.05', '--repeat-penalty', '1.05')
+$a += @('--temp', "$Temp", '--top-k', '40', '--top-p', '0.95', '--min-p', '0.05', '--repeat-penalty', '1.05')
 # Cap requested temperature server-side: the web UI persists its own slider value and sends it
 # on every request, which overrides the defaults above. At temp 1.0 MTP acceptance falls to
 # ~48% (56 tok/s measured) vs ~88% at 0.2 (85 tok/s) on the same pass time.
-$childEnv['LLAMA_CLAMP_TEMP'] = '0.2'
+$childEnv['LLAMA_CLAMP_TEMP'] = "$Temp"
 # Force thinking off by default: reasoning tokens draft poorly (acceptance ~20-40% vs
 # ~85% on direct code answers) and dominate chat latency. An explicit
 # reasoning_effort=xhigh request is honored as an opt-in (slower, sometimes worse).

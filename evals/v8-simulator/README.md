@@ -831,14 +831,33 @@ characters in source/index/REPORT, no loop.
   far; refined model-authored build is 55/55, 71/71 (1.000).
 - Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r4-en/project/`.
 
-### Run 16 - fifth English-SPEC sample, best config (launched)
+### Run 16 result - fifth English-SPEC sample, best config (aborted, EngineKinematics write loop)
 
 Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
 top-3 hybrid, 250,112 ctx, xhigh + 2,048 budget + 32,768 output limit, English
 `SPEC.en.md`). Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r5-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05r520261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r5-en/`. Launched
-~08:54 local; watchdog + completion monitor (`watch-run16.py`) active.
+08:52 local; killed manually after 478 s at ~18 steps: after writing tsconfig
+and package edits, the model wrote `src/core/EngineKinematics.ts` four times
+consecutively with identical 18,484-char content and ~7,970 output tokens per
+step (no other files), a write loop; watchdog was at 2/10 repeats, evaluator
+killed early. Ungraded; only `EngineKinematics.ts` (18 KB) + configs exist.
+
+### Run 17 - lower server temperature 0.1 lever (launched)
+
+Tests a sampling lever: added `-Temp` (default 0.2) to `qwen-serve.ps1`
+controlling both `--temp` and `LLAMA_CLAMP_TEMP`; restarted server with
+`-Temp 0.1` (verified in argv/config) plus best stack (SC117 full + MLF v3.2
+0.5, top-3 hybrid, 250,112 ctx). Fresh run uses English `SPEC.en.md`, xhigh +
+2,048 budget + 32,768 output limit; workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-temp01-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05temp0120261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-temp01-en/`
+(server argv + config archived). Launched ~09:04 local; watchdog + completion
+monitor (`watch-run17.py`) active. Goal: lower temperature may reduce write/tool
+loops and typos while keeping code quality; Run 8 remains best fresh (52/55
+frozen, 58/71 strict, 0.867).
 
 ## Reproduce
 
