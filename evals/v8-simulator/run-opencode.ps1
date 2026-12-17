@@ -5,6 +5,7 @@ param(
     [string]$Model = 'qwen4/qwen4-35b-a3b',
     [string]$BaseUrl = 'http://127.0.0.1:8099/v1',
     [string]$LogName = 'opencode.jsonl',
+    [string]$SpecPath = (Join-Path $PSScriptRoot 'SPEC.md'),
     [string]$ReasoningEffort = 'xhigh',
     [int]$TimeoutMinutes = 30,
     [switch]$Continue,
@@ -14,7 +15,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $env:QWEN_API_KEY) { throw 'Set QWEN_API_KEY for the keyed local llama-server before running.' }
 
-$specSrc = Join-Path $PSScriptRoot 'SPEC.md'
+$specSrc = $SpecPath
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 $specDst = Join-Path $WorkDir 'SPEC.md'
 if (-not (Test-Path $specDst)) { Copy-Item -LiteralPath $specSrc -Destination $specDst }
