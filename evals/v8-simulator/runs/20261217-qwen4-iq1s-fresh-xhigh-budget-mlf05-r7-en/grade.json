@@ -1,0 +1,2047 @@
+{
+  "started": "2026-12-17T15:31:23.428Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-r7-20261217",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r7-en",
+  "port": 4220,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "signal": null,
+    "ms": 2864,
+    "stdout": "vite v5.4.21 building for production...\ntransforming...\n✓ 36 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.41 kB │ gzip:   0.31 kB\ndist/assets/index-DoCWKz74.js   48.84 kB │ gzip:  12.27 kB\ndist/assets/three-CXu3niPh.js  583.55 kB │ gzip: 143.18 kB\n✓ built in 812ms\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 build\nnpm notice run tsc -b && vite build\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-xhigh-budget-mlf05-r7-20261217\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "signal": null,
+    "ms": 1330,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 0,
+    "signal": null,
+    "ms": 1094,
+    "stdout": "\n RUN  v2.1.9 C:/v8-eval/run-qwen4-fresh-xhigh-budget-mlf05-r7-20261217\n\n ✓ tests/kinematics.test.ts (9 tests) 10ms\n\n Test Files  1 passed (1)\n      Tests  9 passed (9)\n   Start at  10:31:28\n   Duration  362ms (transform 47ms, setup 0ms, collect 53ms, tests 10ms, environment 0ms, prepare 99ms)\n\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
+    "error": null
+  },
+  "serve": {
+    "cmd": "npm run preview -- --host 127.0.0.1 --port 4220 --strictPort",
+    "up": true,
+    "log": "npm notice run threejs-v8-engine-simulator@1.0.0 preview\nnpm notice run vite preview --host 127.0.0.1 --port 4220 --strictPort\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4220\u001b[22m/\u001b[39m\n"
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "[.WebGL-0x4fc003bd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4fc003bd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4fc003bd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4fc003bd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "screenshots": {
+    "01-initial": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 61.095,
+      "std": 89.696,
+      "darkFrac": 0.2922,
+      "brightFrac": 0.3145,
+      "colors": 665,
+      "textLength": 708,
+      "textSample": "기본 제어\n엔진 시작\nRPM (0–8,000)0 RPM\n배속 (Slow Motion)0.1x0.25x0.5x1x\n크랭크 각도 (0–720°)0°\n스텝 (Step)1도 스텝회전 방향\n정방향 (CW)\n현재 발화 실린버\n실린버 1\n현재 크랭크 회전각\n0°\n모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김\n고급 기능\nExploded View (분해 뷰)실린버 포커스 (Cylinder Focus)\n실린버 1\n실린버 2\n실린버 3\n실린버 4\n실린버 5\n실린버 6\n실린버 7\n실린버 8\nX-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)\n엔진 정보\n현재 RPM\n0 RPM\n크랭크 각도\n0°\n캠 shaft 각도\n0°\n현재 발화 실린버\n실린버 1\n발화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n실린버별 stroke 상태\n#1\n연소\n#2\n연소\n#3\n흡입\n#4\n압축\n#5\n배기\n#6\n흡입\n#7\n배기\n#8\n압축\n피스톤 위치/속도\n#1147 mm0 mm/s\n#2147 mm0 mm/s\n#3147 mm0 mm/s\n#4147 mm0 mm/s\n#585 mm0 mm/s\n#685 mm0 mm/s\n#785 mm0 mm/s\n#885 mm0 mm/s\n성능\n실시간 FPS\n2 FPS"
+    },
+    "04-rpm-max": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 58.179,
+      "std": 86.945,
+      "darkFrac": 0.2962,
+      "brightFrac": 0.3075,
+      "colors": 671
+    },
+    "04-crank-angle": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 56.411,
+      "std": 85.178,
+      "darkFrac": 0.3048,
+      "brightFrac": 0.318,
+      "colors": 689
+    },
+    "05-exploded": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 241.423,
+      "std": 53.598,
+      "darkFrac": 0.0244,
+      "brightFrac": 0.959,
+      "colors": 235
+    },
+    "05-xray": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 242.025,
+      "std": 52.061,
+      "darkFrac": 0.0271,
+      "brightFrac": 0.9608,
+      "colors": 289
+    },
+    "05-section": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 252.139,
+      "std": 22.249,
+      "darkFrac": 0.0038,
+      "brightFrac": 0.9953,
+      "colors": 119
+    },
+    "06-final": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 48.236,
+      "std": 82.387,
+      "darkFrac": 0.2312,
+      "brightFrac": 0.237,
+      "colors": 703
+    }
+  },
+  "interactions": {
+    "animation": {
+      "canvasDiff": {
+        "meanAbs": 0,
+        "changedFrac": 0
+      },
+      "textChanged": false,
+      "hasCanvas": true
+    },
+    "clickStart": {
+      "found": true,
+      "clicked": true,
+      "label": "엔진 시작 | 기본 제어",
+      "idx": 0,
+      "canvasDiff": {
+        "meanAbs": 0,
+        "changedFrac": 0
+      }
+    },
+    "pause": {
+      "found": false
+    },
+    "rpm": {
+      "ok": true,
+      "index": 1,
+      "kind": "range",
+      "label": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+      "min": "0",
+      "max": "8000",
+      "before": "0",
+      "target": 8000,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "8000",
+        "idx": 1,
+        "label": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°"
+      },
+      "valueApplied": true,
+      "canvasDiff": {
+        "meanAbs": 34.673,
+        "changedFrac": 0.2797
+      },
+      "after": {
+        "hasTarget": true,
+        "has8000": true,
+        "has800": false,
+        "valueAfter": "8000",
+        "textSample": "기본 제어\n엔진 시작\nRPM (0–8,000)8000 RPM\n배속 (Slow Motion)0.1x0.25x0.5x1x\n크랭크 각도 (0–720°)0°\n스텝 (Step)1도 스텝회전 방향\n정방향 (CW)\n현재 발화 실린버\n실린버 1\n현재 크랭크 회전각\n0°\n모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김\n고급 기능\nExploded View (분해 뷰)실린버 포커스 (Cylinder Focus)\n실린버 1\n실린버 2\n실린버 3\n실린버 4\n실린버 5\n실린버 6\n실린버 7\n실린버 8\nX-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)\n엔진 정보\n현재 RPM\n0 RPM\n크랭크 각도\n0°\n캠 shaft 각도\n0°\n현재 발화 실린버\n실린버 1\n발화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n실린버별 stroke 상태\n#1\n연소\n#2\n연소\n#3\n흡입\n#4\n압축\n#5\n배기\n#6\n흡입\n#7\n배기\n#8\n압축\n피스톤 위치/속도\n#1147 mm0 mm/s\n#2147 mm0 mm/s\n#3147 mm0 mm/s\n#4147 mm0 mm/s\n#585 mm0 mm/s\n#685 mm0 mm/s\n#785 mm0 mm/s\n#885 mm0 mm/s\n성능\n실시간 FPS\n1 FPS"
+      }
+    },
+    "crankAngle": {
+      "ok": true,
+      "index": 6,
+      "kind": "range",
+      "label": "기본 제어 엔진 시작 RPM (0–8,000)8000 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)346° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 346°",
+      "min": "0",
+      "max": "720",
+      "before": "346",
+      "target": 360,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "360",
+        "idx": 6,
+        "label": "기본 제어 엔진 시작 RPM (0–8,000)8000 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)346° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 346°"
+      },
+      "valueApplied": true,
+      "textHas360": false,
+      "canvasDiff": {
+        "meanAbs": 28.347,
+        "changedFrac": 0.2362
+      },
+      "textSample": "기본 제어\n엔진 시작\nRPM (0–8,000)8000 RPM\n배속 (Slow Motion)0.1x0.25x0.5x1x\n크랭크 각도 (0–720°)341°\n스텝 (Step)1도 스텝회전 방향\n정방향 (CW)\n현재 발화 실린버\n실린버 1\n현재 크랭크 회전각\n341°\n모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김\n고급 기능\nExploded View (분해 뷰)실린버 포커스 (Cylinder Focus)\n실린버 1\n실린버 2\n실린버 3\n실린버 4\n실린버 5\n실린버 6\n실린버 7\n실린버 8\nX-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)\n엔진 정보\n현재 RPM\n8000 RPM\n크랭크 각도\n341°\n캠 shaft 각도\n170°\n현재 발화 실린버\n실린버 1\n발화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n실린버별 stroke 상태\n#1\n배기\n#2\n흡입\n#3\n연소\n#4\n연소\n#5\n압축\n#6\n압축\n#7\n흡입\n#8\n배기\n피스톤 위치/속도\n#1132 mm935364 mm/s\n#2132 mm-2220549 mm/s\n#3158 mm-2209913 mm/s\n#4158 mm-448619 mm/s\n#579 mm1733803 mm/s\n#679 mm924728 mm/s\n#794 mm-437983 mm/s\n#894 mm1723167 mm/s\n성능\n실시간 FPS\n1 FPS"
+    },
+    "resume": {
+      "found": false
+    },
+    "slowMotion": {
+      "has01": true,
+      "has025": true,
+      "has05": true,
+      "has1x": true,
+      "all": true,
+      "test": {
+        "tested": true,
+        "kind": "button",
+        "label": "0.25x",
+        "click": {
+          "clicked": true,
+          "label": "0.25x",
+          "idx": 3
+        }
+      },
+      "textSample": "기본 제어\n엔진 시작\nRPM (0–8,000)8000 RPM\n배속 (Slow Motion)0.1x0.25x0.5x1x\n크랭크 각도 (0–720°)312°\n스텝 (Step)1도 스텝회전 방향\n정방향 (CW)\n현재 발화 실린버\n실린버 3\n현재 크랭크 회전각\n312°\n모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김\n고급 기능\nExploded View (분해 뷰)실린버 포커스 (Cylinder Focus)\n실린버 1\n실린버 2\n실린버 3\n실린버 4\n실린버 5\n실린버 6\n실린버 7\n실린버 8\nX-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)\n엔진 정보\n현재 RPM\n8000 RPM\n크랭크 각도\n312°\n캠 shaft 각도\n156°\n현재 발화 실린버\n실린버 3\n발화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n실린버별 stroke 상태\n#1\n배기\n#2\n흡입\n#3\n연소\n#4\n연소\n#5\n압축\n#6\n압축\n#7\n흡입\n#8\n배기\n피스톤 위치/속도\n#1110 mm19"
+    },
+    "pauseBeforeVisuals": {
+      "found": false
+    },
+    "exploded": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "Exploded View (분해 뷰) | 고급 기능",
+        "idx": 17
+      },
+      "kind": "button",
+      "label": "Exploded View (분해 뷰) | 고급 기능",
+      "canvasDiff": {
+        "meanAbs": 30.588,
+        "changedFrac": 0.2207
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "조립 뷰 (조립) | 고급 기능",
+        "idx": 17
+      }
+    },
+    "xray": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "X-ray 모드",
+        "idx": 19
+      },
+      "kind": "button",
+      "label": "X-ray 모드",
+      "canvasDiff": {
+        "meanAbs": 35.716,
+        "changedFrac": 0.5958
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "X-ray OFF",
+        "idx": 19
+      }
+    },
+    "section": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "Section View (단면 뷰)",
+        "idx": 20
+      },
+      "kind": "button",
+      "label": "Section View (단면 뷰)",
+      "canvasDiff": {
+        "meanAbs": 194.192,
+        "changedFrac": 0.8865
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "Section View OFF",
+        "idx": 20
+      }
+    },
+    "checkboxes": {
+      "count": 7,
+      "candidates": [
+        {
+          "idx": 8,
+          "kind": "button",
+          "label": "엔진 블록 표시/숨김 | 모델 표시 옵션"
+        },
+        {
+          "idx": 10,
+          "kind": "button",
+          "label": "실린버 헤드 표시/숨김"
+        },
+        {
+          "idx": 11,
+          "kind": "button",
+          "label": "피스톤 표시/숨김"
+        },
+        {
+          "idx": 12,
+          "kind": "button",
+          "label": "커넥팅 로드 표시/숨김"
+        },
+        {
+          "idx": 13,
+          "kind": "button",
+          "label": "크랭크 shaft 표시/숨김"
+        },
+        {
+          "idx": 15,
+          "kind": "button",
+          "label": "밸브 표시/숨김"
+        },
+        {
+          "idx": 16,
+          "kind": "button",
+          "label": "combustion 효과 표시/숨김"
+        }
+      ],
+      "clicks": [
+        {
+          "i": 8,
+          "kind": "button",
+          "label": "엔진 블록 표시/숨김 | 모델 표시 옵션",
+          "click": {
+            "clicked": true,
+            "label": "엔진 블록 표시/숨김 | 모델 표시 옵션",
+            "idx": 8
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 70.794,
+            "changedFrac": 0.8547
+          }
+        },
+        {
+          "i": 10,
+          "kind": "button",
+          "label": "실린버 헤드 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "실린버 헤드 표시/숨김",
+            "idx": 10
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 30.018,
+            "changedFrac": 0.3487
+          }
+        },
+        {
+          "i": 11,
+          "kind": "button",
+          "label": "피스톤 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "피스톤 표시/숨김",
+            "idx": 11
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 43.039,
+            "changedFrac": 0.3564
+          }
+        },
+        {
+          "i": 12,
+          "kind": "button",
+          "label": "커넥팅 로드 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "커넥팅 로드 표시/숨김",
+            "idx": 12
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 9.22,
+            "changedFrac": 0.1595
+          }
+        },
+        {
+          "i": 13,
+          "kind": "button",
+          "label": "크랭크 shaft 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "크랭크 shaft 표시/숨김",
+            "idx": 13
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 25.244,
+            "changedFrac": 0.2338
+          }
+        },
+        {
+          "i": 15,
+          "kind": "button",
+          "label": "밸브 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "밸브 표시/숨김",
+            "idx": 15
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 27.119,
+            "changedFrac": 0.2254
+          }
+        },
+        {
+          "i": 16,
+          "kind": "button",
+          "label": "combustion 효과 표시/숨김",
+          "click": {
+            "clicked": true,
+            "label": "combustion 효과 표시/숨김",
+            "idx": 16
+          },
+          "before": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": false,
+          "diff": {
+            "meanAbs": 35.388,
+            "changedFrac": 0.2556
+          }
+        }
+      ]
+    },
+    "cylinderFocus": {
+      "found": false
+    },
+    "cameraPresets": {
+      "foundCount": 0,
+      "presets": [],
+      "tested": []
+    },
+    "optionalFeatures": {
+      "sound": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "recording": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "screenshot": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "autoRotate": {
+        "controls": [
+          {
+            "idx": 21,
+            "kind": "button",
+            "visible": true,
+            "label": "Auto-Rotate (자동 회전)"
+          }
+        ],
+        "bodyMention": true,
+        "found": true,
+        "test": {
+          "tested": true,
+          "click": {
+            "clicked": true,
+            "label": "Auto-Rotate (자동 회전)",
+            "idx": 21
+          },
+          "canvasDiff": {
+            "meanAbs": 75.852,
+            "changedFrac": 0.7743
+          },
+          "restored": {
+            "clicked": true,
+            "label": "Auto-Rotate OFF",
+            "idx": 21
+          }
+        }
+      }
+    },
+    "extraRange": {
+      "i": 0,
+      "min": "0",
+      "max": "8000",
+      "value": "8000",
+      "label": "",
+      "target": 4000,
+      "diff": {
+        "meanAbs": 29.199,
+        "changedFrac": 0.2999
+      }
+    }
+  },
+  "checks": {
+    "build_ok": true,
+    "typecheck_ok": true,
+    "project_tests_pass": true,
+    "serve_ok": true,
+    "no_runtime_errors": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "canvas_present": true,
+    "canvas_nonblank": true,
+    "canvas_webgl": true,
+    "canvas_size_ok": true,
+    "screenshots_valid": true,
+    "korean_ui": true,
+    "animation_changes": false,
+    "rpm_control": true,
+    "crank_control": true,
+    "slow_motion_controls": true,
+    "slow_motion_complete": true,
+    "visibility_toggles_found": true,
+    "visibility_toggle_changes": true,
+    "visibility_toggle_state_changes": false,
+    "exploded_control": true,
+    "exploded_changes": true,
+    "xray_control": true,
+    "xray_changes": true,
+    "section_control": true,
+    "section_changes": true,
+    "cylinder_focus_control": false,
+    "cylinder_focus_changes": false,
+    "camera_presets_discovered": false,
+    "camera_presets_work": false,
+    "hud_rpm": true,
+    "hud_crank_angle": true,
+    "hud_camshaft_angle": false,
+    "hud_firing_cylinder": false,
+    "hud_firing_order": true,
+    "hud_stroke_states": false,
+    "hud_piston_position": true,
+    "hud_piston_velocity": false,
+    "hud_fps": true,
+    "cylinder_diagram_8": true,
+    "hud_live_update": true,
+    "optional_sound_control": false,
+    "optional_recording_control": false,
+    "optional_screenshot_control": false,
+    "optional_auto_rotate_control": true,
+    "optional_auto_rotate_changes": true,
+    "source_architecture": true,
+    "source_kinematics": true,
+    "source_cam_half_speed": true,
+    "source_stroke_cycle": true,
+    "source_valve_system": true,
+    "source_section_clipping": true,
+    "source_kinematics_variables": false,
+    "firing_order_evidence": true,
+    "source_optional_features": {
+      "audio": true,
+      "screenshot": true,
+      "recorder": true,
+      "auto_rotate": true
+    }
+  },
+  "source": {
+    "src_file_count": 19,
+    "total_source_files": 26,
+    "ts_lines": 4767,
+    "has_src": true,
+    "files_sample": [
+      "src/audio/EngineSound.ts",
+      "src/components/Camshaft.ts",
+      "src/components/ConnectingRod.ts",
+      "src/components/Crankshaft.ts",
+      "src/components/EngineBlock.ts",
+      "src/components/Materials.ts",
+      "src/components/Piston.ts",
+      "src/components/ValveAssembly.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/EngineState.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/style.css",
+      "src/ui/EngineHUD.ts"
+    ],
+    "engine_kinematics_file": true,
+    "four_stroke_file": true,
+    "firing_order_pattern": "1, 8, 4, 3, 6, 5, 7, 2",
+    "sqrt_slider_crank": true,
+    "slider_crank_sqrt_rod": false,
+    "slider_crank_sqrt_any": true,
+    "cycle_720": true,
+    "spec_variables_found": [
+      "crankAngle",
+      "crankRadius",
+      "cycleAngle"
+    ],
+    "orbit_controls": true,
+    "pbr_material": true,
+    "particles": true,
+    "raf": true,
+    "resize_observer": true,
+    "exploded": true,
+    "xray": true,
+    "section_view": true,
+    "section_clipping": true,
+    "cylinder_focus": true,
+    "valve_evidence": true,
+    "strokes_evidence": true,
+    "strokes_korean": false,
+    "stroke_word_count": 11,
+    "audio": true,
+    "screenshot": true,
+    "recorder": true,
+    "auto_rotate": true,
+    "korean_ui": true,
+    "cam_half_speed": true,
+    "cam_half_speed_pattern": "camShaftRadius = options.camShaftDiameterMm / 2",
+    "webgl_custom_shader": false,
+    "shadows_ao": true,
+    "test_files": [
+      "tests/kinematics.test.ts"
+    ],
+    "hud_terms": {
+      "rpm": true,
+      "crank": true,
+      "camshaft": true,
+      "firingOrder": true,
+      "strokes": true,
+      "piston": true,
+      "fps": true
+    }
+  },
+  "hud": {
+    "initial": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠 shaft 각도 0° 현재 발화 실린버 실린버 1 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 압축 피스톤 위치/속도 #1147 mm0 mm/s #2147 mm0 mm/s #3147 mm0 mm/s #4147 mm0 mm/s #585 mm0 mm/s #685 mm0 mm/s #785 mm0 mm/s #885 mm0 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "720",
+          "0",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "running": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠 shaft 각도 0° 현재 발화 실린버 실린버 1 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 압축 피스톤 위치/속도 #1147 mm0 mm/s #2147 mm0 mm/s #3147 mm0 mm/s #4147 mm0 mm/s #585 mm0 mm/s #685 mm0 mm/s #785 mm0 mm/s #885 mm0 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "720",
+          "0",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "paused": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠 shaft 각도 0° 현재 발화 실린버 실린버 1 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 압축 피스톤 위치/속도 #1147 mm0 mm/s #2147 mm0 mm/s #3147 mm0 mm/s #4147 mm0 mm/s #585 mm0 mm/s #685 mm0 mm/s #785 mm0 mm/s #885 mm0 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "720",
+          "0",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterRpm": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 0 RPM 크랭크 각도 0° 캠 shaft 각도 0° 현재 발화 실린버 실린버 1 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 압축 피스톤 위치/속도 #1147 mm0 mm/s #2147 mm0 mm/s #3147 mm0 mm/s #4147 mm0 mm/s #585 mm0 mm/s #685 mm0 mm/s #785 mm0 mm/s #885 mm0 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "720",
+          "0",
+          "1"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 연소 #2 연소 #3 흡입 #4 압축 #5 배기 #6 흡입 #7 배기 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterCrank": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)8000 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)312° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 3 현재 크랭크 회전각 312° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 8000 RPM 크랭크 각도 312° 캠 shaft 각도 156° 현재 발화 실린버 실린버 3 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 배기 #2 흡입 #3 연소 #4 연소 #5 압축 #6 압축 #7 흡입 #8 배기 피스톤 위치/속도 #1110 mm1955448 mm/s #2110 mm-1800906 mm/s #3163 mm-1773589 mm/s #4163 mm-1175242 mm/s #577 mm1020700 mm/s #677 mm1928131 mm/s #7114 mm-1147925 mm/s #8114 mm993384 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8000"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "312"
+        ],
+        "directValues": [
+          "312"
+        ],
+        "degreeValues": [
+          "720",
+          "312",
+          "1",
+          "156"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 배기 #2 흡입 #3 연소 #4 연소 #5 압축 #6 압축 #7 흡입 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "final": {
+      "sample": "기본 제어 엔진 시작 RPM (0–8,000)4000 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)94° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 8 현재 크랭크 회전각 94° 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전) 엔진 정보 현재 RPM 4000 RPM 크랭크 각도 94° 캠 shaft 각도 47° 현재 발화 실린버 실린버 8 발화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 실린버별 stroke 상태 #1 연소 #2 배기 #3 압축 #4 압축 #5 흡입 #6 흡입 #7 배기 #8 연소 피스톤 위치/속도 #1144 mm-1017295 mm/s #2144 mm40909 mm/s #384 mm41125 mm/s #484 mm1066368 mm/s #5149 mm-89982 mm/s #6149 mm-1017511 mm/s #787 mm1066585 mm/s #887 mm-90198 mm/s 성능 실시간 FPS 1 FPS",
+      "rpm": {
+        "label": true,
+        "values": [
+          "4000"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "94"
+        ],
+        "directValues": [
+          "94"
+        ],
+        "degreeValues": [
+          "720",
+          "94",
+          "1",
+          "47"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 2,
+          "power": 1,
+          "exhaust": 2
+        },
+        "distinct": 3,
+        "totalMentions": 5,
+        "perCylinderEls": 1,
+        "perCylinderSamples": [
+          "실린버별 stroke 상태 #1 연소 #2 배기 #3 압축 #4 압축 #5 흡입 #6 흡입 #7 배기 #8 "
+        ]
+      },
+      "pistonPosition": {
+        "label": true,
+        "value": null,
+        "hasMm": true
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": true
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "1"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 8,
+        "classCylinderEls": 17,
+        "digitGroups": [],
+        "svgs": []
+      }
+    }
+  },
+  "ui": {
+    "canvasCount": 1,
+    "canvasBox": {
+      "x": 8,
+      "y": 8,
+      "width": 1920,
+      "height": 1080
+    },
+    "glInfo": {
+      "width": 1920,
+      "height": 1080,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "hasContext": true,
+      "contextType": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "canvasInfo": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 58.179,
+      "std": 86.945,
+      "darkFrac": 0.2962,
+      "brightFrac": 0.3075,
+      "colors": 671
+    }
+  },
+  "package": {
+    "name": "threejs-v8-engine-simulator",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc -b && vite build",
+      "preview": "vite preview",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+      "@types/three": "^0.187.0",
+      "three": "^0.187.0"
+    },
+    "devDependencies": {
+      "@playwright/test": "^1.66.0",
+      "@types/node": "^22.0.0",
+      "playwright": "^1.66.0",
+      "typescript": "^5.4.0",
+      "vite": "^5.4.0",
+      "vitest": "^2.0.0"
+    }
+  },
+  "install": {
+    "skipped": true,
+    "reason": "node_modules exists"
+  },
+  "goto": {
+    "url": "http://127.0.0.1:4220/"
+  },
+  "dom": {
+    "title": "Three.js V8 엔진 시뮬레이터",
+    "bodyTextLength": 708,
+    "bodyTextSample": "기본 제어\n엔진 시작\nRPM (0–8,000)0 RPM\n배속 (Slow Motion)0.1x0.25x0.5x1x\n크랭크 각도 (0–720°)0°\n스텝 (Step)1도 스텝회전 방향\n정방향 (CW)\n현재 발화 실린버\n실린버 1\n현재 크랭크 회전각\n0°\n모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김\n고급 기능\nExploded View (분해 뷰)실린버 포커스 (Cylinder Focus)\n실린버 1\n실린버 2\n실린버 3\n실린버 4\n실린버 5\n실린버 6\n실린버 7\n실린버 8\nX-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)\n엔진 정보\n현재 RPM\n0 RPM\n크랭크 각도\n0°\n캠 shaft 각도\n0°\n현재 발화 실린버\n실린버 1\n발화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n실린버별 stroke 상태\n#1\n연소\n#2\n연소\n#3\n흡입\n#4\n압축\n#5\n배기\n#6\n흡입\n#7\n배기\n#8\n압축\n피스톤 위치/속도\n#1147 mm0 mm/s\n#2147 mm0 mm/s\n#3147 mm0 mm/s\n#4147 mm0 mm/s\n#585 mm0 mm/s\n#685 mm0 mm/s\n#785 mm0 mm/s\n#885 mm0 mm/s\n성능\n실시간 FPS\n1 FPS",
+    "koreanChars": 220,
+    "canvases": 1,
+    "elementCount": 152,
+    "buttons": [
+      {
+        "kind": "button",
+        "text": "엔진 시작 | 기본 제어",
+        "visible": true,
+        "idx": 0
+      },
+      {
+        "kind": "button",
+        "text": "0.1x | 배속 (Slow Motion)",
+        "visible": true,
+        "idx": 2
+      },
+      {
+        "kind": "button",
+        "text": "0.25x",
+        "visible": true,
+        "idx": 3
+      },
+      {
+        "kind": "button",
+        "text": "0.5x",
+        "visible": true,
+        "idx": 4
+      },
+      {
+        "kind": "button",
+        "text": "1x",
+        "visible": true,
+        "idx": 5
+      },
+      {
+        "kind": "button",
+        "text": "1도 스텝 | 스텝 (Step)",
+        "visible": true,
+        "idx": 7
+      },
+      {
+        "kind": "button",
+        "text": "엔진 블록 표시/숨김 | 모델 표시 옵션",
+        "visible": true,
+        "idx": 8
+      },
+      {
+        "kind": "button",
+        "text": "실린버 헤드 표시/숨김",
+        "visible": true,
+        "idx": 10
+      },
+      {
+        "kind": "button",
+        "text": "피스톤 표시/숨김",
+        "visible": true,
+        "idx": 11
+      },
+      {
+        "kind": "button",
+        "text": "커넥팅 로드 표시/숨김",
+        "visible": true,
+        "idx": 12
+      },
+      {
+        "kind": "button",
+        "text": "크랭크 shaft 표시/숨김",
+        "visible": true,
+        "idx": 13
+      },
+      {
+        "kind": "button",
+        "text": "캠 shaft 표시/숨김",
+        "visible": true,
+        "idx": 14
+      },
+      {
+        "kind": "button",
+        "text": "밸브 표시/숨김",
+        "visible": true,
+        "idx": 15
+      },
+      {
+        "kind": "button",
+        "text": "combustion 효과 표시/숨김",
+        "visible": true,
+        "idx": 16
+      },
+      {
+        "kind": "button",
+        "text": "Exploded View (분해 뷰) | 고급 기능",
+        "visible": true,
+        "idx": 17
+      },
+      {
+        "kind": "button",
+        "text": "X-ray 모드",
+        "visible": true,
+        "idx": 19
+      },
+      {
+        "kind": "button",
+        "text": "Section View (단면 뷰)",
+        "visible": true,
+        "idx": 20
+      },
+      {
+        "kind": "button",
+        "text": "Auto-Rotate (자동 회전)",
+        "visible": true,
+        "idx": 21
+      }
+    ],
+    "ranges": [
+      {
+        "kind": "range",
+        "text": "",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "value": "0",
+        "visible": true,
+        "idx": 1
+      },
+      {
+        "kind": "range",
+        "text": "",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "value": "0",
+        "visible": true,
+        "idx": 6
+      },
+      {
+        "kind": "range",
+        "text": "엔진 블록 opacity",
+        "min": "0",
+        "max": "1",
+        "step": "0.05",
+        "value": "1",
+        "visible": true,
+        "idx": 9
+      }
+    ],
+    "checkboxes": [],
+    "selects": [
+      {
+        "kind": "select",
+        "text": "실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 | 실린버 포커스 (Cylinder Focus)",
+        "value": "1",
+        "options": [
+          {
+            "value": "1",
+            "text": "실린버 1"
+          },
+          {
+            "value": "2",
+            "text": "실린버 2"
+          },
+          {
+            "value": "3",
+            "text": "실린버 3"
+          },
+          {
+            "value": "4",
+            "text": "실린버 4"
+          },
+          {
+            "value": "5",
+            "text": "실린버 5"
+          },
+          {
+            "value": "6",
+            "text": "실린버 6"
+          },
+          {
+            "value": "7",
+            "text": "실린버 7"
+          },
+          {
+            "value": "8",
+            "text": "실린버 8"
+          }
+        ],
+        "visible": true,
+        "idx": 18
+      }
+    ],
+    "numbers": [],
+    "allControls": [
+      {
+        "idx": 0,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "엔진 시작 | 기본 제어",
+        "text": "엔진 시작 | 기본 제어",
+        "label": "엔진 시작 | 기본 제어 || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 0,
+        "y": 1146,
+        "w": 73,
+        "h": 24,
+        "cls": "btn btn-primary"
+      },
+      {
+        "idx": 1,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "0",
+        "min": "0",
+        "max": "8000",
+        "step": "100",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 2,
+        "y": 1193,
+        "w": 129,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 2,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.1x | 배속 (Slow Motion)",
+        "text": "0.1x | 배속 (Slow Motion)",
+        "label": "0.1x | 배속 (Slow Motion) || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 140,
+        "y": 1215,
+        "w": 41,
+        "h": 21,
+        "cls": "btn btn-time-scale"
+      },
+      {
+        "idx": 3,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.25x",
+        "text": "0.25x",
+        "label": "0.25x || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 181,
+        "y": 1215,
+        "w": 49,
+        "h": 21,
+        "cls": "btn btn-time-scale"
+      },
+      {
+        "idx": 4,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.5x",
+        "text": "0.5x",
+        "label": "0.5x || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 229,
+        "y": 1215,
+        "w": 41,
+        "h": 21,
+        "cls": "btn btn-time-scale"
+      },
+      {
+        "idx": 5,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1x",
+        "text": "1x",
+        "label": "1x || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 271,
+        "y": 1215,
+        "w": 30,
+        "h": 21,
+        "cls": "btn btn-time-scale active"
+      },
+      {
+        "idx": 6,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "",
+        "text": "",
+        "label": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "0",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 2,
+        "y": 1259,
+        "w": 129,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 7,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1도 스텝 | 스텝 (Step)",
+        "text": "1도 스텝 | 스텝 (Step)",
+        "label": "1도 스텝 | 스텝 (Step) || 기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "row": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "context": "기본 제어 엔진 시작 RPM (0–8,000)0 RPM 배속 (Slow Motion)0.1x0.25x0.5x1x 크랭크 각도 (0–720°)0° 스텝 (Step)1도 스텝회전 방향 정방향 (CW) 현재 발화 실린버 실린버 1 현재 크랭크 회전각 0°",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 79,
+        "y": 1279,
+        "w": 67,
+        "h": 24,
+        "cls": "btn btn-step"
+      },
+      {
+        "idx": 8,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "엔진 블록 표시/숨김 | 모델 표시 옵션",
+        "text": "엔진 블록 표시/숨김 | 모델 표시 옵션",
+        "label": "엔진 블록 표시/숨김 | 모델 표시 옵션 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 0,
+        "y": 1471,
+        "w": 134,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 9,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "엔진 블록 opacity",
+        "text": "엔진 블록 opacity",
+        "label": "엔진 블록 opacity || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "1",
+        "min": "0",
+        "max": "1",
+        "step": "0.05",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 263,
+        "y": 1473,
+        "w": 129,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 10,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "실린버 헤드 표시/숨김",
+        "text": "실린버 헤드 표시/숨김",
+        "label": "실린버 헤드 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 394,
+        "y": 1471,
+        "w": 147,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 11,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "피스톤 표시/숨김",
+        "text": "피스톤 표시/숨김",
+        "label": "피스톤 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 541,
+        "y": 1471,
+        "w": 117,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 12,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "커넥팅 로드 표시/숨김",
+        "text": "커넥팅 로드 표시/숨김",
+        "label": "커넥팅 로드 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 658,
+        "y": 1471,
+        "w": 147,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 13,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "크랭크 shaft 표시/숨김",
+        "text": "크랭크 shaft 표시/숨김",
+        "label": "크랭크 shaft 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 805,
+        "y": 1471,
+        "w": 149,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 14,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "캠 shaft 표시/숨김",
+        "text": "캠 shaft 표시/숨김",
+        "label": "캠 shaft 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 954,
+        "y": 1471,
+        "w": 123,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 15,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "밸브 표시/숨김",
+        "text": "밸브 표시/숨김",
+        "label": "밸브 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1077,
+        "y": 1471,
+        "w": 103,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 16,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "combustion 효과 표시/숨김",
+        "text": "combustion 효과 표시/숨김",
+        "label": "combustion 효과 표시/숨김 || 모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "row": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "context": "모델 표시 옵션 엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨김",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1181,
+        "y": 1471,
+        "w": 175,
+        "h": 24,
+        "cls": "btn btn-toggle"
+      },
+      {
+        "idx": 17,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Exploded View (분해 뷰) | 고급 기능",
+        "text": "Exploded View (분해 뷰) | 고급 기능",
+        "label": "Exploded View (분해 뷰) | 고급 기능 || 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "row": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "context": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 0,
+        "y": 1557,
+        "w": 160,
+        "h": 24,
+        "cls": "btn btn-advanced"
+      },
+      {
+        "idx": 18,
+        "kind": "select",
+        "tag": "select",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 | 실린버 포커스 (Cylinder Focus)",
+        "text": "실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 | 실린버 포커스 (Cylinder Focus)",
+        "label": "실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 | 실린버 포커스 (Cylinder Focus) || 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "row": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "context": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "value": "1",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "options": [
+          {
+            "value": "1",
+            "text": "실린버 1"
+          },
+          {
+            "value": "2",
+            "text": "실린버 2"
+          },
+          {
+            "value": "3",
+            "text": "실린버 3"
+          },
+          {
+            "value": "4",
+            "text": "실린버 4"
+          },
+          {
+            "value": "5",
+            "text": "실린버 5"
+          },
+          {
+            "value": "6",
+            "text": "실린버 6"
+          },
+          {
+            "value": "7",
+            "text": "실린버 7"
+          },
+          {
+            "value": "8",
+            "text": "실린버 8"
+          }
+        ],
+        "disabled": false,
+        "x": 383,
+        "y": 1561,
+        "w": 74,
+        "h": 19,
+        "cls": "select-input"
+      },
+      {
+        "idx": 19,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "X-ray 모드",
+        "text": "X-ray 모드",
+        "label": "X-ray 모드 || 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "row": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "context": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 457,
+        "y": 1557,
+        "w": 78,
+        "h": 24,
+        "cls": "btn btn-advanced"
+      },
+      {
+        "idx": 20,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Section View (단면 뷰)",
+        "text": "Section View (단면 뷰)",
+        "label": "Section View (단면 뷰) || 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "row": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "context": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 535,
+        "y": 1557,
+        "w": 149,
+        "h": 24,
+        "cls": "btn btn-advanced"
+      },
+      {
+        "idx": 21,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Auto-Rotate (자동 회전)",
+        "text": "Auto-Rotate (자동 회전)",
+        "label": "Auto-Rotate (자동 회전) || 고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "row": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "context": "고급 기능 Exploded View (분해 뷰)실린버 포커스 (Cylinder Focus) 실린버 1 실린버 2 실린버 3 실린버 4 실린버 5 실린버 6 실린버 7 실린버 8 X-ray 모드Section View (단면 뷰)Auto-Rotate (자동 회전)",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 684,
+        "y": 1557,
+        "w": 157,
+        "h": 24,
+        "cls": "btn btn-advanced"
+      }
+    ]
+  },
+  "rangeInputs": [
+    {
+      "i": 0,
+      "min": "0",
+      "max": "8000",
+      "value": "8000",
+      "label": ""
+    },
+    {
+      "i": 1,
+      "min": "0",
+      "max": "720",
+      "value": "238",
+      "label": ""
+    },
+    {
+      "i": 2,
+      "min": "0",
+      "max": "1",
+      "value": "1",
+      "label": "모델 표시 옵션\n엔진 블록 표시/숨김엔진 블록 opacity실린버 헤드 표시/숨김피스톤 표시/숨김커넥팅 로드 표시/숨김크랭크 shaft 표시/숨김캠 shaft 표시/숨김밸브 표시/숨김combustion 효과 표시/숨"
+    }
+  ],
+  "finalCanvasDiffFromInitial": {
+    "meanAbs": 74.857,
+    "changedFrac": 0.8609
+  },
+  "hudSummary": {
+    "rpm": true,
+    "crank_angle": true,
+    "camshaft_angle": false,
+    "firing_cylinder": false,
+    "firing_order": true,
+    "stroke_states": false,
+    "piston_position": true,
+    "piston_velocity": false,
+    "fps": true,
+    "diagram_8": true,
+    "live_update": true,
+    "sampleCount": 6,
+    "distinctSignatures": 3
+  },
+  "finished": "2026-12-17T15:36:28.090Z"
+}

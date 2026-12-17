@@ -1,0 +1,378 @@
+/**
+ * style.css — HTML/CSS 기반 Korean-language control UI.
+ *
+ * 고등 자동차 엔진 시뮬레이터 화면 디자인:
+ * - 좌측: 엔진 정보 (HUD)
+ * - 우측: 제어 패널 (controls)
+ * - 중앙: 3D canvas (엔진 뷰)
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  background: #1a1d20;
+  color: #e0e0e0;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* === SIMULATOR LAYOUT === */
+.simulator-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* 3D canvas (중앙 — 엔진 뷰) */
+#engine-canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* === CONTROLS PANEL (우측 — 제어 패널) === */
+.controls-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100%;
+  background: rgba(20, 22, 25, 0.92);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-y: auto;
+  padding: 16px;
+  z-index: 10;
+}
+
+/* === HUD PANEL (좌측 — 엔진 정보) === */
+.hud-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100%;
+  background: rgba(20, 22, 25, 0.92);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-y: auto;
+  padding: 16px;
+  z-index: 10;
+}
+
+/* === CONTROL SECTIONS === */
+.control-section {
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 16px;
+}
+
+.control-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #44aaff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* === HUD SECTIONS === */
+.hud-section {
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 16px;
+}
+
+.hud-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #44aaff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* === CONTROL ROWS === */
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.control-row label {
+  color: #b0b0b0;
+}
+
+.value-display {
+  font-family: 'Consolas', monospace;
+  color: #44aaff;
+  font-weight: 600;
+}
+
+/* === SLIDER ROWS === */
+.slider-row {
+  margin-bottom: 12px;
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #333;
+  border-radius: 3px;
+  outline: none;
+}
+
+.slider-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #44aaff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #44aaff;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #2a2d30;
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background: #3a3d40;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+  background: #44aaff;
+  color: #fff;
+  border-color: #44aaff;
+}
+
+.btn-primary:hover {
+  background: #55b5ff;
+}
+
+.btn-time-scale {
+  display: inline-block;
+  width: calc(25% - 4px);
+  margin-right: 4px;
+  text-align: center;
+}
+
+.btn-time-scale.active {
+  background: #44aaff;
+  color: #fff;
+  border-color: #44aaff;
+}
+
+.btn-step {
+  background: #2a2d30;
+}
+
+.btn-toggle {
+  background: #2a2d30;
+}
+
+.btn-advanced {
+  background: #2a2d30;
+  border-color: rgba(68, 170, 255, 0.3);
+}
+
+/* === DIRECTION / FIRING INDICATORS === */
+.direction-indicator {
+  padding: 6px 10px;
+  background: #2a2d30;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+  color: #44aaff;
+}
+
+.firing-indicator {
+  padding: 6px 10px;
+  background: #2a2d30;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+  color: #ff4400;
+  font-weight: 600;
+}
+
+.crank-angle-display {
+  padding: 6px 10px;
+  background: #2a2d30;
+  border-radius: 4px;
+  font-family: 'Consolas', monospace;
+  font-size: 13px;
+  text-align: center;
+  color: #44aaff;
+}
+
+/* === HUD VALUES === */
+.hud-value {
+  padding: 6px 10px;
+  background: #2a2d30;
+  border-radius: 4px;
+  font-family: 'Consolas', monospace;
+  font-size: 13px;
+  color: #44aaff;
+  margin-bottom: 8px;
+}
+
+.hud-value.firing-order {
+  color: #ff4400;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* === CYLINDER DIAGRAM (8개 실린버 — 상태 색상) === */
+.cylinder-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cylinder-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: #2a2d30;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cylinder-label {
+  font-size: 12px;
+  color: #b0b0b0;
+  margin-bottom: 4px;
+}
+
+.stroke-indicator {
+  width: 100%;
+  height: 8px;
+  border-radius: 2px;
+  margin-bottom: 4px;
+  transition: background-color 0.3s;
+}
+
+.stroke-label {
+  font-size: 11px;
+  color: #e0e0e0;
+  text-align: center;
+}
+
+/* === PISTON ROWS === */
+.piston-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: #2a2d30;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.piston-row span:first-child {
+  color: #b0b0b0;
+  min-width: 30px;
+}
+
+.piston-position {
+  font-family: 'Consolas', monospace;
+  color: #44aaff;
+  flex: 1;
+  text-align: right;
+}
+
+.piston-velocity {
+  font-family: 'Consolas', monospace;
+  color: #ff4400;
+  flex: 1;
+  text-align: right;
+}
+
+/* === SELECT INPUT === */
+.select-input {
+  width: 100%;
+  padding: 6px 10px;
+  background: #2a2d30;
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+/* === RESPONSIVE (4K support — 고해상도) === */
+@media (min-width: 2560px) {
+  .controls-panel {
+    width: 400px;
+  }
+  .hud-panel {
+    width: 360px;
+  }
+  .control-section h3,
+  .hud-section h3 {
+    font-size: 16px;
+  }
+}
+
+/* === SCROLLBAR (webkit) === */
+.controls-panel::-webkit-scrollbar,
+.hud-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.controls-panel::-webkit-scrollbar-track,
+.hud-panel::-webkit-scrollbar-track {
+  background: #1a1d20;
+}
+
+.controls-panel::-webkit-scrollbar-thumb,
+.hud-panel::-webkit-scrollbar-thumb {
+  background: #3a3d40;
+  border-radius: 4px;
+}
+
+.controls-panel::-webkit-scrollbar-thumb:hover,
+.hud-panel::-webkit-scrollbar-thumb:hover {
+  background: #4a4d50;
+}

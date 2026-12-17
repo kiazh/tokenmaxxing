@@ -878,7 +878,7 @@ entered an alternating `write debug.ts` / `npx tsx debug.ts` loop (5 pairs,
 declining output-token length 5.7k→6.5k→6.9k per write). No build check, no
 screenshots, no report; tests failing; ungraded.
 
-### Run 19 - seventh English-SPEC sample at best config (launched)
+### Run 19 result - seventh English-SPEC sample at best config (clean final report; 41/55 frozen, 28/64 strict, 0.472)
 
 Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
 top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
@@ -886,7 +886,45 @@ limit, English `SPEC.en.md`). Workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r7-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05r720261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r7-en/`. Launched
-~09:45 local; watchdog + completion monitor (`watch-run19.py`) active. Note:
+09:44 local, completed to final report at 10:30 local (138 steps / 203.5k
+output tokens / 46.9 min); watchdog killed stuck `background_wait` after final
+stop. Build + 9/9 tests pass, own e2e check clean, 4 screenshots. CJK
+contamination: Chinese `动运` (6 chars) in `Piston.ts`, `tests/kinematics.test.ts`,
+and `README.md`.
+- **Frozen gate: 41/55**. Failures: `animation_changes`,
+  `visibility_toggle_state_changes`, `cylinder_focus_control/changes`,
+  `camera_presets_discovered/work`, `hud_camshaft_angle`,
+  `hud_firing_cylinder`, `hud_stroke_states`, `hud_piston_velocity`,
+  `optional_sound_control`, `optional_recording_control`,
+  `optional_screenshot_control`, `source_kinematics_variables`.
+- **Strict v2: 28/64 pass, 6 critical / 24 major / 6 minor fail, weighted
+  0.472, FAIL (critical)** — below Run 8. Real defects visible even in its own
+  screenshot: default stopped (load diff 0, RPM 0, crank 0→0), Start did not
+  resume motion, RPM slider not found, crank slider range 0..1 / manual crank
+  no-op / 1° Step no-op (critical `hud_manual_angle_applied`), firing sequence
+  `?-?-?-?-?-?-?-?` (critical `hud_firing_order_sequence`), missing/incomplete
+  piston rows (`kinematics_curve_consistent` critical), camera presets 0/0,
+  cylinder focus weak (diff 0.018), visibility toggles 0/8, X-ray 0.13% px,
+  Section 0.71% px, exploded restore residual 71.0 vs effect 70.9; layout side
+  panels 56.0% width, 14 clipped controls at 1080p / 22 below fold at 720p;
+  engine framing 31.8% central coverage, meanLum 60.3, silver 0.8%, edge
+  density 0.0602 (50% of ref), dark pixels 51.1%, bbox 99.6%×99.6% (giant
+  zoomed engine); WebGL 1,854 draw calls / 252.9k primitives.
+- **Fresh best stays Run 8: 52/55 frozen, 58/71 strict (0.867).** Five
+  English-SPEC MLF-0.5/budget-2048/clean-finish samples: Run 8 0.867,
+  Run 9 0.791, Run 13 0.701, Run 15 0.544, Run 19 0.472. Refined
+  model-authored build remains 55/55 frozen, 71/71 strict (1.000 PASS).
+- Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r7-en/project/`.
+
+### Run 20 - eighth English-SPEC sample at best config (launched)
+
+Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
+top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
+limit, English `SPEC.en.md`). Workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r8-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05r820261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r8-en/`. Launched
+~10:42 local; watchdog + completion monitor (`watch-run20.py`) active. Note:
 `llama-server --help` confirms `--dry-multiplier/--dry-base/--dry-allowed-length/
 --dry-penalty-last-n` are available, but DRY/repeat penalties act within the
 current generation, not across turns, so they are not expected to break the
