@@ -653,6 +653,18 @@ parser). Same calibrated top-3 hybrid (`expert_used_count=3` elsewhere, layers
   A recurring automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues
   autonomous monitoring/next experiments every 30 minutes.
 
+### Run 9 - fresh repeat of Run 8 config (running)
+
+Repeat clean sample with the new best fresh configuration: SC117 P3 full
+strength + Multilingual Fix v3.2 LoRA at 0.5 scale, Frugal top-3 hybrid,
+250,112 ctx, xhigh + 2,048 reasoning budget + 32,768 output limit, English
+SPEC. Clean workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r2-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05r220261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r2-en/`. Launched
+~03:41 local; watchdog + completion monitor active (`watch-run9.py`). Goal: a
+second sample of the MLF 0.5 config to measure variance and try to beat Run 8's
+52/55 frozen, 58/71 strict v2 (0.867).
+
 ## Reproduce
 
 ```powershell
