@@ -1,0 +1,10 @@
+11:29:18 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[20380] last_finish=None
+11:34:29 progress size=93630 events=52 steps=16 max_text=0 max_tool=2 pids=[20380] last_finish=tool-calls
+11:39:39 progress size=169296 events=91 steps=29 max_text=0 max_tool=4 pids=[20380] last_finish=tool-calls
+11:44:39 progress size=241339 events=124 steps=40 max_text=0 max_tool=4 pids=[20380] last_finish=tool-calls
+11:49:49 progress size=349728 events=148 steps=48 max_text=0 max_tool=4 pids=[20380] last_finish=tool-calls
+11:54:49 progress size=462710 events=174 steps=56 max_text=1 max_tool=4 pids=[20380] last_finish=tool-calls
+11:59:59 progress size=547094 events=198 steps=63 max_text=1 max_tool=4 pids=[20380] last_finish=tool-calls
+12:05:00 progress size=623366 events=244 steps=77 max_text=1 max_tool=4 pids=[20380] last_finish=tool-calls
+12:10:00 progress size=699490 events=291 steps=92 max_text=1 max_tool=5 pids=[20380] last_finish=tool-calls
+12:15:00 progress size=906018 events=333 steps=106 max_text=1 max_tool=5 pids=[20380] last_finish=tool-calls

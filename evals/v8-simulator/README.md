@@ -951,7 +951,7 @@ reported only a build-verification summary. CJK contamination: `近附` in
   strict (1.000 PASS). Snapshot:
   `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r8-en/project/`.
 
-### Run 21 - ninth English-SPEC sample at best config (launched)
+### Run 21 - ninth English-SPEC sample at best config (stopped on operator return)
 
 Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
 top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
@@ -959,7 +959,7 @@ limit, English `SPEC.en.md`). Workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r9-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05r920261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r9-en/`. Launched
-~11:32 local; watchdog + completion monitor (`watch-run21.py`) active. Note:
+~11:32 local; stopped on operator return at 12:16 local (106 steps / 50 min, 1 text message, no loop detected, watchdog max_tool=5; ungraded, no final report). Note:
 `llama-server --help` confirms `--dry-multiplier/--dry-base/--dry-allowed-length/
 --dry-penalty-last-n` are available, but DRY/repeat penalties act within the
 current generation, not across turns, so they are not expected to break the
