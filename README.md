@@ -647,9 +647,15 @@ averages or evidence of sustained deep-context quality.
     — default stopped, Start no-op, RPM slider missing, crank slider 0..1,
     firing sequence `?-?-?-?-?-?-?-?`, 0/0 camera presets, 56% panels, giant
     zoomed engine; also Chinese `动运` in comments. Five clean English samples
-    now spread 0.867 / 0.791 / 0.701 / 0.544 / 0.472. Run 20 (running): eighth
-    English-SPEC sample with the best config (SC117 + MLF 0.5, top-3, xhigh +
-    2,048 budget, temp 0.2). A 30-minute automation continues autonomous work.
+    now spread 0.867 / 0.791 / 0.701 / 0.544 / 0.472. Run 20 (eighth
+    English-SPEC sample) exited cleanly (build pass, no tests) but scored
+    **44/55 frozen, 33/68 strict (0.559)** — basically a black/empty viewport
+    (meanLum 13.8, coverage 0.8%, dark 99.2%), 0/0 camera presets, all visual
+    toggles diff 0, HUD missing piston fields, panels 50.9% width, strict
+    criticals on WebGL viewport/autoplay/start/kinematics. Run 21 (running):
+    ninth English-SPEC sample with the best config (SC117 + MLF 0.5, top-3,
+    xhigh + 2,048 budget, temp 0.2). A 30-minute automation continues
+    autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

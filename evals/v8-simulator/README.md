@@ -916,7 +916,7 @@ and `README.md`.
   model-authored build remains 55/55 frozen, 71/71 strict (1.000 PASS).
 - Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r7-en/project/`.
 
-### Run 20 - eighth English-SPEC sample at best config (launched)
+### Run 20 result - eighth English-SPEC sample at best config (clean exit; 44/55 frozen, 33/68 strict, 0.559)
 
 Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
 top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
@@ -924,7 +924,42 @@ limit, English `SPEC.en.md`). Workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r8-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05r820261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r8-en/`. Launched
-~10:42 local; watchdog + completion monitor (`watch-run20.py`) active. Note:
+10:40 local, completed cleanly with OpenCode exit 0 at 11:26 local (96 steps /
+218.8k output tokens / 46.3 min); build + `tsc --noEmit` pass, 18 source
+modules written. It wrote no tests, README, REPORT, or screenshots and
+reported only a build-verification summary. CJK contamination: `近附` in
+`ConnectingRod.ts` (2 chars) and `Piston.ts` (4 chars).
+- **Frozen gate: 44/55**. Failures: `project_tests_pass`, `canvas_size_ok`,
+  `camera_presets_work`, `hud_camshaft_angle`, `hud_stroke_states`,
+  `hud_piston_position`, `hud_piston_velocity`, `optional_sound_control`,
+  `optional_recording_control`, `optional_screenshot_control`,
+  `optional_auto_rotate_changes`.
+- **Strict v2: 33/68 pass, 4 critical / 24 major / 7 minor fail, weighted
+  0.559, FAIL (critical)** — below Run 8. Critical: `canvas_webgl` (present
+  and sized — viewport effectively black), `default_autoplay_visible` (diff 0,
+  RPM 0), `start_resumes_motion` (diff 0, crank 690→640), and
+  `kinematics_curve_consistent` (piston rows/series incomplete). Major defects:
+  no model tests, camera presets 0/0, exploded/X-ray/Section/visibility/cylinder
+  focus/auto-rotate all produce diff 0, HUD missing piston fields + 8 tiles +
+  stroke words, panels 50.9% width / 6 controls below fold at 720p. Visuals:
+  meanLum 13.84, coverage 0.8%, dark 99.2%, silver 0.1%, edge 0.0148 (12% ref),
+  bright bbox 73.5% × 1.7% aspect 44.1 (narrow off-screen sliver); WebGL
+  ~179 draw calls/frame, 42.6k primitives/frame.
+- **Fresh spread (English MLF0.5/budget-2048 clean finishes):** 0.867
+  (Run 8), 0.791 (Run 9), 0.701 (Run 13), 0.559 (Run 20), 0.544 (Run 15),
+  0.472 (Run 19). Run 8 remains best fresh; refined stays 55/55 frozen, 71/71
+  strict (1.000 PASS). Snapshot:
+  `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r8-en/project/`.
+
+### Run 21 - ninth English-SPEC sample at best config (launched)
+
+Another clean sample of the best fresh config (SC117 full + MLF v3.2 0.5,
+top-3 hybrid, 250,112 ctx, temp 0.2, xhigh + 2,048 budget + 32,768 output
+limit, English `SPEC.en.md`). Workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r9-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05r920261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r9-en/`. Launched
+~11:32 local; watchdog + completion monitor (`watch-run21.py`) active. Note:
 `llama-server --help` confirms `--dry-multiplier/--dry-base/--dry-allowed-length/
 --dry-penalty-last-n` are available, but DRY/repeat penalties act within the
 current generation, not across turns, so they are not expected to break the

@@ -1,0 +1,146 @@
+:root {
+  --bg: #0b0d12;
+  --panel-bg: rgba(16, 19, 28, 0.88);
+  --panel-border: rgba(120, 140, 170, 0.25);
+  --accent: #4fc3f7;
+  --accent2: #ffb74d;
+  --text: #e8eaed;
+  --text-dim: #9aa4b2;
+  --danger: #ef5350;
+  --ok: #66bb6a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+}
+
+#app { position: relative; width: 100%; height: 100%; }
+canvas { display: block; }
+
+/* ---------- 공통 패널 ---------- */
+.panel {
+  position: absolute;
+  top: 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  padding: 14px 16px;
+  user-select: none;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+/* ---------- 좌측 HUD ---------- */
+#hud-panel { left: 16px; width: 300px; max-height: calc(100vh - 32px); overflow-y: auto; }
+
+.hud-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; font-size: 13px; }
+.hud-row .label { color: var(--text-dim); }
+.hud-row .value { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.stroke-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.stroke-cell {
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.stroke-cell.focused { outline: 2px solid var(--accent); transform: scale(1.05); }
+
+#fps-row { margin-top: 8px; border-top: 1px solid var(--panel-border); padding-top: 6px; }
+
+/* ---------- 우측 컨트롤 ---------- */
+#control-panel { right: 16px; width: 320px; max-height: calc(100vh - 32px); overflow-y: auto; }
+
+.ctrl-group { margin-bottom: 14px; }
+.ctrl-group .title { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; letter-spacing: 0.5px; }
+
+.btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+button, select {
+  background: rgba(79, 195, 247, 0.12);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+button:hover { background: rgba(79, 195, 247, 0.25); }
+button.active { background: var(--accent); color: #06121a; border-color: var(--accent); }
+select { width: 100%; }
+
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.range-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); margin-bottom: 2px; }
+.range-value { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; cursor: pointer; }
+.checkbox-row input { accent-color: var(--accent); }
+
+.divider { border-top: 1px solid var(--panel-border); margin: 10px 0; }
+
+/* ---------- 하단 상태바 ---------- */
+#statusbar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 12px;
+  display: flex;
+  gap: 18px;
+  white-space: nowrap;
+}
+#statusbar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 6px; }
+
+/* ---------- 로딩 오버레이 ---------- */
+#loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  z-index: 10;
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+/* ---------- 스크린샷 알림 ---------- */
+#toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 24, 34, 0.95);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 20;
+}
+#toast.show { opacity: 1; }

@@ -1,0 +1,239 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r8-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 68,
+      "passed": 33,
+      "failed": 35
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 11,
+        "fail": 4
+      },
+      "major": {
+        "pass": 18,
+        "fail": 24
+      },
+      "minor": {
+        "pass": 4,
+        "fail": 7
+      }
+    },
+    "weightedScore": 0.559,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T16:29:00.869Z"
+  },
+  "failures": [
+    {
+      "id": "source_optional_features",
+      "severity": "minor",
+      "category": "source",
+      "detail": "audio=false, screenshot=true, recorder=false, autoRotate=true"
+    },
+    {
+      "id": "source_teaching_mode",
+      "severity": "minor",
+      "category": "source",
+      "detail": "teaching mode / single-cylinder mode not found"
+    },
+    {
+      "id": "project_test_files",
+      "severity": "major",
+      "category": "source",
+      "detail": "no projects tests found"
+    },
+    {
+      "id": "project_tests_pass",
+      "severity": "major",
+      "category": "functional",
+      "detail": "model-authored tests failed"
+    },
+    {
+      "id": "canvas_webgl",
+      "severity": "critical",
+      "category": "functional",
+      "detail": "WebGL canvas present and sized"
+    },
+    {
+      "id": "default_autoplay_visible",
+      "severity": "critical",
+      "category": "default_behavior",
+      "detail": "page does not visibly animate on load: engine diff 0 (0.0%), crank 0->0, RPM 0"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 13.84 vs ref 52.03 (27%); silverFrac 0.001 vs ref 0.2487 (0%); brightFrac 0.0031 vs ref 0.1304 (2%)"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0148 vs ref 0.1216 (12%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "visual_engine_framing",
+      "severity": "major",
+      "category": "visual",
+      "detail": "engine coverage 0.8% of central view vs ref 52.8%; centerOffset 0/0.912"
+    },
+    {
+      "id": "visual_engine_extent",
+      "severity": "major",
+      "category": "visual",
+      "detail": "bright engine bbox width 73.5% / height 1.7% of central crop, aspect 44.125 (ref 99.0% / 79.0%, aspect 1.253; floor-grid lines ignored via lum>50 mask) ΓÇö a narrow/short tower silhouette fails the V8 framing bar"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "severity": "major",
+      "category": "visual",
+      "detail": "dark pixel fraction 99.2% vs ref 35.0% ΓÇö scene is darker/emptier than reference"
+    },
+    {
+      "id": "webgl_geometry_detail",
+      "severity": "major",
+      "category": "visual",
+      "detail": "~42580 primitives/frame across ~179 draw calls (scene detail proxy; SwiftShader 33.3 rAF fps)"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: slowmo, exploded, xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 50.9% of width at 1280x720 (reference ~37%); free centre 316..944px"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "6 interactive controls are below the fold at 1280x720 (Exploded View, X-ray Mode, Section View, φò┤∞á£ (None) ∞ïñδª░δìö 1 ∞ïñδª░δìö 2 ∞ïñδª░δìö 3 ∞ïñδª░δìö 4 ∞ïñδª░δìö 5 ∞ïñδª░δìö 6 ∞ïñδª░δìö , ∞áä∞▓┤ ∞ùö∞ºä (Full Engine) ∞áòδ⌐┤ (Front) ∞╕íδ⌐┤ (Side) ∞âüδï¿ (Top) ); scrollable panel may hide them"
+    },
+    {
+      "id": "start_resumes_motion",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "Start did not resume visible motion: diff 0, 0.00% px, crank 690->640"
+    },
+    {
+      "id": "manual_crank_slider_works",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank slider failed: HUD 90/270 after setting 90/270, engine diff 0"
+    },
+    {
+      "id": "hud_piston_fields_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "piston position/velocity missing or static across crank samples (pos values: ; vel values: )"
+    },
+    {
+      "id": "hud_cylinder_diagram_8",
+      "severity": "major",
+      "category": "hud",
+      "detail": "expected 8 cylinder state tiles labelled 1-8; found 0 tiles, numbers []"
+    },
+    {
+      "id": "hud_diagram_updates",
+      "severity": "major",
+      "category": "hud",
+      "detail": "cylinder diagram did not update between crank 45┬░ and 315┬░"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "piston curve inconsistency: per-cylinder piston rows incomplete and no single piston field series available"
+    },
+    {
+      "id": "hud_cycle_all_strokes",
+      "severity": "major",
+      "category": "mechanics",
+      "detail": "stroke-cycle gaps: only stroke categories [] observed"
+    },
+    {
+      "id": "exploded_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View produced little/no visible change (diff 0, 0.00% px)"
+    },
+    {
+      "id": "xray_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "X-ray toggle produced little/no visible change (diff 0, 0.00% px)"
+    },
+    {
+      "id": "section_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Section View produced little/no visible change (diff 0, 0.00% px)"
+    },
+    {
+      "id": "opacity_slider_changes_visual",
+      "severity": "minor",
+      "category": "visual_toggle",
+      "detail": "opacity slider had little visual effect (diffs 0/0; X-ray may be off/ignored)"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "0/8 component toggles visibly change the engine even with block opacity lowered; weak/no effect: block(diff 0), head(diff 0), pistons(diff 0), rods(diff 0), crankshaft(diff 0), camshaft(diff 0), valves(diff 0), combustion(diff 0)"
+    },
+    {
+      "id": "default_view_exposes_internals",
+      "severity": "major",
+      "category": "visual",
+      "detail": "default view hides internals: only 0/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: pistons(diff 0), rods(diff 0), crankshaft(diff 0), camshaft(diff 0), valves(diff 0), combustion(diff 0)"
+    },
+    {
+      "id": "cylinder_focus_works",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Cylinder Focus 3 produced little/no visible change (diff 0)"
+    },
+    {
+      "id": "camera_presets_work",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "only 0/0 camera presets visibly changed the view (found: )"
+    },
+    {
+      "id": "camera_full_view_frames_engine",
+      "severity": "major",
+      "category": "visual",
+      "detail": "no full/overview camera preset control found"
+    },
+    {
+      "id": "optional_controls_present",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "screenshot=false, record=false, sound=false, autoRotate=true, teaching=false"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    },
+    {
+      "id": "optional_auto_rotate_changes",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "auto-rotate produced no visible view change while stopped (diff 0)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: pistonPos, pistonVel, tiles8"
+    }
+  ]
+}
