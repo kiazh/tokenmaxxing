@@ -32,9 +32,14 @@ param(
     [int]$Threads = 8,
     [int]$MoeCacheMib = 3584,
     # Optional LoRA adapter, applied at full strength via --lora (e.g. SC117 P3
-    # abliteration on the stock UD-IQ1_S default). --lora-scaled is avoided:
-    # its FNAME:SCALE parser breaks on Windows drive-letter paths.
+    # abliteration on the stock UD-IQ1_S default). --lora-scaled is avoided for
+    # default paths: its FNAME:SCALE parser breaks on Windows drive-letter paths.
     [string]$Lora = '',
+    # Optional additional full-strength adapter(s), comma-separated (passed to --lora)
+    [string]$ExtraLora = '',
+    # Optional scaled adapter spec for experiments: FNAME:SCALE[,FNAME:SCALE...]
+    # FNAME must be relative with no ':' (run from a cwd/junction that resolves it).
+    [string]$LoraScaled = '',
     # 0 = profile default: 8 layers for the IQ2-era cache path, 15 for -Frugal (the measured
     # sub-8,500 point at 250K with -ub 256)
     [int]$Ncmoe = 0,
@@ -119,6 +124,20 @@ if ($Model -eq '') {
 }
 if (-not $ConfigOnly -and (-not $Model -or -not (Test-Path -LiteralPath $Model))) { throw "no model found (default E:\models-ablit\stock UD-IQ1_S shard 1)" }
 if (-not $ConfigOnly -and $Lora -ne '' -and -not (Test-Path -LiteralPath $Lora)) { throw "no LoRA adapter found at $Lora" }
+if (-not $ConfigOnly -and $ExtraLora -ne '') {
+    foreach ($p in ($ExtraLora -split ',')) {
+        if (-not (Test-Path -LiteralPath $p)) { throw "no extra LoRA adapter found at $p" }
+    }
+}
+if ($LoraScaled -ne '') {
+    foreach ($spec in ($LoraScaled -split ',')) {
+        $i = $spec.LastIndexOf(':')
+        if ($i -le 0) { throw "bad -LoraScaled spec '$spec' (expected FNAME:SCALE)" }
+        $f = $spec.Substring(0, $i)
+        if ($f.Contains(':')) { throw "-LoraScaled path must be relative with no ':' (use a cwd/junction): $f" }
+        if (-not $ConfigOnly -and -not (Test-Path -LiteralPath $f)) { throw "no scaled LoRA adapter found at $f" }
+    }
+}
 
 $isPruned = $Model -match 'pruned'
 
@@ -202,7 +221,11 @@ $childEnv['GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM'] = if ($NoHostVisible) { '1' } e
 $a = @('-m', $Model, '-ngl', '99', '-ot', 'per_layer_token_embd=CPU', '--fit', 'off',
     '-fa', 'on', '-ctk', $CtK, '-ctv', $CtV, '-np', '1', '-t', "$Threads",
     '-ub', "$Ub", '-b', "$Batch", '--host', $Bind, '--port', "$Port", '-c', "$Ctx", '--reasoning', 'off')
-if ($Lora -ne '') { $a += @('--lora', $Lora); Write-Host "lora  : $Lora (full strength)" }
+if ($Lora -ne '') {
+    $loraArg = if ($ExtraLora -ne '') { "$Lora,$ExtraLora" } else { $Lora }
+    $a += @('--lora', $loraArg); Write-Host "lora  : $loraArg (full strength)"
+}
+if ($LoraScaled -ne '') { $a += @('--lora-scaled', $LoraScaled); Write-Host "lora-scaled : $LoraScaled" }
 
 # Low-VRAM profile: move the KV cache into host RAM so the experts keep the card. Requires the
 # Bantam patch that leaves the indexer and recurrent state on the GPU, otherwise the indexer scan

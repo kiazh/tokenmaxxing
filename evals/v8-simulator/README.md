@@ -22,7 +22,9 @@ allowed.
   (moe-cache 3,072 MiB, pinned host experts, layers 10–19 full-8, calibrated top-3 elsewhere,
   DFlash2 depth 3, temperature clamp 0.2).
 - **Agent harness:** OpenCode V2.4.2 `run --standalone --auto --format json`, local
-  OpenAI-compatible provider at `http://127.0.0.1:8099/v1`, model output limit 16,384.
+  OpenAI-compatible provider at `http://127.0.0.1:8099/v1`, model output limit
+  16,384 in early runs and 32,768 in fresh xhigh runs (with injected
+  `reasoning_budget_tokens: 2048`).
 - The eval machine has ~10 GB VRAM and streams experts; the Reddit author used
   MXFP8 on a 32 GB RTX 5090 with Basalt and reasoning effort `xhigh`, so raw
   speed is not comparable.
@@ -40,14 +42,16 @@ runtime observation, not the spec's RTX 5090 target.
 tiny (animation `meanAbs > 0.05`, toggles `> 0.02`, camera `> 0.005`) and its
 source checks are regex evidence. It does not measure visual fidelity,
 default-load motion, or HUD/mechanics consistency. Companion diagnostics live
-in `strict-grade.mjs` / `STRICT_RUBRIC.md`: 61 checks for default animation,
-stop/start, RPM/slow-motion speed ratios, manual crank/step, firing order and
-cam speed from sampled HUD values, live piston fields, paused exploded/X-ray/
-Section/toggle effects and restores, layout at 720p/1080p, WebGL primitive/draw
-counts, and reference-frame visual metrics (brightness, silver-metal area, edge
-detail, engine coverage, dark fraction).
+in `strict-grade.mjs` / `STRICT_RUBRIC.md`: **70 checks (v2)** covering default
+animation, stop/start, RPM/slow-motion speed ratios, manual crank/step, firing
+order, cam half-speed, live HUD fields and RPM display, 24-angle kinematics
+curve and all-four-strokes cycle, exploded/X-ray/Section/toggle effects
+(including default-view internals and head-toggle independence), camera
+framing, layout at 720p/1080p, WebGL workload, and reference-frame visual
+metrics (brightness, silver-metal area, bright/dark fractions, edge detail,
+engine coverage, bright-core bbox extent/aspect, center offset).
 
-Strict result on the repaired artifact:
+Strict result on the repaired artifact under the earlier 61-check strict grader:
 `runs/20261216-qwen4-iq1s-final-strict/` is **51/61 pass, 0 critical / 6 major
 / 4 minor fail, weighted 0.890, verdict FAIL (major)** despite the frozen 55/55:
 visual metal/brightness only 68%/41% of reference, edge detail 68%, engine
