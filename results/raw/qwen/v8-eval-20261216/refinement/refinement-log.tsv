@@ -31,3 +31,7 @@ step	file	effort	finish	pred_n	tok_s	elapsed_s	applied	result
 30_scene_roomenv	src/scene/SceneManager.ts	low	stop	1693	126.5	16.0	yes	RoomEnvironment + preserveDrawingBuffer
 31_scene_light_balance	src/scene/SceneManager.ts	low	stop	1712	125.8	16.3	yes	darker realistic exposure/environment intensity
 32_engineblock_visual	src/components/EngineBlock.ts	medium	stop	4938	114.1	48.7	yes	RoundedBox parts, darker layered metals, bolts/ribs/manifolds
+33_main_upright_rotation	src/main.ts	low	stop	4331	117.8	42.8	yes	rotated EngineAssembly -90deg X so physics Z maps to world Y-up
+34_camera_upright_views	src/scene/CameraController.ts	medium	stop	1837	116.5	18.8	yes	rewrote camera presets for upright world coordinates
+35_scene_camera_upright	src/scene/SceneManager.ts	low	stop	1712	129.2	16.0	yes	initial camera/target for upright engine
+36_engineblock_bolt_local_parent	src/components/EngineBlock.ts	low	stop	4966	117.7	48.7	yes	fixed head/valve-cover bolt local positions (no floating bolts)

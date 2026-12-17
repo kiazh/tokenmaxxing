@@ -138,6 +138,20 @@ still a procedural low-poly model, not a photoreal engineering assembly.
 - Refinement calls in this pass ran at 111.7–126.5 tok/s, all model-authored;
   logs updated in `results/raw/qwen/v8-eval-20261216/refinement/`.
 
+### Upright final pass (repaired3)
+
+`runs/20261216-qwen4-iq1s-repaired3/` is the final upright-rendered state, also
+**55/55 checks**, `12/12` tests:
+
+- Rotated EngineAssembly `-90°` about X so physical +Z maps to Three.js world
+  +Y: the V now stands upright with banks left/right, oil pan below, flywheel
+  on the crank X axis; camera presets/cylinder tracking updated to world coords.
+- Fixed floating head/valve-cover bolts (they were children of head/cover meshes
+  but used absolute bank-local y values ~460–517 mm; now local to parents).
+- Paused diffs: exploded 10.9, Section 6.8, X-ray 2.5; 4 camera presets.
+- Model-authored refinement calls 33–36 ran at 116.5–129.2 tok/s; snapshot in
+  `runs/20261216-qwen4-iq1s-repaired3/project/`.
+
 ## Quant route (iso-tok/s) — candidate built and rejected
 
 Quant layout audit (read-only, both shards parsed):
