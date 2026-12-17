@@ -141,6 +141,46 @@ resolution-independent.
 - `optional_screenshot_responds`: click triggers canvas `toDataURL`/`toBlob`
   or a download event.
 
+## v2 hardening (70 checks)
+
+After Run 4 and the Run 5 screenshots showed a functioning UI around a tiny
+vertical "tower" engine, the strict grader gained nine stricter checks and
+tighter thresholds:
+
+- `visual_engine_extent` (major): engine bounding box must span >= 62% width /
+  >= 55% height of the central crop with aspect >= 0.60 (reference ~99% / 86% /
+  aspect 1.0). A narrow tower fails even if the UI is complete.
+- `visual_brightness_metal` tightened to meanLum >= 80% of ref, silverFrac >=
+  60% of ref, brightFrac >= 55% of ref; `visual_detail_density` >= 78% of ref;
+  `visual_engine_framing` coverage >= 45%, |centerX| <= 0.12, |centerY| <= 0.30;
+  `visual_not_too_dark` darkFrac <= ref + 0.12 (upgraded to major).
+- `default_view_exposes_internals` (major): without changing opacity, at least
+  5/6 internal components (pistons/rods/crankshaft/camshaft/valves/combustion)
+  must visibly change the render when toggled. An opaque default block hiding
+  everything fails.
+- `cylinder_head_toggle_independent` (major): the cylinder-head visibility
+  toggle's pixel effect must differ from the whole-block toggle; identical
+  effects flag "head toggle hides the whole block".
+- `camera_full_view_frames_engine` (major): clicking the full/overview camera
+  preset must produce coverage >= 42%, bbox width >= 60%, |centerX| <= 0.12.
+- `hud_firing_cylinder_live` (major): four samples while running must show a
+  numeric firing cylinder in >= 3 (fails the ±5° window indicator showing `-`).
+- `control_rpm_range_0_8000` and `control_crank_range_0_720` (major): range
+  input min/max must match spec.
+- `kinematics_curve_consistent` (critical): 24 samples at 30° steps across
+  720°; for every cylinder (or the single HUD field fallback) position range
+  must be 10-200 mm, the 360° repeat error <= max(5 mm, 12% of range), and the
+  correlation between the centered position derivative and the displayed
+  velocity must be >= 0.80 in absolute value.
+- `hud_cycle_all_strokes` (major): every cylinder must visit all four stroke
+  categories (intake/compression/power/exhaust) across the 720° samples.
+
+Motion tests now also avoid revolution-period aliasing (e.g. 1200 RPM at 1x =
+50 ms/rev; 600/800 ms waits are exact multiples and snap back to the same
+crank phase) and handle single-button Start/Stop toggles, record/staged button
+name collisions, mixed Korean/English labels (`camshaft 각도`, `1번 흡입`),
+and per-cylinder HUD telemetry rows.
+
 ## Findings on the current repaired artifact (55/55 frozen grade)
 
 `runs/20261216-qwen4-iq1s-final-strict/` — **51/61 checks pass, 0 critical,

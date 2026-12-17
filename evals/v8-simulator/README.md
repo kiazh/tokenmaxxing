@@ -411,15 +411,53 @@ whole completion budget inside hidden reasoning. This llama.cpp build supports
 - Observation: reddit config also says "after some refinement"; this run is a
   pure one-shot fresh generation (plus self-verification), not refinement.
 
-## Run 5 - fresh xhigh + budget, full top-8 routing (running)
+### Run 5 result - fresh xhigh + budget, full top-8 routing
 
 Server restarted with `-Frugal -TopR 0` (trained full-8 experts; no
 `expert_used_count=3` override, no norm-cal) + SC117 LoRA. Clean workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-top8-20261216`, session
 `sesv8evalqwen4freshxhighbudgettop820261216`, `-ReasoningEffort xhigh
 -ReasoningBudget 2048 -OutputLimit 32768`, English SPEC, raw log
-`results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-top8-en/`. Launched
-~23:02 local; outcome pending.
+`results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-top8-en/`. Ran
+23:01-23:43 local (167 steps, 159k output tokens, 15/15 own tests, build pass),
+then sat in `background_wait` on its dev server and was killed by the evaluator
+at 23:47.
+
+- **Frozen gate: 49/55** (`runs/20261216-qwen4-iq1s-fresh-xhigh-budget-top8-en/grade.json`).
+  Failures: `exploded_control/changes` and `section_control/changes` (app labels
+  them `폭발도` and `섹션 뷰`; strict synonym matching shows both actually
+  work), `hud_firing_cylinder` (label `발화 실린더` not in frozen regex),
+  `source_kinematics_variables` (missing named reference variables).
+- **Strict (70-check v2): 52/70 pass, 3 critical / 12 major / 3 minor,
+  weighted 0.750, FAIL (critical)**. Real failures:
+  - **Default page is stopped**: RPM 800, crank 0, Start button visible, no
+    load animation (strict `default_autoplay_visible` fail; spec says engine
+    rotates at constant speed by default).
+  - **Visual**: meanLum 21.6 vs 52.0 (41%); silver/metal 0.0051 vs 0.2487
+    (2%); bright pixels 20% of ref; edge density 31% of ref; coverage 14.3% vs
+    52.8%; dark pixels 75.8% vs 35.0%; **bright engine bbox 50.2% x 58.5%,
+    aspect 0.858** vs ref 99% x 79% (1.253) — the screenshot's narrow vertical
+    tower is now explicitly caught by `visual_engine_extent`. Full-view camera
+    preset does not fix framing (coverage 12.9%).
+  - **HUD RPM bug**: after setting 500/1500 RPM at 0.1x slow motion the HUD
+    shows **50/150** — app displays `rpm * slowMotion` instead of RPM.
+  - **Firing sequence wrong**: sampled firing cylinder sequence
+    `1-4-3-3-5-5-2-1` (duplicates/missing), not a cyclic rotation of
+    1-8-4-3-6-5-7-2.
+  - **Kinematics velocity inconsistency**: 24-angle position/velocity curve
+    correlation is 0.00-0.16 for all 8 cylinders (displayed velocity lacks
+    correct sign/magnitude relation to position derivative).
+  - **Default view hides internals**: only 2/6 internal toggles visibly change
+    the opaque default view (rods/camshaft/valves/combustion hidden); Cylinder
+    Focus 3 diff only 0.025.
+  - Layout: panels 56% width, 5 controls clipped at 1080p, 13 below fold at 720p.
+  - Passing: exploded view + restore, Section View (functional despite label),
+    X-ray, 8/8 visibility toggles present and >=7/8 effective with opacity
+    lowered, camera presets, sound/record/screenshot/auto-rotate, 15/15
+    tests, zero runtime errors, firing-cylinder HUD populated, RPM scaling,
+    slow-motion ratio, manual crank, 1° step, cam half-speed, 8-cylinder
+    telemetry live.
+- Snapshot: `runs/20261216-qwen4-iq1s-fresh-xhigh-budget-top8-en/project/`.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English

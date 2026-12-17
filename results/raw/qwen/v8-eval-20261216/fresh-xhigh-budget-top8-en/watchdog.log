@@ -1,0 +1,12 @@
+23:01:55 watchdog started
+23:01:56 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[4312]
+23:06:58 progress size=102951 events=42 steps=12 max_text=1 max_tool=1 pids=[4312]
+23:12:01 progress size=195603 events=67 steps=20 max_text=1 max_tool=2 pids=[4312]
+23:17:03 progress size=323327 events=102 steps=30 max_text=1 max_tool=2 pids=[4312]
+23:22:05 progress size=501333 events=173 steps=50 max_text=1 max_tool=2 pids=[4312]
+23:27:07 progress size=626500 events=229 steps=68 max_text=1 max_tool=2 pids=[4312]
+23:32:09 progress size=1066724 events=372 steps=110 max_text=1 max_tool=2 pids=[4312]
+23:37:11 progress size=1180419 events=455 steps=134 max_text=1 max_tool=3 pids=[4312]
+23:42:14 progress size=1281346 events=548 steps=161 max_text=1 max_tool=4 pids=[4312]
+23:47:16 progress size=1337834 events=568 steps=167 max_text=1 max_tool=4 pids=[4312]
+23:48:17 session process gone; watchdog exiting

@@ -168,6 +168,7 @@ function metricPng(buf, region) {
   }
   let n = 0, sum = 0, sum2 = 0, bright = 0, dark = 0, cov = 0, silver = 0, sat = 0, edge = 0, clip = 0;
   let bx0 = S, by0 = S, bx1 = 0, by1 = 0;
+  let bbx0 = S, bby0 = S, bbx1 = 0, bby1 = 0, bcov = 0;
   for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
     const i = y * S + x; const l = lum[i];
     n++; sum += l; sum2 += l * l;
@@ -176,6 +177,8 @@ function metricPng(buf, region) {
     if (l > 110) bright++;
     if (l < 20) dark++;
     if (l > 28) { cov++; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+    // Brighter "core" mask (lum > 50) ignores faint floor-grid lines that otherwise inflate the silhouette bbox.
+    if (l > 50) { bcov++; if (x < bbx0) bbx0 = x; if (x > bbx1) bbx1 = x; if (y < bby0) bby0 = y; if (y > bby1) bby1 = y; }
     if (l > 245) clip++;
     if (l >= 70 && l <= 235 && s < 0.12) silver++;
     if (s > 0.28 && l > 35) sat++;
@@ -184,12 +187,20 @@ function metricPng(buf, region) {
   }
   const mean = sum / Math.max(1, n); const std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
   const cx = bx0 <= bx1 ? (bx0 + bx1) / 2 : S / 2, cy = by0 <= by1 ? (by0 + by1) / 2 : S / 2;
+  const bw = bbx1 >= bbx0 ? (bbx1 - bbx0 + 1) : 0, bh = bby1 >= bby0 ? (bby1 - bby0 + 1) : 0;
   return {
     meanLum: +mean.toFixed(2), stdLum: +std.toFixed(2), brightFrac: +(bright / Math.max(1, n)).toFixed(4),
     darkFrac: +(dark / Math.max(1, n)).toFixed(4), coverage: +(cov / Math.max(1, n)).toFixed(4),
+    brightCoverage: +(bcov / Math.max(1, n)).toFixed(4),
     silverFrac: +(silver / Math.max(1, n)).toFixed(4), saturatedFrac: +(sat / Math.max(1, n)).toFixed(4),
     edgeDensity: +(edge / Math.max(1, n)).toFixed(4), clipFrac: +(clip / Math.max(1, n)).toFixed(4),
     bboxAreaFrac: +(((bx1 - bx0 + 1) * (by1 - by0 + 1)) / (S * S)).toFixed(3),
+    bboxWidthFrac: +((bx1 - bx0 + 1) / S).toFixed(3),
+    bboxHeightFrac: +((by1 - by0 + 1) / S).toFixed(3),
+    bboxAspect: +(((bx1 - bx0 + 1) / Math.max(1, by1 - by0 + 1))).toFixed(3),
+    brightBboxWidthFrac: +(bw / S).toFixed(3),
+    brightBboxHeightFrac: +(bh / S).toFixed(3),
+    brightBboxAspect: +(bw / Math.max(1, bh)).toFixed(3),
     centerOffsetX: +(((cx - S / 2) / (S / 2))).toFixed(3),
     centerOffsetY: +(((cy - S / 2) / (S / 2))).toFixed(3),
   };
@@ -232,7 +243,7 @@ function hudInPage() {
   const rpm = pick(/^(?:현재\s*)?(?:RPM|회전\s*수|회전\s*속도)$/i, /(-?[\d,]+(?:\.\d+)?)/, false);
   const crank = pick(/^(?:크랭크\s*(?:회전\s*)?각(?:도)?|crank\s*angle)$/i, /(-?\d+(?:\.\d+)?)/, true);
   const cam = pick(/^(?:캠\s*샤프트|캠축|camshaft|camshat|cam\s*shaft)\s*(?:회전\s*)?(?:각(?:도)?|angle)?$/i, /(-?\d+(?:\.\d+)?)/, true);
-  const fire = pick(/^(?:현재\s*)?점화\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?firing\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
+  const fire = pick(/^(?:현재\s*)?(?:점화|발화)\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?(?:firing|ignition)\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
   const ppos = pick(/^피스톤\s*(?:위치|변위|높이)$|^piston\s*position$/i, /(-?\d+(?:\.\d+)?)/, false);
   const pvel = pick(/^피스톤\s*(?:왕복\s*)?속도$|^piston\s*(?:velocity|speed)$/i, /(-?\d+(?:\.\d+)?)/, false);
   const body = document.body.innerText || '';
@@ -254,14 +265,16 @@ function hudInPage() {
   }
   // Per-cylinder telemetry rows: "1번 압축 0.140 m -5.168 m/s" (units normalized to mm / mm/s).
   const pistonRows = [];
-  const rowRe = /^([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
+  const rowRe = /^([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m|%)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
   for (const el of all) {
     const own = clean(el.innerText || el.textContent || '');
     if (own.length > 90) continue;
     const m = own.match(rowRe);
     if (!m) continue;
     if (Array.from(el.children).some(ch => rowRe.test(clean(ch.innerText || ch.textContent || '')))) continue;
-    const posMm = Number(m[3]) * (m[4].toLowerCase() === 'm' ? 1000 : 1);
+    const u = m[4].toLowerCase();
+    // Normalize: m -> mm; "%" of stroke kept as 0-100 pseudo-mm (range/periodicity/correlation still valid).
+    const posMm = u === 'm' ? Number(m[3]) * 1000 : Number(m[3]);
     const velMmS = Number(m[5]) * (m[6].toLowerCase() === 'm/s' ? 1000 : 1);
     if (!pistonRows.some(r => r.cyl === Number(m[1]))) pistonRows.push({ cyl: Number(m[1]), stroke: m[2], posMm: +posMm.toFixed(2), velMmS: +velMmS.toFixed(2), text: own.slice(0, 80) });
   }
@@ -414,9 +427,9 @@ async function waitFrames(n = 2) { await page.evaluate((n) => new Promise(res =>
 const RE = {
   start: /시작|가동|재생|계속|실행|스타트|start|play|resume|run/i,
   stop: /정지|중지|일시\s*정지|멈춤|stop|pause|halt/i,
-  exploded: /분해|해체|exploded|explode|disassembl|teardown/i,
+  exploded: /분해|해체|폭발도|폭발\s*뷰|exploded|explode|explosion\s*view|disassembl|teardown/i,
   xray: /x\s*-?\s*ray|엑스레이|투시|투명|transparent|transparency/i,
-  section: /section|cutaway|cut\s*-?away|절개|단면|슬라이스|slice/i,
+  section: /section|cutaway|cut\s*-?away|절개|단면|섹션|슬라이스|slice/i,
   camView: /엔진\s*전체|전체\s*(?:보기|뷰|시점)|정면|측면|상단|탑\s*뷰|크랭크\s*(?:샤프트)?\s*(?:확대|보기|뷰|클로즈)|실린더\s*추적|front\s*(?:view)?|side\s*(?:view)?|top\s*(?:view)?|overview|reset\s*(?:view|camera)|crank\s*(?:shaft)?\s*(?:zoom|view)|cylinder\s*(?:track|follow)/i,
   camExclude: /rpm|회전\s*수|각도|angle|표시|숨김|투명|분해|x\s*-?\s*ray|절개|단면|녹화|스크린샷|사운드|소리|음소거|시작|정지|슬로|step|스텝|exploded|section|view\s*$|모드/i,
 };
@@ -578,6 +591,16 @@ async function main() {
         `page does not visibly animate on load: engine diff ${autoDiff.meanAbs} (${(autoDiff.changedFrac * 100).toFixed(1)}%), crank ${hud0.crank}->${hud1.crank}, RPM ${hud0.rpm}`,
       { autoDiff, crankBefore: hud0.crank, crankAfter: hud1.crank, rpm: hud0.rpm }, 'meanAbs>=0.3 & changedFrac>=0.008 & crank changes');
 
+    // ---- firing-cylinder HUD liveness (while running) ----
+    try {
+      const fvals = [];
+      for (let i = 0; i < 4; i++) { const h = await readHud(); fvals.push(h.firingCyl); await wait(150); }
+      const n = fvals.filter(v => v != null && v >= 1 && v <= 8).length;
+      addCheck('hud_firing_cylinder_live', 'hud', 'major', n >= 3,
+        n >= 3 ? `firing-cylinder HUD populated in ${n}/4 running samples (${fvals.map(v => v ?? '-').join(',')})` : `firing-cylinder HUD is empty ('-') in ${4 - n}/4 running samples (${fvals.map(v => v ?? '-').join(',')}) — indicator only lights inside a narrow window or is broken`,
+        { samples: fvals, numeric: n }, '>=3/4 numeric samples while running');
+    } catch (e) { addCheck('hud_firing_cylinder_live', 'hud', 'major', false, `firing-cylinder liveness error: ${String(e).slice(0, 160)}`, null, null); }
+
     // ---- visual metrics vs reference ----
     let refVisual = null;
     const refPath = path.join(__dirname, 'reference-video', 'reference-21.1s.png');
@@ -592,18 +615,24 @@ async function main() {
       silverFrac: +(ourVisual.silverFrac / Math.max(1e-6, refVisual.silverFrac)).toFixed(3), coverage: +(ourVisual.coverage / Math.max(1e-6, refVisual.coverage)).toFixed(3),
       edgeDensity: +(ourVisual.edgeDensity / Math.max(1e-6, refVisual.edgeDensity)).toFixed(3), darkFrac: +(ourVisual.darkFrac / Math.max(1e-6, refVisual.darkFrac)).toFixed(3),
     } };
-    addCheck('visual_brightness_metal', 'visual', 'major', ourVisual.meanLum >= refVisual.meanLum * 0.78 && ourVisual.silverFrac >= refVisual.silverFrac * 0.62,
-      `meanLum ${ourVisual.meanLum} vs ref ${refVisual.meanLum} (${(ourVisual.meanLum / refVisual.meanLum * 100).toFixed(0)}%); silverFrac ${ourVisual.silverFrac} vs ref ${refVisual.silverFrac} (${(ourVisual.silverFrac / refVisual.silverFrac * 100).toFixed(0)}%)`,
-      { meanLum: ourVisual.meanLum, silverFrac: ourVisual.silverFrac, brightFrac: ourVisual.brightFrac }, `meanLum>=${(refVisual.meanLum * 0.78).toFixed(1)}, silverFrac>=${(refVisual.silverFrac * 0.62).toFixed(3)}`);
-    addCheck('visual_detail_density', 'visual', 'major', ourVisual.edgeDensity >= refVisual.edgeDensity * 0.72,
+    addCheck('visual_brightness_metal', 'visual', 'major',
+      ourVisual.meanLum >= refVisual.meanLum * 0.80 && ourVisual.silverFrac >= refVisual.silverFrac * 0.60 && ourVisual.brightFrac >= refVisual.brightFrac * 0.55,
+      `meanLum ${ourVisual.meanLum} vs ref ${refVisual.meanLum} (${(ourVisual.meanLum / refVisual.meanLum * 100).toFixed(0)}%); silverFrac ${ourVisual.silverFrac} vs ref ${refVisual.silverFrac} (${(ourVisual.silverFrac / refVisual.silverFrac * 100).toFixed(0)}%); brightFrac ${ourVisual.brightFrac} vs ref ${refVisual.brightFrac} (${(ourVisual.brightFrac / refVisual.brightFrac * 100).toFixed(0)}%)`,
+      { meanLum: ourVisual.meanLum, silverFrac: ourVisual.silverFrac, brightFrac: ourVisual.brightFrac }, `meanLum>=${(refVisual.meanLum * 0.80).toFixed(1)}, silverFrac>=${(refVisual.silverFrac * 0.60).toFixed(3)}, brightFrac>=${(refVisual.brightFrac * 0.55).toFixed(3)}`);
+    addCheck('visual_detail_density', 'visual', 'major', ourVisual.edgeDensity >= refVisual.edgeDensity * 0.78,
       `edge density ${ourVisual.edgeDensity} vs ref ${refVisual.edgeDensity} (${(ourVisual.edgeDensity / refVisual.edgeDensity * 100).toFixed(0)}%) — model detail/edges are sparser than reference`,
-      { edgeDensity: ourVisual.edgeDensity, stdLum: ourVisual.stdLum }, `>=${(refVisual.edgeDensity * 0.72).toFixed(4)}`);
-    addCheck('visual_engine_framing', 'visual', 'major', ourVisual.coverage >= 0.42 && Math.abs(ourVisual.centerOffsetX) <= 0.16,
-      `engine coverage ${(ourVisual.coverage * 100).toFixed(1)}% of central view vs ref ${(refVisual.coverage * 100).toFixed(1)}%; centerOffsetX ${ourVisual.centerOffsetX}`,
-      { coverage: ourVisual.coverage, centerOffsetX: ourVisual.centerOffsetX, centerOffsetY: ourVisual.centerOffsetY, bboxAreaFrac: ourVisual.bboxAreaFrac }, 'coverage>=0.42 & |centerOffsetX|<=0.16');
-    addCheck('visual_not_too_dark', 'visual', 'minor', ourVisual.darkFrac <= refVisual.darkFrac + 0.18,
+      { edgeDensity: ourVisual.edgeDensity, stdLum: ourVisual.stdLum }, `>=${(refVisual.edgeDensity * 0.78).toFixed(4)}`);
+    addCheck('visual_engine_framing', 'visual', 'major',
+      ourVisual.coverage >= 0.45 && Math.abs(ourVisual.centerOffsetX) <= 0.12 && Math.abs(ourVisual.centerOffsetY) <= 0.30,
+      `engine coverage ${(ourVisual.coverage * 100).toFixed(1)}% of central view vs ref ${(refVisual.coverage * 100).toFixed(1)}%; centerOffset ${ourVisual.centerOffsetX}/${ourVisual.centerOffsetY}`,
+      { coverage: ourVisual.coverage, centerOffsetX: ourVisual.centerOffsetX, centerOffsetY: ourVisual.centerOffsetY, bboxAreaFrac: ourVisual.bboxAreaFrac }, 'coverage>=0.45, |centerX|<=0.12, |centerY|<=0.30');
+    addCheck('visual_engine_extent', 'visual', 'major',
+      (ourVisual.brightBboxWidthFrac ?? 0) >= 0.62 && (ourVisual.brightBboxHeightFrac ?? 0) >= 0.52 && (ourVisual.brightBboxAspect ?? 0) >= 0.60,
+      `bright engine bbox width ${(ourVisual.brightBboxWidthFrac * 100).toFixed(1)}% / height ${(ourVisual.brightBboxHeightFrac * 100).toFixed(1)}% of central crop, aspect ${ourVisual.brightBboxAspect} (ref ${(refVisual.brightBboxWidthFrac * 100).toFixed(1)}% / ${(refVisual.brightBboxHeightFrac * 100).toFixed(1)}%, aspect ${refVisual.brightBboxAspect}; floor-grid lines ignored via lum>50 mask) — a narrow/short tower silhouette fails the V8 framing bar`,
+      { brightBboxWidthFrac: ourVisual.brightBboxWidthFrac, brightBboxHeightFrac: ourVisual.brightBboxHeightFrac, brightBboxAspect: ourVisual.brightBboxAspect }, 'bright bboxW>=0.62, bright bboxH>=0.52, aspect>=0.60');
+    addCheck('visual_not_too_dark', 'visual', 'major', ourVisual.darkFrac <= refVisual.darkFrac + 0.12,
       `dark pixel fraction ${(ourVisual.darkFrac * 100).toFixed(1)}% vs ref ${(refVisual.darkFrac * 100).toFixed(1)}% — scene is darker/emptier than reference`,
-      { darkFrac: ourVisual.darkFrac, clipFrac: ourVisual.clipFrac }, `<=${(refVisual.darkFrac + 0.18).toFixed(3)}`);
+      { darkFrac: ourVisual.darkFrac, clipFrac: ourVisual.clipFrac }, `<=${(refVisual.darkFrac + 0.12).toFixed(3)}`);
 
     // ---- WebGL geometry/draw workload ----
     await page.evaluate(() => window.__sgReset && window.__sgReset());
@@ -736,6 +765,8 @@ async function main() {
     try {
       const rpmCtrl = await findRange(/rpm|회전\s*수|회전\s*속도/i);
       addCheck('control_rpm_slider_found', 'motion', 'critical', !!rpmCtrl, rpmCtrl ? `RPM range control found: ${rpmCtrl.label.slice(0, 90)}` : 'RPM slider not found', rpmCtrl ? { id: rpmCtrl.id, min: rpmCtrl.min, max: rpmCtrl.max } : null, 'range with RPM label');
+      addCheck('control_rpm_range_0_8000', 'motion', 'major', !!(rpmCtrl && Number(rpmCtrl.min) <= 0 && Number(rpmCtrl.max) >= 8000),
+        rpmCtrl ? `RPM slider range ${rpmCtrl.min}..${rpmCtrl.max} (spec requires 0..8,000)` : 'RPM slider missing', rpmCtrl ? { min: rpmCtrl.min, max: rpmCtrl.max } : null, 'min<=0 and max>=8000');
       const slow01 = await setSlowMotion('0.1');
       addCheck('control_slowmo_found', 'motion', 'major', slow01.ok, slow01.ok ? `slow-motion 0.1x selectable via ${slow01.via}` : slow01.reason, slow01, '0.1x and 1x selectable');
       if (rpmCtrl && slow01.ok) {
@@ -783,6 +814,8 @@ async function main() {
     try {
       const crankCtrl = await findRange(/crank|크랭크|회전\s*각/i) || await findCtrl(c => c.kind === 'range' && Number(c.max) >= 360 && Number(c.max) <= 720);
       addCheck('control_crank_slider_found', 'motion', 'major', !!crankCtrl, crankCtrl ? `crank range found: ${crankCtrl.label.slice(0, 90)}` : 'crank angle slider not found', crankCtrl ? { id: crankCtrl.id, min: crankCtrl.min, max: crankCtrl.max, step: crankCtrl.step } : null, 'range 0..720');
+      addCheck('control_crank_range_0_720', 'motion', 'major', !!(crankCtrl && Number(crankCtrl.min) <= 0 && Number(crankCtrl.max) >= 720 && Number(crankCtrl.max) <= 720),
+        crankCtrl ? `crank slider range ${crankCtrl.min}..${crankCtrl.max} (spec requires 0..720)` : 'crank slider missing', crankCtrl ? { min: crankCtrl.min, max: crankCtrl.max, step: crankCtrl.step } : null, 'min=0 and max=720');
       if (crankCtrl) {
         await setCtrlValue(crankCtrl, 90); await wait(300); await waitFrames(1);
         const h90 = await readHud(); const p90 = await shot();
@@ -888,6 +921,71 @@ async function main() {
       } else addCheck('hud_sampling', 'mechanics', 'critical', false, 'no crank slider available for sampling', null, null);
     } catch (e) { addCheck('hud_sampling_test', 'mechanics', 'critical', false, `HUD sampling error: ${String(e).slice(0, 200)}`, null, null); }
 
+    // ---- extended kinematics / stroke-cycle sampling (24 angles, 30° steps) ----
+    try {
+      const crankCtrlX = await findRange(/crank|크랭크|회전\s*각/i) || await findCtrl(c => c.kind === 'range' && Number(c.max) >= 360 && Number(c.max) <= 720);
+      if (!crankCtrlX) throw new Error('no crank slider');
+      const angles = []; for (let a = 15; a < 720; a += 30) angles.push(a);
+      const series = [];
+      for (const ang of angles) {
+        await setCtrlValue(crankCtrlX, ang); await wait(110); await waitFrames(1);
+        const h = await readHud();
+        series.push({ ang, crank: h.crank, rows: h.pistonRows || [], pos: h.pistonPos, vel: h.pistonVel, tiles: h.tiles || [] });
+      }
+      const n = series.length;
+      const catOf = s => /흡기|흡입|intake/i.test(s) ? 'intake' : /압축|compression/i.test(s) ? 'compression' : /폭발|동력|power|combustion/i.test(s) ? 'power' : /배기|exhaust/i.test(s) ? 'exhaust' : null;
+      const corr = (a, b) => { const m = Math.min(a.length, b.length); if (m < 3) return 0; let sa = 0, sb = 0; for (let i = 0; i < m; i++) { sa += a[i]; sb += b[i]; } const ma = sa / m, mb = sb / m; let num = 0, da = 0, db = 0; for (let i = 0; i < m; i++) { const x = a[i] - ma, y = b[i] - mb; num += x * y; da += x * x; db += y * y; } return (da > 1e-9 && db > 1e-9) ? num / Math.sqrt(da * db) : 0; };
+      const perCyl = [];
+      for (let cyl = 1; cyl <= 8; cyl++) perCyl.push({ cyl, pos: [], vel: [], cats: new Set(), missing: 0 });
+      for (const s of series) {
+        for (const pc of perCyl) {
+          const row = s.rows.find(r => r.cyl === pc.cyl);
+          if (row) { pc.pos.push(row.posMm); pc.vel.push(row.velMmS); } else { pc.missing++; }
+          for (const t of s.tiles) { const m = t.text.match(/^([1-8])/); if (m && Number(m[1]) === pc.cyl) { const c = catOf(t.text.slice(m[0].length)); if (c) pc.cats.add(c); } }
+        }
+      }
+      const allRows = perCyl.every(pc => pc.missing === 0 && pc.pos.length === n);
+      const curveFails = [], strokeFails = [];
+      if (allRows) {
+        for (const pc of perCyl) {
+          const p = pc.pos, v = pc.vel;
+          const range = Math.max(...p) - Math.min(...p);
+          let periodDiff = 0; for (let i = 0; i < n / 2; i++) periodDiff += Math.abs(p[i] - p[i + n / 2]); periodDiff /= (n / 2);
+          const d = p.map((_, i) => (p[(i + 1) % n] - p[(i - 1 + n) % n]) / 2);
+          const c = Math.abs(corr(d, v));
+          if (!(range > 10 && range < 200)) curveFails.push(`cyl${pc.cyl} range ${range.toFixed(1)}mm`);
+          if (!(periodDiff <= Math.max(5, range * 0.12))) curveFails.push(`cyl${pc.cyl} 360° repeat error ${periodDiff.toFixed(1)}mm`);
+          if (!(c >= 0.80)) curveFails.push(`cyl${pc.cyl} position-vs-velocity corr ${c.toFixed(2)}`);
+          if (pc.cats.size < 4) strokeFails.push(`cyl${pc.cyl} strokes [${Array.from(pc.cats).join(',')}]`);
+          pc.range = +range.toFixed(1); pc.periodDiff = +periodDiff.toFixed(2); pc.corr = +c.toFixed(3); pc.strokeSet = Array.from(pc.cats);
+        }
+      } else {
+        // Fallback: single labelled piston field (not per-cylinder rows)
+        const p = series.map(s => s.pos).filter(v => typeof v === 'number');
+        const v = series.map(s => s.vel).filter(x => typeof x === 'number');
+        if (p.length === n && v.length === n) {
+          const range = Math.max(...p) - Math.min(...p); let periodDiff = 0; for (let i = 0; i < n / 2; i++) periodDiff += Math.abs(p[i] - p[i + n / 2]); periodDiff /= (n / 2);
+          const d = p.map((_, i) => (p[(i + 1) % n] - p[(i - 1 + n) % n]) / 2); const c = Math.abs(corr(d, v));
+          if (!(range > 5 && range < 200)) curveFails.push(`single range ${range.toFixed(1)}mm`);
+          if (!(periodDiff <= Math.max(5, range * 0.12))) curveFails.push(`single 360° repeat error ${periodDiff.toFixed(1)}mm`);
+          if (!(c >= 0.80)) curveFails.push(`single position-vs-velocity corr ${c.toFixed(2)}`);
+          report.hud.curveSummary = { mode: 'single', range: +range.toFixed(1), periodDiff: +periodDiff.toFixed(2), corr: +c.toFixed(3) };
+        } else curveFails.push('per-cylinder piston rows incomplete and no single piston field series available');
+        const cats = new Set(); for (const s of series) for (const t of s.tiles) { const c = catOf(t.text.replace(/^[1-8]\s*(?:번)?\s*/, '')); if (c) cats.add(c); }
+        if (cats.size < 4) strokeFails.push(`only stroke categories [${Array.from(cats).join(',')}] observed`);
+      }
+      if (allRows) report.hud.curveSummary = { mode: 'per-cylinder', cylinders: perCyl.map(pc => ({ cyl: pc.cyl, range: pc.range, periodDiff: pc.periodDiff, corr: pc.corr, strokes: pc.strokeSet })) };
+      const curveOk = curveFails.length === 0;
+      addCheck('kinematics_curve_consistent', 'mechanics', 'critical', curveOk,
+        curveOk ? `24-angle piston curves consistent${allRows ? ' for all 8 cylinders' : ' (single HUD field)'}: 360° periodic, position/velocity derivative correlated (|r|>=0.80), plausible range`
+          : `piston curve inconsistency: ${curveFails.slice(0, 6).join('; ')}${curveFails.length > 6 ? ` (+${curveFails.length - 6} more)` : ''}`,
+        report.hud.curveSummary || curveFails.slice(0, 10), 'range 10-200mm, 360° repeat error <=12%, |corr(ds, velocity)|>=0.80');
+      const strokesOk = strokeFails.length === 0;
+      addCheck('hud_cycle_all_strokes', 'mechanics', 'major', strokesOk,
+        strokesOk ? `every cylinder visits all four strokes across 720°${allRows ? ' (8/8)' : ''}` : `stroke-cycle gaps: ${strokeFails.slice(0, 8).join('; ')}`,
+        { strokeFails, allRows }, 'each cylinder shows intake/compression/power/exhaust across 720°');
+    } catch (e) { addCheck('kinematics_curve_consistent', 'mechanics', 'critical', false, `extended kinematics sampling error: ${String(e).slice(0, 200)}`, null, null); }
+
     // ---- paused interaction effects ----
     try {
       // set crank to a constant 225 deg while stopped for deterministic diffs
@@ -954,52 +1052,68 @@ async function main() {
         addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', ok, ok ? `block opacity slider changes render (diffs ${effect.meanAbs}/${effect2.meanAbs})` : `opacity slider had little visual effect (diffs ${effect.meanAbs}/${effect2.meanAbs}; X-ray may be off/ignored)`, report.interactions.opacity, 'diff>=0.15');
       } else addCheck('opacity_slider_changes_visual', 'visual_toggle', 'minor', false, 'opacity slider not found', null, true);
 
-      // Make internals visible for the per-part visibility tests (restore the opacity slider afterwards).
-      let savedOp = null;
-      const opForVis = await findRange(/투명도|opacity|불투명도/i);
-      if (opForVis) {
-        savedOp = { ctrl: opForVis, value: opForVis.value };
-        const maxN = Number(opForVis.max || 100);
-        const lowVal = maxN <= 1 ? 0.25 : 25;
-        await setCtrlValue(opForVis, lowVal); await wait(500);
-      }
       // visibility toggles (per component)
       const compMap = [
         ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
-        ['rods', /커넥팅\s*로드|커넥팅|connecting\s*rod|conrod/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
-        ['camshaft', /캠\s*샤프트|캠샤프트|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
+        ['rods', /커넥팅\s*로드|커넥팅|연결봉|connecting\s*rod|conrod/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
+        ['camshaft', /캠\s*샤프트|캠샤프트|캠축|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
       ];
-      const visResults = {};
       const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
       const visName = x => visKinds.includes(x.kind) ? (x.name || '') : (x.own || '');
       const findVis = (re) => findCtrl(x => visKinds.includes(x.kind) && re.test(visName(x)) && !/투명도|opacity|focus|포커스|추적/i.test(visName(x)))
         || findCtrl(x => x.kind === 'button' && re.test(x.own || '') && !/투명도|opacity|focus|포커스|추적|단계별|staged/i.test(x.own || ''));
-      for (const [key, re] of compMap) {
-        const c = await findVis(re);
-        if (!c) { visResults[key] = { found: false }; continue; }
-        // ensure on: if checkbox and not checked, click once; if button pressed false, click once
-        const isToggle = visKinds.includes(c.kind);
-        if (isToggle && c.checked === false) { await clickCtrl(c); await wait(250); }
-        const before = await shot();
-        const cOff = await findVis(re);
-        const rOff = await clickCtrl(cOff || c); await wait(400);
-        const after = await shot();
-        const ccOn = await findVis(re);
-        await clickCtrl(ccOn || cOff || c); await wait(350);
-        const d = diffPng(before, after, region);
-        visResults[key] = { found: true, toggled: rOff.clicked, diff: d, control: (c.own || c.name).slice(0, 70) };
+      const testVisibilityPass = async () => {
+        const res = {};
+        for (const [key, re] of compMap) {
+          const c = await findVis(re);
+          if (!c) { res[key] = { found: false }; continue; }
+          // ensure on: if checkbox and not checked, click once; if button pressed false, click once
+          const isToggle = visKinds.includes(c.kind);
+          if (isToggle && c.checked === false) { await clickCtrl(c); await wait(250); }
+          const before = await shot();
+          const cOff = await findVis(re);
+          const rOff = await clickCtrl(cOff || c); await wait(380);
+          const after = await shot();
+          const ccOn = await findVis(re);
+          await clickCtrl(ccOn || cOff || c); await wait(300);
+          const d = diffPng(before, after, region);
+          res[key] = { found: true, toggled: rOff.clicked, diff: d, control: (c.own || c.name).slice(0, 70) };
+        }
+        return res;
+      };
+      // Pass 1: exact default view — are internals actually visible/exposed by default?
+      const visDefault = await testVisibilityPass();
+      // Pass 2: lower opacity so internals are exposed, then test per-part toggle effects.
+      let savedOp = null;
+      const opForVis = await findRange(/투명도|opacity|불투명도/i);
+      if (opForVis) {
+        savedOp = { value: opForVis.value };
+        const maxN = Number(opForVis.max || 100);
+        await setCtrlValue(opForVis, maxN <= 1 ? 0.25 : 25); await wait(500);
       }
+      const visResults = await testVisibilityPass();
       if (savedOp) {
         const opRestore = await findRange(/투명도|opacity|불투명도/i);
         if (opRestore) { await setCtrlValue(opRestore, savedOp.value); await wait(300); }
       }
-      report.interactions.visibility = visResults;
+      report.interactions.visibility = { default: visDefault, exposed: visResults };
       const foundCount = Object.values(visResults).filter(v => v.found).length;
       const effCount = Object.values(visResults).filter(v => v.found && v.toggled && (v.diff.meanAbs >= 0.03 || v.diff.changedFrac >= 0.0003)).length;
       const missingParts = Object.entries(visResults).filter(([, v]) => !v.found).map(([k]) => k);
       const noEffParts = Object.entries(visResults).filter(([, v]) => v.found && !(v.toggled && (v.diff.meanAbs >= 0.03 || v.diff.changedFrac >= 0.0003))).map(([k, v]) => `${k}(diff ${v.diff?.meanAbs})`);
       addCheck('visibility_toggles_present', 'visual_toggle', 'major', foundCount === 8, foundCount === 8 ? 'all 8 component visibility toggles found' : `missing visibility toggles: ${missingParts.join(', ')} (found ${foundCount}/8)`, visResults, '8/8 found');
-      addCheck('visibility_toggles_effect', 'visual_toggle', 'major', effCount >= 7, effCount >= 7 ? `${effCount}/8 component toggles produce visible canvas change` : `${effCount}/8 component toggles visibly change the engine; weak/no effect: ${noEffParts.join(', ') || 'none'}`, { foundCount, effCount, visResults }, '>=7/8 with visible change');
+      addCheck('visibility_toggles_effect', 'visual_toggle', 'major', effCount >= 7, effCount >= 7 ? `${effCount}/8 component toggles produce visible canvas change (with block opacity lowered)` : `${effCount}/8 component toggles visibly change the engine even with block opacity lowered; weak/no effect: ${noEffParts.join(', ') || 'none'}`, { foundCount, effCount, visResults }, '>=7/8 with visible change');
+      const internalKeys = ['pistons', 'rods', 'crankshaft', 'camshaft', 'valves', 'combustion'];
+      const internalVisibleDefault = internalKeys.filter(k => visDefault[k]?.found && visDefault[k]?.toggled && (visDefault[k].diff.meanAbs >= 0.03 || visDefault[k].diff.changedFrac >= 0.0003)).length;
+      const weakDefault = internalKeys.filter(k => visDefault[k]?.found && !(visDefault[k].toggled && (visDefault[k].diff.meanAbs >= 0.03 || visDefault[k].diff.changedFrac >= 0.0003))).map(k => `${k}(diff ${visDefault[k]?.diff?.meanAbs})`);
+      addCheck('default_view_exposes_internals', 'visual', 'major', internalVisibleDefault >= 5,
+        internalVisibleDefault >= 5 ? `default view exposes ${internalVisibleDefault}/6 internal component toggles` : `default view hides internals: only ${internalVisibleDefault}/6 internal component toggles produce a visible change in the default state (opaque block / X-ray off); hidden toggles: ${weakDefault.join(', ')}`,
+        { internalVisibleDefault, weakDefault, visDefault }, '>=5/6 internal toggles visible in default view');
+      const blockD = visResults.block?.diff?.meanAbs ?? 0, headD = visResults.head?.diff?.meanAbs ?? 0;
+      const headIndependent = !(blockD >= 2 && headD >= 2 && Math.abs(blockD - headD) / Math.max(blockD, 0.001) < 0.02);
+      addCheck('cylinder_head_toggle_independent', 'visual_toggle', 'major', headIndependent,
+        headIndependent ? `block toggle diff ${blockD}, cylinder-head toggle diff ${headD} (distinct effects)` : `cylinder-head toggle diff ${headD} is identical to engine-block toggle diff ${blockD} — the head toggle hides the entire block instead of the heads`,
+        { blockDiff: blockD, headDiff: headD }, 'head toggle effect differs from full block hide');
 
       // cylinder focus
       const focusSel = await findCtrl(c => c.kind === 'select' && (c.options || []).some(o => String(o.value) === '3' || /실린더\s*3|cylinder\s*3/i.test(o.text)));
@@ -1045,6 +1159,17 @@ async function main() {
       report.interactions.cameraPresets = { found: camBtns.map(c => c.name.slice(0, 60)), tested };
       const working = tested.filter(t => t.clicked && t.diff.meanAbs >= 0.15).length;
       addCheck('camera_presets_work', 'visual_toggle', 'major', working >= 3, working >= 3 ? `${working}/${tested.length} camera presets visibly move the view` : `only ${working}/${tested.length} camera presets visibly changed the view (found: ${camBtns.map(c => c.name.slice(0, 30)).join(', ')})`, tested, '>=3 presets with diff>=0.15');
+      const fullBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && /전체|full\s*(?:view)?|overview|reset\s*view/i.test(c.own || c.name) && !/자동|auto|360/i.test(c.own || ''));
+      if (fullBtn) {
+        await clickCtrl(fullBtn); await wait(1400);
+        const fb = await shot('12-camera-full.png');
+        const fm = metricPng(fb, centralCrop);
+        const fullOk = fm.coverage >= 0.42 && Math.abs(fm.centerOffsetX) <= 0.12 && (fm.brightBboxWidthFrac ?? 0) >= 0.60 && (fm.brightBboxHeightFrac ?? 0) >= 0.50;
+        addCheck('camera_full_view_frames_engine', 'visual', 'major', fullOk,
+          fullOk ? `full-view preset frames engine: coverage ${(fm.coverage * 100).toFixed(1)}%, bright bbox ${(fm.brightBboxWidthFrac * 100).toFixed(1)}% x ${(fm.brightBboxHeightFrac * 100).toFixed(1)}%, centerX ${fm.centerOffsetX}`
+            : `full-view preset leaves engine poorly framed: coverage ${(fm.coverage * 100).toFixed(1)}% (need 42%), bright bbox ${(fm.brightBboxWidthFrac * 100).toFixed(1)}% x ${(fm.brightBboxHeightFrac * 100).toFixed(1)}% (need 60% x 50%), centerX ${fm.centerOffsetX}`,
+          { coverage: fm.coverage, brightBboxWidthFrac: fm.brightBboxWidthFrac, brightBboxHeightFrac: fm.brightBboxHeightFrac, brightBboxAspect: fm.brightBboxAspect, centerOffsetX: fm.centerOffsetX }, 'coverage>=0.42, bright bboxW>=0.60/H>=0.50, |centerX|<=0.12');
+      } else addCheck('camera_full_view_frames_engine', 'visual', 'major', false, 'no full/overview camera preset control found', null, true);
     } catch (e) { addCheck('camera_presets_test', 'visual_toggle', 'major', false, `camera preset test error: ${String(e).slice(0, 200)}`, null, null); }
 
     // ---- optional controls ----
