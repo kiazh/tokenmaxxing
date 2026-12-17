@@ -573,7 +573,10 @@ averages or evidence of sustained deep-context quality.
     single-file test feedback; 18 model-authored patches, 108.7–124.5 tok/s per
     call): **55/55 checks**, **12/12 tests pass**, build/typecheck/runtime clean,
     working exploded/X-ray/Section/Cylinder Focus/camera views, English comments.
-    Still procedural low-poly geometry, not photoreal.
+    A final model pass (`repaired2`, also **55/55**) added TDC-aligned cross-plane
+    pins/firing, pistons/valves rotated onto bank axes, radial crankshaft throws,
+    RoomEnvironment lighting, and rounded-box block/head/manifold detail. Still
+    procedural low-poly geometry, not photoreal.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

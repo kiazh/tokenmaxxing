@@ -17,3 +17,17 @@ step	file	effort	finish	pred_n	tok_s	elapsed_s	applied	result
 16_hud_focus_patch	src/ui/EngineHUD.ts	low	stop	3652	116.3	35.9	yes	dispatch change event on diagram click
 17_kinematics_docs	src/core/EngineKinematics.ts	low	stop	3647	117.1	35.9	yes	added SPEC reference-variable mapping comment
 18_main_timed_explode	src/main.ts	low	stop	4273	114.3	42.6	yes	time-based exploded factor using exp(-8*dt)
+19_kinematics_tdc	src/core/EngineKinematics.ts	medium	stop	5279	113.3	53.0	yes	correct pin map 45/135/225/315, TDC-aligned firing/cycle phases
+20_kinematics_tdc_compile_fix	src/core/EngineKinematics.ts	low	stop	5284	121.7	50.1	yes	fixed crossVectors call
+21_kinematics_tdc_tests	src/core/EngineKinematics.test.ts	medium	stop	3545	116.1	41.0	yes	rewrote tests for TDC/pin phases
+22_kinematics_tdc_test_fix1	src/core/EngineKinematics.test.ts	low	stop	3543	119.7	34.2	yes	no effective change
+23_kinematics_tdc_test_fix2	src/core/EngineKinematics.test.ts	low	stop	3536	121.9	33.9	yes	fixed Object.entries phase grouping; 12/12 pass
+24_hud_core_math	src/ui/EngineHUD.ts	medium	stop	2529	114.7	27.3	yes	use corrected core state/firing/TDC helper functions
+25_valve_smooth_lift	src/components/ValveAssembly.ts	medium	stop	2318	111.7	23.9	yes	local 180-deg sin valve lift timing
+26_combustion_per_cyl_firing	src/effects/CombustionEffect.ts	low	stop	2004	119.7	19.7	yes	per-cylinder firing angle glow decay
+27_crankshaft_phases	src/components/Crankshaft.ts	medium	stop	2272	112.0	23.2	yes	radial pins/webs/counterweights at 45/135/315/225, flywheel 100
+28_piston_axis_align	src/components/Piston.ts	low	stop	1801	123.9	17.3	yes	align piston local Y with cylinder axis
+29_valve_axis_align	src/components/ValveAssembly.ts	low	stop	2362	118.0	23.1	yes	align valve assembly with cylinder axis
+30_scene_roomenv	src/scene/SceneManager.ts	low	stop	1693	126.5	16.0	yes	RoomEnvironment + preserveDrawingBuffer
+31_scene_light_balance	src/scene/SceneManager.ts	low	stop	1712	125.8	16.3	yes	darker realistic exposure/environment intensity
+32_engineblock_visual	src/components/EngineBlock.ts	medium	stop	4938	114.1	48.7	yes	RoundedBox parts, darker layered metals, bolts/ribs/manifolds

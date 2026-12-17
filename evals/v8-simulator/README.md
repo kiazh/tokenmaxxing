@@ -117,6 +117,27 @@ shows a readable V-block with heads, valve covers, exploded parts, real clipping
 translucent X-ray internals, and per-cylinder colored combustion effects. It is
 still a procedural low-poly model, not a photoreal engineering assembly.
 
+### Final engine pass (repaired2)
+
+`runs/20261216-qwen4-iq1s-repaired2/` is the final model-authored state, still
+**55/55 checks** with `12/12` tests:
+
+- Cross-plane pin map corrected to one odd/one even cylinder per pin at 90°
+  phases `{45,135,225,315}`; firing-cycle angles match each cylinder's physical
+  TDC; power stroke starts at ignition TDC; HUD, glow decay and valve timing use
+  the same phase mapping.
+- Pistons and valve assemblies rotate onto the ±45° bank axes; crankshaft pins,
+  webs and counterweights placed at correct per-station radial phases; flywheel
+  reduced to 100 mm radius.
+- `RoomEnvironment` reflections with balanced exposure/environment intensity;
+  `preserveDrawingBuffer: true` for PNG screenshots.
+- `EngineBlock` rebuilt with rounded-box forms, darker layered metals, bolts,
+  ribs, intake runners/manifold and exhaust manifolds.
+- Paused interaction diffs on the final run: exploded **10.97**, Section
+  **6.84**, X-ray **2.52**; 4 camera presets including cylinder tracking.
+- Refinement calls in this pass ran at 111.7–126.5 tok/s, all model-authored;
+  logs updated in `results/raw/qwen/v8-eval-20261216/refinement/`.
+
 ## Quant route (iso-tok/s) — candidate built and rejected
 
 Quant layout audit (read-only, both shards parsed):
