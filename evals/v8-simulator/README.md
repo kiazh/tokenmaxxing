@@ -696,7 +696,7 @@ report, and the completion monitor killed stuck `background_wait`.
   grader: unchanged **58/71, 0.867**; Run 9: **53/70, 0.791**.
 - Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r2-en/project/`.
 
-### Run 10 - fresh xhigh + reasoning budget 4096, SC117 + MLF v3.2 0.5 (running)
+### Run 10 result - reasoning budget 4096 (aborted, degenerate tool loop)
 
 Tests the reasoning-budget lever: same server config (SC117 full + Multilingual
 Fix v3.2 0.5 scale, Frugal top-3 hybrid, 250,112 ctx), same xhigh, English SPEC,
@@ -704,8 +704,28 @@ Fix v3.2 0.5 scale, Frugal top-3 hybrid, 250,112 ctx), same xhigh, English SPEC,
 workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-b4096-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05b409620261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-b4096-en/`.
-Launched 05:21 local; watchdog + completion monitor (`watch-run10.py`) active.
-Goal: better one-shot planning of visuals/layout/labels; runtime may be longer.
+Launched 05:21 local; aborted 05:30 local (25 steps, 37.6k output tokens,
+8.9 min) before writing any source file: after inspecting three package files,
+the model emitted the same `node_modules\three\examples\jsm\controls/lights/
+environments` listing command 4+ times consecutively with exactly 4,190 output
+tokens per step and no text — a reasoning loop under the 4096-token budget. The
+evaluator killed it early (watchdog would have stopped it at 10 repeats).
+Verdict: 4096 budget is harmful with xhigh on this stack; reverted to 2,048.
+Not graded; raw log archived.
+
+### Run 11 - fresh xhigh + budget 2048, canonical Korean SPEC.md prompt (running)
+
+Tests the prompt-language lever: uses the original frozen Korean `SPEC.md`
+verbatim (SHA-256 archived in the result dir) instead of the English
+translation `SPEC.en.md`, with the best fresh model config (SC117 full +
+Multilingual Fix v3.2 0.5, Frugal top-3 hybrid, 250,112 ctx) and xhigh + 2,048
+reasoning budget + 32,768 output limit. Clean workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-ko-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05ko20261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-ko-en/`. Launched
+05:31 local; watchdog + completion monitor (`watch-run11.py`) active. Goal:
+test whether the canonical Korean prompt reduces Konglish/mistranslations and
+improves UI/spec alignment vs the English translation runs.
 
 ## Reproduce
 

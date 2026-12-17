@@ -619,9 +619,12 @@ averages or evidence of sustained deep-context quality.
     remains best fresh; Run 9 improved brightness/coverage (meanLum 52.6,
     coverage 55.8%) but lacked silver/edge detail, clipped layout, mistranslated
     the firing label (`피어싱`), showed zero paused velocity, and returned CJK
-    comments. Run 10 (running): same SC117 + MLF 0.5 / top-3 config but with
-    `-ReasoningBudget 4096` to test whether more per-turn reasoning improves
-    fresh one-shot planning. A 30-minute automation continues autonomous work.
+    comments. Run 10 (budget 4096) was aborted at 25 steps (8.9 min) after a
+    degenerate repeated tool-call loop before writing source; 4096 budget
+    rejected, reverted to 2048. Run 11 (running): canonical frozen Korean
+    `SPEC.md` prompt + SC117/MLF 0.5/top-3 + 2048 budget to test whether the
+    original Korean spec reduces Konglish/mistranslations. A 30-minute
+    automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost
