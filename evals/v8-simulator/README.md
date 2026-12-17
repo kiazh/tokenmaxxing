@@ -782,7 +782,7 @@ in a test comment remained).
   thresholds changed.
 - **Fresh best remains Run 8: 52/55 frozen, 58/71 strict (0.867).**
 
-### Run 14 - lower reasoning budget 1024 lever (launched)
+### Run 14 result - lower reasoning budget 1024 (aborted, FourStrokeCycle write loop)
 
 Tests whether a smaller reasoning budget reduces degeneration/late report
 loops and improves consistency vs 2,048 (which gave Run 8 0.867, Run 9 0.791,
@@ -792,6 +792,23 @@ limit, `-ReasoningBudget 1024`. Workspace
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-b1024-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05b102420261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-b1024-en/`.
+Launched 07:37 local; watchdog killed it at 07:47 (`LOOP DETECTED max_tool=10`)
+at 25 steps / 47.5k output tokens / 9.6 min after it wrote
+`src/core/FourStrokeCycle.ts` 10 times consecutively with 2,748 output tokens
+per step; only 2 source files written, no app. Ungraded; 1024 budget rejected
+(2048 is the working sweet spot; both 1024 and 4096 degenerated into write
+loops).
+
+### Run 15 - English SPEC, SC117 + MLF v3.2 0.5, budget 2048, fourth sample (launched)
+
+Reverted to the working best config: English `SPEC.en.md`, SC117 full +
+MLF v3.2 0.5, top-3 hybrid, 250,112 ctx, xhigh + 2,048 budget + 32,768 output
+limit. Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r4-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05r420261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r4-en/`. Launched
+~07:50 local; watchdog + completion monitor (`watch-run15.py`) active. Goal:
+another variance sample / chance to beat Run 8's 52/55 frozen, 58/71 strict
+(0.867).
 
 ## Reproduce
 
