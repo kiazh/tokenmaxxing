@@ -1,0 +1,848 @@
+{
+  "started": "2026-12-17T02:19:35.514Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-medium-20261216",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261216-qwen4-iq1s-fresh-medium-en",
+  "port": 4181,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "signal": null,
+    "ms": 2789,
+    "stdout": "vite v7.3.8 building client environment for production...\ntransforming...\n✓ 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.29 kB │ gzip:   0.89 kB\ndist/assets/index-Dowj-Ema.css    6.49 kB │ gzip:   1.89 kB\ndist/assets/index-BjhAGvcG.js    54.13 kB │ gzip:  14.07 kB\ndist/assets/three-CEH7mQXh.js   559.59 kB │ gzip: 141.51 kB\n✓ built in 801ms\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 build\nnpm notice run tsc && vite build\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-medium-20261216\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "signal": null,
+    "ms": 1341,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 0,
+    "signal": null,
+    "ms": 970,
+    "stdout": "\n RUN  v4.1.12 C:/v8-eval/run-qwen4-fresh-medium-20261216\n\n\n Test Files  1 passed (1)\n      Tests  18 passed (18)\n   Start at  21:19:40\n   Duration  256ms (transform 40ms, setup 0ms, import 75ms, tests 39ms, environment 0ms)\n\n",
+    "stderr": "npm notice run threejs-v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n",
+    "error": null
+  },
+  "serve": {
+    "cmd": "npm run preview -- --host 127.0.0.1 --port 4181 --strictPort",
+    "up": true,
+    "log": "npm notice run threejs-v8-engine-simulator@1.0.0 preview\nnpm notice run vite preview --host 127.0.0.1 --port 4181 --strictPort\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4181\u001b[22m/\u001b[39m\n"
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+      "[.WebGL-0x6ef4003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ef4003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ef4003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ef4003be000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "screenshots": {
+    "01-initial": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 18.389,
+      "std": 24.642,
+      "darkFrac": 0.0641,
+      "brightFrac": 0.0652,
+      "colors": 550,
+      "textLength": 223,
+      "textSample": "0 RPM\n크랭크 각도: 0°\n캠shaft 각도: 0°\n점화 cylinder: -\n점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n1\n2\n3\n4\n5\n6\n7\n8\nFPS: --\n🔧 V8 엔진 정보\n\n90° V형 · 4-stroke 가솔린 엔진\n\n🎛️ 컨트롤 패널\n\n엔진 조작 및 표시 옵션\n\nFPS\n--\nRPM\n0\n크랭크 각도\n0°\n점화 cylinder\n-\n엔진 상태\nstopped"
+    },
+    "06-final": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 18.389,
+      "std": 24.642,
+      "darkFrac": 0.0641,
+      "brightFrac": 0.0652,
+      "colors": 550
+    }
+  },
+  "interactions": {
+    "animation": {
+      "canvasDiff": {
+        "meanAbs": 0,
+        "changedFrac": 0
+      },
+      "textChanged": false,
+      "hasCanvas": true
+    },
+    "clickStart": {
+      "found": false
+    },
+    "pause": {
+      "found": false
+    },
+    "rpm": {
+      "ok": false,
+      "reason": "no matching RPM control",
+      "after": null
+    },
+    "crankAngle": {
+      "ok": false,
+      "reason": "no matching crank-angle control"
+    },
+    "resume": {
+      "found": false
+    },
+    "slowMotion": {
+      "has01": false,
+      "has025": false,
+      "has05": false,
+      "has1x": false,
+      "all": false,
+      "test": {
+        "tested": false
+      },
+      "textSample": "0 RPM\n크랭크 각도: 0°\n캠shaft 각도: 0°\n점화 cylinder: -\n점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n1\n2\n3\n4\n5\n6\n7\n8\nFPS: --\n🔧 V8 엔진 정보\n\n90° V형 · 4-stroke 가솔린 엔진\n\n🎛️ 컨트롤 패널\n\n엔진 조작 및 표시 옵션\n\nFPS\n--\nRPM\n0\n크랭크 각도\n0°\n점화 cylinder\n-\n엔진 상태\nstopped \n  \n "
+    },
+    "pauseBeforeVisuals": {
+      "found": false
+    },
+    "exploded": {
+      "found": false
+    },
+    "xray": {
+      "found": false
+    },
+    "section": {
+      "found": false
+    },
+    "checkboxes": {
+      "count": 0,
+      "candidates": [],
+      "clicks": []
+    },
+    "cylinderFocus": {
+      "found": false
+    },
+    "cameraPresets": {
+      "foundCount": 0,
+      "presets": [],
+      "tested": []
+    },
+    "optionalFeatures": {
+      "sound": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "recording": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "screenshot": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "autoRotate": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false,
+        "test": {
+          "tested": false
+        }
+      }
+    }
+  },
+  "checks": {
+    "build_ok": true,
+    "typecheck_ok": true,
+    "project_tests_pass": true,
+    "serve_ok": true,
+    "no_runtime_errors": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "canvas_present": true,
+    "canvas_nonblank": true,
+    "canvas_webgl": true,
+    "canvas_size_ok": true,
+    "screenshots_valid": false,
+    "korean_ui": true,
+    "animation_changes": false,
+    "rpm_control": false,
+    "crank_control": false,
+    "slow_motion_controls": false,
+    "slow_motion_complete": false,
+    "visibility_toggles_found": false,
+    "visibility_toggle_changes": false,
+    "visibility_toggle_state_changes": false,
+    "exploded_control": false,
+    "exploded_changes": false,
+    "xray_control": false,
+    "xray_changes": false,
+    "section_control": false,
+    "section_changes": false,
+    "cylinder_focus_control": false,
+    "cylinder_focus_changes": false,
+    "camera_presets_discovered": false,
+    "camera_presets_work": false,
+    "hud_rpm": true,
+    "hud_crank_angle": true,
+    "hud_camshaft_angle": false,
+    "hud_firing_cylinder": false,
+    "hud_firing_order": true,
+    "hud_stroke_states": false,
+    "hud_piston_position": false,
+    "hud_piston_velocity": false,
+    "hud_fps": true,
+    "cylinder_diagram_8": true,
+    "hud_live_update": false,
+    "optional_sound_control": false,
+    "optional_recording_control": false,
+    "optional_screenshot_control": false,
+    "optional_auto_rotate_control": false,
+    "optional_auto_rotate_changes": false,
+    "source_architecture": true,
+    "source_kinematics": true,
+    "source_cam_half_speed": true,
+    "source_stroke_cycle": true,
+    "source_valve_system": true,
+    "source_section_clipping": true,
+    "source_kinematics_variables": true,
+    "firing_order_evidence": true,
+    "source_optional_features": {
+      "audio": false,
+      "screenshot": true,
+      "recorder": false,
+      "auto_rotate": true
+    }
+  },
+  "source": {
+    "src_file_count": 17,
+    "total_source_files": 23,
+    "ts_lines": 4823,
+    "has_src": true,
+    "files_sample": [
+      "src/components/Camshaft.ts",
+      "src/components/ConnectingRod.ts",
+      "src/components/Crankshaft.ts",
+      "src/components/EngineBlock.ts",
+      "src/components/Piston.ts",
+      "src/components/ValveAssembly.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/style.css",
+      "src/ui/EngineHUD.ts",
+      "src/ui/PanelBuilder.ts"
+    ],
+    "engine_kinematics_file": true,
+    "four_stroke_file": true,
+    "firing_order_pattern": "1-8-4-3-6-5-7-2",
+    "sqrt_slider_crank": true,
+    "slider_crank_sqrt_rod": false,
+    "slider_crank_sqrt_any": true,
+    "cycle_720": true,
+    "spec_variables_found": [
+      "crankAngle",
+      "crankRadius",
+      "bankAngle",
+      "cycleAngle"
+    ],
+    "orbit_controls": true,
+    "pbr_material": true,
+    "particles": true,
+    "raf": true,
+    "resize_observer": true,
+    "exploded": true,
+    "xray": true,
+    "section_view": true,
+    "section_clipping": true,
+    "cylinder_focus": true,
+    "valve_evidence": true,
+    "strokes_evidence": true,
+    "strokes_korean": false,
+    "stroke_word_count": 3,
+    "audio": false,
+    "screenshot": true,
+    "recorder": false,
+    "auto_rotate": true,
+    "korean_ui": true,
+    "cam_half_speed": true,
+    "cam_half_speed_pattern": "Camshaft rotation speed = exactly 1/2",
+    "webgl_custom_shader": false,
+    "shadows_ao": true,
+    "test_files": [
+      "tests/EngineKinematics.test.ts"
+    ],
+    "hud_terms": {
+      "rpm": true,
+      "crank": true,
+      "camshaft": true,
+      "firingOrder": true,
+      "strokes": true,
+      "piston": true,
+      "fps": true
+    }
+  },
+  "hud": {
+    "initial": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "running": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "paused": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "afterRpm": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "afterCrank": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    },
+    "final": {
+      "sample": "0 RPM 크랭크 각도: 0° 캠shaft 각도: 0° 점화 cylinder: - 점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 1 2 3 4 5 6 7 8 FPS: -- 🔧 V8 엔진 정보 90° V형 · 4-stroke 가솔린 엔진 🎛️ 컨트롤 패널 엔진 조작 및 표시 옵션 FPS -- RPM 0 크랭크 각도 0° 점화 cylinder - 엔진 상태 stopped",
+      "rpm": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0",
+          "90"
+        ]
+      },
+      "camshaftAngle": {
+        "label": false,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "8"
+        ]
+      },
+      "diagram": {
+        "detected": true,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [
+          {
+            "count": 8,
+            "styled": true,
+            "hudLike": false,
+            "parentText": "1 2 3 4 5 6 7 8"
+          }
+        ],
+        "svgs": []
+      }
+    }
+  },
+  "ui": {
+    "canvasCount": 1,
+    "canvasBox": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "glInfo": {
+      "width": 1920,
+      "height": 1080,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "hasContext": true,
+      "contextType": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "canvasInfo": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 18.389,
+      "std": 24.642,
+      "darkFrac": 0.0641,
+      "brightFrac": 0.0652,
+      "colors": 550
+    }
+  },
+  "package": {
+    "name": "threejs-v8-engine-simulator",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc && vite build",
+      "preview": "vite preview",
+      "test": "vitest run",
+      "test:watch": "vitest"
+    },
+    "dependencies": {
+      "three": "^0.187.0"
+    },
+    "devDependencies": {
+      "@types/node": "^26.6.12",
+      "@types/three": "^0.187.0",
+      "typescript": "^5.9.3",
+      "vite": "^7.1.14",
+      "vitest": "^4.0.16"
+    }
+  },
+  "install": {
+    "skipped": true,
+    "reason": "node_modules exists"
+  },
+  "goto": {
+    "url": "http://127.0.0.1:4181/"
+  },
+  "dom": {
+    "title": "V8 엔진 3D 시뮬레이터 | Three.js Engine Simulator",
+    "bodyTextLength": 223,
+    "bodyTextSample": "0 RPM\n크랭크 각도: 0°\n캠shaft 각도: 0°\n점화 cylinder: -\n점화 순서: 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\n1\n2\n3\n4\n5\n6\n7\n8\nFPS: --\n🔧 V8 엔진 정보\n\n90° V형 · 4-stroke 가솔린 엔진\n\n🎛️ 컨트롤 패널\n\n엔진 조작 및 표시 옵션\n\nFPS\n--\nRPM\n0\n크랭크 각도\n0°\n점화 cylinder\n-\n엔진 상태\nstopped",
+    "koreanChars": 49,
+    "canvases": 1,
+    "elementCount": 66,
+    "buttons": [],
+    "ranges": [],
+    "checkboxes": [],
+    "selects": [],
+    "numbers": [],
+    "allControls": []
+  },
+  "rangeInputs": [],
+  "finalCanvasDiffFromInitial": {
+    "meanAbs": 0,
+    "changedFrac": 0
+  },
+  "hudSummary": {
+    "rpm": true,
+    "crank_angle": true,
+    "camshaft_angle": false,
+    "firing_cylinder": false,
+    "firing_order": true,
+    "stroke_states": false,
+    "piston_position": false,
+    "piston_velocity": false,
+    "fps": true,
+    "diagram_8": true,
+    "live_update": false,
+    "sampleCount": 6,
+    "distinctSignatures": 1
+  },
+  "finished": "2026-12-17T02:19:55.945Z"
+}

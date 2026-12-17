@@ -1,0 +1,173 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261216-qwen4-iq1s-fresh-medium-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 43,
+      "passed": 19,
+      "failed": 24
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 6,
+        "fail": 4
+      },
+      "major": {
+        "pass": 9,
+        "fail": 14
+      },
+      "minor": {
+        "pass": 4,
+        "fail": 6
+      }
+    },
+    "weightedScore": 0.491,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T02:20:16.853Z"
+  },
+  "failures": [
+    {
+      "id": "source_optional_features",
+      "severity": "minor",
+      "category": "source",
+      "detail": "audio=false, screenshot=true, recorder=false, autoRotate=true"
+    },
+    {
+      "id": "source_teaching_mode",
+      "severity": "minor",
+      "category": "source",
+      "detail": "teaching mode / single-cylinder mode not found"
+    },
+    {
+      "id": "default_autoplay_visible",
+      "severity": "critical",
+      "category": "default_behavior",
+      "detail": "page does not visibly animate on load: engine diff 0 (0.0%), crank 0->0, RPM 0"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 22.84 vs ref 52.03 (44%); silverFrac 0.0369 vs ref 0.2487 (15%)"
+    },
+    {
+      "id": "visual_engine_framing",
+      "severity": "major",
+      "category": "visual",
+      "detail": "engine coverage 15.4% of central view vs ref 52.8%; centerOffsetX 0.081"
+    },
+    {
+      "id": "visual_not_too_dark",
+      "severity": "minor",
+      "category": "visual",
+      "detail": "dark pixel fraction 82.2% vs ref 35.0% ΓÇö scene is darker/emptier than reference"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: start, stop, rpm, slowmo, crank, exploded, xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 49.4% of width at 1280x720 (reference ~37%); free centre 316..964px"
+    },
+    {
+      "id": "controls_start_stop_found",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "missing: start=false, stop=false"
+    },
+    {
+      "id": "control_rpm_slider_found",
+      "severity": "critical",
+      "category": "motion",
+      "detail": "RPM slider not found"
+    },
+    {
+      "id": "control_slowmo_found",
+      "severity": "major",
+      "category": "motion",
+      "detail": "no slow-motion control for 0.1x found"
+    },
+    {
+      "id": "control_crank_slider_found",
+      "severity": "major",
+      "category": "motion",
+      "detail": "crank angle slider not found"
+    },
+    {
+      "id": "hud_sampling",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "no crank slider available for sampling"
+    },
+    {
+      "id": "exploded_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View control not found"
+    },
+    {
+      "id": "xray_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "X-ray toggle not found"
+    },
+    {
+      "id": "section_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Section View control not found"
+    },
+    {
+      "id": "opacity_slider_changes_visual",
+      "severity": "minor",
+      "category": "visual_toggle",
+      "detail": "opacity slider not found"
+    },
+    {
+      "id": "visibility_toggles_present",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "missing visibility toggles: block, head, pistons, rods, crankshaft, camshaft, valves, combustion (found 0/8)"
+    },
+    {
+      "id": "visibility_toggles_effect",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "0/8 component toggles visibly change the engine; weak/no effect: none"
+    },
+    {
+      "id": "cylinder_focus_works",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Cylinder Focus control with cylinder numbers 1-8 not found"
+    },
+    {
+      "id": "camera_presets_work",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "only 0/0 camera presets visibly changed the view (found: )"
+    },
+    {
+      "id": "optional_controls_present",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "screenshot=false, record=false, sound=false, autoRotate=false, teaching=false"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: cam, firingCyl, pistonPos, pistonVel, tiles8, allStrokes"
+    }
+  ]
+}

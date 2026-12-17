@@ -1,0 +1,6 @@
+21:01:43 watchdog started
+21:01:43 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[15928]
+21:06:45 progress size=262379 events=81 steps=23 max_text=1 max_tool=1 pids=[15928]
+21:11:47 progress size=539394 events=168 steps=46 max_text=1 max_tool=3 pids=[15928]
+21:16:49 progress size=831058 events=415 steps=111 max_text=1 max_tool=4 pids=[15928]
+21:19:52 session process gone; watchdog exiting

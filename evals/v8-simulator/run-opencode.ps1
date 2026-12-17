@@ -7,6 +7,7 @@ param(
     [string]$LogName = 'opencode.jsonl',
     [string]$SpecPath = (Join-Path $PSScriptRoot 'SPEC.md'),
     [string]$ReasoningEffort = 'xhigh',
+    [int]$ReasoningBudget = 0,
     [int]$OutputLimit = 65536,
     [int]$TimeoutMinutes = 30,
     [switch]$Continue,
@@ -23,6 +24,10 @@ if (-not (Test-Path $specDst)) { Copy-Item -LiteralPath $specSrc -Destination $s
 
 $configPath = Join-Path $WorkDir 'opencode.json'
 if (-not (Test-Path $configPath)) {
+    $reasoningBudgetField = ''
+    if ($ReasoningBudget -gt 0) {
+        $reasoningBudgetField = ',' + "`n" + '              "reasoning_budget_tokens": ' + $ReasoningBudget
+    }
     $cfg = @"
 {
   "`$schema": "https://opencode.ai/config.json",
@@ -45,7 +50,7 @@ if (-not (Test-Path $configPath)) {
             "chat_template_kwargs": {
               "enable_thinking": true,
               "reasoning_effort": "$ReasoningEffort"
-            }
+            }$reasoningBudgetField
           }
         }
       }

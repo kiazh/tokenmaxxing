@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V8 엔진 3D 시뮬레이터 | Three.js Engine Simulator</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 3D viewport -->
+    <div id="viewport"></div>
+
+    <!-- HUD overlay -->
+    <div id="hud-root"></div>
+
+    <!-- Loading screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-inner">
+        <div class="loading-spinner"></div>
+        <h1 class="loading-title">V8 엔진 3D 시뮬레이터</h1>
+        <p class="loading-sub">Three.js 기반 실시간 3D 엔진 시뮬레이션</p>
+      </div>
+    </div>
+
+    <!-- Left panel: engine info -->
+    <aside id="info-panel" class="panel panel-left">
+      <header class="panel-header">
+        <h1 class="panel-title">🔧 V8 엔진 정보</h1>
+        <p class="panel-subtitle">90° V형 · 4-stroke 가솔린 엔진</p>
+      </header>
+      <div id="info-panel-body"></div>
+    </aside>
+
+    <!-- Right panel: controls -->
+    <aside id="control-panel" class="panel panel-right">
+      <header class="panel-header">
+        <h1 class="panel-title">🎛️ 컨트롤 패널</h1>
+        <p class="panel-subtitle">엔진 조작 및 표시 옵션</p>
+      </header>
+      <div id="control-panel-body"></div>
+    </aside>
+
+    <!-- Bottom status bar -->
+    <footer id="status-bar" class="status-bar">
+      <div class="status-item"><span class="status-label">FPS</span><span id="fps-value">--</span></div>
+      <div class="status-item"><span class="status-label">RPM</span><span id="rpm-value">0</span></div>
+      <div class="status-item"><span class="status-label">크랭크 각도</span><span id="crank-angle-value">0°</span></div>
+      <div class="status-item"><span class="status-label">점화 cylinder</span><span id="firing-cyl-value">-</span></div>
+      <div class="status-item"><span class="status-label">엔진 상태</span><span id="engine-state-value">정지</span></div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

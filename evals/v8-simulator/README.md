@@ -322,11 +322,57 @@ score.
   the API level for short prompts only.
 - Raw logs: `results/raw/qwen/v8-eval-20261216/fresh-xhigh-en/` and
   `fresh-xhigh-en-2/` (`opencode.jsonl`, `watchdog.log`, `run-driver.log`).
-- **Attempt 2c (fallback setting, launched 2026-12-16 ~21:05 local):**
-  `reasoning_effort=medium`, output limit 32,768, timeout 180 min, clean
-  workspace `C:\v8-eval\run-qwen4-fresh-medium-20261216`, session
-  `sesv8evalqwen4freshmedium20261216`, raw log
-  `results/raw/qwen/v8-eval-20261216/fresh-medium-en/`. Outcome pending.
+### Run 3 - fresh from scratch, English SPEC, reasoning medium (completed, dud)
+
+`reasoning_effort=medium`, output limit 32,768, timeout 180 min, clean workspace
+`C:\v8-eval\run-qwen4-fresh-medium-20261216`, session
+`sesv8evalqwen4freshmedium20261216`, raw log
+`results/raw/qwen/v8-eval-20261216/fresh-medium-en/opencode.jsonl`
+(883 KB, 121 steps, 78k output tokens, ~17 min; emitted final report at
+21:18:36 then stayed in `background_wait` on its dev server; runner killed).
+
+Result on frozen + strict graders:
+
+- **Frozen: 25/55** (`runs/20261216-qwen4-iq1s-fresh-medium-en/grade.json`).
+  Build, typecheck, project tests (18/18), serve, WebGL, Korean UI, HUD RPM/crank/
+  firing order/FPS, 8-cylinder diagram, source architecture/kinematics and
+  firing order passed. **30 checks failed**: screenshots_valid,
+  animation_changes, rpm/crank/slow-motion controls, all visibility toggles,
+  exploded/X-ray/Section, cylinder focus, camera presets, HUD cam/firing
+  cylinder/strokes/piston position/velocity/live update, all optional controls.
+- **Strict: 19/43 pass, 6 critical / 14 major / 6 minor fail, weighted 0.491,
+  FAIL (critical)** (`.../strict/strict-grade.json`).
+- **Root cause found by inspection:** the model wrote `PanelBuilder.ts` but
+  never called it from `main.ts`; the DOM has empty `#info-panel-body` and
+  `#control-panel-body` placeholders, so zero controls exist. The engine
+  defaults to RPM 0/stopped (no load animation). Its own runtime verification
+  saw the engine rotate (it bypassed the missing UI) and declared success.
+  Visuals are also dark/sparse: meanLum 22.84 vs reference 52.03 (44%),
+  silver/metal fraction 0.0369 vs 0.2487 (15%), engine coverage 15.4% vs 52.8%,
+  dark pixels 82.2% vs 35.0%. Sound, recording, teaching mode missing.
+- Snapshot in `runs/20261216-qwen4-iq1s-fresh-medium-en/project/`.
+
+## Run 4 - fresh xhigh with explicit reasoning budget
+
+The xhigh failures were a harness/output-budget problem: the model spent the
+whole completion budget inside hidden reasoning. This llama.cpp build supports
+`--reasoning-budget N` and request-level `reasoning_budget_tokens` /
+`thinking_budget_tokens`. Verified directly on the live server: xhigh with
+`reasoning_budget_tokens: 8` cut reasoning to 14 chars and still answered
+`391` correctly (49 tokens, 0.53 s).
+
+- `run-opencode.ps1` gained `-ReasoningBudget` (injects
+  `reasoning_budget_tokens` into the provider `body`; verified generated JSON).
+- Clean workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-20261216`, session
+  `sesv8evalqwen4freshxhighbudget20261216`, `-ReasoningEffort xhigh
+  -ReasoningBudget 2048 -OutputLimit 32768`, English SPEC, raw log
+  `results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-en/`. Launched
+  2026-12-16 ~21:29 local; outcome pending.
+
+Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
+(18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
+mixing seen in fresh output (`캠shaft 각도`, `점화 cylinder`). Next fresh A/Bs
+after Run 4: full top-8 routing (`-TopR 0`) and Multilingual Fix LoRA vs SC117.
 
 ## Reproduce
 

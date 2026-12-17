@@ -1,0 +1,24 @@
+{
+  "name": "threejs-v8-engine-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three.js V8 Engine Interactive 3D Simulator - 90 degree V8 four-stroke gasoline engine visualization",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.14",
+    "vitest": "^4.0.16"
+  }
+}
