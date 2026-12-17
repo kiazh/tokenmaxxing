@@ -704,7 +704,7 @@ Fix v3.2 0.5 scale, Frugal top-3 hybrid, 250,112 ctx), same xhigh, English SPEC,
 workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-b4096-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05b409620261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-b4096-en/`.
-Launched ~05:24 local; watchdog + completion monitor (`watch-run10.py`) active.
+Launched 05:21 local; watchdog + completion monitor (`watch-run10.py`) active.
 Goal: better one-shot planning of visuals/layout/labels; runtime may be longer.
 
 ## Reproduce
