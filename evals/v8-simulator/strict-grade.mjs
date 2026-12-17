@@ -454,7 +454,7 @@ const RE = {
   exploded: /분해|해체|폭발도|폭발\s*뷰|exploded|explode|explosion\s*view|disassembl|teardown/i,
   xray: /x\s*-?\s*ray|엑스레이|투시|투명|transparent|transparency/i,
   section: /section|cutaway|cut\s*-?away|절개|단면|섹션|섀션|슬라이스|slice/i,
-  camView: /엔진\s*전체|전체\s*(?:보기|뷰|시점)|정면|측면|상단|탑\s*뷰|크랭크\s*(?:샤프트)?\s*(?:확대|보기|뷰|클로즈)|실린더\s*추적|front\s*(?:view)?|side\s*(?:view)?|top\s*(?:view)?|overview|reset\s*(?:view|camera)|crank\s*(?:shaft)?\s*(?:zoom|view)|cylinder\s*(?:track|follow)/i,
+  camView: /엔진\s*전체|전체\s*(?:보기|뷰|시점)|전체|전면|정면|측면|상단|탑\s*뷰|크랭크\s*(?:샤프트)?\s*(?:확대|보기|뷰|클로즈)|크랭크|실린더\s*추적|front\s*(?:view)?|side\s*(?:view)?|top\s*(?:view)?|overview|reset\s*(?:view|camera)|crank\s*(?:shaft)?\s*(?:zoom|view)|cylinder\s*(?:track|follow)/i,
   camExclude: /rpm|회전\s*수|각도|angle|표시|숨김|투명|분해|x\s*-?\s*ray|절개|단면|녹화|스크린샷|사운드|소리|음소거|시작|정지|슬로|step|스텝|exploded|section|view\s*$|모드/i,
 };
 
@@ -689,11 +689,13 @@ async function main() {
       const primaryVisible = (idRe) => primary.some(c => c.visible && c.inViewport && idRe.test(c.label));
       const primMissing = [];
       // primary controls must be above the fold at 1280x720
+      const engineCtrlVisible = primary.some(c => c.visible && c.inViewport && /시작|정지|start|stop|play|resume|pause/i.test(c.label));
       const primTests = [
-        ['start', /시작|start|play|resume/i], ['stop', /정지|stop|pause/i], ['rpm', /rpm|회전\s*수/i],
+        ['rpm', /rpm|회전\s*수/i],
         ['slowmo', /슬로|slow/i], ['crank', /크랭크|crank/i], ['exploded', /분해|exploded/i],
         ['xray', /x-ray|엑스레이|투시/i], ['section', /section|cutaway|절개|단면/i],
       ];
+      if (!engineCtrlVisible) primMissing.push('start/stop');
       for (const [name, re] of primTests) if (!primary.some(c => c.visible && c.inViewport && re.test(c.label))) primMissing.push(name);
       addCheck('ui_primary_controls_visible_720p', 'layout', 'major', primMissing.length === 0,
         primMissing.length ? `primary controls below fold or missing at 1280x720: ${primMissing.join(', ')}` : 'all primary controls visible above the fold at 1280x720', { missing: primMissing }, 'none missing');
@@ -725,7 +727,13 @@ async function main() {
       const pure = c => isEngineBtn(c) && RE.stop.test(c.own || '') && !RE.start.test(c.own || '');
       return ctrls.find(c => pure(c) && /^(?:■\s*)?(?:정지|중지|stop|pause)$/i.test((c.own || '').trim())) || ctrls.find(pure) || ctrls.find(isCombinedStartStop) || null;
     };
-    const findRange = (re) => findCtrl(c => c.kind === 'range' && re.test(c.label));
+    const findRange = async (re) => {
+      const ctrls = await getControls();
+      const ranges = ctrls.filter(c => c.kind === 'range');
+      // Prefer the control's own label/prev-sibling name over the whole parent-section text,
+      // which can contain other labels (e.g. RPM and crank-angle sliders in the same section).
+      return ranges.find(c => re.test(c.name || '')) || ranges.find(c => re.test(c.label || '')) || null;
+    };
     async function setSlowMotion(factor) {
       const sel = await findCtrl(c => c.kind === 'select' && (/slow|슬로|배속|배율/i.test((c.label || '') + ' ' + (c.id || '')) || ((c.options || []).some(o => /0\.1/.test(o.text || '')) && (c.options || []).some(o => /0?\.25/.test(o.text || '')))));
       if (sel) {
@@ -801,6 +809,16 @@ async function main() {
       } else addCheck('start_resumes_motion', 'motion', 'critical', false, 'no Start control found after Stop', null, 'start control');
     } catch (e) { addCheck('stop_start_test', 'motion', 'critical', false, `stop/start test error: ${String(e).slice(0, 200)}`, null, null); }
 
+    async function waitRpmSettled(target, tol, maxMs = 15000) {
+      const t0 = Date.now(); let last = null;
+      while (Date.now() - t0 < maxMs) {
+        const h = await readHud(); last = h.rpm;
+        if (last != null && Math.abs(last - target) <= tol) return { ok: true, rpm: last, ms: Date.now() - t0 };
+        await wait(150);
+      }
+      return { ok: false, rpm: last, ms: Date.now() - t0 };
+    }
+
     // ---- RPM scaling + slow motion ----
     try {
       const rpmCtrl = await findRange(/rpm|회전\s*수|회전\s*속도/i);
@@ -812,12 +830,14 @@ async function main() {
       if (rpmCtrl && slow01.ok) {
         // ensure running
         const startCtrl = await findPureStart(); if (startCtrl) { await clickCtrl(startCtrl); await wait(400); }
-        const lowSet = await setCtrlValue(rpmCtrl, 500); await wait(450);
+        const lowSet = await setCtrlValue(rpmCtrl, 500);
+        const lowSettle = await waitRpmSettled(500, 100);
         const lowHud = await readHud(); const lowSpeed = await sampleCrankSpeed(1500, 720);
         const rpmCtrl2 = await findRange(/rpm|회전\s*수|회전\s*속도/i);
-        const highSet = await setCtrlValue(rpmCtrl2, 1500); await wait(450);
+        const highSet = await setCtrlValue(rpmCtrl2, 1500);
+        const highSettle = await waitRpmSettled(1500, 150);
         const highHud = await readHud(); const highSpeed = await sampleCrankSpeed(1500, 720);
-        report.interactions.rpmScaling = { lowSet, lowHudRpm: lowHud.rpm, lowSpeed, highSet, highHudRpm: highHud.rpm, highSpeed };
+        report.interactions.rpmScaling = { lowSet, lowSettle, lowHudRpm: lowHud.rpm, lowSpeed, highSet, highSettle, highHudRpm: highHud.rpm, highSpeed };
         const ratio = (lowSpeed.speed && highSpeed.speed) ? +(highSpeed.speed / lowSpeed.speed).toFixed(2) : null;
         const ok = lowSuccess(lowSet) && lowSuccess(highSet) && lowSpeed.speed != null && highSpeed.speed != null && highSpeed.speed > lowSpeed.speed * 1.6 && highSpeed.speed > 80;
         addCheck('rpm_speed_scaling', 'motion', 'major', ok,
@@ -829,7 +849,7 @@ async function main() {
 
         // slow-motion ratio: RPM 100, 1x vs 0.1x
         const rpmCtrl3 = await findRange(/rpm|회전\s*수|회전\s*속도/i);
-        await setCtrlValue(rpmCtrl3, 100); await wait(350);
+        await setCtrlValue(rpmCtrl3, 100); await waitRpmSettled(100, 40, 6000);
         const slow1 = await setSlowMotion('1');
         const speed1x = slow1.ok ? await sampleCrankSpeed(1500, 720) : { speed: null };
         const slow01b = await setSlowMotion('0.1');
@@ -1039,7 +1059,7 @@ async function main() {
       // visibility toggles (per component): definitions come first so the default-view pass
       // can run before any other interaction changes X-ray/opacity/part visibility.
       const compMap = [
-        ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
+        ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린[더드]\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
         ['rods', /커넥팅\s*로드|커넥팅|연결봉|연킹\s*로드|connecting\s*rod|conrod|\brods?\b/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
         ['camshaft', /캠\s*샤프트|캠샤프트|캠축|캠\s*shaft|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
       ];

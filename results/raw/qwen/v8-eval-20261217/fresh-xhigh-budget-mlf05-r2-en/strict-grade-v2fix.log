@@ -1,0 +1,137 @@
+{
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\evals\\v8-simulator\\runs\\20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r2-en\\strict",
+  "summary": {
+    "counts": {
+      "total": 70,
+      "passed": 52,
+      "failed": 18
+    },
+    "bySeverity": {
+      "critical": {
+        "pass": 13,
+        "fail": 2
+      },
+      "major": {
+        "pass": 30,
+        "fail": 12
+      },
+      "minor": {
+        "pass": 9,
+        "fail": 4
+      }
+    },
+    "weightedScore": 0.779,
+    "verdict": "FAIL (critical)",
+    "generatedAt": "2026-12-17T10:14:59.668Z"
+  },
+  "failures": [
+    {
+      "id": "hud_firing_cylinder_live",
+      "severity": "major",
+      "category": "hud",
+      "detail": "firing-cylinder HUD is empty ('-') in 4/4 running samples (-,-,-,-) ΓÇö indicator only lights inside a narrow window or is broken"
+    },
+    {
+      "id": "visual_brightness_metal",
+      "severity": "major",
+      "category": "visual",
+      "detail": "meanLum 52.63 vs ref 52.03 (101%); silverFrac 0.0187 vs ref 0.2487 (8%); brightFrac 0.1005 vs ref 0.1304 (77%)"
+    },
+    {
+      "id": "visual_detail_density",
+      "severity": "major",
+      "category": "visual",
+      "detail": "edge density 0.0721 vs ref 0.1216 (59%) ΓÇö model detail/edges are sparser than reference"
+    },
+    {
+      "id": "webgl_geometry_detail",
+      "severity": "major",
+      "category": "visual",
+      "detail": "~47898 primitives/frame across ~267 draw calls (scene detail proxy; SwiftShader 7.3 rAF fps)"
+    },
+    {
+      "id": "ui_primary_controls_visible_720p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "primary controls below fold or missing at 1280x720: xray, section"
+    },
+    {
+      "id": "ui_panel_width_budget",
+      "severity": "major",
+      "category": "layout",
+      "detail": "side panels occupy 47.8% of width at 1280x720 (reference ~37%); free centre 296..964px"
+    },
+    {
+      "id": "ui_no_clipped_controls_1080p",
+      "severity": "major",
+      "category": "layout",
+      "detail": "5 interactive controls are clipped/outside the 1920x1080 viewport (e.g. ∞áä∞▓┤, ∞áäδ⌐┤, ∞╕íδ⌐┤, ∞âüδï¿)"
+    },
+    {
+      "id": "ui_no_clipped_controls_720p",
+      "severity": "minor",
+      "category": "layout",
+      "detail": "17 interactive controls are below the fold at 1280x720 (range, δ╢äφò┤ (Exploded View), 1, 2, 3); scrollable panel may hide them"
+    },
+    {
+      "id": "rpm_hud_reflects_slider",
+      "severity": "major",
+      "category": "hud",
+      "detail": "HUD RPM after setting 500/1500: 590/1130"
+    },
+    {
+      "id": "hud_firing_order_sequence",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "observed firing sequence incomplete/duplicated: ?-?-?-?-?-?-?-? ΓÇö current firing cylinder indicator does not follow the V8 firing order"
+    },
+    {
+      "id": "kinematics_curve_consistent",
+      "severity": "critical",
+      "category": "mechanics",
+      "detail": "piston curve inconsistency: single position-vs-velocity corr 0.00"
+    },
+    {
+      "id": "exploded_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Exploded View produced little/no visible change (diff 0.095, 0.35% px)"
+    },
+    {
+      "id": "section_effect_visible",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Section View produced little/no visible change (diff 0.062, 0.21% px)"
+    },
+    {
+      "id": "opacity_slider_changes_visual",
+      "severity": "minor",
+      "category": "visual_toggle",
+      "detail": "opacity slider had little visual effect (diffs 0.079/0; X-ray may be off/ignored)"
+    },
+    {
+      "id": "cylinder_focus_works",
+      "severity": "major",
+      "category": "visual_toggle",
+      "detail": "Cylinder Focus 3 produced little/no visible change (diff 0.024)"
+    },
+    {
+      "id": "optional_controls_present",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "screenshot=true, record=false, sound=true, autoRotate=true, teaching=false"
+    },
+    {
+      "id": "optional_teaching_mode",
+      "severity": "minor",
+      "category": "optional",
+      "detail": "teaching mode / single-cylinder teaching control not found (spec section 12)"
+    },
+    {
+      "id": "hud_required_fields",
+      "severity": "major",
+      "category": "hud",
+      "detail": "missing/malformed HUD fields: firingCyl"
+    }
+  ]
+}

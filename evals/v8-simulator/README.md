@@ -653,7 +653,7 @@ parser). Same calibrated top-3 hybrid (`expert_used_count=3` elsewhere, layers
   A recurring automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues
   autonomous monitoring/next experiments every 30 minutes.
 
-### Run 9 - fresh repeat of Run 8 config (running)
+### Run 9 result - fresh repeat of Run 8 config
 
 Repeat clean sample with the new best fresh configuration: SC117 P3 full
 strength + Multilingual Fix v3.2 LoRA at 0.5 scale, Frugal top-3 hybrid,
@@ -661,9 +661,51 @@ strength + Multilingual Fix v3.2 LoRA at 0.5 scale, Frugal top-3 hybrid,
 SPEC. Clean workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r2-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05r220261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r2-en/`. Launched
-~03:41 local; watchdog + completion monitor active (`watch-run9.py`). Goal: a
-second sample of the MLF 0.5 config to measure variance and try to beat Run 8's
-52/55 frozen, 58/71 strict v2 (0.867).
+03:40 local, ran 211 steps / 343k output tokens / 84.6 min, reached its final
+report, and the completion monitor killed stuck `background_wait`.
+- **Frozen gate: 50/55** (worse than Run 8's 52/55). Failures:
+  `cylinder_focus_control/changes` (focus UI uses bare 1–8 buttons, not
+  recognized/effective), `hud_camshaft_angle` (`캠 shaft` mixed label),
+  `hud_firing_cylinder` (`피어싱 실린드` — firing mistranslated as "piercing"
+  and truncated), `optional_recording_control` (button labeled 상태 녹음).
+- **Strict v2 (70 checks, full build): 53/70 pass, 2 critical / 11 major /
+  4 minor fail, weighted 0.791, FAIL (critical)** — below Run 8's 58/71
+  (0.867); pre-parser strict output 43/70 (0.663) kept in `strict-preparser/`.
+  - Visual metrics improved on brightness/coverage but still fail metal/edge:
+    meanLum **52.6 vs 52.0 (101%)**, coverage 55.8% vs 52.8%, dark 24.9% vs
+    35.0%, bright 10.1% vs 13.0% (77%) — but silver 1.87% vs 24.9% (8%),
+    edge density 0.0721 vs 0.1216 (59%), WebGL 47.9k primitives/frame (<50k
+    threshold; 267 draw calls). Engine screenshot is centered and fills frame
+    (bright bbox 99.6% × 96.3%, aspect 1.035).
+  - Layout: panels 47.8% width at 1280×720; 5 controls clipped at 1080p; 17
+    below fold at 720p; xray/section below fold at 720p.
+  - Labels/mechanics: `피어싱` mistranslation breaks firing-cylinder HUD &
+    firing-order sequence (critical); piston velocity is 0 when paused so
+    kinematics correlation fails (critical); exploded/section/opacity/focus
+    visual effects are near-zero in the dark stopped render; teaching mode and
+    recording control label missing.
+  - CJK contamination returned in comments/report (`が火点`, `铝`, `差`, `火点`)
+    despite MLF 0.5; Run 8's zero-CJK sample was variance, not a guarantee.
+- **Strict grader robustness fixes after Run 9** (no thresholds changed):
+  `findRange` prefers the control's own/previous-sibling label over noisy
+  whole-section parent text (RPM vs crank slider selection); `waitRpmSettled`
+  waits up to 15s for ramping-RPM implementations before reading HUD/scaling
+  speed; visibility regex accepts `실린드 헤드` typo variant; camera preset
+  labels accept standalone `전체`/`전면`/`크랭크`; primary-control check treats a
+  single start/stop toggle as satisfying start/stop. Re-graded Run 8 under this
+  grader: unchanged **58/71, 0.867**; Run 9: **53/70, 0.791**.
+- Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-r2-en/project/`.
+
+### Run 10 - fresh xhigh + reasoning budget 4096, SC117 + MLF v3.2 0.5 (running)
+
+Tests the reasoning-budget lever: same server config (SC117 full + Multilingual
+Fix v3.2 0.5 scale, Frugal top-3 hybrid, 250,112 ctx), same xhigh, English SPEC,
+32,768 output limit, but `-ReasoningBudget 4096` (vs 2,048 in Runs 4–9). Clean
+workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-b4096-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05b409620261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-b4096-en/`.
+Launched ~05:24 local; watchdog + completion monitor (`watch-run10.py`) active.
+Goal: better one-shot planning of visuals/layout/labels; runtime may be longer.
 
 ## Reproduce
 

@@ -614,7 +614,14 @@ averages or evidence of sustained deep-context quality.
     Chinese in source/UI/report; remaining fresh gaps are dark/zoomed visuals,
     wide/clipped panels, Section no-op, missing teaching mode, and residual
     Konglish labels. App reached its final report in 44.7 min; monitor killed
-    stuck `background_wait`. A 30-minute automation continues autonomous work.
+    stuck `background_wait`. Run 9 repeated the same config: **50/55 frozen,
+    53/70 strict v2 (0.791, FAIL critical)** — worse than Run 8, so Run 8
+    remains best fresh; Run 9 improved brightness/coverage (meanLum 52.6,
+    coverage 55.8%) but lacked silver/edge detail, clipped layout, mistranslated
+    the firing label (`피어싱`), showed zero paused velocity, and returned CJK
+    comments. Run 10 (running): same SC117 + MLF 0.5 / top-3 config but with
+    `-ReasoningBudget 4096` to test whether more per-turn reasoning improves
+    fresh one-shot planning. A 30-minute automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

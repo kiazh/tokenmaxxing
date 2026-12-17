@@ -204,7 +204,13 @@ recognized (same button used to stop then start; pure Start button only used
 for ensure-running); mixed labels `캠 shaft 각도` / `현재 firing cylinder`;
 compact per-cylinder piston rows `#1: pos 117.2 mm / vel -4984.3 mm/s`; `캠
 shaft` visibility toggle matching. Pre-fix strict output is archived under
-`strict-preparser/`.
+`strict-preparser/`. Run 9 follow-ups (no threshold changes): `findRange`
+prefers control name / previous-sibling label over whole-section parent text
+(RPM vs crank-slider disambiguation); `waitRpmSettled` waits up to 15 s for
+ramping-RPM implementations before HUD/speed sampling; visibility accepts
+`실린드 헤드`; camera labels accept standalone `전체`/`전면`/`크랭크`; primary
+start/stop accepts one toggle button. Re-grade: Run 8 unchanged 58/71 (0.867),
+Run 9 53/70 (0.791).
 
 ## Findings on the current repaired artifact (55/55 frozen grade)
 

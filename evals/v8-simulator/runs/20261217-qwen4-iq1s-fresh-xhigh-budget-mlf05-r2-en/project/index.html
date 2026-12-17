@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js V8 엔진 인터랙티브 3D 시뮬레이터</title>
+  <style>
+    /* 초기 로딩 스피너 (main.ts 마운트 전) */
+    body {
+      margin: 0;
+      background: #0b0d12;
+      font-family: 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+    }
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 16px;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-loader">엔진 시뮬레이터 로딩 중...</div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
