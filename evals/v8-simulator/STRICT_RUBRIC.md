@@ -1,0 +1,163 @@
+# Strict V8 eval diagnostics rubric
+
+`grade.mjs` / `rubric.md` / `SPEC.md` are the **frozen functional contract** and
+stay unchanged for historical comparability. `strict-grade.mjs` is a companion
+diagnostics grader that answers the question the frozen checklist cannot:
+*what is actually wrong with the model's output?*
+
+It drives the app in headless Chrome (SwiftShader) at 1280x720 and 1920x1080,
+instruments WebGL draw calls/primitives and canvas export APIs, measures
+motion-only pixel diffs in the central engine region (side panels and top HUD
+excluded), and compares visual statistics against the reference video frame
+`reference-video/reference-21.1s.png`. It does **not** replace the frozen
+grader as the contract gate; run both.
+
+Usage:
+
+```powershell
+node evals/v8-simulator/strict-grade.mjs `
+  --dir 'C:\v8-eval\run-qwen4-20261216' `
+  --base-url 'http://127.0.0.1:8151/' `
+  --out 'evals/v8-simulator/runs/20261216-qwen4-iq1s-final-strict'
+# without --base-url it builds, typechecks, tests, starts vite preview and grades
+```
+
+Outputs: `strict-grade.json` (full measurements), `strict-report.md`
+(failure-first summary + all checks), `screenshots/` (default, stopped,
+exploded, x-ray, section, focus, layouts). Console prints a compact failure
+list.
+
+## Severity and verdict
+
+- `critical` weight 5: broken runtime, no default animation, start/stop
+  failure, wrong firing order, wrong cam speed, missing manual crank behaviour,
+  HUD angle not applied.
+- `major` weight 2: visual-fidelity failures vs reference, layout failures,
+  piston HUD stale, toggle effects/restores, RPM/slow-motion scaling, HUD
+  fields, tests failing.
+- `minor` weight 1: optional extensions, teaching mode, 720p below-fold
+  controls, draw-call budget.
+
+Verdict is `FAIL (critical)` if any critical check fails, `FAIL (major)` if any
+major check fails, `PASS (minor issues)` otherwise. Weighted score is printed
+for trend tracking, never as a "perfect" claim.
+
+## Checks
+
+### Functional / source (hard gate)
+
+- build, typecheck, model-authored tests (clearly labelled as not independent).
+- 14 required component modules present; slider-crank sqrt + 720 cycle; firing
+  order evidence; cam = crank/2 evidence; geometric clipping evidence (Section
+  cannot be just hiding); PBR + shadows; optional feature evidence; teaching
+  mode evidence.
+- WebGL canvas present/sized; zero page/console errors; >=20 Korean chars.
+
+### Default-load behaviour (no interaction)
+
+`default_autoplay_visible` — takes screenshots at t0 and t+1.4 s without
+touching any control, and requires **both** engine-region `meanAbs >= 0.3`,
+`changedFrac >= 0.008`, and a HUD crank-angle change > 0.5°. This catches the
+original 0 RPM / frozen default that the frozen grader missed.
+
+### Motion-control semantics
+
+- `stop_freezes_engine`: after Stop, 800 ms apart frames must have engine-region
+  `meanAbs <= 0.15`, `changedFrac <= 0.003`, HUD crank stable <= 0.2°.
+- `start_resumes_motion`: after Start, >= 0.3 meanAbs, >= 0.8% pixels changed,
+  crank advances.
+- `rpm_speed_scaling`: measure HUD crank unwrapped speed at 500 and 1500 RPM
+  (slow-motion 0.1x): high speed must be > 1.6x low and > 80 deg/s; HUD RPM
+  must show 500±120 / 1500±200.
+- `slowmo_speed_ratio`: at 100 RPM, 1x crank speed must exceed 0.1x by > 3x
+  (expected ~10x).
+- `manual_crank_slider_works`: while stopped, setting 90/450° must put HUD at
+  90/450±2° and visibly change the render (meanAbs >= 0.3).
+- `step_one_degree_works`: 1-degree Step must advance the HUD crank by ~+1°.
+
+### HUD / mechanics consistency
+
+Samples the crank slider at 45, 135, ..., 675° while stopped:
+
+- `hud_manual_angle_applied`: every sample matches the requested angle ±2°.
+- `hud_firing_order_sequence`: sampled "current firing cylinder" must visit all
+  8 cylinders in a cyclic rotation of **1-8-4-3-6-5-7-2**.
+- `hud_cam_half_speed`: cam angle must satisfy `cam = ±crank/2 + const (mod
+  360)` across all 8 samples with max residual <= 3°.
+- `hud_piston_fields_live`: piston position must vary > 5 mm across the 8
+  samples and velocity must be numeric in every sample. (Catches the current
+  repaired app where HUD piston fields stay frozen while stopped/manual crank.)
+- `hud_cylinder_diagram_8`: 8 state tiles numbered 1-8; `hud_diagram_updates`:
+  tile text changes between 45° and 315°; `hud_stroke_states_distinct`: all
+  four stroke words present; `hud_left_panel_updates`: left panel pixels change.
+- `hud_required_fields`: parseable RPM/crank/cam/firing cylinder/order/piston
+  position/velocity + 8 tiles.
+
+### Paused visual toggles (engine stopped, deterministic diffs)
+
+- `exploded_effect_visible` (meanAbs >= 0.8, >=1.5% px) and
+  `exploded_restores_cleanly` (residual <= max(0.8, 14% of effect)).
+- `xray_effect_visible` (meanAbs >= 0.6, >=1.2% px).
+- `section_effect_visible` (meanAbs >= 0.4, >=0.8% px).
+- `opacity_slider_changes_visual` (diff >= 0.15 for 0.2 vs 0.9).
+- `visibility_toggles_present` 8/8 component toggles found;
+  `visibility_toggles_effect` >= 7/8 produce visible canvas change (diff >=
+  0.03 or >= 0.03% px).
+- `cylinder_focus_works`: selecting cylinder 3 changes render diff >= 0.25.
+- `camera_presets_work`: >= 3 camera presets each change view diff >= 0.15.
+
+### Visual fidelity vs reference frame
+
+The central 44% width crop is area-averaged to a fixed 480x480 grid for both
+our 1280x720 initial screenshot and `reference-21.1s.png`, so edge density is
+resolution-independent.
+
+| Check | Threshold (current live reference values) |
+|---|---|
+| `visual_brightness_metal` | meanLum >= 78% of ref (52.03 → 40.6) **and** silverFrac >= 62% of ref (0.2487 → 0.154) |
+| `visual_detail_density` | edgeDensity >= 72% of ref (0.1216 → 0.0876) |
+| `visual_engine_framing` | coverage >= 0.42 (ref 0.528) and abs(centerOffsetX) <= 0.16 |
+| `visual_not_too_dark` (minor) | darkFrac <= ref + 0.18 (0.35 → 0.53) |
+| `webgl_geometry_detail` (major) | >= 50,000 primitives/frame (detail proxy) |
+| `webgl_draw_call_budget` (minor) | <= 800 draw calls/frame |
+
+### Layout
+
+- `ui_primary_controls_visible_720p`: start/stop/RPM/slow-mo/crank/exploded/
+  x-ray/section must all be within the 1280x720 viewport above the fold.
+- `ui_panel_width_budget`: side panels must occupy <= 45% of viewport width
+  (reference ~37%). Current app 52.5% at 1280x720.
+- `ui_no_clipped_controls_1080p` (major) / `ui_no_clipped_controls_720p`
+  (minor): count interactives outside the viewport or below a scroll fold.
+
+### Optional extensions
+
+- `optional_controls_present`: screenshot, record, sound, auto-rotate found;
+  `optional_teaching_mode`: teaching/single-cylinder control found.
+- `optional_auto_rotate_changes`: camera moves while stopped (diff >= 0.15).
+- `optional_sound_responds`: click triggers AudioContext create/resume/suspend/
+  oscillator or a UI state change.
+- `optional_recording_responds`: click changes record state/button.
+- `optional_screenshot_responds`: click triggers canvas `toDataURL`/`toBlob`
+  or a download event.
+
+## Findings on the current repaired artifact (55/55 frozen grade)
+
+`runs/20261216-qwen4-iq1s-final-strict/` — **51/61 checks pass, 0 critical,
+6 major fail, 4 minor fail, weighted score 0.890, verdict FAIL (major)**:
+
+- Visual: meanLum 35.24 vs 52.03 (68%), silverFrac 0.1018 vs 0.2487 (41%),
+  edge density 0.0827 vs 0.1216 (68%), engine coverage 33.3% vs 52.8%, dark
+  pixels 62.7% vs 35.0%. The engine is darker, smaller, and less detailed than
+  the reference; metallic highlight area is ~2.4x smaller.
+- Layout: side panels take 52.5% width at 1280x720; Exploded/X-ray/Section and
+  13 other controls are below the fold (scroll required) at 720p.
+- HUD bug: while stopped/manual crank at 45..675°, HUD piston position stays
+  **175.6 mm** and velocity **4.2 mm/s** for all samples (should follow the
+  kinematic state; velocity should be 0 when stopped or reflect slow-motion).
+- Missing teaching mode (spec §12 extension).
+- Passing: default autoplay, stop freeze, start resume, RPM scaling 2.99x,
+  slow-motion ratio 8.4x, manual crank/step, firing order 1-8-4-3-6-5-7-2,
+  cam half-speed residual 0.00°, 8 cylinder tiles/update, exploded/X-ray/
+  Section effects + exploded restore, 8/8 toggles (7/8 visible), focus,
+  6/6 camera presets, sound/record/screenshot export, zero runtime errors.

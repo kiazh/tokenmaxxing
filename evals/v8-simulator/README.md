@@ -36,7 +36,28 @@ console/page errors, and source evidence. `rubric.md` maps the spec's completion
 conditions to those checks. Headless SwiftShader FPS (single digits) is a
 runtime observation, not the spec's RTX 5090 target.
 
-## Run 1 — baseline from scratch
+**The frozen grader is only a functional checklist** — its pixel thresholds are
+tiny (animation `meanAbs > 0.05`, toggles `> 0.02`, camera `> 0.005`) and its
+source checks are regex evidence. It does not measure visual fidelity,
+default-load motion, or HUD/mechanics consistency. Companion diagnostics live
+in `strict-grade.mjs` / `STRICT_RUBRIC.md`: 61 checks for default animation,
+stop/start, RPM/slow-motion speed ratios, manual crank/step, firing order and
+cam speed from sampled HUD values, live piston fields, paused exploded/X-ray/
+Section/toggle effects and restores, layout at 720p/1080p, WebGL primitive/draw
+counts, and reference-frame visual metrics (brightness, silver-metal area, edge
+detail, engine coverage, dark fraction).
+
+Strict result on the repaired artifact:
+`runs/20261216-qwen4-iq1s-final-strict/` is **51/61 pass, 0 critical / 6 major
+/ 4 minor fail, weighted 0.890, verdict FAIL (major)** despite the frozen 55/55:
+visual metal/brightness only 68%/41% of reference, edge detail 68%, engine
+coverage 33% vs 53%, dark pixels 63% vs 35%; side panels 52.5% of width at
+1280x720 with Exploded/X-ray/Section and 13 other controls below the fold;
+**HUD piston position/velocity frozen at 175.6 mm / 4.2 mm/s while stopped and
+manual-cranked 45..675°**; teaching mode missing. Full table in
+`STRICT_RUBRIC.md`.
+
+## Run 1 - baseline from scratch
 
 Command: OpenCode `run` with `SPEC.md` in `C:\v8-eval\run-qwen4-20261216`, initial
 session `sesv8evalqwen420261216`, log in `results/raw/qwen/v8-eval-20261216/opencode.jsonl`
@@ -269,21 +290,43 @@ config), never edits applied to a previous run's output. Iterative repairs in th
 same workspace are a separate refinement track and are not a fresh benchmark
 score.
 
-### Run 2 - fresh from scratch, English SPEC, reasoning xhigh (in progress)
+### Run 2 - fresh from scratch, English SPEC, reasoning xhigh (failed x2)
 
-- Workdir: `C:\v8-eval\run-qwen4-fresh-xhigh-20261216` (created clean; contains
-  only `SPEC.md` and `opencode.json`).
+- Workdirs: `C:\v8-eval\run-qwen4-fresh-xhigh-20261216` and
+  `C:\v8-eval\run-qwen4-fresh-xhigh2-20261216` (both created clean; only
+  `SPEC.md` + `opencode.json` before the run).
 - Prompt: `SPEC.en.md` (faithful English translation; original Korean `SPEC.md`
   remains frozen and unchanged). It preserves the Korean-UI, Korean final
   report, and all technical requirements.
-- Harness: `run-opencode.ps1 -ReasoningEffort xhigh -SpecPath .../SPEC.en.md
-  -TimeoutMinutes 180`. OpenCode's provider body was verified through a local
-  capture proxy to send
-  `chat_template_kwargs: {enable_thinking: true, reasoning_effort: "xhigh"}`
-  plus `max_completion_tokens: 16384`.
-- Raw log: `results/raw/qwen/v8-eval-20261216/fresh-xhigh-en/opencode.jsonl`
-  (+ `watchdog.log`, `run-driver.log`).
-- Started 2026-12-16 20:28 local; outcome will be recorded after the run ends.
+- Harness: `run-opencode.ps1` with `-ReasoningEffort xhigh -SpecPath
+  .../SPEC.en.md`; provider body verified through a local capture proxy to send
+  `chat_template_kwargs: {enable_thinking: true, reasoning_effort: "xhigh"}`.
+- **Attempt 2a (output limit 16,384, `fresh-xhigh-en`):** OpenCode exited 1
+  after 685 s (16 steps, 71,782 output tokens). It scaffolded `index.html`,
+  `package.json`, `tsconfig.json`, `vite.config.ts`, installed deps, but never
+  wrote `src/`. Four steps hit `reason=length` at 16,384 output tokens; the
+  final error was `output-limit: Response still truncated after two output
+  token limit continuations`. xhigh reasoning consumed the entire output budget
+  for tool steps.
+- **Attempt 2b (output limit 65,536, `fresh-xhigh-en-2`):** after the one
+  initial `read SPEC.md` step, the next step ran **11 minutes** (20:42:16 →
+  20:53:16) and produced exactly 65,536 output tokens with **no text and no
+  tool call** (`reason=length`); the following step also started generating
+  without returning. Killed after 1,048 s to avoid burning the 4 h timeout. No
+  project files were created.
+- Conclusion so far: `xhigh` with OpenCode + UD-IQ1_S + this llama.cpp template
+  is not a usable agentic setting on this stack at either 16k or 65k output
+  caps — reasoning runs away and truncates before any action. Next fresh attempt
+  should use a lower reasoning effort (medium/high) with a bounded output cap,
+  or a harness that separates/caps reasoning tokens. xhigh remains verified at
+  the API level for short prompts only.
+- Raw logs: `results/raw/qwen/v8-eval-20261216/fresh-xhigh-en/` and
+  `fresh-xhigh-en-2/` (`opencode.jsonl`, `watchdog.log`, `run-driver.log`).
+- **Attempt 2c (fallback setting, launched 2026-12-16 ~21:05 local):**
+  `reasoning_effort=medium`, output limit 32,768, timeout 180 min, clean
+  workspace `C:\v8-eval\run-qwen4-fresh-medium-20261216`, session
+  `sesv8evalqwen4freshmedium20261216`, raw log
+  `results/raw/qwen/v8-eval-20261216/fresh-medium-en/`. Outcome pending.
 
 ## Reproduce
 
@@ -295,12 +338,18 @@ pwsh -File evals/v8-simulator/run-opencode.ps1 `
   -ResultDir 'results/raw/qwen/v8-eval-20261216/fresh-xhigh-en' `
   -SessionId 'sesv8evalqwen4freshxhigh20261216' `
   -SpecPath 'evals/v8-simulator/SPEC.en.md' `
-  -ReasoningEffort xhigh -TimeoutMinutes 180
+  -ReasoningEffort medium -OutputLimit 32768 -TimeoutMinutes 180
 
-# 2. Grade with the frozen harness
+# 2a. Frozen functional contract gate
 node evals/v8-simulator/grade.mjs `
   --dir 'C:\v8-eval\run-qwen4-20261216' `
   --out 'evals/v8-simulator/runs/20261216-qwen4-iq1s-repaired'
+
+# 2b. Strict diagnostics (quality, behaviour, mechanics, layout, vs reference)
+node evals/v8-simulator/strict-grade.mjs `
+  --dir 'C:\v8-eval\run-qwen4-20261216' `
+  --base-url 'http://127.0.0.1:8151/' `
+  --out 'evals/v8-simulator/runs/20261216-qwen4-iq1s-final-strict'
 
 # 3. Direct targeted refinement calls are archived in
 #    results/raw/qwen/v8-eval-20261216/refinement/ (refinement-log.tsv)

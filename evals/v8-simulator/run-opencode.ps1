@@ -7,6 +7,7 @@ param(
     [string]$LogName = 'opencode.jsonl',
     [string]$SpecPath = (Join-Path $PSScriptRoot 'SPEC.md'),
     [string]$ReasoningEffort = 'xhigh',
+    [int]$OutputLimit = 65536,
     [int]$TimeoutMinutes = 30,
     [switch]$Continue,
     [string]$Prompt = ''
@@ -32,14 +33,14 @@ if (-not (Test-Path $configPath)) {
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "$BaseUrl",
-        "timeout": 900000
+        "timeout": 1800000
       },
       "models": {
         "qwen4-35b-a3b": {
           "name": "Qwen4 35B A3B IQ1_S (local)",
           "modelID": "Qwen4-35B-A3B",
           "capabilities": { "tools": true },
-          "limit": { "context": 250112, "output": 16384 },
+          "limit": { "context": 250112, "output": $OutputLimit },
           "body": {
             "chat_template_kwargs": {
               "enable_thinking": true,
