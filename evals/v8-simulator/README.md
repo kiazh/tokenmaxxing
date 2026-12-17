@@ -732,13 +732,32 @@ row** with identical 11,163-char content and 5,425 output tokens per step.
 not graded. This degenerate sample does not establish that the Korean prompt is
 worse — retried once as Run 12.
 
-### Run 12 - canonical Korean SPEC.md prompt, second sample (launched)
+### Run 12 result - canonical Korean SPEC.md prompt, second sample (aborted, debug-test write loop, build fails)
 
 Second clean attempt at the Korean-SPEC prompt lever with the same best config
 (SC117 full + MLF v3.2 0.5, top-3 hybrid, xhigh + 2,048 budget + 32,768 output
 limit). Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-ko-r2-20261217`,
 session `sesv8evalqwen4freshxhighbudgetmlf05kor220261217`, result dir
-`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-ko-r2-en/`.
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-ko-r2-en/`. Launched
+05:55 local; watchdog killed it at 06:22 local (`LOOP DETECTED max_tool=10`) at
+76 steps / 140k output tokens / 26.9 min: it looped writing and running
+`tests/debug.ts` (10 identical write/test repeats) while debugging kinematics.
+`npm run build` fails (missing `CameraController.camera`, TS6133/TS2564 errors,
+etc.) and `vitest` finds 0 tests / 3 failed checks; no screenshots. Ungraded
+aborted sample. Both Korean-SPEC trials degenerated into tool loops/build errors
+while English-SPEC runs 8–9 completed — a correlation, not proof of cause;
+Korean-prompt lever shelved for now.
+
+### Run 13 - English SPEC, SC117 + MLF v3.2 0.5, third sample (running)
+
+Reverted server to SC117 full + MLF v3.2 0.5 (after probing 0.75: valid
+tool-call JSON, 0 Hanja, but still malformed Korean tokens like `실린버트 화동`)
+and launched a third clean English-SPEC sample of the best config (xhigh +
+2,048 budget + 32,768 output limit). Workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r3-20261217`, session
+`sesv8evalqwen4freshxhighbudgetmlf05r320261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r3-en/`. Launched
+~06:26 local; watchdog + completion monitor (`watch-run13.py`) active.
 
 ## Reproduce
 
