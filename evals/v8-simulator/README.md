@@ -228,15 +228,74 @@ Quant layout audit (read-only, both shards parsed):
   `code-*.tsv`, server logs), `results/raw/qwen/rx6700-dense-20261216.log`,
   `tools/qwen4-rx6700-dense.types`, `tools/qwen-quant-dense-ab.ps1`.
 
+## Reference video observations
+
+The reddit reference video is `C:\Users\kiash\Downloads\m2-res_926p.mp4`
+(1922x926, 74.97 s, 240 FPS shown in its HUD). Extracted frames are archived in
+`reference-video/` (`reference-contact-sheet.png`, `reference-21.1s.png`,
+`reference-21.1s-right-panel.png`).
+
+What the reference actually shows:
+
+- **Layout:** top bar with V8 badge, Korean title/subtitle, and four top-right
+  HUD cards (RPM, crank angle, ignition cylinder, FPS). Left panel: engine specs,
+  8-cylinder stroke diagram, live info (crank/cam/firing cylinder/piston
+  position/velocity/intake and exhaust valve lift). Right panel: start/stop,
+  RPM slider, segmented slow-motion buttons, crank slider with +/-1 deg and
+  +/-0.1 deg buttons, rotation direction, 9 display-option checkboxes,
+  block/cover opacity slider (35%), X-ray toggle, Section toggle, Exploded
+  toggle, Cylinder Focus 1-8 buttons, and teaching mode.
+- **Render:** large, centered, close-up engine filling most of the viewport;
+  bright silver pistons with 3 ring grooves; translucent gray block/bores;
+  red translucent valve covers; visible camshafts with lobes, valve springs,
+  valves, crankshaft journals/counterweights, toothed timing gear, bolted
+  flywheel, intake/exhaust runners and engine mounts; studio floor shadow and
+  soft metal reflections. The camera slowly orbits the engine over the 75 s.
+- **Animation/effects:** continuous running motion, translucent colored
+  cylinder fills (blue intake/yellow compression/red-orange power/gray exhaust),
+  per-cylinder combustion glow and spark particles, live HUD updates.
+- **Gap vs our repaired artifact:** our 55/55 app animates on load and controls
+  work, but the engine is much smaller/off-center, a huge flat gray flywheel
+  dominates, bore/piston rendering shows dense ring moire, valve springs read as
+  wireframes, the block is far darker/boxier, there is no top-right HUD card bar
+  or teaching mode/valve-lift readouts, and the right panel overflows at
+  1280x720. The frozen grader checks presence/interaction, not this visual bar.
+
+## Fresh-run protocol
+
+Each model-stack or prompt change must be evaluated as a **fresh from-scratch
+run**: a new empty workspace that receives only `SPEC.md` (and the OpenCode
+config), never edits applied to a previous run's output. Iterative repairs in the
+same workspace are a separate refinement track and are not a fresh benchmark
+score.
+
+### Run 2 - fresh from scratch, English SPEC, reasoning xhigh (in progress)
+
+- Workdir: `C:\v8-eval\run-qwen4-fresh-xhigh-20261216` (created clean; contains
+  only `SPEC.md` and `opencode.json`).
+- Prompt: `SPEC.en.md` (faithful English translation; original Korean `SPEC.md`
+  remains frozen and unchanged). It preserves the Korean-UI, Korean final
+  report, and all technical requirements.
+- Harness: `run-opencode.ps1 -ReasoningEffort xhigh -SpecPath .../SPEC.en.md
+  -TimeoutMinutes 180`. OpenCode's provider body was verified through a local
+  capture proxy to send
+  `chat_template_kwargs: {enable_thinking: true, reasoning_effort: "xhigh"}`
+  plus `max_completion_tokens: 16384`.
+- Raw log: `results/raw/qwen/v8-eval-20261216/fresh-xhigh-en/opencode.jsonl`
+  (+ `watchdog.log`, `run-driver.log`).
+- Started 2026-12-16 20:28 local; outcome will be recorded after the run ends.
+
 ## Reproduce
 
 ```powershell
-# 1. Run the model on SPEC.md in an isolated workspace
+# 1. Run the model on SPEC.md in a NEW empty workspace (fresh run per change)
 $env:QWEN_API_KEY = '<llama-server api key>'
 pwsh -File evals/v8-simulator/run-opencode.ps1 `
-  -WorkDir 'C:\v8-eval\run-qwen4-20261216' `
-  -ResultDir 'results/raw/qwen/v8-eval-20261216' `
-  -SessionId 'sesv8evalqwen420261216' -TimeoutMinutes 30
+  -WorkDir 'C:\v8-eval\run-qwen4-fresh-xhigh-20261216' `
+  -ResultDir 'results/raw/qwen/v8-eval-20261216/fresh-xhigh-en' `
+  -SessionId 'sesv8evalqwen4freshxhigh20261216' `
+  -SpecPath 'evals/v8-simulator/SPEC.en.md' `
+  -ReasoningEffort xhigh -TimeoutMinutes 180
 
 # 2. Grade with the frozen harness
 node evals/v8-simulator/grade.mjs `
