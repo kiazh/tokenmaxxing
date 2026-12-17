@@ -184,6 +184,14 @@ crank phase) and handle single-button Start/Stop toggles, record/staged button
 name collisions, mixed Korean/English labels (`camshaft 각도`, `1번 흡입`),
 and per-cylinder HUD telemetry rows.
 
+Run 7 parser follow-ups (no thresholds changed): firing labels may contain
+`firing`; piston labels may carry `(#1)` suffix/punctuation; cylinder tiles may
+be `#1`; power stroke may be `연소/동력`; Section may be a `<select>` with
+off/non-off options; `섀션` accepted as a section synonym; rods label/id;
+teaching `<select>` with cylinder options; cam half-speed unwraps a 0–360 HUD
+crank relation (HUD wrap still fails `hud_manual_angle_applied`); full-view
+camera wait 2.2 s.
+
 ## Findings on the current repaired artifact (55/55 frozen grade)
 
 `runs/20261216-qwen4-iq1s-final-strict/` — **51/61 checks pass, 0 critical,

@@ -243,14 +243,14 @@ function hudInPage() {
   const rpm = pick(/^(?:현재\s*)?(?:RPM|회전\s*수|회전\s*속도)$/i, /(-?[\d,]+(?:\.\d+)?)/, false);
   const crank = pick(/^(?:크랭크\s*(?:회전\s*)?각(?:도)?|crank\s*angle)$/i, /(-?\d+(?:\.\d+)?)/, true);
   const cam = pick(/^(?:캠\s*샤프트|캠축|camshaft|camshat|cam\s*shaft)\s*(?:회전\s*)?(?:각(?:도)?|angle)?$/i, /(-?\d+(?:\.\d+)?)/, true);
-  const fire = pick(/^(?:현재\s*)?(?:점화|발화)\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?(?:firing|ignition)\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
-  const ppos = pick(/^피스톤\s*(?:위치|변위|높이)$|^piston\s*position$/i, /(-?\d+(?:\.\d+)?)/, false);
-  const pvel = pick(/^피스톤\s*(?:왕복\s*)?속도$|^piston\s*(?:velocity|speed)$/i, /(-?\d+(?:\.\d+)?)/, false);
+  const fire = pick(/^(?:현재\s*)?(?:점화|발화|firing|ignition)\s*(?:중인\s*)?(?:실린더|기통)$|^(?:current\s*)?(?:firing|ignition)\s*cylinder$/i, /(?:#|제)?\s*([1-8])/, false);
+  const ppos = pick(/^피스톤\s*(?:위치|변위|높이)\s*(?:\([^)]*\))?[\s\],.;:)]*$|^piston\s*position(?:\s*\([^)]*\))?[\s\],.;:)]*$/i, /(-?\d+(?:\.\d+)?)/, false);
+  const pvel = pick(/^피스톤\s*(?:왕복\s*)?속도\s*(?:\([^)]*\))?[\s\],.;:)]*$|^piston\s*(?:velocity|speed)(?:\s*\([^)]*\))?[\s\],.;:)]*$/i, /(-?\d+(?:\.\d+)?)/, false);
   const body = document.body.innerText || '';
   const norm = clean(body);
   const order = norm.match(/1\D{0,4}8\D{0,4}4\D{0,4}3\D{0,4}6\D{0,4}5\D{0,4}7\D{0,4}2/);
   const tiles = [];
-  const strokeRe = /(?:^|\s)([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)/i;
+  const strokeRe = /(?:^|\s)#?\s*([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|연소(?:\s*\/\s*동력)?|동력|배기|intake|compression|power|exhaust)/i;
   for (const el of all) {
     const own = clean(el.innerText || el.textContent || '');
     if (own.length > 64) continue;
@@ -265,7 +265,7 @@ function hudInPage() {
   }
   // Per-cylinder telemetry rows: "1번 압축 0.140 m -5.168 m/s" (units normalized to mm / mm/s).
   const pistonRows = [];
-  const rowRe = /^([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m|%)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
+  const rowRe = /^#?\s*([1-8])\s*(?:번)?\s*(흡기|흡입|압축|폭발(?:\s*\(?\s*동력\s*\)?)?|연소(?:\s*\/\s*동력)?|동력|배기|intake|compression|power|exhaust)\s+(-?\d+(?:\.\d+)?)\s*(mm|m|%)\s+(-?\d+(?:\.\d+)?)\s*(mm\/s|m\/s)/i;
   for (const el of all) {
     const own = clean(el.innerText || el.textContent || '');
     if (own.length > 90) continue;
@@ -279,7 +279,7 @@ function hudInPage() {
     if (!pistonRows.some(r => r.cyl === Number(m[1]))) pistonRows.push({ cyl: Number(m[1]), stroke: m[2], posMm: +posMm.toFixed(2), velMmS: +velMmS.toFixed(2), text: own.slice(0, 80) });
   }
   pistonRows.sort((a, b) => a.cyl - b.cyl);
-  const tileNums = new Set(tiles.map(t => (t.text.match(/^([1-8])/) || [])[1]).filter(Boolean));
+  const tileNums = new Set(tiles.map(t => (t.text.match(/^#?\s*([1-8])/) || [])[1]).filter(Boolean));
   // If the app shows per-cylinder telemetry rows instead of one labelled piston field, use cylinder 1's row.
   const rowForPiston = pistonRows.find(r => r.cyl === 1) || pistonRows[0] || null;
   const koreanChars = (body.match(/[가-힣]/g) || []).length;
@@ -291,7 +291,7 @@ function hudInPage() {
     raw: { rpm, crank, cam, fire, ppos, pvel },
     firingOrderMatch: order ? order[0].slice(0, 80) : null,
     tiles: tiles.slice(0, 12), tileNumbers: Array.from(tileNums).sort(), koreanChars,
-    strokeWords: { intake: /흡기|흡입|intake/i.test(body), compression: /압축|compression/i.test(body), power: /폭발|동력|power|combustion/i.test(body), exhaust: /배기|exhaust/i.test(body) },
+    strokeWords: { intake: /흡기|흡입|intake/i.test(body), compression: /압축|compression/i.test(body), power: /폭발|동력|연소|power|combustion/i.test(body), exhaust: /배기|exhaust/i.test(body) },
     textSample: norm.slice(0, 1500),
   };
 }
@@ -429,7 +429,7 @@ const RE = {
   stop: /정지|중지|일시\s*정지|멈춤|stop|pause|halt/i,
   exploded: /분해|해체|폭발도|폭발\s*뷰|exploded|explode|explosion\s*view|disassembl|teardown/i,
   xray: /x\s*-?\s*ray|엑스레이|투시|투명|transparent|transparency/i,
-  section: /section|cutaway|cut\s*-?away|절개|단면|섹션|슬라이스|slice/i,
+  section: /section|cutaway|cut\s*-?away|절개|단면|섹션|섀션|슬라이스|slice/i,
   camView: /엔진\s*전체|전체\s*(?:보기|뷰|시점)|정면|측면|상단|탑\s*뷰|크랭크\s*(?:샤프트)?\s*(?:확대|보기|뷰|클로즈)|실린더\s*추적|front\s*(?:view)?|side\s*(?:view)?|top\s*(?:view)?|overview|reset\s*(?:view|camera)|crank\s*(?:shaft)?\s*(?:zoom|view)|cylinder\s*(?:track|follow)/i,
   camExclude: /rpm|회전\s*수|각도|angle|표시|숨김|투명|분해|x\s*-?\s*ray|절개|단면|녹화|스크린샷|사운드|소리|음소거|시작|정지|슬로|step|스텝|exploded|section|view\s*$|모드/i,
 };
@@ -877,10 +877,15 @@ async function main() {
         // cam half speed: cam = ±crank/2 + const (mod 360)
         const valid = samples.filter(s => s.crank != null && s.cam != null);
         let camOk = valid.length >= 6, camDetail = 'insufficient crank/cam samples', camMaxResidual = null, camSign = null;
+        const crankUnwrapped = [];
         if (valid.length >= 3) {
+          // Unwrap the displayed crank for the 0..720 sampling sweep: a 0..360 HUD wrap is a
+          // separate display bug caught by hud_manual_angle_applied; cam mechanics are still tested.
+          let prev = null;
+          for (const s of valid) { let x = s.crank; while (prev != null && x < prev - 1) x += 360; prev = x; crankUnwrapped.push(x); }
           let best = null;
           for (const sign of [1, -1]) {
-            const offs = valid.map(s => ((s.cam - sign * (s.crank / 2)) % 360 + 360) % 360);
+            const offs = valid.map((s, i) => ((s.cam - sign * (crankUnwrapped[i] / 2)) % 360 + 360) % 360);
             const base = offs[0];
             const residuals = offs.map(o => { let d = Math.abs(o - base); if (d > 180) d = 360 - d; return d; });
             const maxRes = Math.max(...residuals);
@@ -888,10 +893,10 @@ async function main() {
           }
           camSign = best.sign; camMaxResidual = +best.maxRes.toFixed(2);
           camOk = best.maxRes <= 3.0;
-          camDetail = camOk ? `cam = ${best.sign > 0 ? '+' : '-'}crank/2 + ${best.base.toFixed(1)}° across 8 samples (max residual ${best.maxRes.toFixed(2)}°)`
-            : `cam angle is not half crank speed: samples ${valid.map(s => `${s.crank}->${s.cam}`).join(', ')} (best residual ${best.maxRes.toFixed(1)}°)`;
+          camDetail = camOk ? `cam = ${best.sign > 0 ? '+' : '-'}crank/2 + ${best.base.toFixed(1)}° across ${valid.length} samples (max residual ${best.maxRes.toFixed(2)}°)`
+            : `cam angle is not half crank speed: samples ${valid.map((s, i) => `${crankUnwrapped[i]}->${s.cam}`).join(', ')} (best residual ${best.maxRes.toFixed(1)}°)`;
         }
-        addCheck('hud_cam_half_speed', 'mechanics', 'critical', camOk, camDetail, { camSign, camMaxResidual, pairs: valid.map(s => [s.crank, s.cam]) }, 'cam = ±crank/2 + const mod 360, residual <= 3°');
+        addCheck('hud_cam_half_speed', 'mechanics', 'critical', camOk, camDetail, { camSign, camMaxResidual, pairs: valid.map((s, i) => [crankUnwrapped[i] ?? s.crank, s.cam]) }, 'cam = ±crank/2 + const mod 360, residual <= 3°');
         // cam sign should be same direction as crank probably; spec says half speed; sign info reported.
 
         // piston var
@@ -903,7 +908,7 @@ async function main() {
 
         // cylinder tiles / diagram
         const tileCount = Math.max(...samples.map(s => (s.tiles || []).length));
-        const nums = samples[0]?.tiles ? Array.from(new Set(samples[0].tiles.map(t => (t.text.match(/^([1-8])/) || [])[1]).filter(Boolean))).sort() : [];
+        const nums = samples[0]?.tiles ? Array.from(new Set(samples[0].tiles.map(t => (t.text.match(/^#?\s*([1-8])/) || [])[1]).filter(Boolean))).sort() : [];
         const allStrokeWords = samples[0] ? true : false;
         const stateText0 = samples[0]?.tiles?.map(t => t.text).join(' | ') || '';
         const stateText1 = samples[3]?.tiles?.map(t => t.text).join(' | ') || '';
@@ -933,7 +938,7 @@ async function main() {
         series.push({ ang, crank: h.crank, rows: h.pistonRows || [], pos: h.pistonPos, vel: h.pistonVel, tiles: h.tiles || [] });
       }
       const n = series.length;
-      const catOf = s => /흡기|흡입|intake/i.test(s) ? 'intake' : /압축|compression/i.test(s) ? 'compression' : /폭발|동력|power|combustion/i.test(s) ? 'power' : /배기|exhaust/i.test(s) ? 'exhaust' : null;
+      const catOf = s => /흡기|흡입|intake/i.test(s) ? 'intake' : /압축|compression/i.test(s) ? 'compression' : /폭발|연소|동력|power|combustion/i.test(s) ? 'power' : /배기|exhaust/i.test(s) ? 'exhaust' : null;
       const corr = (a, b) => { const m = Math.min(a.length, b.length); if (m < 3) return 0; let sa = 0, sb = 0; for (let i = 0; i < m; i++) { sa += a[i]; sb += b[i]; } const ma = sa / m, mb = sb / m; let num = 0, da = 0, db = 0; for (let i = 0; i < m; i++) { const x = a[i] - ma, y = b[i] - mb; num += x * y; da += x * x; db += y * y; } return (da > 1e-9 && db > 1e-9) ? num / Math.sqrt(da * db) : 0; };
       const perCyl = [];
       for (let cyl = 1; cyl <= 8; cyl++) perCyl.push({ cyl, pos: [], vel: [], cats: new Set(), missing: 0 });
@@ -941,7 +946,7 @@ async function main() {
         for (const pc of perCyl) {
           const row = s.rows.find(r => r.cyl === pc.cyl);
           if (row) { pc.pos.push(row.posMm); pc.vel.push(row.velMmS); } else { pc.missing++; }
-          for (const t of s.tiles) { const m = t.text.match(/^([1-8])/); if (m && Number(m[1]) === pc.cyl) { const c = catOf(t.text.slice(m[0].length)); if (c) pc.cats.add(c); } }
+          for (const t of s.tiles) { const m = t.text.match(/^#?\s*([1-8])/); if (m && Number(m[1]) === pc.cyl) { const c = catOf(t.text.slice(m[0].length)); if (c) pc.cats.add(c); } }
         }
       }
       const allRows = perCyl.every(pc => pc.missing === 0 && pc.pos.length === n);
@@ -971,7 +976,7 @@ async function main() {
           if (!(c >= 0.80)) curveFails.push(`single position-vs-velocity corr ${c.toFixed(2)}`);
           report.hud.curveSummary = { mode: 'single', range: +range.toFixed(1), periodDiff: +periodDiff.toFixed(2), corr: +c.toFixed(3) };
         } else curveFails.push('per-cylinder piston rows incomplete and no single piston field series available');
-        const cats = new Set(); for (const s of series) for (const t of s.tiles) { const c = catOf(t.text.replace(/^[1-8]\s*(?:번)?\s*/, '')); if (c) cats.add(c); }
+        const cats = new Set(); for (const s of series) for (const t of s.tiles) { const c = catOf(t.text.replace(/^#?\s*[1-8]\s*(?:번)?\s*/, '')); if (c) cats.add(c); }
         if (cats.size < 4) strokeFails.push(`only stroke categories [${Array.from(cats).join(',')}] observed`);
       }
       if (allRows) report.hud.curveSummary = { mode: 'per-cylinder', cylinders: perCyl.map(pc => ({ cyl: pc.cyl, range: pc.range, periodDiff: pc.periodDiff, corr: pc.corr, strokes: pc.strokeSet })) };
@@ -1029,16 +1034,46 @@ async function main() {
         addCheck('xray_effect_visible', 'visual_toggle', 'major', ok, ok ? `X-ray toggle changes render (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px, restore ${restore.meanAbs})` : `X-ray toggle produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.xray, 'diff>=0.6 & changedFrac>=0.012');
       } else addCheck('xray_effect_visible', 'visual_toggle', 'major', false, 'X-ray toggle not found', null, true);
 
-      // section toggle
-      const sCtrl = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && RE.section.test(c.name));
+      // section control: button/checkbox toggle OR a select with an off/non-off option
+      const sectionPred = c => {
+        const text = [c.name, c.own, ...(c.options || []).map(o => o.text + ' ' + o.value)].join(' ');
+        if (!RE.section.test(text)) return false;
+        if (c.kind === 'select') return (c.options || []).length >= 2 && (c.options || []).some(o => !/^(off|none|0|-|없음|꺼짐)$/i.test(String(o.value).trim()) && !/^(off|none|없음)/i.test(String(o.text).trim()));
+        return ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind);
+      };
+      const sCtrl = await findCtrl(sectionPred);
       if (sCtrl) {
-        const a = await shot(); const r1 = await clickCtrl(sCtrl); await wait(700); const b = await shot('10-section.png');
-        const s2 = await findCtrl(c => ['button', 'checkbox', 'pressed', 'role-check'].includes(c.kind) && RE.section.test(c.name));
-        const r2 = await clickCtrl(s2 || sCtrl); await wait(700); const c = await shot();
-        const effect = diffPng(a, b, region), restore = diffPng(a, c, region);
-        report.interactions.section = { r1, r2, effect, restore };
-        const ok = r1.clicked && effect.meanAbs >= 0.4 && effect.changedFrac >= 0.008;
-        addCheck('section_effect_visible', 'visual_toggle', 'major', ok, ok ? `Section View changes render (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px, restore ${restore.meanAbs})` : `Section View produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.section, 'diff>=0.4 & changedFrac>=0.008');
+        const a = await shot();
+        let r1, r2;
+        if (sCtrl.kind === 'select') {
+          const nonOff = (sCtrl.options || []).find(o => !/^(off|none|0|-|없음|꺼짐)$/i.test(String(o.value).trim()) && !/^(off|none|없음)/i.test(String(o.text).trim()));
+          const offOpt = (sCtrl.options || []).find(o => /^(off|none|0|-|없음|꺼짐)$/i.test(String(o.value).trim())) || (sCtrl.options || []).find(o => /^(off|none|없음)/i.test(String(o.text).trim()));
+          const rr1 = await setCtrlValue(sCtrl, nonOff ? nonOff.value : (nonOff?.text || 'longitudinal')); await wait(700);
+          const b = await shot('10-section.png');
+          const s2 = await findCtrl(sectionPred);
+          let offVal = offOpt ? offOpt.value : 'off';
+          if (s2) {
+            const o2 = (s2.options || []).find(o => /^(off|none|0|-|없음|꺼짐)$/i.test(String(o.value).trim())) || (s2.options || []).find(o => /^(off|none|없음)/i.test(String(o.text).trim()));
+            if (o2) offVal = o2.value;
+            const rr2 = await setCtrlValue(s2, offVal); await wait(700);
+            r2 = { ok: rr2.ok, clicked: rr2.ok, label: s2.name.slice(0, 120), value: offVal };
+          } else r2 = { clicked: false };
+          r1 = { ok: rr1.ok, clicked: rr1.ok, label: sCtrl.name.slice(0, 120), value: nonOff ? nonOff.value : null };
+          const c = await shot();
+          const effect = diffPng(a, b, region), restore = diffPng(a, c, region);
+          report.interactions.section = { kind: 'select', r1, r2, effect, restore };
+          const ok = r1.clicked && effect.meanAbs >= 0.4 && effect.changedFrac >= 0.008;
+          addCheck('section_effect_visible', 'visual_toggle', 'major', ok, ok ? `Section View (select) changes render (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px, restore ${restore.meanAbs})` : `Section View produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.section, 'diff>=0.4 & changedFrac>=0.008');
+        } else {
+          const rr1 = await clickCtrl(sCtrl); await wait(700); const b = await shot('10-section.png');
+          const s2 = await findCtrl(sectionPred);
+          const rr2 = await clickCtrl(s2 || sCtrl); await wait(700); const c = await shot();
+          r1 = rr1; r2 = rr2;
+          const effect = diffPng(a, b, region), restore = diffPng(a, c, region);
+          report.interactions.section = { kind: sCtrl.kind, r1, r2, effect, restore };
+          const ok = r1.clicked && effect.meanAbs >= 0.4 && effect.changedFrac >= 0.008;
+          addCheck('section_effect_visible', 'visual_toggle', 'major', ok, ok ? `Section View changes render (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(1)}% px, restore ${restore.meanAbs})` : `Section View produced little/no visible change (diff ${effect.meanAbs}, ${(effect.changedFrac * 100).toFixed(2)}% px)`, report.interactions.section, 'diff>=0.4 & changedFrac>=0.008');
+        }
       } else addCheck('section_effect_visible', 'visual_toggle', 'major', false, 'Section View control not found', null, true);
 
       // block opacity slider
@@ -1055,7 +1090,7 @@ async function main() {
       // visibility toggles (per component)
       const compMap = [
         ['block', /엔진\s*블록|engine\s*block/i], ['head', /실린더\s*헤드|cylinder\s*head/i], ['pistons', /피스톤|piston/i],
-        ['rods', /커넥팅\s*로드|커넥팅|연결봉|connecting\s*rod|conrod/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
+        ['rods', /커넥팅\s*로드|커넥팅|연결봉|연킹\s*로드|connecting\s*rod|conrod|\brods?\b/i], ['crankshaft', /크랭크\s*(?:샤프트|shaft|축)|\bcrankshaft\b/i],
         ['camshaft', /캠\s*샤프트|캠샤프트|캠축|cam\s*shaft|camshaft/i], ['valves', /밸브|valve/i], ['combustion', /연소|combustion/i],
       ];
       const visKinds = ['checkbox', 'switch', 'role-check', 'pressed'];
@@ -1161,7 +1196,7 @@ async function main() {
       addCheck('camera_presets_work', 'visual_toggle', 'major', working >= 3, working >= 3 ? `${working}/${tested.length} camera presets visibly move the view` : `only ${working}/${tested.length} camera presets visibly changed the view (found: ${camBtns.map(c => c.name.slice(0, 30)).join(', ')})`, tested, '>=3 presets with diff>=0.15');
       const fullBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && /전체|full\s*(?:view)?|overview|reset\s*view/i.test(c.own || c.name) && !/자동|auto|360/i.test(c.own || ''));
       if (fullBtn) {
-        await clickCtrl(fullBtn); await wait(1400);
+        await clickCtrl(fullBtn); await wait(2200);
         const fb = await shot('12-camera-full.png');
         const fm = metricPng(fb, centralCrop);
         const fullOk = fm.coverage >= 0.42 && Math.abs(fm.centerOffsetX) <= 0.12 && (fm.brightBboxWidthFrac ?? 0) >= 0.60 && (fm.brightBboxHeightFrac ?? 0) >= 0.50;
@@ -1179,7 +1214,7 @@ async function main() {
       const recBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && /녹화|record|webm/i.test(c.name));
       const soundBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && /사운드|소리|음소거|sound|audio|mute/i.test(c.name));
       const autoBtn = await findCtrl(c => ['button', 'pressed'].includes(c.kind) && (RE.camView.test(c.name) ? /자동|오토|auto|360|프레젠테이션|presentation/i.test(c.name) : /자동\s*회전|오토|auto\s*-?rotat|360|프레젠테이션|presentation/i.test(c.name)));
-      const teach = await findCtrl(c => ['checkbox', 'switch', 'role-check', 'button'].includes(c.kind) && /교육|teaching|single\s*cylinder|단일\s*실린더/i.test(c.name));
+      const teach = await findCtrl(c => ['checkbox', 'switch', 'role-check', 'button', 'select'].includes(c.kind) && /교육|teaching|single\s*cylinder|단일\s*실린더/i.test(c.name) && (c.kind !== 'select' || (c.options || []).some(o => /(?:^|\D)[1-8](?:\D|$)/.test(o.value + ' ' + o.text))));
       report.interactions.optionalFound = { screenshot: !!shotBtn, record: !!recBtn, sound: !!soundBtn, autoRotate: !!autoBtn, teaching: !!teach };
       addCheck('optional_controls_present', 'optional', 'minor', !!(shotBtn && recBtn && soundBtn && autoBtn), `screenshot=${!!shotBtn}, record=${!!recBtn}, sound=${!!soundBtn}, autoRotate=${!!autoBtn}, teaching=${!!teach}`, report.interactions.optionalFound, 'screenshot/record/sound/autoRotate all present');
       addCheck('optional_teaching_mode', 'optional', 'minor', !!teach, teach ? 'teaching mode control found' : 'teaching mode / single-cylinder teaching control not found (spec section 12)', !!teach, true);

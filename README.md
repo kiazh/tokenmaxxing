@@ -594,10 +594,15 @@ averages or evidence of sustained deep-context quality.
     frozen, 49/61 strict, 0.829**; Run 5 full top-8 routing **49/55 frozen,
     52/70 strict v2, 0.750** (rejected: slower and worse); Run 6 Multilingual
     Fix v3.2 LoRA aborted at step 51 (corrupted tool-call path, repeat loop;
-    ungraded); Run 7 repeats Run 4's best config (in progress at 00:54:
-    108 steps, 158.9k output tokens, build/browser verification underway).
-    Frozen `55/55` is only a proxy; strict failures describe the real quality
-    gap vs the reference.
+    ungraded); Run 7 repeats Run 4's best config and scored **51/55 frozen,
+    49/70 strict v2 (0.667)** — complete app killed late in a REPORT.md
+    Chinese-character rewrite loop; real defects were stopped-by-default,
+    HUD 360° crank wrap, zero velocity when paused, near-black visuals, opaque
+    default block, Section clipping not enabled, and clipped 56%-wide panels.
+    Strict parser false negatives (labels/#1 tiles/연소 stroke/select Section)
+    were fixed without loosening thresholds. Model-authored refinement pass in
+    progress (separate track, not a fresh score). Frozen `55/55` is only a
+    proxy; strict failures describe the real quality gap vs the reference.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

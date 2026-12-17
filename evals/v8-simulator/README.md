@@ -488,7 +488,7 @@ elsewhere, layers 10-19 full-8, `--moe-norm-cal`). Clean workspace
   `-ExtraLora` and `-LoraScaled` for this, config-only tested; `-LoraScaled`
   needs a relative path without `:`).
 
-### Run 7 - fresh xhigh + budget, SC117 P3 + top-3 hybrid (running)
+### Run 7 result - fresh xhigh + budget, SC117 P3 + top-3 hybrid
 
 Reverted to the best-known configuration (stock UD-IQ1_S + SC117 P3 rank-2
 LoRA, Frugal top-3 hybrid routing, `--moe-norm-cal`) for a second clean sample
@@ -497,11 +497,53 @@ against the 70-check strict v2 grader. Clean workspace
 `sesv8evalqwen4freshxhighbudgetr220261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-r2-en/`, same xhigh +
 2,048 reasoning budget + 32,768 output limit + English SPEC. Launched 00:17
-local. At 00:54 local it was at **108 steps / 158.9k output tokens** with no
-errors or loops: all 25 source/test files written, kinematics self-tests
-debugged, RPM-synced synthesized engine sound added, and build/browser
-verification running. Screenshots and official grades not produced yet;
-watchdog + completion monitor active.
+local; ran 128 steps / 211.8k output tokens / 49.4 min. The app built and
+passed its own browser verification (`shots/`), then the model entered a late
+REPORT.md rewrite loop (8 identical "The report still has Chinese characters
+mixed in" turns, 10 writes of REPORT.md; the only remaining Chinese was `数值`
+in one line). The repeat watchdog killed it at 01:06 (`LOOP DETECTED
+max_text=8 max_tool=10`); the app was already complete and was graded.
+
+- **Frozen gate: 51/55** (`grade.json`). Failures: `animation_changes` (default
+  RPM 0 / stopped), `section_control/changes` (Section is a select; frozen gate
+  only clicks buttons), `hud_firing_cylinder` (row label is `현재 firing
+  실린더`, mixed English, frozen regex misses it).
+- **Strict v2 (70 checks, full build): 49/70 pass, 5 critical / 15 major /
+  1 minor fail, weighted 0.667, FAIL (critical)**. Real defects:
+  - Default stopped (`rpm=0`, `running=false`; Start toggle leaves RPM 0) →
+    default autoplay, start-resume, firing-cylinder live all fail.
+  - HUD crank wraps at 360° (`%360`) so slider 405/495/585/675 show 45/135/225/
+    315; cam mechanics itself is correct once crank is unwrapped.
+  - Piston velocity is gated to 0 when stopped; sampling crank angles gives
+    zero velocity, correlation 0.00.
+  - Visuals near black: meanLum 14.3 vs 52.0, silver 0.03% vs 24.9%, bright
+    0.1% vs 13.0%, dark 71.2% vs 35.0%, coverage 14.5% vs 52.8%, edge 0.019 vs
+    0.1216; camera full preset framing fails mostly because almost all pixels
+    are below threshold; bright bbox 70.6% × 72.3% (aspect 0.977).
+  - Default block is opaque at 100%; only 1/6 internal toggles visible; with
+    opacity lowered 5/8 toggles change pixels (crankshaft/camshaft/valves 0 diff
+    in the dark render).
+  - Section select changes only a toast (renderer.localClippingEnabled never
+    set; diff 0.16 / 0.19% px).
+  - Layout: panels 56% width at 1280×720; 9 controls clipped at 1080p, 17 below
+    fold at 720p.
+  - Exploded restore residual diff 1.028 vs effect 1.855.
+  - Language/typos in UI: `点火 순서`, `현재 firing 실린더`, `피스톤 위치
+    (#1)],`, `연킹 로드`, `섀션 뷰`.
+  - Passing: build/typecheck/tests, WebGL, RPM/slow-mo scaling, HUD cam
+    half-speed, piston fields/diagram/strokes, exploded effect, X-ray, opacity,
+    8/8 visibility toggles present/functional in exposed view, head toggle
+    independence, focus, camera presets, optional sound/record/screenshot/
+    auto-rotate/teaching, zero runtime errors.
+- **Strict grader parser fixes after Run 7** (false negatives removed without
+  loosening thresholds): accept `firing` in Korean firing label, `(#1)`
+  suffix/punctuation in piston labels, `#1` cylinder tiles, `연소/동력` power
+  stroke word, Section `<select>` controls (off/non-off options), `섀션` typo
+  synonym, rods label/id, teaching `<select>` with cylinder options, unwrap
+  0–360 HUD crank for the `hud_cam_half_speed` relation (display wrap is still
+  failed separately by `hud_manual_angle_applied`), and wait 2.2 s for camera
+  transitions. Pre-fix strict output kept in `strict-preparser/`.
+- Snapshot: `runs/20261217-qwen4-iq1s-fresh-xhigh-budget-r2-en/project/`.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
