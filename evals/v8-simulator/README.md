@@ -367,7 +367,7 @@ whole completion budget inside hidden reasoning. This llama.cpp build supports
   `sesv8evalqwen4freshxhighbudget20261216`, `-ReasoningEffort xhigh
   -ReasoningBudget 2048 -OutputLimit 32768`, English SPEC, raw log
   `results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-en/`. Launched
-  2026-12-16 ~21:29 local; outcome pending.
+  2026-12-16 ~22:07 local; outcome pending.
 
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
