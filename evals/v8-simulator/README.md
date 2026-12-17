@@ -844,7 +844,7 @@ consecutively with identical 18,484-char content and ~7,970 output tokens per
 step (no other files), a write loop; watchdog was at 2/10 repeats, evaluator
 killed early. Ungraded; only `EngineKinematics.ts` (18 KB) + configs exist.
 
-### Run 17 - lower server temperature 0.1 lever (launched)
+### Run 17 result - lower server temperature 0.1 lever (aborted, EngineKinematics write loop; lever rejected)
 
 Tests a sampling lever: added `-Temp` (default 0.2) to `qwen-serve.ps1`
 controlling both `--temp` and `LLAMA_CLAMP_TEMP`; restarted server with
@@ -854,10 +854,25 @@ controlling both `--temp` and `LLAMA_CLAMP_TEMP`; restarted server with
 `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-temp01-20261217`, session
 `sesv8evalqwen4freshxhighbudgetmlf05temp0120261217`, result dir
 `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-temp01-en/`
-(server argv + config archived). Launched ~09:04 local; watchdog + completion
-monitor (`watch-run17.py`) active. Goal: lower temperature may reduce write/tool
-loops and typos while keeping code quality; Run 8 remains best fresh (52/55
-frozen, 58/71 strict, 0.867).
+(server argv + config archived). Launched 09:03 local; watchdog killed it at
+09:18 local (`LOOP DETECTED max_tool=10`) after 29 steps / 84.1k output tokens
+/ 15.6 min, following a ~5-min stall at step 18 and then 10 consecutive
+identical writes of `src/core/EngineKinematics.ts` (~2,830 output tokens/step).
+Only configs + `EngineSpec.ts` (5.2 KB) + `EngineKinematics.ts` (2.3 KB) +
+`style.css`/`index.html` existed; no app. Ungraded. Temp 0.1 rejected (did not
+prevent write loop); server reverted to temp 0.2.
+
+### Run 18 - sixth English-SPEC sample at reverted temp 0.2 (launched)
+
+Clean sample of the best fresh config: SC117 full + MLF v3.2 0.5, top-3
+hybrid, 250,112 ctx, temp 0.2 (both `--temp` and `LLAMA_CLAMP_TEMP`, verified
+in argv), xhigh + 2,048 budget + 32,768 output limit, English `SPEC.en.md`.
+Workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-r6-20261217`,
+session `sesv8evalqwen4freshxhighbudgetmlf05r620261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-r6-en/`. Launched
+~09:20 local; watchdog + completion monitor (`watch-run18.py`) active. Run 8
+remains best fresh (52/55 frozen, 58/71 strict, 0.867); refined track stays
+55/55 frozen, 71/71 strict (1.000 PASS).
 
 ## Reproduce
 

@@ -636,9 +636,11 @@ averages or evidence of sustained deep-context quality.
     plain bright low-edge geometry. Run 16 (fifth English-SPEC sample) was
     killed at ~18 steps after a 4× identical `EngineKinematics.ts` write loop
     (~7,970 output tokens/step). Added `-Temp` (default 0.2) to
-    `tools/qwen-serve.ps1` and restarted the server at temp 0.1; Run 17
-    (running) tests lower temperature as a loop/typo lever with the best stack
-    (SC117 + MLF 0.5, top-3, xhigh + 2,048 budget, English SPEC). A 30-minute
+    `tools/qwen-serve.ps1` and restarted the server at temp 0.1; Run 17 was
+    aborted at 29 steps after a ~5-min stall and a 10× identical
+    `EngineKinematics.ts` write loop, so temp 0.1 is rejected and the server
+    reverted to 0.2. Run 18 (running): sixth English-SPEC sample with the best
+    config (SC117 + MLF 0.5, top-3, xhigh + 2,048 budget, temp 0.2). A 30-minute
     automation continues autonomous work.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
