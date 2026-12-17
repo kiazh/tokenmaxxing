@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js V8 엔진 인터랙티브 3D 시뮬레이터</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl-canvas"></canvas>
+
+    <!-- 좌측 정보 패널 -->
+    <aside id="info-panel" class="panel">
+      <h1 class="panel-title">V8 엔진 시뮬레이터</h1>
+      <div class="panel-sub">90° V형 · 4행정 가솔린 · Cross-plane 크랭크</div>
+
+      <section class="info-block">
+        <h2>엔진 사양</h2>
+        <ul id="engine-specs"></ul>
+      </section>
+
+      <section class="info-block">
+        <h2>점화 순서</h2>
+        <div id="firing-order" class="firing-order"></div>
+      </section>
+
+      <section class="info-block">
+        <h2>실린더 상태 도식도</h2>
+        <div id="cylinder-diagram" class="cylinder-diagram"></div>
+      </section>
+
+      <section class="info-block">
+        <h2>실시간 정보</h2>
+        <ul id="live-info"></ul>
+      </section>
+    </aside>
+
+    <!-- 우측 조작 패널 -->
+    <aside id="control-panel" class="panel">
+      <h1 class="panel-title">조작 패널</h1>
+
+      <section class="info-block">
+        <h2>엔진 작동</h2>
+        <div class="btn-row">
+          <button id="btn-start" class="btn btn-primary">시작</button>
+          <button id="btn-stop" class="btn">정지</button>
+        </div>
+        <div class="slider-row">
+          <label>RPM <span id="rpm-value">1200</span></label>
+          <input type="range" id="rpm-slider" min="0" max="8000" step="100" value="1200" />
+        </div>
+        <div class="slider-row">
+          <label>슬로모션 배율</label>
+          <select id="slow-motion-select">
+            <option value="1">1x</option>
+            <option value="0.5">0.5x</option>
+            <option value="0.25">0.25x</option>
+            <option value="0.1" selected>0.1x</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label>크랭크 각도 <span id="crank-value">0°</span></label>
+          <input type="range" id="crank-slider" min="0" max="720" step="1" value="0" />
+        </div>
+        <div class="btn-row">
+          <button id="btn-step-frame" class="btn">프레임 Step</button>
+          <button id="btn-step-degree" class="btn">1도 Step</button>
+        </div>
+        <div class="info-line"><span>회전 방향:</span> <strong id="rotation-dir">정방향 (CW)</strong></div>
+        <div class="info-line"><span>현재 점화 실린더:</span> <strong id="current-cyl">-</strong></div>
+      </section>
+
+      <section class="info-block">
+        <h2>모델 표시 옵션</h2>
+        <div id="model-options"></div>
+      </section>
+
+      <section class="info-block">
+        <h2>고급 기능</h2>
+        <div class="btn-row">
+          <button id="btn-exploded" class="btn">Exploded View</button>
+          <button id="btn-xray" class="btn">X-ray Mode</button>
+          <button id="btn-section" class="btn">Section View</button>
+        </div>
+        <div class="slider-row">
+          <label>Cylinder Focus</label>
+          <select id="cyl-focus-select">
+            <option value="-1">없음</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <h2>카메라 뷰</h2>
+        <div id="camera-views"></div>
+      </section>
+
+      <section class="info-block">
+        <h2>확장 기능</h2>
+        <div class="btn-row">
+          <button id="btn-sound" class="btn">사운드 켜기/끄기</button>
+          <button id="btn-record" class="btn">녹화</button>
+          <button id="btn-screenshot" class="btn">고해상도 PNG</button>
+          <button id="btn-presentation" class="btn">360° 자동 회전</button>
+        </div>
+        <div id="record-status" class="info-line"></div>
+      </section>
+    </aside>
+
+    <!-- 중앙 HUD -->
+    <div id="hud-center">
+      <div id="fps-display">FPS: --</div>
+    </div>
+
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <p>엔진 로딩 중...</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

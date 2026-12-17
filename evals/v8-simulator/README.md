@@ -152,6 +152,34 @@ still a procedural low-poly model, not a photoreal engineering assembly.
 - Model-authored refinement calls 33–36 ran at 116.5–129.2 tok/s; snapshot in
   `runs/20261216-qwen4-iq1s-repaired3/project/`.
 
+### Default-running showcase pass (final)
+
+`runs/20261216-qwen4-iq1s-final/` is the final frozen-grader state, still
+**55/55 checks**, `12/12` tests:
+
+- Default page auto-runs at **1200 RPM, 0.1× slow motion**; Start forces idle RPM
+  if zero; Stop freezes at the current angle instead of snapping to 0; manual
+  crank slider and frame/degree Step update immediately; combustion particles
+  freeze when stopped.
+- Default view has **X-ray on at 35% block opacity**, opaque bores hidden so
+  internals are visible; X-ray toggle off returns opaque block.
+- Upgraded detailed internals: forged pistons with valve reliefs/rings/skirt/pin,
+  I-beam connecting rods at true 150 mm center distance, eccentric cam lobes +
+  journals + toothed timing gears, helical valve springs/retainers/lifters,
+  bright steel materials.
+- Frozen grader now records initial-load `animation_changes` true (meanAbs
+  3.031, textChanged true); paused diffs exploded 7.61, X-ray 4.44, Section
+  1.83; Cylinder Focus 19.13; 12/12 tests, zero runtime errors.
+- **Reasoning effort control fixed:** server/template supports low/medium/high/
+  xhigh; the launcher default remaining off only for the 112 tok/s code profile.
+  `run-opencode.ps1` now has `-ReasoningEffort xhigh` and injects provider
+  `body.chat_template_kwargs = {enable_thinking: true, reasoning_effort: xhigh}`
+  with 16,384 output limit; direct API calls can opt in the same way.
+- Remaining gap to the Reddit reference: reference used MXFP8 8-bit experts +
+  Basalt + xhigh on a 32 GB RTX 5090 (~312 tok/s), versus our IQ1_S 1.56 bpw
+  streaming stack (~112 tok/s); visual fidelity improved substantially but is
+  still procedural geometry, not the reference's photoreal render.
+
 ## Quant route (iso-tok/s) — candidate built and rejected
 
 Quant layout audit (read-only, both shards parsed):

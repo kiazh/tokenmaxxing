@@ -35,3 +35,16 @@ step	file	effort	finish	pred_n	tok_s	elapsed_s	applied	result
 34_camera_upright_views	src/scene/CameraController.ts	medium	stop	1837	116.5	18.8	yes	rewrote camera presets for upright world coordinates
 35_scene_camera_upright	src/scene/SceneManager.ts	low	stop	1712	129.2	16.0	yes	initial camera/target for upright engine
 36_engineblock_bolt_local_parent	src/components/EngineBlock.ts	low	stop	4966	117.7	48.7	yes	fixed head/valve-cover bolt local positions (no floating bolts)
+37_piston_detail	src/components/Piston.ts	low	stop	2563	108.1	26.8	yes	forged piston crown/reliefs/rings/skirt/pin details
+38_connectingrod_detail	src/components/ConnectingRod.ts	low	stop	2218	112.3	22.2	yes	I-beam forged rod, 150mm centers, bearings/bolts
+39_camshaft_detail	src/components/Camshaft.ts	medium	stop	1902	118.0	17.9	yes	eccentric lobes, journals, timing gear/teeth
+40_camshaft_compile_fix	src/components/Camshaft.ts	low	stop	1906	127.8	17.8	yes	Object3D[] typing fix
+41_valve_detail	src/components/ValveAssembly.ts	low	stop	2992	115.2	29.4	yes	helical springs, stems, heads, retainers, lifters
+42_sim_autorun	src/core/EngineSimulation.ts	low	stop	1182	127.3	11.3	yes	default rpm 1200/slow 0.1/running true; start sets idle
+43_index_defaults	index.html	low	stop	1348	128.6	12.3	yes	RPM 1200 and 0.1x initially selected
+44_controls_autorun	src/controls/EngineControls.ts	low	stop	5734	115.7	56.6	yes	default xray/opacity/slow-mo + start auto-rpm + initial UI sync
+45_engineblock_xray	src/components/EngineBlock.ts	low	stop	5024	117.9	49.2	yes	separate bores; hide bores in xray; use passed opacity
+46_main_xray_opacity	src/main.ts	low	stop	4340	118.9	41.9	yes	pass opacity 0.35 when xray else 1
+47_sim_stop_freeze	src/core/EngineSimulation.ts	low	stop	1184	127.6	11.3	yes	stop freezes at current angle; manual steps sync
+48_combustion_freeze	src/effects/CombustionEffect.ts	low	stop	2011	127.8	18.6	yes	crank-angle-based particle time freezes when stopped
+49_controls_freeze	src/controls/EngineControls.ts	low	stop	5746	116.6	56.2	yes	crank slider moves current angle immediately

@@ -5,6 +5,7 @@ param(
     [string]$Model = 'qwen4/qwen4-35b-a3b',
     [string]$BaseUrl = 'http://127.0.0.1:8099/v1',
     [string]$LogName = 'opencode.jsonl',
+    [string]$ReasoningEffort = 'xhigh',
     [int]$TimeoutMinutes = 30,
     [switch]$Continue,
     [string]$Prompt = ''
@@ -37,7 +38,13 @@ if (-not (Test-Path $configPath)) {
           "name": "Qwen4 35B A3B IQ1_S (local)",
           "modelID": "Qwen4-35B-A3B",
           "capabilities": { "tools": true },
-          "limit": { "context": 250112, "output": 16384 }
+          "limit": { "context": 250112, "output": 16384 },
+          "body": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "$ReasoningEffort"
+            }
+          }
         }
       }
     }

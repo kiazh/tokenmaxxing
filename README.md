@@ -577,7 +577,11 @@ averages or evidence of sustained deep-context quality.
     cross-plane pins/firing, pistons/valves rotated onto bank axes, radial
     crankshaft throws, RoomEnvironment lighting, rounded-box block/head/manifold
     detail, upright Y-up rendering with updated camera presets, and fixed
-    floating head/cover bolts. Still procedural low-poly geometry, not photoreal.
+    floating head/cover bolts, default auto-run 1200 RPM / 0.1× slow-motion
+    with working Start/Stop/manual crank/Step and frozen particles on stop,
+    default X-ray 35% opacity showing detailed forged pistons/I-beam rods/
+    eccentric cams/timing gears/helical valve springs, and xhigh reasoning
+    wiring in the OpenCode harness. Still procedural geometry, not photoreal.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost
