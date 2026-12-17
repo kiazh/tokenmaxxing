@@ -1,0 +1,5 @@
+23:58:07 watchdog started
+23:58:08 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[22148]
+00:03:10 progress size=123225 events=59 steps=18 max_text=1 max_tool=2 pids=[22148]
+00:08:11 progress size=233223 events=147 steps=41 max_text=9 max_tool=9 pids=[22148]
+00:09:12 LOOP DETECTED max_text=20 max_tool=19; killing [22148]

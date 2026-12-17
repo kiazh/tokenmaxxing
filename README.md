@@ -582,6 +582,20 @@ averages or evidence of sustained deep-context quality.
     default X-ray 35% opacity showing detailed forged pistons/I-beam rods/
     eccentric cams/timing gears/helical valve springs, and xhigh reasoning
     wiring in the OpenCode harness. Still procedural geometry, not photoreal.
+  - **Strict diagnostics grader** (`strict-grade.mjs`, 70 checks): complements
+    the frozen gate with real motion/HUD/mechanics/visibility/layout checks and
+    reference-frame visual metrics (luminance, silver/metal, coverage, edge
+    density, bright-core bbox extent/aspect/center). It caught a stopped
+    default, wrong firing order, bad piston-velocity curve, HUD RPM scaling bug,
+    hidden internals, clipped layouts, and a narrow "tower" engine in fresh
+    outputs.
+  - **Fresh xhigh + 2,048 reasoning-budget runs** (English `SPEC.en.md`, clean
+    workspace each): Run 3 medium 25/55 frozen; Run 4 top-3 + SC117 **51/55
+    frozen, 49/61 strict, 0.829**; Run 5 full top-8 routing **49/55 frozen,
+    52/70 strict v2, 0.750** (rejected: slower and worse); Run 6 Multilingual
+    Fix v3.2 LoRA aborted at step 51 (corrupted tool-call path, repeat loop;
+    ungraded); Run 7 repeats Run 4's best config (in progress). Frozen `55/55`
+    is only a proxy; strict failures describe the real quality gap vs reference.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

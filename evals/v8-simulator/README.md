@@ -459,10 +459,50 @@ at 23:47.
     telemetry live.
 - Snapshot: `runs/20261216-qwen4-iq1s-fresh-xhigh-budget-top8-en/project/`.
 
+### Run 6 result - fresh xhigh + budget, Multilingual Fix v3.2 LoRA (aborted)
+
+Server restarted with the Reddit stack's Multilingual Fix v3.2 LoRA
+(`E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`, output-layer
+only, 18.5 MB) on the calibrated top-3 hybrid profile (`expert_used_count=3`
+elsewhere, layers 10-19 full-8, `--moe-norm-cal`). Clean workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf-20261216`, session
+`sesv8evalqwen4freshxhighbudgetmlf20261216`, same xhigh + 2,048 budget +
+32,768 output limit and English SPEC, raw log
+`results/raw/qwen/v8-eval-20261216/fresh-xhigh-budget-mlf-en/`.
+
+- Degenerated at step 51 (676 s, 56k output tokens): after writing
+  `EngineSpec`, `EngineKinematics`, `FourStrokeCycle` and `EngineSimulation`,
+  a `write` call emitted raw `</think><tool_call>` markup inside the `path`
+  argument, truncating it to `src\utils\M` and creating an 11-byte file `M`.
+  The model then repeated the same `New-Item` directory-creation shell call
+  and "I keep making repeated errors with this path" text; the repeat-loop
+  watchdog killed it (`LOOP DETECTED max_text=20 max_tool=19`).
+- No build, no app, not graded; workspace has 4 core files + corrupt
+  `src/utils/M`. Verdict: full-strength output-layer LoRA breaks tool-call
+  formatting on this stack; not usable for fresh runs as-is. Follow-ups:
+  partial LoRA scale (launcher only passes full-strength `--lora` today), or
+  combining with SC117 if llama.cpp loads both adapters.
+
+### Run 7 - fresh xhigh + budget, SC117 P3 + top-3 hybrid (running)
+
+Reverted to the best-known configuration (stock UD-IQ1_S + SC117 P3 rank-2
+LoRA, Frugal top-3 hybrid routing, `--moe-norm-cal`) for a second clean sample
+against the 70-check strict v2 grader. Clean workspace
+`C:\v8-eval\run-qwen4-fresh-xhigh-budget-r2-20261217`, session
+`sesv8evalqwen4freshxhighbudgetr220261217`, result dir
+`results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-r2-en/`, same xhigh +
+2,048 reasoning budget + 32,768 output limit + English SPEC. Launched 00:17
+local; outcome pending.
+
 Also downloaded the Reddit stack's LoRA to `E:\models-ablit\stock\qwen4-35b-a3b-multilingual-fix-v32.gguf`
 (18.5 MB, LPFchan Multilingual Fix v3.2). It fixes exactly the Korean/English
-mixing seen in fresh output (`캠shaft 각도`, `점화 cylinder`). Next fresh A/Bs
-after Run 4: full top-8 routing (`-TopR 0`) and Multilingual Fix LoRA vs SC117.
+mixing seen in fresh output (`캠shaft 각도`, `점화 cylinder`). Fresh A/B outcomes: full top-8 routing (Run 5) was slower and scored worse
+(49/55 frozen, 52/70 strict v2); full-strength Multilingual Fix v3.2 LoRA
+(Run 6) broke tool-call formatting and sent the run into a repeat loop
+(aborted, ungraded). Run 7 repeats the best-known SC117 + top-3 hybrid config
+as a second clean sample; possible next levers are a lower MLF LoRA scale
+(needs `--lora-scaled` support in the launcher) and a clean complete-imatrix
+quant rebuild.
 
 ## Reproduce
 
