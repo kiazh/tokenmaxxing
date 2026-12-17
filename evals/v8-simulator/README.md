@@ -596,6 +596,29 @@ scores above remain untouched.
   default visibility before state mutation, opacity ranges/restore, toast
   settle before stop-freeze diff, 2.2 s camera wait, debug screenshot).
 
+### Run 8 - fresh xhigh + budget, SC117 + Multilingual Fix v3.2 at scale 0.5 (running)
+
+Server restarted with SC117 P3 at full strength (`--lora`) **plus**
+Multilingual Fix v3.2 LoRA at 0.5 scale via the new `-LoraScaled` option
+(`--lora-scaled lora-stock\qwen4-35b-a3b-multilingual-fix-v32.gguf:0.5`, run
+from `%LOCALAPPDATA%\Temp\opencode` through a junction to `E:\models-ablit\stock`
+so the Windows drive-letter colon does not break llama.cpp's FNAME:SCALE
+parser). Same calibrated top-3 hybrid (`expert_used_count=3` elsewhere, layers
+10-19 full-8, `--moe-norm-cal`), 250,112 ctx, DFlash2 depth 3.
+
+- Quick probes before launch: `xhigh + reasoning_budget_tokens 2048` tool call
+  returned valid JSON `tool_calls` (`write_file` args parsed); Korean label
+  probe had 0 Hanja/Chinese/Japanese characters (a couple of Korean typos like
+  `실린버`), so tool calling was not obviously broken at 0.5 scale.
+- Clean workspace `C:\v8-eval\run-qwen4-fresh-xhigh-budget-mlf05-20261217`,
+  session `sesv8evalqwen4freshxhighbudgetmlf0520261217`, result dir
+  `results/raw/qwen/v8-eval-20261217/fresh-xhigh-budget-mlf05-en/` (server argv
+  archived in `server-argv.txt`), same `-ReasoningEffort xhigh
+  -ReasoningBudget 2048 -OutputLimit 32768 -TimeoutMinutes 180`, English SPEC.
+  Launched 02:43 local; watchdog + completion monitor active. A recurring
+  automation (`v8-autonomous-30m`, cron `*/30 * * * *`) continues autonomous
+  monitoring/next experiments every 30 minutes.
+
 ## Reproduce
 
 ```powershell
