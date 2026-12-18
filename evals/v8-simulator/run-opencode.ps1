@@ -25,9 +25,10 @@ if (-not (Test-Path $specDst)) { Copy-Item -LiteralPath $specSrc -Destination $s
 $configPath = Join-Path $WorkDir 'opencode.json'
 if (-not (Test-Path $configPath)) {
     $reasoningBudgetField = ''
-    if ($ReasoningBudget -gt 0) {
+    if ($ReasoningBudget -gt 0 -and $ReasoningEffort -notin @('off', 'none')) {
         $reasoningBudgetField = ',' + "`n" + '              "reasoning_budget_tokens": ' + $ReasoningBudget
     }
+    $enableThinkingFlag = if ($ReasoningEffort -in @('off', 'none')) { 'false' } else { 'true' }
     $cfg = @"
 {
   "`$schema": "https://opencode.ai/config.json",
@@ -48,7 +49,7 @@ if (-not (Test-Path $configPath)) {
           "limit": { "context": 250112, "output": $OutputLimit },
           "body": {
             "chat_template_kwargs": {
-              "enable_thinking": true,
+              "enable_thinking": $enableThinkingFlag,
               "reasoning_effort": "$ReasoningEffort"
             }$reasoningBudgetField
           }
