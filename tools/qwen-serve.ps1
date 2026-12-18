@@ -72,6 +72,15 @@ param(
     [double]$MinP = 0.05,
     [double]$RepeatPenalty = 1.05,
     [double]$PresencePenalty = 0.0,
+    [int]$RepeatLastN = 0,
+    # DRY (Don't Repeat Yourself) sampler: penalizes repeated n-grams over the last
+    # DryPenaltyLastN tokens (including the prompt/history in llama.cpp). Off by default;
+    # 0.8 / 1.75 / 2 / 4096 breaks long enumerating/list loops in reasoning without changing
+    # short-task quality in replay tests.
+    [double]$DryMultiplier = 0.0,
+    [double]$DryBase = 1.75,
+    [int]$DryAllowedLength = 2,
+    [int]$DryPenaltyLastN = 4096,
     [switch]$NoAdaptCtx = $false,
     [switch]$LowVram = $false,
     # Frugal: keep a few layers of experts in host RAM so a 250K window fits a card whose desktop
@@ -294,6 +303,10 @@ $a += @('-n', "$MaxPredict")
 # without the weirdness, and it is what keeps extensive code generation coherent.
 $a += @('--temp', "$Temp", '--top-k', "$TopK", '--top-p', "$TopP", '--min-p', "$MinP", '--repeat-penalty', "$RepeatPenalty")
 if ($PresencePenalty -ne 0.0) { $a += @('--presence-penalty', "$PresencePenalty") }
+if ($RepeatLastN -gt 0) { $a += @('--repeat-last-n', "$RepeatLastN") }
+if ($DryMultiplier -gt 0.0) {
+    $a += @('--dry-multiplier', "$DryMultiplier", '--dry-base', "$DryBase", '--dry-allowed-length', "$DryAllowedLength", '--dry-penalty-last-n', "$DryPenaltyLastN")
+}
 # Cap requested temperature server-side: the web UI persists its own slider value and sends it
 # on every request, which overrides the defaults above. At temp 1.0 MTP acceptance falls to
 # ~48% (56 tok/s measured) vs ~88% at 0.2 (85 tok/s) on the same pass time.
