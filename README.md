@@ -682,8 +682,14 @@ averages or evidence of sustained deep-context quality.
   unusable (0/8 gate, degenerate code); **Q3_K_M** with `-Frugal/-Max -ForceMoeCache -NoMoePin` reaches
   **7.333/8 over 12 fixed seeds at 94.38 tok/s** (Max 4000 MiB cache, top-3 hybrid + layers 10-19 full-8,
   DFlash2 depth 3) vs stock hybrid 7.00/8 @ 110.9 tok/s and full-8 7.25/8. Stock `moe-pin.txt` must be
-  disabled for Fable (else `no MoE cache victim` abort). Artifacts in `results/raw/qwen/gate-fable-q3km-*`,
-  `probes/`, `ab-20261217/`; fresh V8 comparison recorded in `evals/v8-simulator/README.md`.
+  disabled for Fable (else `no MoE cache victim` abort). **Fresh agentic V8 verdict: 0/6 Fable Q3_K_M runs
+  completed** (all hit reasoning/tool-call loops or giant single-file writes; see per-run notes under
+  `results/raw/qwen/v8-eval-20261217/fresh-fable5-*`), so stock remains the shipping `:8099` server. Infrastructure
+  kept: `tools/fix-fable-gguf.py`, `tools/model-probe.py`, `tools/code-gate-multiseed.py`, `-NoMoePin` and DRY
+  sampler flags in `qwen-serve.ps1`, reasoning-off support in `run-opencode.ps1`, and the finding that default
+  `--repeat-last-n 64` blinds repeat/presence penalties to long reasoning loops (DRY with a 16k window breaks early
+  cycles in exact-context replay). Artifacts in `results/raw/qwen/gate-fable-q3km-*`, `probes/`, `ab-20261217/`,
+  `evals/v8-simulator/README.md`.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

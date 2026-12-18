@@ -1078,3 +1078,40 @@ holding tok/s, with hardware re-verified at **31.8 GB RAM + RX 6700 10 GB**.
     (`크랭크轴`, `X-ray透视`), and the strict-JSON probe emitted newline-separated objects instead of an
     array; tool-calling and code repair pass. Korean-label contamination remains the main risk for the
     Korean-UI fresh V8 run.
+
+#### Fable Q3_K_M fresh V8 attempts — 0/6 completed (2026-12-17 late evening)
+
+Six clean-workspace one-shot attempts with Fable Q3_K_M (first two on the original 32,768 output limit; later runs
+iterated sampler/limit fixes) all hit agent-loop degeneration and were killed or aborted incomplete; none produced
+a gradeable app:
+1. `fresh-fable5-q3km-max4000-en`: temp 0.2, Hit 32,768-token output limit on one giant `write` of
+   `EngineKinematics.ts`, then repeated the same 1,133-byte write 10x (killed 8.8 min).
+2. `fresh-fable5-q3km-max4000-sampler-en`: card sampler temp 0.7; called nonexistent `coding-automation` skill,
+   failed `execute` fs import, then 16x identical `read .opencode/opencode.jsonc` (killed 2.6 min).
+3. `fresh-fable5-q3km-max4000-hint-o65536-en`: OutputLimit 65,536 + chunked-write hint; OpenCode SQLite
+   `session_part` reasoning showed a package-name enumeration loop (7,516-7,609 chars, repeating
+   `@testing-library/...`) until the 2,048 reasoning budget forced an identical `npm install ...` command 10x
+   (killed 6.7 min). Default `--repeat-last-n 64` could not see the repeated loop text -> added DRY sampler flags
+   to `qwen-serve.ps1`.
+4. `fresh-fable5-q3km-max4000-dry08-o65536-en`: DRY 0.8 / `dry_penalty_last_n` 4096; ran 59 min, hit 65,536 on a
+   255k-char partial `engine.ts`, then cycled 5x (identical 7,180-char reasoning -> list -> rewrite 20.9 KB
+   `engine.ts`; prior cycle sat ~7.9k tokens back, outside the 4096 DRY window); after context compaction it
+   hallucinated the workspace path and looped `Get-ChildItem` globs (killed on max_tool=10).
+5. `fresh-fable5-q3km-max4000-dry16k-o65536-en` failed before model start (server exited; ECONNREFUSED);
+   retry `fresh-fable5-q3km-max4000-dry16k-o65536-r2-en`: DRY 0.8 / `dry_penalty_last_n` 16384, temp 0.2; wrote
+   index.html + partial main.ts, then fixated on `$`/template-literal escaping and looped 10x
+   `read src/main.ts offset 28 limit 60` (killed 3.6 min). Exact-context replay (OpenCode DB messages + proxy
+   capture, byte-exact validation) confirmed DRY 4096 missed the 7.9k-token write cycle while DRY 16k broke it
+   for that seed.
+6. `fresh-fable5-q3km-max4000-nothink-dry16k-o65536-en`: `reasoning_effort off` via fixed `run-opencode.ps1`
+   (enable_thinking false, no reasoning budget) + card sampler + DRY 16k; ran 72.6 min / 1,769 steps / 1,770 tool
+   calls (~52 output tokens/step), inventing nonexistent `src/core/engine-test-*-tests.ts` names and looping
+   `read limit:10` on them 9-10x each; workspace only had partial kinematics stubs (killed on max_tool=10).
+
+Infrastructure results kept from this track: `tools/fix-fable-gguf.py`, `tools/model-probe.py`,
+`tools/code-gate-multiseed.py`, `qwen-serve.ps1` `-NoMoePin`/`-ForceMoeCache`/sampling/DRY flags, `run-opencode.ps1`
+reasoning-off fix, and the DRY/repeat-window replay diagnosis. Stock UD-IQ1_S + SC117 + MLF 0.5 Frugal was restored
+as the `:8099` server default (PID 16620). Overall verdict: Fable Q3_K_M is a short-task quality win (7.333/8 vs
+7.00/8 at 94.4 vs 110.9 tok/s) but not deployable for long-horizon OpenCode agent loops on this setup; next model
+candidates are higher-bit Fable (IQ4_XS) or a different agentic coder, plus clean harness isolation (the fresh-run
+system prompt currently leaks 21 KB of global AGENTS.md/skills).
