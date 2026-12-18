@@ -57,12 +57,21 @@ param(
     [switch]$NoSpec = $false,
     [switch]$NoMoeCache,
     # Force the Frugal/Max moe-cache (--cpu-moe + GPU hot-expert cache) path even when
-    # the model filename does not match IQ1_S (e.g. the Fable-5-Coder Q4_K_M GGUF).
+    # the model filename does not match IQ1_S (e.g. the Fable-5-Coder Q3_K_M GGUF).
     [switch]$ForceMoeCache = $false,
+    # Skip tools/moe-pin.txt (stock-measured top-48/layer pins). Larger expert tensors
+    # (Fable Q3_K_M) have fewer cache slots, so the stock pin set can fill every slot
+    # and abort with "no MoE cache victim" on an unpinned miss.
+    [switch]$NoMoePin = $false,
     [switch]$Verbose,
     [string]$Bind = '127.0.0.1',
     [string]$ApiKey = '',
     [double]$Temp = 0.2,
+    [int]$TopK = 40,
+    [double]$TopP = 0.95,
+    [double]$MinP = 0.05,
+    [double]$RepeatPenalty = 1.05,
+    [double]$PresencePenalty = 0.0,
     [switch]$NoAdaptCtx = $false,
     [switch]$LowVram = $false,
     # Frugal: keep a few layers of experts in host RAM so a 250K window fits a card whose desktop
@@ -94,7 +103,7 @@ $childEnv = @{}
 # Static expert pinning for moe-cache (measured +6-11% decode, gate-clean):
 # top-48 experts/layer by measured decode usage, never evicted. See tools/moe-pin.txt.
 $pinFile = Join-Path $PSScriptRoot 'moe-pin.txt'
-if (Test-Path -LiteralPath $pinFile) { $childEnv['GGML_MOE_CACHE_PIN'] = $pinFile }
+if (-not $NoMoePin -and (Test-Path -LiteralPath $pinFile)) { $childEnv['GGML_MOE_CACHE_PIN'] = $pinFile }
 # LoRA on device buft + once-per-split sched sync (measured 2026-12-12: fresh +17%, gate 8/8):
 # adapter no longer re-copied host->device every graph; split-input syncs hoisted to once per backend per split.
 $childEnv['GGML_LORA_DEVICE'] = '1'
@@ -283,7 +292,8 @@ $a += @('-n', "$MaxPredict")
 # Let us know 👋👋👋"), and min_p alone let long code answers collapse into repetition
 # ("AnyDict, AnyDict, AnyDict..."). repeat_penalty is the knob that prevents the collapse
 # without the weirdness, and it is what keeps extensive code generation coherent.
-$a += @('--temp', "$Temp", '--top-k', '40', '--top-p', '0.95', '--min-p', '0.05', '--repeat-penalty', '1.05')
+$a += @('--temp', "$Temp", '--top-k', "$TopK", '--top-p', "$TopP", '--min-p', "$MinP", '--repeat-penalty', "$RepeatPenalty")
+if ($PresencePenalty -ne 0.0) { $a += @('--presence-penalty', "$PresencePenalty") }
 # Cap requested temperature server-side: the web UI persists its own slider value and sends it
 # on every request, which overrides the defaults above. At temp 1.0 MTP acceptance falls to
 # ~48% (56 tok/s measured) vs ~88% at 0.2 (85 tok/s) on the same pass time.

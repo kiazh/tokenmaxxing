@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	94.41209161406054	67	stop	54	0.2	extended	off	
+merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	83.69071071459912	372	stop	54	0.2	extended	off	
+palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	84.51063400767218	514	stop	54	0.2	extended	off	
+balanced	PASS	ok	99.7930796505078	84	stop	54	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	97.84711876927894	161	stop	54	0.2	extended	off	
+bsearch	PASS	ok	103.73096871340137	94	stop	54	0.2	extended	off	
+flatten	PASS	ok	94.1380119456922	68	stop	54	0.2	extended	off	
+roman	PASS	ok	95.8930926168281	194	stop	54	0.2	extended	off	

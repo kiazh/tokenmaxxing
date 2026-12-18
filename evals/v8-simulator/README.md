@@ -1045,8 +1045,36 @@ coils/exhaust) then reached all gates green on `final-candidate3`:
 
 ### Model-quality pivot: Fable-5-Coder (2026-12-17 evening)
 
-Operator pointed to `Rumiii/Qwen4-35B-A3B-Fable-5-Coder` (SFT on Claude-Fable-5 coding/debugging agent traces,
-BF16/GGUF, Apache-2.0) as the model-level fix; a Q4_K_M GGUF (36.07 GB) download to `E:\models-ablit\fable\`
-was started in the background (~36 min ETA at 15 MB/s), DFlash2 draft copied next to it, launcher configured
-(`-Frugal -ForceMoeCache`, no stock LoRA). Next: swap server, probe chat/tool calling/speed, then run the same
-frozen fresh one-shot eval and grade frozen + v2 + hardened v3; also test stock UD-IQ1_S baseline comparison.
+Operator flagged that the fresh one-shot V8 runs (best stock Run 8: frozen 52/55, v2 strict 58/71 = 0.867;
+other clean runs 0.79/0.70/0.56/0.54/0.47) were not improving and asked to benchmark model quality while
+holding tok/s, with hardware re-verified at **31.8 GB RAM + RX 6700 10 GB**.
+
+- **Stock ablations** (`results/raw/qwen/ab-20261217/summary.tsv`, one server restart per arm, seed-42
+  extended code gate + 5-probe suite): default (SC117 + MLF 0.5, top-3 hybrid) 7/8 @ 115 tok/s median;
+  drop MLF 7/8 @ 118; no LoRA 7/8 @ 118; full-8 routing 7/8 @ 101; Qwen-recommended sampler
+  (temp 0.7/top-p 0.8/top-k 20/presence 1.5) 7/8 @ 114; thinking-xhigh probes pass at 97-103 tok/s.
+  Short tasks are saturated at ~7/8 (palindrome mostly fails); Korean labels and tool calls pass on every
+  arm. The fresh V8 failures are long-horizon agent loops/variance, so probes were extended with
+  `tools/model-probe.py` and the 12-seed protocol with `tools/code-gate-multiseed.py`.
+- **Fable GGUFs were converted without tokenizer merges/chat template** (same 248320-token vocab as stock,
+  `pre=qwen35`, wrong eos); `tools/fix-fable-gguf.py` grafts the stock metadata after checking vocab bytes
+  match and writes a new file. The official b12445 binary cannot load `pre=qwen4`; llama-fuse does.
+- **Q2_K (23.27 GiB) is unusable**: coherent trivia/Korean list copies, but code/haiku degenerate into
+  repetition, seed-42 gate **0/8** (~45-65 tok/s via moe-cache). The author's GGUF card also warns to avoid
+  Q2_K. Artifacts: `results/raw/qwen/code-fable-q2k-fixed-top3.tsv`.
+- **Q3_K_M (26.94 GiB, SHA-256 verified) is coherent and beats stock routing quality**:
+  - `-Frugal -ForceMoeCache -NoMoePin` (3072 MiB cache, top-3 hybrid layers 10-19 full-8, DFlash2 d3,
+    no stock LoRAs): 12-seed extended gate **7.333/8 (88/96)** at **84.88 tok/s** mean; seed-42 gate 7/8.
+    The stock `tools/moe-pin.txt` pin set must be skipped for Fable: with it the server aborted after
+    ~50 gate calls with `llama-moe-cache.cpp:305: no MoE cache victim` (evidence in
+    `results/raw/qwen/gate-fable-q3km-top3-pin-crash/`); `-NoMoePin` fixes it.
+  - `-Max -ForceMoeCache -NoMoePin -SpecType draft-dflash2 -SpecDraftMax 3 -TopR 3 -MoeLayerTopR '10-19:8'`
+    (4000 MiB cache): 12-seed extended gate **7.333/8 (88/96)** at **94.38 tok/s** mean/median
+    (`results/raw/qwen/gate-fable-q3km-max4000-d3/`), vs stock hybrid **7.00/8 @ 110.9 tok/s** and stock
+    full-8 **7.25/8 @ ~87-101 tok/s**. Per-task: email 12/12, merge 9/12 (stock 12/12), palindrome 9/12
+    (stock 2/12), balanced 12, LRU 10, bsearch 12, flatten 12, roman 12. Draft depth 2 gave 8/8 seed-42 at
+    ~88 tok/s; depth 4 gave 5/8 seed-42 at ~95 tok/s (kept depth 3).
+  - Fable is English-tuned: a natural Korean UI-label prompt works mostly but produced Hanja residue
+    (`크랭크轴`, `X-ray透视`), and the strict-JSON probe emitted newline-separated objects instead of an
+    array; tool-calling and code repair pass. Korean-label contamination remains the main risk for the
+    Korean-UI fresh V8 run.

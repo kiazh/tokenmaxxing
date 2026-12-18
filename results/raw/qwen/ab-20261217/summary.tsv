@@ -1,0 +1,7 @@
+arm	gate_seed42_ext	gate_tok_s_median	probes_pass	probe_tok_s_median	korean_ok	korean_detail	toolcall_ok	toolcall_lat_s
+ab-stock-default	7/8	115.3	5/5	109.2	True	hangul=42	True	1.71
+ab-stock-nomlf	7/8	117.7	5/5	115.3	True	hangul=42	True	1.61
+ab-stock-base	7/8	117.9	5/5	113.7	True	hangul=43	True	1.62
+ab-stock-full8	7/8	100.6	5/5	92.7	True	hangul=39	True	2.05
+ab-stock-qwen-sampler	7/8	114.2	5/5	112.5	True	hangul=42	True	1.63
+ab-stock-default-xhigh	7/8	118.1	5/5	97.1	True	hangul=45	True	2.63

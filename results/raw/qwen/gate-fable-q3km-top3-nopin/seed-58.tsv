@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	86.34403650521203	67	stop	58	0.2	extended	off	
+merge	PASS	ok	96.21976594541934	97	stop	58	0.2	extended	off	
+palindrome	PASS	ok	90.63871408565458	183	stop	58	0.2	extended	off	
+balanced	PASS	ok	84.84885658498686	84	stop	58	0.2	extended	off	
+lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	88.71850008067838	161	stop	58	0.2	extended	off	
+bsearch	PASS	ok	91.80642467282856	94	stop	58	0.2	extended	off	
+flatten	PASS	ok	83.35966835293738	68	stop	58	0.2	extended	off	
+roman	PASS	ok	83.88267562176695	236	stop	58	0.2	extended	off	

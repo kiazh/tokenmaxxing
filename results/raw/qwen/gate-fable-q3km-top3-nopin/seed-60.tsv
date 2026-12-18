@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	84.9068982995464	67	stop	60	0.2	extended	off	
+merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	50.39229573169325	700	length	60	0.2	extended	off	
+palindrome	PASS	ok	84.93976527620961	206	stop	60	0.2	extended	off	
+balanced	PASS	ok	91.09637227904466	84	stop	60	0.2	extended	off	
+lru	PASS	ok	78.49307891840189	173	stop	60	0.2	extended	off	
+bsearch	PASS	ok	91.15243136859006	94	stop	60	0.2	extended	off	
+flatten	PASS	ok	83.89765988139125	68	stop	60	0.2	extended	off	
+roman	PASS	ok	83.59947805533417	213	stop	60	0.2	extended	off	

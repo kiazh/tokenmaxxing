@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js V8 엔진 인터랙티브 3D 시뮬레이터</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 좌측: 엔진 정보 HUD -->
+    <aside id="hud-panel" class="panel panel-left">
+      <header class="panel-header">
+        <h1>V8 4-stroke 엔진 시뮬레이터</h1>
+        <p class="panel-sub">90° V8 · 크로스플레인 크랭크축 · 4-stroke gasoline</p>
+      </header>
+
+      <div class="tach-wrap">
+        <canvas id="tach-dial" width="220" height="220" aria-label="RPM 게이지"></canvas>
+      </div>
+
+      <section class="hud-block">
+        <h2 class="hud-title">실시간 정보</h2>
+        <div id="hud-live" class="hud-live"></div>
+      </section>
+
+      <section class="hud-block">
+        <h2 class="hud-title">8개 실린더 상태 다이어그램</h2>
+        <div id="cyl-diagram" class="cyl-diagram"></div>
+        <div id="cyl-legend" class="cyl-legend"></div>
+      </section>
+
+      <section class="hud-block">
+        <h2 class="hud-title">점화 순서 (Firing Order)</h2>
+        <div id="firing-order" class="firing-order"></div>
+      </section>
+
+      <footer class="panel-footer">
+        <p>이 프로젝트는 Three.js + TypeScript 기반이며, 모든 부품은 코드(procedural)로 생성됩니다.</p>
+        <p id="sound-note">사운드: 합성(synthesized) — 실제 엔진 녹음 아님</p>
+      </footer>
+    </aside>
+
+    <!-- 중앙: 3D 캔버스 -->
+    <main id="viewport" class="viewport">
+      <div id="canvas-container"></div>
+      <div id="fps-badge" class="fps-badge">FPS: --</div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="studio-glow" aria-hidden="true"></div>
+      <div id="plot-layer" class="viz-strip" aria-hidden="true">
+        <canvas id="plot-valve" width="384" height="156"></canvas>
+        <canvas id="plot-piston" width="384" height="156"></canvas>
+      </div>
+      <div id="callout-layer">
+        <div class="callout" style="left:43%; top:30%">CYL 1</div>
+        <div class="callout" style="left:58%; top:25%">CYL 8</div>
+        <div class="callout" style="left:47%; top:56%">TIMING CHAIN 2:1</div>
+        <div class="callout" style="left:53%; top:69%">CROSS-PLANE CRANKSHAFT</div>
+        <div class="callout" style="left:46%; top:78%">OIL PAN / SUMP</div>
+      </div>
+      <div id="part-card" class="part-info">
+        <h2 id="part-name"></h2>
+        <p id="part-desc"></p>
+      </div>
+    </main>
+
+    <!-- 우측: 컨트롤 패널 -->
+    <aside id="control-panel" class="panel panel-right">
+      <header class="panel-header">
+        <h2>제어 패널</h2>
+        <p class="panel-sub">Engine Controls</p>
+      </header>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">엔진 기본 제어</h3>
+        <div class="ctrl-row">
+          <button id="btn-start-stop" class="btn btn-primary stop">정지</button>
+          <button id="btn-reset" class="btn">초기화</button>
+          <button id="btn-pause" class="btn">일시정지</button>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">회전 방향</label>
+          <span id="dir-indicator" class="dir-indicator cw">정방향 (CW)</span>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label class="ctrl-label">RPM</label>
+            <output id="rpm-value" class="value-badge">1200</output>
+          </div>
+          <input id="rpm-slider" type="range" min="0" max="8000" step="100" value="1200" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label class="ctrl-label">크랭크축 각도 (0–720°)</label>
+            <output id="crank-value" class="value-badge">0°</output>
+          </div>
+          <input id="crank-slider" type="range" min="0" max="720" step="1" value="0" />
+        </div>
+
+        <div class="ctrl-row">
+          <label class="ctrl-label">슬로우 모션</label>
+          <select id="slow-motion" class="select">
+            <option value="1">1x (실시간)</option>
+            <option value="0.5">0.5x</option>
+            <option value="0.25">0.25x</option>
+            <option value="0.1" selected>0.1x</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row step-row">
+          <label class="ctrl-label">스텝 (1도)</label>
+          <button id="btn-step-back" class="btn btn-small">◀ 1°</button>
+          <button id="btn-step-fwd" class="btn btn-small">1° ▶</button>
+        </div>
+      </section>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">모델 표시 옵션</h3>
+        <div id="display-options"></div>
+      </section>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">디스플레이 효과</h3>
+        <div id="fx-sliders">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-exposure">노출 (Exposure)</label>
+              <output id="fx-exposure-value" class="value-badge">100%</output>
+            </div>
+            <input id="fx-exposure" type="range" min="55" max="175" step="1" value="100" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-bloom">블룸 (Bloom)</label>
+              <output id="fx-bloom-value" class="value-badge">12%</output>
+            </div>
+            <input id="fx-bloom" type="range" min="0" max="150" step="1" value="12" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-background">배경 (Background)</label>
+              <output id="fx-background-value" class="value-badge">20%</output>
+            </div>
+            <input id="fx-background" type="range" min="0" max="100" step="1" value="20" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label class="ctrl-label" for="fx-environment">환경 (Environment)</label>
+              <output id="fx-environment-value" class="value-badge">100%</output>
+            </div>
+            <input id="fx-environment" type="range" min="30" max="170" step="1" value="100" />
+          </div>
+        </div>
+      </section>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">고급 기능</h3>
+        <div class="ctrl-row">
+          <button id="btn-explode" class="btn">분해 (Exploded View)</button>
+          <button id="btn-xray" class="btn">X-ray 모드</button>
+          <button id="btn-section" class="btn">단면 보기 (Section View)</button>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">단면 보기 (Section View)</label>
+          <select id="section-mode" class="select">
+            <option value="off">OFF</option>
+            <option value="longitudinal">종단 (Z plane)</option>
+            <option value="transverse">횡단 (X plane)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">실린더 포커스</label>
+          <select id="focus-cyl" class="select">
+            <option value="none">없음</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">카메라 뷰</h3>
+        <div id="camera-views"></div>
+      </section>
+
+      <section class="ctrl-block">
+        <h3 class="ctrl-title">확장 기능</h3>
+        <div class="ctrl-row">
+          <button id="btn-sound" class="btn">사운드 켜기/끄기</button>
+          <button id="btn-record" class="btn">녹음 시작/정지</button>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl-label">교육 모드 (단일 실린더)</label>
+          <select id="edu-cyl" class="select">
+            <option value="none">OFF (전체)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <button id="btn-disassemble" class="btn">분해 애니메이션</button>
+          <button id="btn-reassemble" class="btn">재조립</button>
+        </div>
+        <div class="ctrl-row">
+          <button id="btn-screenshot" class="btn">고해상도 PNG 스크린샷</button>
+          <button id="btn-autorotate" class="btn">360° 자동 회전</button>
+        </div>
+      </section>
+
+      <footer class="panel-footer ctrl-footer">
+        <p>마우스 드래그: 360° 회전 · 휠: 줌 · 우클릭 드래그: 패닝</p>
+      </footer>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

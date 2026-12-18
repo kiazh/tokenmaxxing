@@ -1,0 +1,97 @@
+tag	task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+fable-q3km-top3-nopin	email	PASS	ok	79.7604286760494	67	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	92.17501346619338	97	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	FAIL	"lps(""cbbd"") -> 'c', want 'bb'"	84.82078731592505	200	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	85.28476304277494	93	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	84.77646621719401	414	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	89.79035400571182	94	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	82.29280023975454	68	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	80.71470587675398	213	stop	51	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	85.40162703039134	67	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	81.74589412668138	133	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	87.51387880360001	196	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	91.60308713440159	84	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	77.86205288734675	173	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.21054040774054	94	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	84.086134321952	68	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	83.01555625274248	232	stop	52	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	79.73434392705714	69	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	70.18616418298457	153	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	89.61791255261359	183	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	86.86620715702013	93	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	88.69535349335406	158	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	92.18060658803891	94	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.70605432148123	68	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	84.9396064364678	227	stop	53	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	85.22573197282074	67	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	75.26429737633934	372	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	76.4786772081019	514	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	91.0131629157547	84	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	88.1570385406043	161	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.93784211010198	94	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.3983716156754	68	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	86.47848410834635	194	stop	54	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	82.95282336743891	68	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	64.75108049193466	195	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	89.53723026909381	183	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	92.71940427224204	84	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	88.68633507392035	158	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.51723771454888	94	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.82397465763538	68	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	83.36708170471151	219	stop	55	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	80.64732922928036	40	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	53.14438180901357	302	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	86.7831650302415	181	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	91.65042540152272	84	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	78.49572974102797	173	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.03456376824361	94	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.76591552394956	68	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	88.0060249080415	227	stop	56	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	86.04124243554077	67	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	96.06022976406206	97	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	90.87736100132871	183	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	85.02939660886373	84	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	86.61352163958844	158	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.69852286497738	94	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.8112870036214	68	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	84.13176564167954	232	stop	57	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	86.34403650521203	67	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	96.21976594541934	97	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	90.63871408565458	183	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	84.84885658498686	84	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	88.71850008067838	161	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.80642467282856	94	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.35966835293738	68	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	83.88267562176695	236	stop	58	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	79.31823642899967	69	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	97.00889248181085	97	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	85.55415933022361	206	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	92.0486593611823	84	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	78.94153189175236	190	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	90.91842271200856	94	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	84.37394532568344	68	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	84.2225312407255	232	stop	59	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	84.9068982995464	67	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	50.39229573169325	700	length	60	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	84.93976527620961	206	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	91.09637227904466	84	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	78.49307891840189	173	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.15243136859006	94	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.89765988139125	68	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	83.59947805533417	213	stop	60	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	84.87479681488036	67	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	95.85889570552148	97	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	PASS	ok	90.86774200151679	183	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	84.66001354560215	84	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	82.46460105608764	184	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.15001921011158	94	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	84.82483671218932	68	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	58.72035705941335	475	stop	61	0.2	extended	off	
+fable-q3km-top3-nopin	email	PASS	ok	81.98706840330183	67	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	merge	PASS	ok	81.65911526060393	133	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	80.9500963280366	315	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	balanced	PASS	ok	85.03645013490294	93	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	lru	PASS	ok	89.23866910472016	158	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	bsearch	PASS	ok	91.56805869807943	94	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	flatten	PASS	ok	83.79472543470077	68	stop	62	0.2	extended	off	
+fable-q3km-top3-nopin	roman	PASS	ok	83.51350238537869	216	stop	62	0.2	extended	off	

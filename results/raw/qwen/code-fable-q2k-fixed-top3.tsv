@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	FAIL	compile/exec error: SyntaxError: unterminated string literal (detected at line 36) (<gen>, line 36)	69.50588080407665	700	length	42	0.2	original	off	
+merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	72.39734646635699	700	length	42	0.2	original	off	
+palindrome	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	58.53505596671525	700	length	42	0.2	original	off	
+balanced	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	62.65989366105086	700	length	42	0.2	original	off	
+lru	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	56.59244959567973	700	length	42	0.2	original	off	
+bsearch	FAIL	bsearch([1,3,5,7],5) -> -1, want 2	44.62941126977991	367	stop	42	0.2	original	off	
+flatten	FAIL	compile/exec error: SyntaxError: unterminated triple-quoted string literal (detected at line 4) (<gen>, line 3)	104.95744493638138	700	length	42	0.2	original	off	
+roman	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	44.42889327245495	700	length	42	0.2	original	off	

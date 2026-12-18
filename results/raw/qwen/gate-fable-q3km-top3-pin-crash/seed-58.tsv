@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	

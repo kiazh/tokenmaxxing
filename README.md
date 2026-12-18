@@ -671,15 +671,19 @@ averages or evidence of sustained deep-context quality.
     Artifacts: `evals/v8-simulator/runs/reference-aydintb-v8-engine-strict-v3/`,
     `…/20261217-qwen4-iq1s-refined-20261217/strict-v3/`,
     `…/20261217-qwen4-iq1s-fresh-xhigh-budget-mlf05-en/strict-v3/`.
-- **v3.1 hardened + model pivot:** added three reference-calibrated visual checks (exposure balance,
-  tonal balance, micro-contrast) + color-richness band to `strict-grade-v3.mjs` (48 checks). Previous refined
-  45/45 build fails 4 of them; new model-authored visual round (front camera exposing timing drive,
-  bright machined timing/pulley materials, gunmetal stand with hazard bands/feet/floor lines/LED rails/dyno
-  cabinet, rounded plenum, studio contrast grade, instancing 909->708 draw calls) reaches **frozen 55/55,
-  v2 71/71, hardened v3.1 48/48 PASS** (`runs/20261217-qwen4-iq1s-refined-v3-hardened-20261217/`); reference
-  impl re-graded 38/48 (0.807). Pivoting to real model-level change: downloaded `Rumiii/Qwen4-35B-A3B-Fable-5-Coder`
-  Q4_K_M GGUF (SFT on Claude-Fable-5 agent coding traces) and added `-ForceMoeCache` to `qwen-serve.ps1`; next is
-  swapping the server and running the same fresh one-shot eval against it.
+- **v3.1 hardened + model-quality benchmark (Fable-5-Coder pivot):** hardened v3.1 grader (48 checks,
+  added exposure/tonal/micro-contrast checks + color-richness band; reference impl re-graded 38/48 = 0.807)
+  keeps the refined model-authored build all-green at **frozen 55/55, v2 71/71, v3.1 48/48**
+  (`runs/20261217-qwen4-iq1s-refined-v3-hardened-20261217/`). Re-verified hardware is 31.8 GB RAM + RX 6700 10 GB. Stock ablations (seed-42 extended gate +
+  probe suite) score the same 7/8 on every arm (default 115 tok/s, no-MLF 118, no-LoRA 118, full-8 101,
+  recommended sampler 114; thinking-xhigh probes 97-103 tok/s), so short tasks are saturated and the fresh
+  V8 gap is long-horizon agent behavior. `Rumiii/Qwen4-35B-A3B-Fable-5-Coder-GGUF` files lack tokenizer
+  merges/chat template; `tools/fix-fable-gguf.py` grafts the identical stock vocab metadata. Q2_K is
+  unusable (0/8 gate, degenerate code); **Q3_K_M** with `-Frugal/-Max -ForceMoeCache -NoMoePin` reaches
+  **7.333/8 over 12 fixed seeds at 94.38 tok/s** (Max 4000 MiB cache, top-3 hybrid + layers 10-19 full-8,
+  DFlash2 depth 3) vs stock hybrid 7.00/8 @ 110.9 tok/s and full-8 7.25/8. Stock `moe-pin.txt` must be
+  disabled for Fable (else `no MoE cache victim` abort). Artifacts in `results/raw/qwen/gate-fable-q3km-*`,
+  `probes/`, `ab-20261217/`; fresh V8 comparison recorded in `evals/v8-simulator/README.md`.
 - **Quant iso-tok/s candidate rejected:** `tools/qwen4-rx6700-dense.types` built
   successfully (net −119 MiB) but measured **98.9 code tok/s vs 107.2 stock** and
   code gate **16/32 vs 28/32**; the exact-layout BF16 rebuild control also lost

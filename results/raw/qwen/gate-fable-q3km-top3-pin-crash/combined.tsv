@@ -1,0 +1,97 @@
+tag	task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+fable-q3km-top3	email	PASS	ok	78.72052900195489	67	stop	51	0.2	extended	off	
+fable-q3km-top3	merge	PASS	ok	92.9174631596777	97	stop	51	0.2	extended	off	
+fable-q3km-top3	palindrome	FAIL	"lps(""cbbd"") -> 'c', want 'bb'"	85.20564532358021	200	stop	51	0.2	extended	off	
+fable-q3km-top3	balanced	PASS	ok	86.23655248759647	93	stop	51	0.2	extended	off	
+fable-q3km-top3	lru	PASS	ok	83.27497699856416	414	stop	51	0.2	extended	off	
+fable-q3km-top3	bsearch	PASS	ok	89.06015678418139	94	stop	51	0.2	extended	off	
+fable-q3km-top3	flatten	PASS	ok	82.01055610501268	68	stop	51	0.2	extended	off	
+fable-q3km-top3	roman	PASS	ok	78.03944304869184	213	stop	51	0.2	extended	off	
+fable-q3km-top3	email	PASS	ok	83.09966797905385	67	stop	52	0.2	extended	off	
+fable-q3km-top3	merge	PASS	ok	80.19514151101014	133	stop	52	0.2	extended	off	
+fable-q3km-top3	palindrome	PASS	ok	86.44383367319797	196	stop	52	0.2	extended	off	
+fable-q3km-top3	balanced	PASS	ok	90.37485967397541	84	stop	52	0.2	extended	off	
+fable-q3km-top3	lru	PASS	ok	76.77447230941183	173	stop	52	0.2	extended	off	
+fable-q3km-top3	bsearch	PASS	ok	89.30800699099238	94	stop	52	0.2	extended	off	
+fable-q3km-top3	flatten	PASS	ok	82.81808944848098	68	stop	52	0.2	extended	off	
+fable-q3km-top3	roman	PASS	ok	80.05148245988849	232	stop	52	0.2	extended	off	
+fable-q3km-top3	email	PASS	ok	78.24492040880669	69	stop	53	0.2	extended	off	
+fable-q3km-top3	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	68.30530494049574	153	stop	53	0.2	extended	off	
+fable-q3km-top3	palindrome	PASS	ok	88.29032575734423	183	stop	53	0.2	extended	off	
+fable-q3km-top3	balanced	PASS	ok	85.5691370724566	93	stop	53	0.2	extended	off	
+fable-q3km-top3	lru	PASS	ok	87.23278708199105	158	stop	53	0.2	extended	off	
+fable-q3km-top3	bsearch	PASS	ok	89.95023720748038	94	stop	53	0.2	extended	off	
+fable-q3km-top3	flatten	PASS	ok	82.20344493780144	68	stop	53	0.2	extended	off	
+fable-q3km-top3	roman	PASS	ok	83.7475005447293	227	stop	53	0.2	extended	off	
+fable-q3km-top3	email	PASS	ok	83.71820452357365	67	stop	54	0.2	extended	off	
+fable-q3km-top3	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	74.04366420739251	372	stop	54	0.2	extended	off	
+fable-q3km-top3	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	75.39742378907769	514	stop	54	0.2	extended	off	
+fable-q3km-top3	balanced	PASS	ok	88.69189078288225	84	stop	54	0.2	extended	off	
+fable-q3km-top3	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	87.21418277040212	161	stop	54	0.2	extended	off	
+fable-q3km-top3	bsearch	PASS	ok	90.1591745685205	94	stop	54	0.2	extended	off	
+fable-q3km-top3	flatten	PASS	ok	81.9336337566571	68	stop	54	0.2	extended	off	
+fable-q3km-top3	roman	PASS	ok	84.49314401615615	194	stop	54	0.2	extended	off	
+fable-q3km-top3	email	PASS	ok	81.33357935729477	68	stop	55	0.2	extended	off	
+fable-q3km-top3	merge	PASS	ok	63.366967910183526	195	stop	55	0.2	extended	off	
+fable-q3km-top3	palindrome	PASS	ok	88.23446709775506	183	stop	55	0.2	extended	off	
+fable-q3km-top3	balanced	PASS	ok	90.1472332402174	84	stop	55	0.2	extended	off	
+fable-q3km-top3	lru	PASS	ok	86.32501753992393	158	stop	55	0.2	extended	off	
+fable-q3km-top3	bsearch	PASS	ok	88.0357519815144	94	stop	55	0.2	extended	off	
+fable-q3km-top3	flatten	PASS	ok	81.8684581603302	68	stop	55	0.2	extended	off	
+fable-q3km-top3	roman	PASS	ok	80.12596684108154	219	stop	55	0.2	extended	off	
+fable-q3km-top3	email	PASS	ok	79.20132570834417	40	stop	56	0.2	extended	off	
+fable-q3km-top3	merge	ERR	[WinError 10054] An existing connection was forcibly closed by the remote host	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		56	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		57	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		58	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		59	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		60	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		61	0.2	extended	off	
+fable-q3km-top3	email	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	merge	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	palindrome	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	balanced	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	lru	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	bsearch	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	flatten	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	
+fable-q3km-top3	roman	ERR	<urlopen error [WinError 10061] No connection could be made because the target m	0.0	0		62	0.2	extended	off	

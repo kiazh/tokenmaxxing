@@ -1,0 +1,97 @@
+tag	task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+fable-q3km-max4000-d3	email	PASS	ok	87.17037052690526	67	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	102.60312683029014	97	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	FAIL	"lps(""cbbd"") -> 'c', want 'bb'"	93.02434292792951	200	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	93.73694560200516	93	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	94.23453492633051	414	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	99.74784174629512	94	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	91.91907828487231	68	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	90.0866446549299	213	stop	51	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	94.49833554068083	67	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	91.09504525767476	133	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	96.4706580783045	196	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	101.5768894219296	84	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	85.8750946747955	173	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	102.09906903214473	94	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.07416976034958	68	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	92.3967845918962	232	stop	52	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	88.76160590630168	69	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	77.69936276298934	153	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	98.88810647749698	183	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	96.10352438783622	93	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	97.88158074388754	158	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.2717145436556	94	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	93.78039989642166	68	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	94.43261251165261	227	stop	53	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	94.41209161406054	67	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 9)	83.69071071459912	372	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	84.51063400767218	514	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	99.7930796505078	84	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	97.84711876927894	161	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.73096871340137	94	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.1380119456922	68	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	95.8930926168281	194	stop	54	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	92.03878267033357	68	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	72.69694032068344	195	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	98.88396944159354	183	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	101.83999096936947	84	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	97.80444592846945	158	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.30968689388872	94	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.40183055012315	68	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	92.85628487967443	219	stop	55	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	89.4955206344544	40	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	59.11432986345964	302	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	96.24850079592161	181	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	101.30834231478576	84	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	86.9805315319598	173	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	101.98464308664747	94	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.19320009447438	68	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	97.67494728362081	227	stop	56	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	95.27136460351232	67	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	106.695593027443	97	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	100.13110572799441	183	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	93.47667925786274	84	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	95.7558798379591	158	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.5014657143048	94	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.2918261652781	68	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	93.83755378902636	232	stop	57	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	95.39185093433427	67	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	106.61276798951641	97	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	100.26559364117809	183	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	93.7031484257871	84	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	lru	FAIL	c=LruCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); (c.get(2), c.get(3)) -> (-1, 3), want (None, 3)	97.89788760833012	161	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.30842452430915	94	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	93.75651572800535	68	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	93.49192746936052	236	stop	58	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	88.14387153808464	69	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	106.69262853961132	97	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	94.33215594531865	206	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	101.54234254514047	84	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	87.27405716312214	190	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	102.23813570408547	94	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.25627577979483	68	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	93.93768474919655	232	stop	59	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	94.69642621426644	67	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	merge	FAIL	compile/exec error: SyntaxError: invalid syntax (<gen>, line 1)	56.63751576674191	700	length	60	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	93.76533692172514	206	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	101.48374120423296	84	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	86.84763289707546	173	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	102.14628006313299	94	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	94.12981203540966	68	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	93.38022312587654	213	stop	60	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	94.95501146653699	67	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	106.55549376816856	97	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	PASS	ok	100.37397578560561	183	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	93.74474097650395	84	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	91.37212471146631	184	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	102.28412550372182	94	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	93.94779867687846	68	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	65.18574913003154	475	stop	61	0.2	extended	off	
+fable-q3km-max4000-d3	email	PASS	ok	92.45782312258086	67	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	merge	PASS	ok	91.31270311888221	133	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	palindrome	FAIL	"lps(""babad"") in (""bab"",""aba"") -> False, want True"	90.54327406209136	315	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	balanced	PASS	ok	94.52058031526724	93	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	lru	PASS	ok	97.74763304417883	158	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	bsearch	PASS	ok	103.32288624150223	94	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	flatten	PASS	ok	93.77724963923752	68	stop	62	0.2	extended	off	
+fable-q3km-max4000-d3	roman	PASS	ok	93.18287116796277	216	stop	62	0.2	extended	off	

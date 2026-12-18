@@ -1,0 +1,9 @@
+task	result	detail	tok_s	tokens	finish_reason	seed	temperature	suite	thinking	thinking_budget
+email	PASS	ok	83.09966797905385	67	stop	52	0.2	extended	off	
+merge	PASS	ok	80.19514151101014	133	stop	52	0.2	extended	off	
+palindrome	PASS	ok	86.44383367319797	196	stop	52	0.2	extended	off	
+balanced	PASS	ok	90.37485967397541	84	stop	52	0.2	extended	off	
+lru	PASS	ok	76.77447230941183	173	stop	52	0.2	extended	off	
+bsearch	PASS	ok	89.30800699099238	94	stop	52	0.2	extended	off	
+flatten	PASS	ok	82.81808944848098	68	stop	52	0.2	extended	off	
+roman	PASS	ok	80.05148245988849	232	stop	52	0.2	extended	off	
