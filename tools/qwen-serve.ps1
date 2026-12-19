@@ -364,7 +364,7 @@ if ($expertsOnCpu) {
         # Frugal default spec: DFlash2 attn_mix drafter (measured 2026-12-12: fresh ~91, gate ~101, prose ~61 vs MTP ~79/82/50).
         # The 431 MiB draft weights come out of the moe-cache budget (3584 -> 3072 measured speed-neutral, VRAM in budget).
         if (-not $Max -and -not $PSBoundParameters.ContainsKey('SpecType')) { $SpecType = 'draft-dflash2' }
-        $cacheSize = if ($Max) { 4000 } elseif ($SpecType -eq 'draft-dflash2') { 3072 } else { $MoeCacheMib }
+        $cacheSize = if ($PSBoundParameters.ContainsKey('MoeCacheMib')) { $MoeCacheMib } elseif ($Max) { 4000 } elseif ($SpecType -eq 'draft-dflash2') { 3072 } else { $MoeCacheMib }
         # merge into the single -ot (a second -ot would be dropped with a warning)
         $a[$a.IndexOf('-ot') + 1] = 'per_layer_token_embd=CPU,blk\.40\.ffn_(gate|up|down)_exps=Vulkan0'
         $a += @('--cpu-moe', '--moe-cache-mib', "$cacheSize", '--moe-cache-cpu-share', '0', '-lm', 'none', '--no-warmup')

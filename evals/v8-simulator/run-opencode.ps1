@@ -11,6 +11,9 @@ param(
     [int]$OutputLimit = 65536,
     [int]$TimeoutMinutes = 30,
     [switch]$Continue,
+    # Isolate OpenCode from the user's global config/skills (~/.agents/skills, AGENTS.md, etc.).
+    # Reduces the fresh-eval system prompt from ~18 KB to ~12.6 KB with no unrelated skills.
+    [switch]$CleanProfile,
     [string]$Prompt = ''
 )
 
@@ -79,7 +82,14 @@ if (-not $Prompt) {
 
 $argStr = 'run --standalone --auto --session "' + $SessionId + '" --title "V8 Three.js eval - Qwen4 35B A3B IQ1_S" --format json -m "' + $Model + '" "' + $Prompt.Replace('"', '\"') + '"'
 $t0 = Get-Date
-$p = Start-Process -FilePath $exe -ArgumentList $argStr -WorkingDirectory $WorkDir -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
+if ($CleanProfile) {
+    $profHome = Join-Path $env:LOCALAPPDATA (Join-Path 'Temp\opencode\profiles' $SessionId)
+    New-Item -ItemType Directory -Force -Path $profHome | Out-Null
+    Write-Output "clean profile: $profHome"
+    $p = Start-Process -FilePath $exe -ArgumentList $argStr -WorkingDirectory $WorkDir -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden -Environment @{ USERPROFILE = $profHome; HOME = $profHome }
+} else {
+    $p = Start-Process -FilePath $exe -ArgumentList $argStr -WorkingDirectory $WorkDir -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
+}
 $finished = $p.WaitForExit($TimeoutMinutes * 60000)
 if (-not $finished) {
     & taskkill /PID $p.Id /T /F | Out-Null
