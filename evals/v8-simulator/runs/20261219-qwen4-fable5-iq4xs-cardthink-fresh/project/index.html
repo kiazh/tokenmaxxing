@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D V8 4-Stroke 3D Engine Simulator</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+      <aside id="hud" class="panel left-panel">
+        <h1>3D V8 4-Stroke 3D Engine Simulator</h1>
+        <div class="hud-grid">
+          <div class="hud-row"><span>RPM</span><strong id="hud-rpm">0</strong></div>
+          <div class="hud-row"><span>크랙 각도</span><strong id="hud-crank">0°</strong></div>
+          <div class="hud-row"><span>캠 각도</span><strong id="hud-cam">0°</strong></div>
+          <div class="hud-row"><span>점화 cylinder</span><strong id="hud-fire">1</strong></div>
+          <div class="hud-row"><span>점화 순서</span><strong id="hud-order">1-8-4-3-6-5-7-2</strong></div>
+        </div>
+        <div id="stroke-diagram">
+          <h2>Cylinder 状态</h2>
+          <div id="stroke-cells"></div>
+        </div>
+        <div id="fps-row">FPS: <strong id="hud-fps">0</strong></div>
+      </aside>
+      <aside id="controls" class="panel right-panel">
+        <h2>3D V8 Engine Simulator</h2>
+        <section class="card">
+          <h3>基本控制</h3>
+          <div class="buttons">
+            <button id="btn-start">启动 / 停止</button>
+            <button id="btn-reset">重置</button>
+          </div>
+          <label>RPM Slider: 0 - 8,000 RPM
+            <input type="range" id="rpm-slider" min="0" max="8000" step="50" value="800" />
+          </label>
+          <div class="hint"><span id="rpm-value">800</span> RPM</div>
+          <label>4-Stroke 运行模式
+            <select id="cycle-select">
+              <option value="1">1x 运行</option>
+              <option value="0.25">0.25x 运行</option>
+              <option value="0.5">0.5x 运行</option>
+              <option value="2">2x 运行</option>
+            </select>
+          </label>
+          <label>Crank Angle 0 - 720°
+            <input type="number" id="crank-input" min="0" max="720" step="1" value="0" />
+          </label>
+          <div class="buttons">
+            <button id="btn-step-15">15° 步进</button>
+            <button id="btn-step-90">90° 步进</button>
+            <button id="btn-step-45">45° 步进</button>
+            <button id="btn-step-180">180° 步进</button>
+          </div>
+          <div id="rotation-direction">旋转方向: 正 (Counter-clockwise)</div>
+          <div id="crank-display">Current crank: 0°</div>
+        </section>
+        <section class="card">
+          <h3>模型显示选项</h3>
+          <label><input type="checkbox" id="chk-block" checked /> Engine block</label>
+          <label><input type="checkbox" id="chk-heads" /> Cylinder heads</label>
+          <label><input type="checkbox" id="chk-pistons" checked /> Pistons</label>
+          <label><input type="checkbox" id="chk-conrod" /> Connecting rod</label>
+          <label><input type="checkbox" id="chk-crankshaft" checked /> Crankshaft</label>
+          <label><input type="checkbox" id="chk-camshafts" /> Camshaft</label>
+          <label><input type="checkbox" id="chk-valves" /> Valves</label>
+          <label><input type="checkbox" id="chk-effects" checked /> 3D effects</label>
+          <label>Opacity: 0.25 / 0.5 / 0.75 / 1.0
+            <select id="opacity-select">
+              <option value="0.25">0.25</option>
+              <option value="0.5">0.5</option>
+              <option value="0.75">0.75</option>
+              <option value="1" selected>1</option>
+            </select>
+          </label>
+        </section>
+        <section class="card">
+          <h3>高级功能</h3>
+          <div class="buttons">
+            <button id="btn-exploded">分离</button>
+            <button id="btn-focus">Cylinders Focus</button>
+            <button id="btn-section">Section Mode</button>
+            <button id="btn-xray">X-ray</button>
+            <button id="btn-explode">分离</button>
+          </div>
+          <div id="status-message">状态: 就绪</div>
+          <div class="hint">Cylinder 状态显示</div>
+          <div id="state-info"></div>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

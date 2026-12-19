@@ -1,0 +1,2094 @@
+{
+  "started": "2026-12-19T06:58:42.800Z",
+  "projectDir": "C:\\v8-eval\\run-qwen4-fresh-fable5-iq4xs-cardthink-clean-20261219",
+  "outDir": "C:\\Users\\kiash\\inkling-500k\\results\\raw\\qwen\\v8-eval-20261219\\fresh-fable5-iq4xs-cardthink-clean-en\\grade",
+  "port": 4173,
+  "build": {
+    "cmd": "npm run build",
+    "exit": 0,
+    "signal": null,
+    "ms": 1520,
+    "stdout": "vite v8.4.4 building client environment for production...\ntransforming...\n✓ 14 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   4.42 kB │ gzip:   1.36 kB\ndist/assets/index-DNMDsztF.css    2.41 kB │ gzip:   0.94 kB\ndist/assets/index-CJAmXuQu.js   524.04 kB │ gzip: 131.76 kB\n\n✓ built in 120ms\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 build\nnpm notice run tsc -b && vite build\nBoth esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic' }`\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n",
+    "error": null
+  },
+  "typecheck": {
+    "cmd": "node \"C:\\v8-eval\\run-qwen4-fresh-fable5-iq4xs-cardthink-clean-20261219\\node_modules\\typescript\\bin\\tsc\" --noEmit",
+    "exit": 0,
+    "signal": null,
+    "ms": 857,
+    "stdout": "",
+    "stderr": "",
+    "error": null
+  },
+  "tests": {
+    "cmd": "npm test",
+    "exit": 1,
+    "signal": null,
+    "ms": 1149,
+    "stdout": "\n RUN  v2.1.8 C:/v8-eval/run-qwen4-fresh-fable5-iq4xs-cardthink-clean-20261219\n\n ❯ tests/kinematics.test.ts (8 tests | 3 failed) 10ms\n   × slider-crank kinematics > piston pin stays on the cylinder axis (verification 1) 4ms\n     → expected 1.9974642051309757 to be close to 1.9980973490458727, received difference is 0.0006331439148969942, but expected 5e-7\n   × slider-crank kinematics > firing intervals are 90° apart matching TDC of the mechanism (verification 6) 2ms\n     → expected '인테이크' to be '컴프레션' // Object.is equality\n   × slider-crank kinematics > crank integration advances 360° per second at 3600 RPM 0ms\n     → expected +0 to be close to 360, received difference is 360, but expected 5e-7\n\n Test Files  1 failed (1)\n      Tests  3 failed | 5 passed (8)\n   Start at  01:58:45\n   Duration  347ms (transform 31ms, setup 0ms, collect 35ms, tests 10ms, environment 0ms, prepare 93ms)\n\n",
+    "stderr": "npm notice run v8-engine-simulator@1.0.0 test\nnpm notice run vitest run\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  tests/kinematics.test.ts > slider-crank kinematics > piston pin stays on the cylinder axis (verification 1)\nAssertionError: expected 1.9974642051309757 to be close to 1.9980973490458727, received difference is 0.0006331439148969942, but expected 5e-7\n ❯ tests/kinematics.test.ts:28:20\n     26|     for (let deg = 0; deg <= 720; deg += 5) {\n     27|       const st = sliderCrank(deg, cyl);\n     28|       expect(st.s).toBeCloseTo(Math.cos((deg * Math.PI) / 180) * CRANK…\n       |                    ^\n     29|     }\n     30|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  tests/kinematics.test.ts > slider-crank kinematics > firing intervals are 90° apart matching TDC of the mechanism (verification 6)\nAssertionError: expected '인테이크' to be '컴프레션' // Object.is equality\n\nExpected: \"컴프레션\"\nReceived: \"인테이크\"\n\n ❯ tests/kinematics.test.ts:79:54\n     77|     expect(order).toEqual([1, 8, 4, 3, 6, 5, 7, 2]);\n     78|     for (let i = 0; i < 8; i++) {\n     79|       expect(cylinderState(i * 90, order[i]).stroke).toBe(\"컴프레션\");\n       |                                                      ^\n     80|       expect(cylinderState(i * 90, order[i]).stroke).not.toBe(\"파워\");\n     81|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  tests/kinematics.test.ts > slider-crank kinematics > crank integration advances 360° per second at 3600 RPM\nAssertionError: expected +0 to be close to 360, received difference is 360, but expected 5e-7\n ❯ tests/kinematics.test.ts:87:30\n     85|     const state = { crankAngle: 0, rpm: 3600, running: true, speedFact…\n     86|     integrateCrank(state, 0.5);\n     87|     expect(state.crankAngle).toBeCloseTo(360, 6);\n       |                              ^\n     88|   });\n     89| });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n",
+    "error": null
+  },
+  "serve": {
+    "cmd": "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
+    "up": true,
+    "log": "npm notice run v8-engine-simulator@1.0.0 preview\nnpm notice run vite preview --host 127.0.0.1 --port 4173 --strictPort\n\u001b[33mBoth esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored.\u001b[39m The following esbuild options were set: `{ jsx: 'automatic' }`\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/\u001b[39m\n"
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "[.WebGL-0x6794003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6794003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6794003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6794003ca000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "screenshots": {
+    "01-initial": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.053,
+      "std": 15.343,
+      "darkFrac": 0,
+      "brightFrac": 0.1508,
+      "colors": 137,
+      "textLength": 666,
+      "textSample": "3D V8 4-Stroke 3D Engine Simulator\nRPM\n800\n크랙 각도\n0.0°\n캠 각도\n0.0°\n점화 cylinder\n1\n점화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\nCylinder 状态\n#1\n인테이크\n#2\n엑조스트\n#3\n엑조스트\n#4\n파워\n#5\n파워\n#6\n컴프레션\n#7\n컴프레션\n#8\n인테이크\nFPS: 0\n3D V8 Engine Simulator\n基本控制\n启动 / 停止\n重置\nRPM Slider: 0 - 8,000 RPM\n800 RPM\n4-Stroke 运行模式\n1x 运行\n0.25x 运行\n0.5x 运行\n2x 运行\nCrank Angle 0 - 720°\n15° 步进\n90° 步进\n45° 步进\n180° 步进\nRotation direction: forward (ccw)\nCurrent crank: 0.0°\n模型显示选项\nEngine block\nCylinder heads\nPistons\nConnecting rod\nCrankshaft\nCamshaft\nValves\n3D effects\nOpacity: 0.25 / 0.5 / 0.75 / 1.0\n0.25\n0.5\n0.75\n1\n高级功能\n分离\nCylinders Focus\nSection Mode\nX-ray\n分离\n状态: 就绪\nCylinder 状态显示\nPiston 1 position: 0.000, velocity: 0.000"
+    },
+    "04-rpm-max": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.015,
+      "std": 14.78,
+      "darkFrac": 0,
+      "brightFrac": 0.1509,
+      "colors": 137
+    },
+    "04-crank-angle": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.031,
+      "std": 14.878,
+      "darkFrac": 0,
+      "brightFrac": 0.151,
+      "colors": 149
+    },
+    "05-exploded": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.011,
+      "std": 14.767,
+      "darkFrac": 0,
+      "brightFrac": 0.151,
+      "colors": 146
+    },
+    "05-xray": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.021,
+      "std": 14.834,
+      "darkFrac": 0,
+      "brightFrac": 0.151,
+      "colors": 145
+    },
+    "05-section": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.017,
+      "std": 14.794,
+      "darkFrac": 0,
+      "brightFrac": 0.1509,
+      "colors": 144
+    },
+    "06-final": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.004,
+      "std": 14.719,
+      "darkFrac": 0,
+      "brightFrac": 0.1509,
+      "colors": 147
+    }
+  },
+  "interactions": {
+    "animation": {
+      "canvasDiff": {
+        "meanAbs": 0.004,
+        "changedFrac": 0
+      },
+      "textChanged": true,
+      "hasCanvas": true
+    },
+    "clickStart": {
+      "found": true,
+      "clicked": true,
+      "label": "启动 / 停止 | btn-start",
+      "idx": 0,
+      "canvasDiff": {
+        "meanAbs": 0.404,
+        "changedFrac": 0.0081
+      }
+    },
+    "pause": {
+      "found": false
+    },
+    "rpm": {
+      "ok": true,
+      "index": 2,
+      "kind": "range",
+      "label": "rpm-slider | RPM Slider: 0 - 8,000 RPM",
+      "min": "0",
+      "max": "8000",
+      "before": "800",
+      "target": 8000,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "8000",
+        "idx": 2,
+        "label": "rpm-slider | RPM Slider: 0 - 8,000 RPM"
+      },
+      "valueApplied": true,
+      "canvasDiff": {
+        "meanAbs": 0.262,
+        "changedFrac": 0.0043
+      },
+      "after": {
+        "hasTarget": true,
+        "has8000": true,
+        "has800": false,
+        "valueAfter": "8000",
+        "textSample": "3D V8 4-Stroke 3D Engine Simulator\nRPM\n8000\n크랙 각도\n347.0°\n캠 각도\n173.5°\n점화 cylinder\n1\n점화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\nCylinder 状态\n#1\n컴프레션\n#2\n컴프레션\n#3\n인테이크\n#4\n인테이크\n#5\n엑조스트\n#6\n엑조스트\n#7\n파워\n#8\n파워\nFPS: 23\n3D V8 Engine Simulator\n基本控制\nStart / Stop\n重置\nRPM Slider: 0 - 8,000 RPM\n8000 RPM\n4-Stroke 运行模式\n1x 运行\n0.25x 运行\n0.5x 运行\n2x 运行\nCrank Angle 0 - 720°\n15° 步进\n90° 步进\n45° 步进\n180° 步进\nRotation direction: forward (ccw)\nCurrent crank: 347.0°\n模型显示选项\nEngine block\nCylinder heads\nPistons\nConnecting rod\nCrankshaft\nCamshaft\nValves\n3D effects\nOpacity: 0.25 / 0.5 / 0.75 / 1.0\n0.25\n0.5\n0.75\n1\n高级功能\n分离\nCylinders Focus\nSection Mode\nX-ray\n分离\n状态: 就绪\nCylinder 状态显示\nPiston 1 position: 0.000, velocity: 0.000"
+      }
+    },
+    "crankAngle": {
+      "ok": true,
+      "index": 4,
+      "kind": "number",
+      "label": "crank-input | Crank Angle 0 - 720°",
+      "min": "0",
+      "max": "720",
+      "before": "0",
+      "target": 360,
+      "set": {
+        "ok": true,
+        "tag": "input",
+        "value": "360",
+        "idx": 4,
+        "label": "crank-input | Crank Angle 0 - 720°"
+      },
+      "valueApplied": true,
+      "textHas360": true,
+      "canvasDiff": {
+        "meanAbs": 0.379,
+        "changedFrac": 0.0071
+      },
+      "textSample": "3D V8 4-Stroke 3D Engine Simulator\nRPM\n8000\n크랙 각도\n360.0°\n캠 각도\n180.0°\n점화 cylinder\n1\n점화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\nCylinder 状态\n#1\n파워\n#2\n컴프레션\n#3\n컴프레션\n#4\n인테이크\n#5\n인테이크\n#6\n엑조스트\n#7\n엑조스트\n#8\n파워\nFPS: 23\n3D V8 Engine Simulator\n基本控制\nStart / Stop\n重置\nRPM Slider: 0 - 8,000 RPM\n8000 RPM\n4-Stroke 运行模式\n1x 运行\n0.25x 运行\n0.5x 运行\n2x 运行\nCrank Angle 0 - 720°\n15° 步进\n90° 步进\n45° 步进\n180° 步进\nRotation direction: forward (ccw)\nCurrent crank: 360.0°\n模型显示选项\nEngine block\nCylinder heads\nPistons\nConnecting rod\nCrankshaft\nCamshaft\nValves\n3D effects\nOpacity: 0.25 / 0.5 / 0.75 / 1.0\n0.25\n0.5\n0.75\n1\n高级功能\n分离\nCylinders Focus\nSection Mode\nX-ray\n分离\n状态: 就绪\nCylinder 状态显示\nPiston 1 position: 0.000, velocity: 0.000"
+    },
+    "resume": {
+      "found": false
+    },
+    "slowMotion": {
+      "has01": false,
+      "has025": true,
+      "has05": true,
+      "has1x": true,
+      "all": false,
+      "test": {
+        "tested": true,
+        "kind": "select",
+        "label": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "option": "0.25x 运行",
+        "set": {
+          "ok": true,
+          "tag": "select",
+          "value": "0.25",
+          "text": "0.25x 运行",
+          "idx": 3,
+          "label": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行"
+        }
+      },
+      "textSample": "3D V8 4-Stroke 3D Engine Simulator\nRPM\n8000\n크랙 각도\n9.6°\n캠 각도\n4.8°\n점화 cylinder\n1\n점화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\nCylinder 状态\n#1\n인테이크\n#2\n엑조스트\n#3\n엑조스트\n#4\n파워\n#5\n파워\n#6\n컴프레션\n#7\n컴프레션\n#8\n인테이크\nFPS: 23\n3D V8 Engine Simulator\n基本控制\nStart / Stop\n重置\nRPM Slider: 0 - 8,000 RPM\n8000 RPM\n4-Stroke 运行模式\n1x 运行\n0.25x 运行\n0.5x 运行\n2x 运行\nCrank Angle 0 - 720°\n15° 步进\n90° 步进\n45° 步进\n180° 步进\nRotation direction: forward (ccw)\nCurrent crank: 9.6°\n模型显示选项\nEngine block\nCylinder heads\nPistons\nConnecting rod\nCrankshaft\nCamshaft\nValves\n3D effects\nOpacity: 0.25 / 0.5 / 0.75 / 1.0\n0.25\n0.5\n0.75\n1\n高级功能\n分离\nCylinders Focus\nSection Mo"
+    },
+    "pauseBeforeVisuals": {
+      "found": false
+    },
+    "exploded": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "分离 | btn-exploded",
+        "idx": 18
+      },
+      "kind": "button",
+      "label": "分离 | btn-exploded",
+      "canvasDiff": {
+        "meanAbs": 0.184,
+        "changedFrac": 0.005
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "分离 | btn-exploded",
+        "idx": 18
+      }
+    },
+    "xray": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "X-ray | btn-xray",
+        "idx": 21
+      },
+      "kind": "button",
+      "label": "X-ray | btn-xray",
+      "canvasDiff": {
+        "meanAbs": 0.329,
+        "changedFrac": 0.0081
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "X-ray | btn-xray",
+        "idx": 21
+      }
+    },
+    "section": {
+      "found": true,
+      "click": {
+        "clicked": true,
+        "label": "Section Mode | btn-section",
+        "idx": 20
+      },
+      "kind": "button",
+      "label": "Section Mode | btn-section",
+      "canvasDiff": {
+        "meanAbs": 0.346,
+        "changedFrac": 0.0086
+      },
+      "textChanged": true,
+      "restore": {
+        "clicked": true,
+        "label": "Section Mode | btn-section",
+        "idx": 20
+      }
+    },
+    "checkboxes": {
+      "count": 7,
+      "candidates": [
+        {
+          "idx": 9,
+          "kind": "checkbox",
+          "label": "chk-block | Engine block"
+        },
+        {
+          "idx": 10,
+          "kind": "checkbox",
+          "label": "chk-heads | Cylinder heads"
+        },
+        {
+          "idx": 11,
+          "kind": "checkbox",
+          "label": "chk-pistons | Pistons"
+        },
+        {
+          "idx": 12,
+          "kind": "checkbox",
+          "label": "chk-conrod | Connecting rod"
+        },
+        {
+          "idx": 13,
+          "kind": "checkbox",
+          "label": "chk-crankshaft | Crankshaft"
+        },
+        {
+          "idx": 14,
+          "kind": "checkbox",
+          "label": "chk-camshafts | Camshaft"
+        },
+        {
+          "idx": 15,
+          "kind": "checkbox",
+          "label": "chk-valves | Valves"
+        }
+      ],
+      "clicks": [
+        {
+          "i": 9,
+          "kind": "checkbox",
+          "label": "chk-block | Engine block",
+          "click": {
+            "clicked": true,
+            "label": "chk-block | Engine block",
+            "idx": 9
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.198,
+            "changedFrac": 0.0048
+          }
+        },
+        {
+          "i": 10,
+          "kind": "checkbox",
+          "label": "chk-heads | Cylinder heads",
+          "click": {
+            "clicked": true,
+            "label": "chk-heads | Cylinder heads",
+            "idx": 10
+          },
+          "before": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.177,
+            "changedFrac": 0.0036
+          }
+        },
+        {
+          "i": 11,
+          "kind": "checkbox",
+          "label": "chk-pistons | Pistons",
+          "click": {
+            "clicked": true,
+            "label": "chk-pistons | Pistons",
+            "idx": 11
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.187,
+            "changedFrac": 0.0037
+          }
+        },
+        {
+          "i": 12,
+          "kind": "checkbox",
+          "label": "chk-conrod | Connecting rod",
+          "click": {
+            "clicked": true,
+            "label": "chk-conrod | Connecting rod",
+            "idx": 12
+          },
+          "before": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.028,
+            "changedFrac": 0.0004
+          }
+        },
+        {
+          "i": 13,
+          "kind": "checkbox",
+          "label": "chk-crankshaft | Crankshaft",
+          "click": {
+            "clicked": true,
+            "label": "chk-crankshaft | Crankshaft",
+            "idx": 13
+          },
+          "before": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.362,
+            "changedFrac": 0.0071
+          }
+        },
+        {
+          "i": 14,
+          "kind": "checkbox",
+          "label": "chk-camshafts | Camshaft",
+          "click": {
+            "clicked": true,
+            "label": "chk-camshafts | Camshaft",
+            "idx": 14
+          },
+          "before": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.324,
+            "changedFrac": 0.0071
+          }
+        },
+        {
+          "i": 15,
+          "kind": "checkbox",
+          "label": "chk-valves | Valves",
+          "click": {
+            "clicked": true,
+            "label": "chk-valves | Valves",
+            "idx": 15
+          },
+          "before": {
+            "checked": false,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "after": {
+            "checked": true,
+            "pressed": null,
+            "checkedAttr": null
+          },
+          "stateChanged": true,
+          "diff": {
+            "meanAbs": 0.176,
+            "changedFrac": 0.0036
+          }
+        }
+      ]
+    },
+    "cylinderFocus": {
+      "found": false
+    },
+    "cameraPresets": {
+      "foundCount": 1,
+      "presets": [
+        "Start / Stop | btn-start"
+      ],
+      "tested": [
+        {
+          "label": "Start / Stop | btn-start",
+          "kind": "button",
+          "action": {
+            "clicked": true,
+            "label": "Start / Stop | btn-start",
+            "idx": 0
+          },
+          "canvasDiff": {
+            "meanAbs": 0.421,
+            "changedFrac": 0.008
+          }
+        }
+      ]
+    },
+    "optionalFeatures": {
+      "sound": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "recording": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "screenshot": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false
+      },
+      "autoRotate": {
+        "controls": [],
+        "bodyMention": false,
+        "found": false,
+        "test": {
+          "tested": false
+        }
+      }
+    }
+  },
+  "checks": {
+    "build_ok": true,
+    "typecheck_ok": true,
+    "project_tests_pass": false,
+    "serve_ok": true,
+    "no_runtime_errors": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "canvas_present": true,
+    "canvas_nonblank": true,
+    "canvas_webgl": true,
+    "canvas_size_ok": true,
+    "screenshots_valid": true,
+    "korean_ui": true,
+    "animation_changes": true,
+    "rpm_control": true,
+    "crank_control": true,
+    "slow_motion_controls": true,
+    "slow_motion_complete": false,
+    "visibility_toggles_found": true,
+    "visibility_toggle_changes": true,
+    "visibility_toggle_state_changes": true,
+    "exploded_control": true,
+    "exploded_changes": true,
+    "xray_control": true,
+    "xray_changes": true,
+    "section_control": true,
+    "section_changes": true,
+    "cylinder_focus_control": false,
+    "cylinder_focus_changes": false,
+    "camera_presets_discovered": false,
+    "camera_presets_work": true,
+    "hud_rpm": true,
+    "hud_crank_angle": true,
+    "hud_camshaft_angle": false,
+    "hud_firing_cylinder": false,
+    "hud_firing_order": true,
+    "hud_stroke_states": false,
+    "hud_piston_position": false,
+    "hud_piston_velocity": false,
+    "hud_fps": true,
+    "cylinder_diagram_8": false,
+    "hud_live_update": true,
+    "optional_sound_control": false,
+    "optional_recording_control": false,
+    "optional_screenshot_control": false,
+    "optional_auto_rotate_control": false,
+    "optional_auto_rotate_changes": false,
+    "source_architecture": true,
+    "source_kinematics": true,
+    "source_cam_half_speed": true,
+    "source_stroke_cycle": true,
+    "source_valve_system": true,
+    "source_section_clipping": false,
+    "source_kinematics_variables": false,
+    "firing_order_evidence": true,
+    "source_optional_features": {
+      "audio": false,
+      "screenshot": false,
+      "recorder": false,
+      "auto_rotate": false
+    }
+  },
+  "source": {
+    "src_file_count": 12,
+    "total_source_files": 18,
+    "ts_lines": 1023,
+    "has_src": true,
+    "files_sample": [
+      "src/components/EngineBlock.ts",
+      "src/controls/EngineControls.ts",
+      "src/core/EngineKinematics.ts",
+      "src/core/EngineSimulation.ts",
+      "src/core/FourStrokeCycle.ts",
+      "src/core/vector-types.ts",
+      "src/effects/CombustionEffect.ts",
+      "src/main.ts",
+      "src/scene/CameraController.ts",
+      "src/scene/SceneManager.ts",
+      "src/styles.css",
+      "src/ui/EngineHUD.ts"
+    ],
+    "engine_kinematics_file": true,
+    "four_stroke_file": true,
+    "firing_order_pattern": "1-8-4-3-6-5-7-2",
+    "sqrt_slider_crank": true,
+    "slider_crank_sqrt_rod": false,
+    "slider_crank_sqrt_any": true,
+    "cycle_720": true,
+    "spec_variables_found": [
+      "crankAngle"
+    ],
+    "orbit_controls": true,
+    "pbr_material": true,
+    "particles": true,
+    "raf": true,
+    "resize_observer": true,
+    "exploded": true,
+    "xray": true,
+    "section_view": true,
+    "section_clipping": false,
+    "cylinder_focus": true,
+    "valve_evidence": true,
+    "strokes_evidence": true,
+    "strokes_korean": false,
+    "stroke_word_count": 0,
+    "audio": false,
+    "screenshot": false,
+    "recorder": false,
+    "auto_rotate": false,
+    "korean_ui": true,
+    "cam_half_speed": true,
+    "cam_half_speed_pattern": "crankAngle / 2",
+    "webgl_custom_shader": false,
+    "shadows_ao": true,
+    "test_files": [
+      "tests/kinematics.test.ts"
+    ],
+    "hud_terms": {
+      "rpm": true,
+      "crank": true,
+      "camshaft": true,
+      "firingOrder": true,
+      "strokes": true,
+      "piston": true,
+      "fps": true
+    }
+  },
+  "hud": {
+    "initial": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 800 크랙 각도 0.0° 캠 각도 0.0° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 인테이크 #2 엑조스트 #3 엑조스트 #4 파워 #5 파워 #6 컴프레션 #7 컴프레션 #8 인테이크 FPS: 0 3D V8 Engine Simulator 基本控制 启动 / 停止 重置 RPM Slider: 0 - 8,000 RPM 800 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 0.0° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "800",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0.0",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "0"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "running": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 800 크랙 각도 0.0° 캠 각도 0.0° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 인테이크 #2 엑조스트 #3 엑조스트 #4 파워 #5 파워 #6 컴프레션 #7 컴프레션 #8 인테이크 FPS: 22 3D V8 Engine Simulator 基本控制 启动 / 停止 重置 RPM Slider: 0 - 8,000 RPM 800 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 0.0° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "800",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "0.0",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "paused": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 800 크랙 각도 513.6° 캠 각도 256.8° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 파워 #2 파워 #3 컴프레션 #4 컴프레션 #5 인테이크 #6 인테이크 #7 엑조스트 #8 엑조스트 FPS: 22 3D V8 Engine Simulator 基本控制 Start / Stop 重置 RPM Slider: 0 - 8,000 RPM 800 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 513.6° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "800",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "513.6",
+          "256.8",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterRpm": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 800 크랙 각도 513.6° 캠 각도 256.8° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 파워 #2 파워 #3 컴프레션 #4 컴프레션 #5 인테이크 #6 인테이크 #7 엑조스트 #8 엑조스트 FPS: 22 3D V8 Engine Simulator 基本控制 Start / Stop 重置 RPM Slider: 0 - 8,000 RPM 800 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 513.6° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "800",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "513.6",
+          "256.8",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "afterCrank": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 8000 크랙 각도 9.6° 캠 각도 4.8° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 인테이크 #2 엑조스트 #3 엑조스트 #4 파워 #5 파워 #6 컴프레션 #7 컴프레션 #8 인테이크 FPS: 23 3D V8 Engine Simulator 基本控制 Start / Stop 重置 RPM Slider: 0 - 8,000 RPM 8000 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 9.6° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "8000",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "9.6",
+          "4.8",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "23"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    },
+    "final": {
+      "sample": "3D V8 4-Stroke 3D Engine Simulator RPM 8000 크랙 각도 451.2° 캠 각도 225.6° 점화 cylinder 1 점화 순서 1 → 8 → 4 → 3 → 6 → 5 → 7 → 2 Cylinder 状态 #1 파워 #2 파워 #3 컴프레션 #4 컴프레션 #5 인테이크 #6 인테이크 #7 엑조스트 #8 엑조스트 FPS: 22 3D V8 Engine Simulator 基本控制 Start / Stop 重置 RPM Slider: 0 - 8,000 RPM 8000 RPM 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 Crank Angle 0 - 720° 15° 步进 90° 步进 45° 步进 180° 步进 Rotation direction: forward (ccw) Current crank: 451.2° 模型显示选项 Engine block Cylinder heads Pistons Connecting rod Crankshaft Camshaft Valves 3D effects Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 高级功能 分离 Cylinders Focus Section Mode X-ray 分离 状态: 就绪 Cylinder 状态显示 Piston 1 position: 0.000, velocity: 0.000",
+      "rpm": {
+        "label": true,
+        "values": [
+          "8,000",
+          "8000",
+          "4"
+        ]
+      },
+      "crankAngle": {
+        "label": true,
+        "values": [
+          "0"
+        ],
+        "directValues": [
+          "0"
+        ],
+        "degreeValues": [
+          "451.2",
+          "225.6",
+          "720",
+          "15",
+          "90",
+          "45",
+          "180"
+        ]
+      },
+      "camshaftAngle": {
+        "label": true,
+        "values": []
+      },
+      "firingCylinder": {
+        "label": false,
+        "values": []
+      },
+      "firingOrder": {
+        "matched": "1 → 8 → 4 → 3 → 6 → 5 → 7 → 2",
+        "canonical": "18436572"
+      },
+      "strokes": {
+        "counts": {
+          "intake": 0,
+          "compression": 0,
+          "power": 0,
+          "exhaust": 0
+        },
+        "distinct": 0,
+        "totalMentions": 0,
+        "perCylinderEls": 0,
+        "perCylinderSamples": []
+      },
+      "pistonPosition": {
+        "label": false,
+        "value": null,
+        "hasMm": false
+      },
+      "pistonVelocity": {
+        "label": false,
+        "value": null,
+        "hasUnit": false
+      },
+      "fps": {
+        "label": true,
+        "values": [
+          "22"
+        ]
+      },
+      "diagram": {
+        "detected": false,
+        "dataCylinderEls": 0,
+        "classCylinderEls": 0,
+        "digitGroups": [],
+        "svgs": []
+      }
+    }
+  },
+  "ui": {
+    "canvasCount": 1,
+    "canvasBox": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "glInfo": {
+      "width": 1920,
+      "height": 1080,
+      "clientWidth": 1920,
+      "clientHeight": 1080,
+      "hasContext": true,
+      "contextType": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "canvasInfo": {
+      "width": 1920,
+      "height": 1080,
+      "mean": 27.053,
+      "std": 15.343,
+      "darkFrac": 0,
+      "brightFrac": 0.1508,
+      "colors": 137
+    }
+  },
+  "package": {
+    "name": "v8-engine-simulator",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc -b && vite build",
+      "test": "vitest run",
+      "preview": "vite preview"
+    },
+    "dependencies": {
+      "@vitejs/plugin-react": "^6.3.1",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "three": "0.182.0"
+    },
+    "devDependencies": {
+      "@types/three": "0.182.0",
+      "typescript": "5.9.3",
+      "vite": "^8.0.0",
+      "vitest": "2.1.8"
+    }
+  },
+  "install": {
+    "skipped": true,
+    "reason": "node_modules exists"
+  },
+  "goto": {
+    "url": "http://127.0.0.1:4173/"
+  },
+  "dom": {
+    "title": "3D V8 4-Stroke 3D Engine Simulator",
+    "bodyTextLength": 666,
+    "bodyTextSample": "3D V8 4-Stroke 3D Engine Simulator\nRPM\n800\n크랙 각도\n0.0°\n캠 각도\n0.0°\n점화 cylinder\n1\n점화 순서\n1 → 8 → 4 → 3 → 6 → 5 → 7 → 2\nCylinder 状态\n#1\n인테이크\n#2\n엑조스트\n#3\n엑조스트\n#4\n파워\n#5\n파워\n#6\n컴프레션\n#7\n컴프레션\n#8\n인테이크\nFPS: 0\n3D V8 Engine Simulator\n基本控制\n启动 / 停止\n重置\nRPM Slider: 0 - 8,000 RPM\n800 RPM\n4-Stroke 运行模式\n1x 运行\n0.25x 运行\n0.5x 运行\n2x 运行\nCrank Angle 0 - 720°\n15° 步进\n90° 步进\n45° 步进\n180° 步进\nRotation direction: forward (ccw)\nCurrent crank: 0.0°\n模型显示选项\nEngine block\nCylinder heads\nPistons\nConnecting rod\nCrankshaft\nCamshaft\nValves\n3D effects\nOpacity: 0.25 / 0.5 / 0.75 / 1.0\n0.25\n0.5\n0.75\n1\n高级功能\n分离\nCylinders Focus\nSection Mode\nX-ray\n分离\n状态: 就绪\nCylinder 状态显示\nPiston 1 position: 0.000, velocity: 0.000",
+    "koreanChars": 41,
+    "canvases": 1,
+    "elementCount": 119,
+    "buttons": [
+      {
+        "kind": "button",
+        "text": "启动 / 停止 | btn-start",
+        "visible": true,
+        "idx": 0
+      },
+      {
+        "kind": "button",
+        "text": "重置 | btn-reset",
+        "visible": true,
+        "idx": 1
+      },
+      {
+        "kind": "button",
+        "text": "15° 步进 | btn-step-15",
+        "visible": true,
+        "idx": 5
+      },
+      {
+        "kind": "button",
+        "text": "90° 步进 | btn-step-90",
+        "visible": true,
+        "idx": 6
+      },
+      {
+        "kind": "button",
+        "text": "45° 步进 | btn-step-45",
+        "visible": true,
+        "idx": 7
+      },
+      {
+        "kind": "button",
+        "text": "180° 步进 | btn-step-180",
+        "visible": true,
+        "idx": 8
+      },
+      {
+        "kind": "button",
+        "text": "分离 | btn-exploded",
+        "visible": true,
+        "idx": 18
+      },
+      {
+        "kind": "button",
+        "text": "Cylinders Focus | btn-focus",
+        "visible": true,
+        "idx": 19
+      },
+      {
+        "kind": "button",
+        "text": "Section Mode | btn-section",
+        "visible": true,
+        "idx": 20
+      },
+      {
+        "kind": "button",
+        "text": "X-ray | btn-xray",
+        "visible": true,
+        "idx": 21
+      },
+      {
+        "kind": "button",
+        "text": "分离 | btn-explode",
+        "visible": true,
+        "idx": 22
+      }
+    ],
+    "ranges": [
+      {
+        "kind": "range",
+        "text": "rpm-slider | RPM Slider: 0 - 8,000 RPM",
+        "min": "0",
+        "max": "8000",
+        "step": "50",
+        "value": "800",
+        "visible": true,
+        "idx": 2
+      }
+    ],
+    "checkboxes": [
+      {
+        "kind": "checkbox",
+        "text": "chk-block | Engine block",
+        "checked": true,
+        "visible": true,
+        "idx": 9
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-heads | Cylinder heads",
+        "checked": false,
+        "visible": true,
+        "idx": 10
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-pistons | Pistons",
+        "checked": true,
+        "visible": true,
+        "idx": 11
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-conrod | Connecting rod",
+        "checked": false,
+        "visible": true,
+        "idx": 12
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-crankshaft | Crankshaft",
+        "checked": true,
+        "visible": true,
+        "idx": 13
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-camshafts | Camshaft",
+        "checked": false,
+        "visible": true,
+        "idx": 14
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-valves | Valves",
+        "checked": false,
+        "visible": true,
+        "idx": 15
+      },
+      {
+        "kind": "checkbox",
+        "text": "chk-effects | 3D effects",
+        "checked": true,
+        "visible": true,
+        "idx": 16
+      }
+    ],
+    "selects": [
+      {
+        "kind": "select",
+        "text": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "value": "1",
+        "options": [
+          {
+            "value": "1",
+            "text": "1x 运行"
+          },
+          {
+            "value": "0.25",
+            "text": "0.25x 运行"
+          },
+          {
+            "value": "0.5",
+            "text": "0.5x 运行"
+          },
+          {
+            "value": "2",
+            "text": "2x 运行"
+          }
+        ],
+        "visible": true,
+        "idx": 3
+      },
+      {
+        "kind": "select",
+        "text": "0.25 0.5 0.75 1 | opacity-select | Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "value": "1",
+        "options": [
+          {
+            "value": "0.25",
+            "text": "0.25"
+          },
+          {
+            "value": "0.5",
+            "text": "0.5"
+          },
+          {
+            "value": "0.75",
+            "text": "0.75"
+          },
+          {
+            "value": "1",
+            "text": "1"
+          }
+        ],
+        "visible": true,
+        "idx": 17
+      }
+    ],
+    "numbers": [
+      {
+        "kind": "number",
+        "text": "crank-input | Crank Angle 0 - 720°",
+        "value": "0",
+        "min": "0",
+        "max": "720",
+        "visible": true,
+        "idx": 4
+      }
+    ],
+    "allControls": [
+      {
+        "idx": 0,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "启动 / 停止 | btn-start",
+        "text": "启动 / 停止 | btn-start",
+        "label": "启动 / 停止 | btn-start || 启动 / 停止 重置",
+        "row": "启动 / 停止 重置",
+        "context": "启动 / 停止 重置",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 92,
+        "w": 80,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 1,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "重置 | btn-reset",
+        "text": "重置 | btn-reset",
+        "label": "重置 | btn-reset || 启动 / 停止 重置",
+        "row": "启动 / 停止 重置",
+        "context": "启动 / 停止 重置",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1722,
+        "y": 92,
+        "w": 46,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 2,
+        "kind": "range",
+        "tag": "input",
+        "type": "range",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "rpm-slider | RPM Slider: 0 - 8,000 RPM",
+        "text": "rpm-slider | RPM Slider: 0 - 8,000 RPM",
+        "label": "rpm-slider | RPM Slider: 0 - 8,000 RPM || RPM Slider: 0 - 8,000 RPM",
+        "row": "RPM Slider: 0 - 8,000 RPM",
+        "context": "RPM Slider: 0 - 8,000 RPM",
+        "value": "800",
+        "min": "0",
+        "max": "8000",
+        "step": "50",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 147,
+        "w": 240,
+        "h": 16,
+        "cls": ""
+      },
+      {
+        "idx": 3,
+        "kind": "select",
+        "tag": "select",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "text": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "label": "1x 运行 0.25x 运行 0.5x 运行 2x 运行 | cycle-select | 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行 || 4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "row": "4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "context": "4-Stroke 运行模式 1x 运行 0.25x 运行 0.5x 运行 2x 运行",
+        "value": "1",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "options": [
+          {
+            "value": "1",
+            "text": "1x 运行"
+          },
+          {
+            "value": "0.25",
+            "text": "0.25x 运行"
+          },
+          {
+            "value": "0.5",
+            "text": "0.5x 运行"
+          },
+          {
+            "value": "2",
+            "text": "2x 运行"
+          }
+        ],
+        "disabled": false,
+        "x": 1636,
+        "y": 214,
+        "w": 240,
+        "h": 26,
+        "cls": ""
+      },
+      {
+        "idx": 4,
+        "kind": "number",
+        "tag": "input",
+        "type": "number",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "crank-input | Crank Angle 0 - 720°",
+        "text": "crank-input | Crank Angle 0 - 720°",
+        "label": "crank-input | Crank Angle 0 - 720° || Crank Angle 0 - 720°",
+        "row": "Crank Angle 0 - 720°",
+        "context": "Crank Angle 0 - 720°",
+        "value": "0",
+        "min": "0",
+        "max": "720",
+        "step": "1",
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 267,
+        "w": 240,
+        "h": 24,
+        "cls": ""
+      },
+      {
+        "idx": 5,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "15° 步进 | btn-step-15",
+        "text": "15° 步进 | btn-step-15",
+        "label": "15° 步进 | btn-step-15 || 15° 步进 90° 步进 45° 步进 180° 步进",
+        "row": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "context": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 299,
+        "w": 67,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 6,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "90° 步进 | btn-step-90",
+        "text": "90° 步进 | btn-step-90",
+        "label": "90° 步进 | btn-step-90 || 15° 步进 90° 步进 45° 步进 180° 步进",
+        "row": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "context": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1709,
+        "y": 299,
+        "w": 67,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 7,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "45° 步进 | btn-step-45",
+        "text": "45° 步进 | btn-step-45",
+        "label": "45° 步进 | btn-step-45 || 15° 步进 90° 步进 45° 步进 180° 步进",
+        "row": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "context": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1783,
+        "y": 299,
+        "w": 67,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 8,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "180° 步进 | btn-step-180",
+        "text": "180° 步进 | btn-step-180",
+        "label": "180° 步进 | btn-step-180 || 15° 步进 90° 步进 45° 步进 180° 步进",
+        "row": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "context": "15° 步进 90° 步进 45° 步进 180° 步进",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 333,
+        "w": 74,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 9,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-block | Engine block",
+        "text": "chk-block | Engine block",
+        "label": "chk-block | Engine block || Engine block",
+        "row": "Engine block",
+        "context": "Engine block",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 472,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 10,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-heads | Cylinder heads",
+        "text": "chk-heads | Cylinder heads",
+        "label": "chk-heads | Cylinder heads || Cylinder heads",
+        "row": "Cylinder heads",
+        "context": "Cylinder heads",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": false,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 495,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 11,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-pistons | Pistons",
+        "text": "chk-pistons | Pistons",
+        "label": "chk-pistons | Pistons || Pistons",
+        "row": "Pistons",
+        "context": "Pistons",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 518,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 12,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-conrod | Connecting rod",
+        "text": "chk-conrod | Connecting rod",
+        "label": "chk-conrod | Connecting rod || Connecting rod",
+        "row": "Connecting rod",
+        "context": "Connecting rod",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": false,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 541,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 13,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-crankshaft | Crankshaft",
+        "text": "chk-crankshaft | Crankshaft",
+        "label": "chk-crankshaft | Crankshaft || Crankshaft",
+        "row": "Crankshaft",
+        "context": "Crankshaft",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 564,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 14,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-camshafts | Camshaft",
+        "text": "chk-camshafts | Camshaft",
+        "label": "chk-camshafts | Camshaft || Camshaft",
+        "row": "Camshaft",
+        "context": "Camshaft",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": false,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 587,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 15,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-valves | Valves",
+        "text": "chk-valves | Valves",
+        "label": "chk-valves | Valves || Valves",
+        "row": "Valves",
+        "context": "Valves",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": false,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 610,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 16,
+        "kind": "checkbox",
+        "tag": "input",
+        "type": "checkbox",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "chk-effects | 3D effects",
+        "text": "chk-effects | 3D effects",
+        "label": "chk-effects | 3D effects || 3D effects",
+        "row": "3D effects",
+        "context": "3D effects",
+        "value": "on",
+        "min": null,
+        "max": null,
+        "step": null,
+        "checked": true,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 633,
+        "w": 13,
+        "h": 13,
+        "cls": ""
+      },
+      {
+        "idx": 17,
+        "kind": "select",
+        "tag": "select",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "0.25 0.5 0.75 1 | opacity-select | Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "text": "0.25 0.5 0.75 1 | opacity-select | Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "label": "0.25 0.5 0.75 1 | opacity-select | Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1 || Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "row": "Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "context": "Opacity: 0.25 / 0.5 / 0.75 / 1.0 0.25 0.5 0.75 1",
+        "value": "1",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "options": [
+          {
+            "value": "0.25",
+            "text": "0.25"
+          },
+          {
+            "value": "0.5",
+            "text": "0.5"
+          },
+          {
+            "value": "0.75",
+            "text": "0.75"
+          },
+          {
+            "value": "1",
+            "text": "1"
+          }
+        ],
+        "disabled": false,
+        "x": 1636,
+        "y": 674,
+        "w": 240,
+        "h": 26,
+        "cls": ""
+      },
+      {
+        "idx": 18,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "分离 | btn-exploded",
+        "text": "分离 | btn-exploded",
+        "label": "分离 | btn-exploded || 分离 Cylinders Focus Section Mode X-ray 分离",
+        "row": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "context": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 766,
+        "w": 46,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 19,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Cylinders Focus | btn-focus",
+        "text": "Cylinders Focus | btn-focus",
+        "label": "Cylinders Focus | btn-focus || 分离 Cylinders Focus Section Mode X-ray 分离",
+        "row": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "context": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1688,
+        "y": 766,
+        "w": 108,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 20,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "Section Mode | btn-section",
+        "text": "Section Mode | btn-section",
+        "label": "Section Mode | btn-section || 分离 Cylinders Focus Section Mode X-ray 分离",
+        "row": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "context": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1636,
+        "y": 800,
+        "w": 95,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 21,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "X-ray | btn-xray",
+        "text": "X-ray | btn-xray",
+        "label": "X-ray | btn-xray || 分离 Cylinders Focus Section Mode X-ray 分离",
+        "row": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "context": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1737,
+        "y": 800,
+        "w": 51,
+        "h": 28,
+        "cls": ""
+      },
+      {
+        "idx": 22,
+        "kind": "button",
+        "tag": "button",
+        "type": "",
+        "role": "",
+        "visible": true,
+        "clickable": true,
+        "clickTarget": "self",
+        "name": "分离 | btn-explode",
+        "text": "分离 | btn-explode",
+        "label": "分离 | btn-explode || 分离 Cylinders Focus Section Mode X-ray 分离",
+        "row": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "context": "分离 Cylinders Focus Section Mode X-ray 分离",
+        "value": "",
+        "min": null,
+        "max": null,
+        "step": null,
+        "pressed": null,
+        "checkedAttr": null,
+        "disabled": false,
+        "x": 1794,
+        "y": 800,
+        "w": 46,
+        "h": 28,
+        "cls": ""
+      }
+    ]
+  },
+  "rangeInputs": [
+    {
+      "i": 0,
+      "min": "0",
+      "max": "8000",
+      "value": "8000",
+      "label": "rpm-slider RPM Slider: 0 - 8,000 RPM RPM Slider: 0 - 8,000 RPM"
+    }
+  ],
+  "finalCanvasDiffFromInitial": {
+    "meanAbs": 0.526,
+    "changedFrac": 0.0091
+  },
+  "hudSummary": {
+    "rpm": true,
+    "crank_angle": true,
+    "camshaft_angle": false,
+    "firing_cylinder": false,
+    "firing_order": true,
+    "stroke_states": false,
+    "piston_position": false,
+    "piston_velocity": false,
+    "fps": true,
+    "diagram_8": false,
+    "live_update": true,
+    "sampleCount": 6,
+    "distinctSignatures": 4
+  },
+  "finished": "2026-12-19T06:59:42.357Z"
+}

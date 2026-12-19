@@ -1,0 +1,9 @@
+Read SPEC.md in this directory and implement the complete project it specifies from scratch in the current directory. Do not ask questions; make reasonable decisions, build and verify the project, and finish with the Korean report required by the spec.
+Implementation rules:
+- Use shell, read, write, glob, and grep only. Do not call edit, execute, skill, question, subagent, webfetch, or websearch.
+- Write each source module as its own file with a single write call; keep each write under about 250 lines. Split large files into smaller modules instead of one giant write.
+- Do not use the edit tool. If a file needs a change, rewrite that whole file with write, at most once, only when a concrete build/type error requires it.
+- After a file is written successfully, do not proofread, re-read, or polish it. Move on to the next module. Do not try to fix Korean spelling after writing; Korean UI labels must be pure Hangul when written, and minor label variants are acceptable.
+- Never repeat the same or nearly the same tool call. If any tool call returns an error, do not retry it; skip it or change approach immediately.
+- Check paths with glob or shell before reading; never read files you have not created or listed.
+- When all source files, styles, tests, README/REPORT are written, run the build and tests, fix real errors with one write per file, and finish with the Korean report.
