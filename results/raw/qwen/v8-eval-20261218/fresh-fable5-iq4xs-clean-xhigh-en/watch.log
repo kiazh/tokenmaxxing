@@ -1,0 +1,16 @@
+23:35:33 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[26888] last_finish=None
+23:40:43 progress size=72862 events=48 steps=14 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+23:45:53 progress size=106315 events=88 steps=26 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+23:51:03 progress size=164604 events=163 steps=50 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+23:56:13 progress size=221695 events=255 steps=77 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:01:23 progress size=274401 events=332 steps=102 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:06:33 progress size=327880 events=413 steps=127 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:11:43 progress size=388097 events=512 steps=152 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:16:54 progress size=447491 events=609 steps=176 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:22:04 progress size=506712 events=717 steps=204 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:27:14 progress size=557971 events=802 steps=232 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:32:14 progress size=609379 events=892 steps=259 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:37:24 progress size=659930 events=977 steps=287 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:42:35 progress size=711715 events=1063 steps=316 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:47:45 progress size=762018 events=1147 steps=344 max_text=1 max_tool=1 pids=[26888] last_finish=tool-calls
+00:51:02 STEP CAP steps=361 tools=365; killing [26888]
