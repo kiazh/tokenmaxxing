@@ -1,0 +1,3 @@
+00:56:06 progress size=0 events=0 steps=0 max_text=0 max_tool=0 pids=[25280] last_finish=None
+01:01:16 progress size=87682 events=33 steps=7 max_text=1 max_tool=1 pids=[25280] last_finish=tool-calls
+01:05:23 LOOP DETECTED max_text=1 max_tool=10; killing [25280]

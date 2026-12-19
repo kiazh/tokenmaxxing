@@ -1,0 +1,7 @@
+Read SPEC.md in this directory and implement the complete project it specifies from scratch in the current directory. Do not ask questions; make reasonable decisions, build and verify the project, and finish with the Korean report required by the spec.
+Implementation rules:
+- Use only shell, read, write, edit, glob, and grep. Do not call execute, skill, question, subagent, webfetch, or websearch.
+- Write each source module as its own file in its own write call; keep each write under about 250 lines. Split large files into smaller modules instead of one giant write.
+- Read each file at most once. Do not rewrite a file after a successful write unless fixing a concrete build/type error. Never repeat the same or nearly the same tool call; if a tool call succeeded, move on.
+- Check paths with glob or shell before reading; never read files you have not created or listed.
+- If a build/type error occurs, fix it directly with edit or a corrected write; do not speculate about the harness or re-read the same lines.
